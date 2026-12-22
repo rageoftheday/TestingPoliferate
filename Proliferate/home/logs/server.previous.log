@@ -1,0 +1,23 @@
+Deck tester: http://localhost:7778/tester   (your decks: C:\Users\Alex\Documents\Proliferate\decks)
+Proliferate app: http://127.0.0.1:7778/app/
+Language 'en-US' loaded successfully.
+(ThreadUtil first call): Running with priority 5
+Read cards: 34485 archived files in 1 ms (25 parts) using thread pool
+Upcoming set Marvel: Darkhold Destiny (MDD) dated in the future. All `upcoming` cards will be added to this set with unknown rarity.
+Upcoming set Marvel: Darkhold Destiny (MDD) dated in the future. All `upcoming` cards will be added to this set with unknown rarity.
+Read cards: 864 archived files in 0 ms (25 parts) using thread pool
+App warm-up done in 984 ms
+Bridge WebSocket server listening on ws://127.0.0.1:7779/
+Desktop test window: http://localhost:7779/window
+App game start: decks 53 ms, ending the old game 0 ms, opening the seat 355 ms
+[ws seat 1 11:28:16] joined
+Warning: default (ie. inherited from base class) implementation of confirmAction is used by Ghoulcaller Gisa for forge.ai.ability.PermanentCreatureAi. Consider declaring an overloaded method
+Warning: default (ie. inherited from base class) implementation of chooseSingleCard is used by Ripples of Potential for forge.ai.ability.PhasesAi. Consider declaring an overloaded method
+Warning: default (ie. inherited from base class) implementation of chooseSingleCard is used by Ripples of Potential for forge.ai.ability.PhasesAi. Consider declaring an overloaded method
+Warning: default (ie. inherited from base class) implementation of confirmAction is used by Niko, Light of Hope for forge.ai.ability.PermanentCreatureAi. Consider declaring an overloaded method
+Dec 22, 2026 11:34:34 AM sun.net.httpserver.ExchangeImpl sendResponseHeaders
+WARNING: sendResponseHeaders: rCode = 204: forcing contentLen = -1
+Seat 1 (Your AI) disconnected; waiting 300 s for it to rejoin
+Dec 22, 2026 11:34:38 AM sun.net.httpserver.ExchangeImpl sendResponseHeaders
+WARNING: sendResponseHeaders: rCode = 204: forcing contentLen = -1
+No app window for 19 s (a game was left waiting): the server is exiting.

@@ -1,0 +1,13 @@
+[metadata]
+Code=TANA
+Date=2018-07-14
+Name=Arena Tutorial Legacy (Local)
+Type=Online
+ScryfallCode=TANA
+
+[cards]
+2 U Blinding Radiance @Denman Rooke
+21 U Titanic Pelagosaur @Jonathan Kuo
+39 U Goblin Bruiser @Jakub Kasper
+42 R Ogre Painbringer @Antonio José Manzanedo
+53 U Treetop Recluse @Tuan Duong Chu

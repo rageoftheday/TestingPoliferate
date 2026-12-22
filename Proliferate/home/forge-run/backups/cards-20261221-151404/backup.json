@@ -1,0 +1,1811 @@
+{
+  "createdAt": "2026-12-21T22:14:04.801942600Z",
+  "beforeUpdateTo": "e68b63e0447c55d8f11878881195ea65b617c8f6",
+  "cardsZip": true,
+  "tokensZip": false,
+  "replacedEditions": [
+    "2023 Heroes of the Realm.txt",
+    "Happy Holidays.txt",
+    "Mirrodin Promos.txt",
+    "Nauctis The Sunken Realm Commander.txt",
+    "San Diego Comic Con 2016.txt",
+    "Secret Lair Drop.txt",
+    "Secret Lair Promo.txt",
+    "Unknown Event.txt"
+  ],
+  "addedEditions": [],
+  "manifest": {
+    "version": 1,
+    "upstreamRepo": "Card-Forge/forge",
+    "upstreamCommit": "12a73f11c8f197aa8d38cc5187708213da9c2b3a",
+    "upstreamCommitDate": "2026-12-10T05:38:52Z",
+    "installedAt": "2026-12-10T08:45:00.016574300Z",
+    "backup": "backups/cards-20261210-034452",
+    "files": {
+      "editions/Astral Cards.txt": {
+        "sha": "53c9a5855161315d7dfd75bd4236de4d04a977bb",
+        "upstream": "53c9a5855161315d7dfd75bd4236de4d04a977bb",
+        "commit": "12a73f11c8f197aa8d38cc5187708213da9c2b3a"
+      },
+      "editions/Black Lotus Unknown Planechase.txt": {
+        "sha": "6a08f8e619610a9a05c4ab1f933b6a225bd6f3f8",
+        "upstream": "6a08f8e619610a9a05c4ab1f933b6a225bd6f3f8",
+        "commit": "12a73f11c8f197aa8d38cc5187708213da9c2b3a"
+      },
+      "editions/Celebration Cards.txt": {
+        "sha": "1fd2a12fe89c6646bf289ed99c6e371ad50d910e",
+        "upstream": "1fd2a12fe89c6646bf289ed99c6e371ad50d910e",
+        "commit": "12a73f11c8f197aa8d38cc5187708213da9c2b3a"
+      },
+      "editions/Drake Stone.txt": {
+        "sha": "7e27e00f7527434036b66d3b327faf292df876f3",
+        "upstream": "7e27e00f7527434036b66d3b327faf292df876f3",
+        "commit": "12a73f11c8f197aa8d38cc5187708213da9c2b3a"
+      },
+      "editions/MagicFest 2027.txt": {
+        "sha": "5e486249ecea06632da91472da00dd5cf5327a88",
+        "upstream": "5e486249ecea06632da91472da00dd5cf5327a88",
+        "commit": "12a73f11c8f197aa8d38cc5187708213da9c2b3a"
+      },
+      "editions/Marvel Darkhold Destiny Commander.txt": {
+        "sha": "61d2ed0c95b2fe88fe0544769139d5714cb5c7ac",
+        "upstream": "61d2ed0c95b2fe88fe0544769139d5714cb5c7ac",
+        "commit": "12a73f11c8f197aa8d38cc5187708213da9c2b3a"
+      },
+      "editions/Marvel Darkhold Destiny.txt": {
+        "sha": "cd252988bacd6ddc16256ca160cc96a6e0ddf8c6",
+        "upstream": "cd252988bacd6ddc16256ca160cc96a6e0ddf8c6",
+        "commit": "12a73f11c8f197aa8d38cc5187708213da9c2b3a"
+      },
+      "editions/Mystery Booster Commander Edition.txt": {
+        "sha": "f3a0aca208450310a17c2e302fda98497f39d609",
+        "upstream": "f3a0aca208450310a17c2e302fda98497f39d609",
+        "commit": "12a73f11c8f197aa8d38cc5187708213da9c2b3a"
+      },
+      "editions/Nauctis The Sunken Realm Commander.txt": {
+        "sha": "fab78593a2afb2af4e26868d634d54a7405831f8",
+        "upstream": "fab78593a2afb2af4e26868d634d54a7405831f8",
+        "commit": "12a73f11c8f197aa8d38cc5187708213da9c2b3a"
+      },
+      "editions/Prismatic Pride.txt": {
+        "sha": "fcfac270252cfd8f87ed1e079cff5ff3214d3fca",
+        "upstream": "fcfac270252cfd8f87ed1e079cff5ff3214d3fca",
+        "commit": "12a73f11c8f197aa8d38cc5187708213da9c2b3a"
+      },
+      "editions/Reality Fracture Commander.txt": {
+        "sha": "7b94bbf56abefbb81650c36607beb9594a93f2f8",
+        "upstream": "7b94bbf56abefbb81650c36607beb9594a93f2f8",
+        "commit": "12a73f11c8f197aa8d38cc5187708213da9c2b3a"
+      },
+      "editions/Secret Lair Countdown.txt": {
+        "sha": "adbfc02a02595fe8a04f5f3639adc39c8c16607a",
+        "upstream": "adbfc02a02595fe8a04f5f3639adc39c8c16607a",
+        "commit": "12a73f11c8f197aa8d38cc5187708213da9c2b3a"
+      },
+      "editions/Secret Lair Drop.txt": {
+        "sha": "0c0b5a3d5548a8407938b4ab8ccf377a8c0f49ce",
+        "upstream": "0c0b5a3d5548a8407938b4ab8ccf377a8c0f49ce",
+        "commit": "12a73f11c8f197aa8d38cc5187708213da9c2b3a"
+      },
+      "editions/Secret Lair Showcase Planes.txt": {
+        "sha": "41b6133b6a7f463b1237036e83e566215f40726c",
+        "upstream": "41b6133b6a7f463b1237036e83e566215f40726c",
+        "commit": "12a73f11c8f197aa8d38cc5187708213da9c2b3a"
+      },
+      "editions/Spotlight Series.txt": {
+        "sha": "9ef1865b5f3f63769fe6ed56956e961411e210ee",
+        "upstream": "9ef1865b5f3f63769fe6ed56956e961411e210ee",
+        "commit": "12a73f11c8f197aa8d38cc5187708213da9c2b3a"
+      },
+      "editions/Star Trek Commander.txt": {
+        "sha": "19c8c8f9e56247083e2e974a08baebd6d1c6bf02",
+        "upstream": "19c8c8f9e56247083e2e974a08baebd6d1c6bf02",
+        "commit": "12a73f11c8f197aa8d38cc5187708213da9c2b3a"
+      },
+      "editions/Star Trek.txt": {
+        "sha": "cc4e3d4469db11750684f578d6d509c7ea8ff1d1",
+        "upstream": "cc4e3d4469db11750684f578d6d509c7ea8ff1d1",
+        "commit": "12a73f11c8f197aa8d38cc5187708213da9c2b3a"
+      },
+      "editions/The List.txt": {
+        "sha": "a1d37bc9a1ffaced8befb5877691a584e58d716f",
+        "upstream": "a1d37bc9a1ffaced8befb5877691a584e58d716f",
+        "commit": "12a73f11c8f197aa8d38cc5187708213da9c2b3a"
+      },
+      "editions/Unknown Event.txt": {
+        "sha": "fef48b617eac01dd61350830871bfdfb4a3d773c",
+        "upstream": "fef48b617eac01dd61350830871bfdfb4a3d773c",
+        "commit": "12a73f11c8f197aa8d38cc5187708213da9c2b3a"
+      },
+      "editions/Wizards Play Network 2026.txt": {
+        "sha": "569b0c0fc1287337a4bb08fd0ee0d313553a176d",
+        "upstream": "569b0c0fc1287337a4bb08fd0ee0d313553a176d",
+        "commit": "12a73f11c8f197aa8d38cc5187708213da9c2b3a"
+      },
+      "cardsfolder/a/absorb_identity.txt": {
+        "sha": "4bbfc2ffbe8f818853e9aa4e69c6b8fff8e7920b",
+        "upstream": "4bbfc2ffbe8f818853e9aa4e69c6b8fff8e7920b",
+        "commit": "12a73f11c8f197aa8d38cc5187708213da9c2b3a"
+      },
+      "cardsfolder/a/ajani_unyielding.txt": {
+        "sha": "417d218a4a8e63e3afd05f043ff97650b3b04fb2",
+        "upstream": "417d218a4a8e63e3afd05f043ff97650b3b04fb2",
+        "commit": "12a73f11c8f197aa8d38cc5187708213da9c2b3a"
+      },
+      "cardsfolder/a/anikthea_hand_of_erebos.txt": {
+        "sha": "5b2ab218f1496c03ff3c14a83a99abfed00da19a",
+        "upstream": "5b2ab218f1496c03ff3c14a83a99abfed00da19a",
+        "commit": "12a73f11c8f197aa8d38cc5187708213da9c2b3a"
+      },
+      "cardsfolder/a/ardenn_intrepid_archaeologist.txt": {
+        "sha": "ffd7b42d41f018b6f2413c697494afca5488f013",
+        "upstream": "ffd7b42d41f018b6f2413c697494afca5488f013",
+        "commit": "12a73f11c8f197aa8d38cc5187708213da9c2b3a"
+      },
+      "cardsfolder/b/barrowgoyf.txt": {
+        "sha": "9e0f19c01903e00a8d2a79e96451e07b7e9e2ceb",
+        "upstream": "9e0f19c01903e00a8d2a79e96451e07b7e9e2ceb",
+        "commit": "12a73f11c8f197aa8d38cc5187708213da9c2b3a"
+      },
+      "cardsfolder/b/black_mana_battery.txt": {
+        "sha": "077ca928bc8f2b3d92326d4499a53ba670ccdd02",
+        "upstream": "077ca928bc8f2b3d92326d4499a53ba670ccdd02",
+        "commit": "12a73f11c8f197aa8d38cc5187708213da9c2b3a"
+      },
+      "cardsfolder/b/bladehold_cleaver.txt": {
+        "sha": "113d6c6a6c698dbeb166f6588e79ef6fc8695927",
+        "upstream": "113d6c6a6c698dbeb166f6588e79ef6fc8695927",
+        "commit": "12a73f11c8f197aa8d38cc5187708213da9c2b3a"
+      },
+      "cardsfolder/b/blighted_burgeoning.txt": {
+        "sha": "f2be8e34b7a0e2f0c7261e0f55aaf129e96532e8",
+        "upstream": "f2be8e34b7a0e2f0c7261e0f55aaf129e96532e8",
+        "commit": "12a73f11c8f197aa8d38cc5187708213da9c2b3a"
+      },
+      "cardsfolder/b/blue_mana_battery.txt": {
+        "sha": "c53177539e8b83708f609975b5421042285e7604",
+        "upstream": "c53177539e8b83708f609975b5421042285e7604",
+        "commit": "12a73f11c8f197aa8d38cc5187708213da9c2b3a"
+      },
+      "cardsfolder/b/boomerang_basics.txt": {
+        "sha": "dc07f95d8abf9e0835a2748bd68713ca485aed79",
+        "upstream": "dc07f95d8abf9e0835a2748bd68713ca485aed79",
+        "commit": "12a73f11c8f197aa8d38cc5187708213da9c2b3a"
+      },
+      "cardsfolder/b/bottomless_vault.txt": {
+        "sha": "c5911dc27d013af958862e52103828e7bc19fa78",
+        "upstream": "c5911dc27d013af958862e52103828e7bc19fa78",
+        "commit": "12a73f11c8f197aa8d38cc5187708213da9c2b3a"
+      },
+      "cardsfolder/c/carrion_feeder.txt": {
+        "sha": "c8c4857bb97e5e27584f1ec4221152c6a4424ce5",
+        "upstream": "c8c4857bb97e5e27584f1ec4221152c6a4424ce5",
+        "commit": "12a73f11c8f197aa8d38cc5187708213da9c2b3a"
+      },
+      "cardsfolder/c/charred_foyer_warped_space.txt": {
+        "sha": "8dacb3674c8e69a2acb88daebc0d19acfd134ac5",
+        "upstream": "8dacb3674c8e69a2acb88daebc0d19acfd134ac5",
+        "commit": "12a73f11c8f197aa8d38cc5187708213da9c2b3a"
+      },
+      "cardsfolder/c/city_hall.txt": {
+        "sha": "d51d283322cceec2c55c09e7f0d682aab66c8d98",
+        "upstream": "d51d283322cceec2c55c09e7f0d682aab66c8d98",
+        "commit": "12a73f11c8f197aa8d38cc5187708213da9c2b3a"
+      },
+      "cardsfolder/c/containment_priest.txt": {
+        "sha": "55788f05b6175372424315d7aaaa5f4a6857043f",
+        "upstream": "55788f05b6175372424315d7aaaa5f4a6857043f",
+        "commit": "12a73f11c8f197aa8d38cc5187708213da9c2b3a"
+      },
+      "cardsfolder/c/cosima_god_of_the_voyage_the_omenkeel.txt": {
+        "sha": "c42527a3ea040fe756e8b98a40d262de3c7ac251",
+        "upstream": "c42527a3ea040fe756e8b98a40d262de3c7ac251",
+        "commit": "12a73f11c8f197aa8d38cc5187708213da9c2b3a"
+      },
+      "cardsfolder/d/dawnbreak_reclaimer.txt": {
+        "sha": "460c77b4ab2d7051fc220d0094e146f755a9a55d",
+        "upstream": "460c77b4ab2d7051fc220d0094e146f755a9a55d",
+        "commit": "12a73f11c8f197aa8d38cc5187708213da9c2b3a"
+      },
+      "cardsfolder/d/dawns_reflection.txt": {
+        "sha": "03a720a9348c1b60430ec736b7676016a14ca100",
+        "upstream": "03a720a9348c1b60430ec736b7676016a14ca100",
+        "commit": "12a73f11c8f197aa8d38cc5187708213da9c2b3a"
+      },
+      "cardsfolder/d/declaration_in_stone.txt": {
+        "sha": "2215d31b44956e5dcb6ded2675238a713c5046ea",
+        "upstream": "2215d31b44956e5dcb6ded2675238a713c5046ea",
+        "commit": "12a73f11c8f197aa8d38cc5187708213da9c2b3a"
+      },
+      "cardsfolder/d/deepway_navigator.txt": {
+        "sha": "61cbcf40cd16878e9432a65296ad89e2931b7728",
+        "upstream": "61cbcf40cd16878e9432a65296ad89e2931b7728",
+        "commit": "12a73f11c8f197aa8d38cc5187708213da9c2b3a"
+      },
+      "cardsfolder/d/dispatch.txt": {
+        "sha": "82e3e6137baaf02122b0ec81b33f59a7b9f2099f",
+        "upstream": "82e3e6137baaf02122b0ec81b33f59a7b9f2099f",
+        "commit": "12a73f11c8f197aa8d38cc5187708213da9c2b3a"
+      },
+      "cardsfolder/d/divergent_transformations.txt": {
+        "sha": "27e586d5da19c6c1a8dbccc24ff9f34dbb8129c7",
+        "upstream": "27e586d5da19c6c1a8dbccc24ff9f34dbb8129c7",
+        "commit": "12a73f11c8f197aa8d38cc5187708213da9c2b3a"
+      },
+      "cardsfolder/d/donnie_april_adorkable_duo.txt": {
+        "sha": "c1cbb1186fac430f41c3dff9d7d6899cc123b119",
+        "upstream": "c1cbb1186fac430f41c3dff9d7d6899cc123b119",
+        "commit": "12a73f11c8f197aa8d38cc5187708213da9c2b3a"
+      },
+      "cardsfolder/d/doors_of_durin.txt": {
+        "sha": "857c7093af25c37fb40384a8950ed1176224b895",
+        "upstream": "857c7093af25c37fb40384a8950ed1176224b895",
+        "commit": "12a73f11c8f197aa8d38cc5187708213da9c2b3a"
+      },
+      "cardsfolder/d/dragonstorm_globe.txt": {
+        "sha": "ba9dc0632b4aa5db2a4d52345ae3a063ea1ba288",
+        "upstream": "ba9dc0632b4aa5db2a4d52345ae3a063ea1ba288",
+        "commit": "12a73f11c8f197aa8d38cc5187708213da9c2b3a"
+      },
+      "cardsfolder/d/dwarven_hold.txt": {
+        "sha": "4fb437a4932a4905befccd65f1b40b317e840ceb",
+        "upstream": "4fb437a4932a4905befccd65f1b40b317e840ceb",
+        "commit": "12a73f11c8f197aa8d38cc5187708213da9c2b3a"
+      },
+      "cardsfolder/e/elixir_of_immortality.txt": {
+        "sha": "7bb967c2183ce9e1f397ad60f4f5f9ec1823d6b0",
+        "upstream": "7bb967c2183ce9e1f397ad60f4f5f9ec1823d6b0",
+        "commit": "12a73f11c8f197aa8d38cc5187708213da9c2b3a"
+      },
+      "cardsfolder/e/enigmatic_incarnation.txt": {
+        "sha": "c46633cf933ec022e6903bc55042aedc0cbd30f9",
+        "upstream": "c46633cf933ec022e6903bc55042aedc0cbd30f9",
+        "commit": "12a73f11c8f197aa8d38cc5187708213da9c2b3a"
+      },
+      "cardsfolder/e/eradicate.txt": {
+        "sha": "4b94d23b8c771a0a0a44c1419d3be959dbe9d46d",
+        "upstream": "4b94d23b8c771a0a0a44c1419d3be959dbe9d46d",
+        "commit": "12a73f11c8f197aa8d38cc5187708213da9c2b3a"
+      },
+      "cardsfolder/f/faerie_dragon.txt": {
+        "sha": "35e66f48c8b3fa965d1a845044f346cc7149d0c6",
+        "upstream": "35e66f48c8b3fa965d1a845044f346cc7149d0c6",
+        "commit": "12a73f11c8f197aa8d38cc5187708213da9c2b3a"
+      },
+      "cardsfolder/f/felothar_the_steadfast.txt": {
+        "sha": "3933e505d8eb5da6d95f33b78c012a749a80d1c5",
+        "upstream": "3933e505d8eb5da6d95f33b78c012a749a80d1c5",
+        "commit": "12a73f11c8f197aa8d38cc5187708213da9c2b3a"
+      },
+      "cardsfolder/f/fertile_ground.txt": {
+        "sha": "0ac964404ca1ad053890cfcaad2e66d00dca020f",
+        "upstream": "0ac964404ca1ad053890cfcaad2e66d00dca020f",
+        "commit": "12a73f11c8f197aa8d38cc5187708213da9c2b3a"
+      },
+      "cardsfolder/f/fountain_of_cho.txt": {
+        "sha": "bb077859bf4863fe4b149a3d87b8f9554f47596c",
+        "upstream": "bb077859bf4863fe4b149a3d87b8f9554f47596c",
+        "commit": "12a73f11c8f197aa8d38cc5187708213da9c2b3a"
+      },
+      "cardsfolder/f/fractured_identity.txt": {
+        "sha": "70becda0fce963178f4bb919a5f01f3592a71b06",
+        "upstream": "70becda0fce963178f4bb919a5f01f3592a71b06",
+        "commit": "12a73f11c8f197aa8d38cc5187708213da9c2b3a"
+      },
+      "cardsfolder/g/geistwave.txt": {
+        "sha": "16b683476e7d5d4ef8829c1af92d1075d9e0089a",
+        "upstream": "16b683476e7d5d4ef8829c1af92d1075d9e0089a",
+        "commit": "12a73f11c8f197aa8d38cc5187708213da9c2b3a"
+      },
+      "cardsfolder/g/gigantoplasm.txt": {
+        "sha": "f7d256c84e4e1f25af9b08893f5457a38e3914b8",
+        "upstream": "f7d256c84e4e1f25af9b08893f5457a38e3914b8",
+        "commit": "12a73f11c8f197aa8d38cc5187708213da9c2b3a"
+      },
+      "cardsfolder/g/green_mana_battery.txt": {
+        "sha": "7e1d131e0dc60b6e21e3ab854eeb0d711174bca6",
+        "upstream": "7e1d131e0dc60b6e21e3ab854eeb0d711174bca6",
+        "commit": "12a73f11c8f197aa8d38cc5187708213da9c2b3a"
+      },
+      "cardsfolder/g/grist_voracious_larva_grist_the_plague_swarm.txt": {
+        "sha": "6b7456a81891d307a288186755c69155f4c499a5",
+        "upstream": "6b7456a81891d307a288186755c69155f4c499a5",
+        "commit": "12a73f11c8f197aa8d38cc5187708213da9c2b3a"
+      },
+      "cardsfolder/g/guff_rewrites_history.txt": {
+        "sha": "3c9ae5bdae2db8f64e944cd4f0a48bbf31e98bfc",
+        "upstream": "3c9ae5bdae2db8f64e944cd4f0a48bbf31e98bfc",
+        "commit": "12a73f11c8f197aa8d38cc5187708213da9c2b3a"
+      },
+      "cardsfolder/h/hexhaven_invigorator.txt": {
+        "sha": "9568de554d33c7b462abec7a33e20186afe42204",
+        "upstream": "9568de554d33c7b462abec7a33e20186afe42204",
+        "commit": "12a73f11c8f197aa8d38cc5187708213da9c2b3a"
+      },
+      "cardsfolder/h/hoarding_dragon.txt": {
+        "sha": "8a5dc14b5eb15edad0971215ffc3856cd3405d65",
+        "upstream": "8a5dc14b5eb15edad0971215ffc3856cd3405d65",
+        "commit": "12a73f11c8f197aa8d38cc5187708213da9c2b3a"
+      },
+      "cardsfolder/h/hollow_trees.txt": {
+        "sha": "51bc917af9422e4a40a6608ce173cb06cb539ab2",
+        "upstream": "51bc917af9422e4a40a6608ce173cb06cb539ab2",
+        "commit": "12a73f11c8f197aa8d38cc5187708213da9c2b3a"
+      },
+      "cardsfolder/h/hotshot_investigators.txt": {
+        "sha": "b8359954774d0505ebb3b141bc4f09b506c05673",
+        "upstream": "b8359954774d0505ebb3b141bc4f09b506c05673",
+        "commit": "12a73f11c8f197aa8d38cc5187708213da9c2b3a"
+      },
+      "cardsfolder/h/hour_of_glory.txt": {
+        "sha": "eb2fea583e407bd485f6b16e9505c9ac2c4e04e1",
+        "upstream": "eb2fea583e407bd485f6b16e9505c9ac2c4e04e1",
+        "commit": "12a73f11c8f197aa8d38cc5187708213da9c2b3a"
+      },
+      "cardsfolder/h/hundred_battle_veteran.txt": {
+        "sha": "ca9da33fb740569629b8a927e0911348ddbcad22",
+        "upstream": "ca9da33fb740569629b8a927e0911348ddbcad22",
+        "commit": "12a73f11c8f197aa8d38cc5187708213da9c2b3a"
+      },
+      "cardsfolder/i/icatian_store.txt": {
+        "sha": "91e9e91e742763b396da8f843175c4d0cff2577a",
+        "upstream": "91e9e91e742763b396da8f843175c4d0cff2577a",
+        "commit": "12a73f11c8f197aa8d38cc5187708213da9c2b3a"
+      },
+      "cardsfolder/i/ifnir_deadlands.txt": {
+        "sha": "5dee7311720961573b6e45b640c13e01a01f87cf",
+        "upstream": "5dee7311720961573b6e45b640c13e01a01f87cf",
+        "commit": "12a73f11c8f197aa8d38cc5187708213da9c2b3a"
+      },
+      "cardsfolder/i/indebted_spirit.txt": {
+        "sha": "4df1932a01f4820f1e1c438135a52556e86c4131",
+        "upstream": "4df1932a01f4820f1e1c438135a52556e86c4131",
+        "commit": "12a73f11c8f197aa8d38cc5187708213da9c2b3a"
+      },
+      "cardsfolder/i/introduction_to_annihilation.txt": {
+        "sha": "cd62b255afc86a304316866f1e0c231cfb2d20ff",
+        "upstream": "cd62b255afc86a304316866f1e0c231cfb2d20ff",
+        "commit": "12a73f11c8f197aa8d38cc5187708213da9c2b3a"
+      },
+      "cardsfolder/j/jace_multiverse_architect.txt": {
+        "sha": "43003c144999d7d9f1702e93c3e642aff9952e2c",
+        "upstream": "43003c144999d7d9f1702e93c3e642aff9952e2c",
+        "commit": "12a73f11c8f197aa8d38cc5187708213da9c2b3a"
+      },
+      "cardsfolder/j/jund.txt": {
+        "sha": "40759d3d07ae48d49a823a7b793f52518f659e46",
+        "upstream": "40759d3d07ae48d49a823a7b793f52518f659e46",
+        "commit": "12a73f11c8f197aa8d38cc5187708213da9c2b3a"
+      },
+      "cardsfolder/k/kaya_intangible_slayer.txt": {
+        "sha": "7a9cee8be9d8f5d03b83b160b024ae4426e11090",
+        "upstream": "7a9cee8be9d8f5d03b83b160b024ae4426e11090",
+        "commit": "12a73f11c8f197aa8d38cc5187708213da9c2b3a"
+      },
+      "cardsfolder/k/kiora_bests_the_sea_god.txt": {
+        "sha": "3cdf275d3b55711447f6e06412a6d410c9e317cc",
+        "upstream": "3cdf275d3b55711447f6e06412a6d410c9e317cc",
+        "commit": "12a73f11c8f197aa8d38cc5187708213da9c2b3a"
+      },
+      "cardsfolder/k/kozileks_command.txt": {
+        "sha": "04103f033ae755324ee637dbc4a0a8f7b5f90e02",
+        "upstream": "04103f033ae755324ee637dbc4a0a8f7b5f90e02",
+        "commit": "12a73f11c8f197aa8d38cc5187708213da9c2b3a"
+      },
+      "cardsfolder/k/kyren_toy.txt": {
+        "sha": "e6ac3a8ac8ff463bffc22a8b379e671429caa351",
+        "upstream": "e6ac3a8ac8ff463bffc22a8b379e671429caa351",
+        "commit": "12a73f11c8f197aa8d38cc5187708213da9c2b3a"
+      },
+      "cardsfolder/l/laboratory_drudge.txt": {
+        "sha": "e7924fd16734c926311ca7570e0265249d4d5d95",
+        "upstream": "e7924fd16734c926311ca7570e0265249d4d5d95",
+        "commit": "12a73f11c8f197aa8d38cc5187708213da9c2b3a"
+      },
+      "cardsfolder/l/lazotep_quarry.txt": {
+        "sha": "6ae9ffcfeab29607468df32ad4c79eed6ac37a13",
+        "upstream": "6ae9ffcfeab29607468df32ad4c79eed6ac37a13",
+        "commit": "12a73f11c8f197aa8d38cc5187708213da9c2b3a"
+      },
+      "cardsfolder/l/lorehold_archivist_restore_relic.txt": {
+        "sha": "d76e3db8f036dcff9b6cee09716ca8e1a9480b29",
+        "upstream": "d76e3db8f036dcff9b6cee09716ca8e1a9480b29",
+        "commit": "12a73f11c8f197aa8d38cc5187708213da9c2b3a"
+      },
+      "cardsfolder/m/mage_ring_network.txt": {
+        "sha": "83f09ee294d64450c8e1ef5a1ddba478f3da52bd",
+        "upstream": "83f09ee294d64450c8e1ef5a1ddba478f3da52bd",
+        "commit": "12a73f11c8f197aa8d38cc5187708213da9c2b3a"
+      },
+      "cardsfolder/m/march_of_burgeoning_life.txt": {
+        "sha": "5794c3c850d108411126fed4e3da404b607c57d5",
+        "upstream": "5794c3c850d108411126fed4e3da404b607c57d5",
+        "commit": "12a73f11c8f197aa8d38cc5187708213da9c2b3a"
+      },
+      "cardsfolder/m/march_of_otherworldly_light.txt": {
+        "sha": "0ce16a90a7836fcf599bc9d22d82d25544759e49",
+        "upstream": "0ce16a90a7836fcf599bc9d22d82d25544759e49",
+        "commit": "12a73f11c8f197aa8d38cc5187708213da9c2b3a"
+      },
+      "cardsfolder/m/march_of_reckless_joy.txt": {
+        "sha": "8b86a8cf1db180e0cab1c571421dd5d179855b57",
+        "upstream": "8b86a8cf1db180e0cab1c571421dd5d179855b57",
+        "commit": "12a73f11c8f197aa8d38cc5187708213da9c2b3a"
+      },
+      "cardsfolder/m/march_of_swirling_mist.txt": {
+        "sha": "d8cd99e66b2922e5095e25a08490d7d4a6873914",
+        "upstream": "d8cd99e66b2922e5095e25a08490d7d4a6873914",
+        "commit": "12a73f11c8f197aa8d38cc5187708213da9c2b3a"
+      },
+      "cardsfolder/m/march_of_wretched_sorrow.txt": {
+        "sha": "80c0914dc960c1570cc33eaeff0d547b0f9c53ec",
+        "upstream": "80c0914dc960c1570cc33eaeff0d547b0f9c53ec",
+        "commit": "12a73f11c8f197aa8d38cc5187708213da9c2b3a"
+      },
+      "cardsfolder/m/mardu_siegebreaker.txt": {
+        "sha": "4abd207f250609d5d8450a9ffd34cd4d9a779b7f",
+        "upstream": "4abd207f250609d5d8450a9ffd34cd4d9a779b7f",
+        "commit": "12a73f11c8f197aa8d38cc5187708213da9c2b3a"
+      },
+      "cardsfolder/m/market_festival.txt": {
+        "sha": "35ae07edf9338ab733e6f6fd8be65e79cb296949",
+        "upstream": "35ae07edf9338ab733e6f6fd8be65e79cb296949",
+        "commit": "12a73f11c8f197aa8d38cc5187708213da9c2b3a"
+      },
+      "cardsfolder/m/martyrs_cry.txt": {
+        "sha": "51616496e5322bd82befa76f24afd8af2ea6d740",
+        "upstream": "51616496e5322bd82befa76f24afd8af2ea6d740",
+        "commit": "12a73f11c8f197aa8d38cc5187708213da9c2b3a"
+      },
+      "cardsfolder/m/meekstone.txt": {
+        "sha": "a52ff7c05bb7890ea67a2a2d6b4469d9c8f5a919",
+        "upstream": "a52ff7c05bb7890ea67a2a2d6b4469d9c8f5a919",
+        "commit": "12a73f11c8f197aa8d38cc5187708213da9c2b3a"
+      },
+      "cardsfolder/m/mercadian_bazaar.txt": {
+        "sha": "d859aa45ac2e479c111199f76665eafe8fc2e827",
+        "upstream": "d859aa45ac2e479c111199f76665eafe8fc2e827",
+        "commit": "12a73f11c8f197aa8d38cc5187708213da9c2b3a"
+      },
+      "cardsfolder/m/ministrant_of_obligation.txt": {
+        "sha": "a8b2007e8310a4e1bf4eae1b4764095112b394cd",
+        "upstream": "a8b2007e8310a4e1bf4eae1b4764095112b394cd",
+        "commit": "12a73f11c8f197aa8d38cc5187708213da9c2b3a"
+      },
+      "cardsfolder/n/nemesis_trap.txt": {
+        "sha": "9db256f223d9c93ab24eb09f3a91af8f205cca3e",
+        "upstream": "9db256f223d9c93ab24eb09f3a91af8f205cca3e",
+        "commit": "12a73f11c8f197aa8d38cc5187708213da9c2b3a"
+      },
+      "cardsfolder/n/nihil_spellbomb.txt": {
+        "sha": "bcc1b33cba929dc3092b56c78ead16ec273f9c72",
+        "upstream": "bcc1b33cba929dc3092b56c78ead16ec273f9c72",
+        "commit": "12a73f11c8f197aa8d38cc5187708213da9c2b3a"
+      },
+      "cardsfolder/n/niko_light_of_hope.txt": {
+        "sha": "8f6464f5f7e79a90a8059b4896b786ac165b07cf",
+        "upstream": "8f6464f5f7e79a90a8059b4896b786ac165b07cf",
+        "commit": "12a73f11c8f197aa8d38cc5187708213da9c2b3a"
+      },
+      "cardsfolder/o/obscura_confluence.txt": {
+        "sha": "6d12e3e85ecd1478dc0c4fd59ee83f12ee78adb1",
+        "upstream": "6d12e3e85ecd1478dc0c4fd59ee83f12ee78adb1",
+        "commit": "12a73f11c8f197aa8d38cc5187708213da9c2b3a"
+      },
+      "cardsfolder/o/olorins_searing_light.txt": {
+        "sha": "165bf42504497e47ab87dd3023e3e193efba4996",
+        "upstream": "165bf42504497e47ab87dd3023e3e193efba4996",
+        "commit": "12a73f11c8f197aa8d38cc5187708213da9c2b3a"
+      },
+      "cardsfolder/o/orzhov_enforcer.txt": {
+        "sha": "145d7ab4814b55e1d369e4043fcce0bd6017d234",
+        "upstream": "145d7ab4814b55e1d369e4043fcce0bd6017d234",
+        "commit": "12a73f11c8f197aa8d38cc5187708213da9c2b3a"
+      },
+      "cardsfolder/p/planetarium_of_wan_shi_tong.txt": {
+        "sha": "49af96337d159f4cc061f58627695005e3f6ec14",
+        "upstream": "49af96337d159f4cc061f58627695005e3f6ec14",
+        "commit": "12a73f11c8f197aa8d38cc5187708213da9c2b3a"
+      },
+      "cardsfolder/p/psychic_battle.txt": {
+        "sha": "217c908a24ef5451cae4d66b0c8a8f3f45c5e8c2",
+        "upstream": "217c908a24ef5451cae4d66b0c8a8f3f45c5e8c2",
+        "commit": "12a73f11c8f197aa8d38cc5187708213da9c2b3a"
+      },
+      "cardsfolder/r/reality_scramble.txt": {
+        "sha": "51c96a10ea7be743cd5dc98af89b524981c82539",
+        "upstream": "51c96a10ea7be743cd5dc98af89b524981c82539",
+        "commit": "12a73f11c8f197aa8d38cc5187708213da9c2b3a"
+      },
+      "cardsfolder/r/reaping_willow.txt": {
+        "sha": "6676eb14c1400f685bae57f0442e70e21f1103ab",
+        "upstream": "6676eb14c1400f685bae57f0442e70e21f1103ab",
+        "commit": "12a73f11c8f197aa8d38cc5187708213da9c2b3a"
+      },
+      "cardsfolder/r/red_mana_battery.txt": {
+        "sha": "973e0e24a0a2d7e6108de7a8716bfe0b0148f781",
+        "upstream": "973e0e24a0a2d7e6108de7a8716bfe0b0148f781",
+        "commit": "12a73f11c8f197aa8d38cc5187708213da9c2b3a"
+      },
+      "cardsfolder/r/reflector_mage.txt": {
+        "sha": "a04b59034de688383716a64c27cc67b079057944",
+        "upstream": "a04b59034de688383716a64c27cc67b079057944",
+        "commit": "12a73f11c8f197aa8d38cc5187708213da9c2b3a"
+      },
+      "cardsfolder/r/rushwood_grove.txt": {
+        "sha": "c383352045492b04f1cf3f5a241e41ffa71fc3dc",
+        "upstream": "c383352045492b04f1cf3f5a241e41ffa71fc3dc",
+        "commit": "12a73f11c8f197aa8d38cc5187708213da9c2b3a"
+      },
+      "cardsfolder/s/sand_silos.txt": {
+        "sha": "0315258f1c095cf8c3248cc8aad7b7f912e6bbce",
+        "upstream": "0315258f1c095cf8c3248cc8aad7b7f912e6bbce",
+        "commit": "12a73f11c8f197aa8d38cc5187708213da9c2b3a"
+      },
+      "cardsfolder/s/saprazzan_cove.txt": {
+        "sha": "b236c8e19044cfa78907b04bdeefc1b99bdb42a4",
+        "upstream": "b236c8e19044cfa78907b04bdeefc1b99bdb42a4",
+        "commit": "12a73f11c8f197aa8d38cc5187708213da9c2b3a"
+      },
+      "cardsfolder/s/scour.txt": {
+        "sha": "2730256a306ccca582e8f009f2ac58e7fec2136a",
+        "upstream": "2730256a306ccca582e8f009f2ac58e7fec2136a",
+        "commit": "12a73f11c8f197aa8d38cc5187708213da9c2b3a"
+      },
+      "cardsfolder/s/scroll_rack.txt": {
+        "sha": "4564c22f35c9f69cbb3c05029e12041c42f8010b",
+        "upstream": "4564c22f35c9f69cbb3c05029e12041c42f8010b",
+        "commit": "12a73f11c8f197aa8d38cc5187708213da9c2b3a"
+      },
+      "cardsfolder/s/season_of_the_burrow.txt": {
+        "sha": "4ae4d5c35a2dfd10389b097da88bb24648e16285",
+        "upstream": "4ae4d5c35a2dfd10389b097da88bb24648e16285",
+        "commit": "12a73f11c8f197aa8d38cc5187708213da9c2b3a"
+      },
+      "cardsfolder/s/see_beyond.txt": {
+        "sha": "7258812a333ce854bb90a6fae6987e5b15dd6f8a",
+        "upstream": "7258812a333ce854bb90a6fae6987e5b15dd6f8a",
+        "commit": "12a73f11c8f197aa8d38cc5187708213da9c2b3a"
+      },
+      "cardsfolder/s/shadrix_silverquill.txt": {
+        "sha": "08c6ed4020880e08f76874564a73e4b9b66eae73",
+        "upstream": "08c6ed4020880e08f76874564a73e4b9b66eae73",
+        "commit": "12a73f11c8f197aa8d38cc5187708213da9c2b3a"
+      },
+      "cardsfolder/s/shimmerwilds_growth.txt": {
+        "sha": "0c13c62276fa999ad872a90f206c9299b537b25b",
+        "upstream": "0c13c62276fa999ad872a90f206c9299b537b25b",
+        "commit": "12a73f11c8f197aa8d38cc5187708213da9c2b3a"
+      },
+      "cardsfolder/s/shiv.txt": {
+        "sha": "43eb11a0cb5eedacca8f96868e0c26a8afef5872",
+        "upstream": "43eb11a0cb5eedacca8f96868e0c26a8afef5872",
+        "commit": "12a73f11c8f197aa8d38cc5187708213da9c2b3a"
+      },
+      "cardsfolder/s/sirens_ruse.txt": {
+        "sha": "c3dfc986b1df716a950ba5360564cc3bbff6f1c6",
+        "upstream": "c3dfc986b1df716a950ba5360564cc3bbff6f1c6",
+        "commit": "12a73f11c8f197aa8d38cc5187708213da9c2b3a"
+      },
+      "cardsfolder/s/sleeper_agent.txt": {
+        "sha": "c763b6068bf6747cbdf516639f00c23053a8ab47",
+        "upstream": "c763b6068bf6747cbdf516639f00c23053a8ab47",
+        "commit": "12a73f11c8f197aa8d38cc5187708213da9c2b3a"
+      },
+      "cardsfolder/s/sowing_salt.txt": {
+        "sha": "c6be72515f037dd555b7ddd6ed9f8f1fa2f229cb",
+        "upstream": "c6be72515f037dd555b7ddd6ed9f8f1fa2f229cb",
+        "commit": "12a73f11c8f197aa8d38cc5187708213da9c2b3a"
+      },
+      "cardsfolder/s/spectral_searchlight.txt": {
+        "sha": "82a35d5da3c86513973a2e6064ef8bd6bf5263ec",
+        "upstream": "82a35d5da3c86513973a2e6064ef8bd6bf5263ec",
+        "commit": "12a73f11c8f197aa8d38cc5187708213da9c2b3a"
+      },
+      "cardsfolder/s/splinter.txt": {
+        "sha": "8875a79571d7c55b0fbe6150c27335007d864f1e",
+        "upstream": "8875a79571d7c55b0fbe6150c27335007d864f1e",
+        "commit": "12a73f11c8f197aa8d38cc5187708213da9c2b3a"
+      },
+      "cardsfolder/s/splinter_twin.txt": {
+        "sha": "12eaf85795b29c846419dddc6a2abef8c86ff827",
+        "upstream": "12eaf85795b29c846419dddc6a2abef8c86ff827",
+        "commit": "12a73f11c8f197aa8d38cc5187708213da9c2b3a"
+      },
+      "cardsfolder/s/storied_veteran.txt": {
+        "sha": "5543899d4f32538ffd503209dabbbeeef257ddf7",
+        "upstream": "5543899d4f32538ffd503209dabbbeeef257ddf7",
+        "commit": "12a73f11c8f197aa8d38cc5187708213da9c2b3a"
+      },
+      "cardsfolder/s/subterranean_hangar.txt": {
+        "sha": "f74617ddc7e52cfdd32e6a2f8898cd4120239514",
+        "upstream": "f74617ddc7e52cfdd32e6a2f8898cd4120239514",
+        "commit": "12a73f11c8f197aa8d38cc5187708213da9c2b3a"
+      },
+      "cardsfolder/s/summitfest_closing_ceremony.txt": {
+        "sha": "e036f05b6c53349f00c35394342d9bae3927c5d4",
+        "upstream": "e036f05b6c53349f00c35394342d9bae3927c5d4",
+        "commit": "12a73f11c8f197aa8d38cc5187708213da9c2b3a"
+      },
+      "cardsfolder/s/supplant_form.txt": {
+        "sha": "fd5f3d23089d4e170740f709286bfaa0316668b3",
+        "upstream": "fd5f3d23089d4e170740f709286bfaa0316668b3",
+        "commit": "12a73f11c8f197aa8d38cc5187708213da9c2b3a"
+      },
+      "cardsfolder/t/tevesh_szat_doom_of_fools.txt": {
+        "sha": "13e6081afe9bd684a05749feeb77d1d058914fb8",
+        "upstream": "13e6081afe9bd684a05749feeb77d1d058914fb8",
+        "commit": "12a73f11c8f197aa8d38cc5187708213da9c2b3a"
+      },
+      "cardsfolder/t/the_dark_barony.txt": {
+        "sha": "961ef2a05298c11edd7dd55da01845ecacba62f1",
+        "upstream": "961ef2a05298c11edd7dd55da01845ecacba62f1",
+        "commit": "12a73f11c8f197aa8d38cc5187708213da9c2b3a"
+      },
+      "cardsfolder/t/the_mindskinner.txt": {
+        "sha": "c5fa47b893a420ee957b69b9043833d96d997de0",
+        "upstream": "c5fa47b893a420ee957b69b9043833d96d997de0",
+        "commit": "12a73f11c8f197aa8d38cc5187708213da9c2b3a"
+      },
+      "cardsfolder/t/the_scarab_god.txt": {
+        "sha": "ca5c21f26c2c53b1574cf67a1a32fb1ffb69b647",
+        "upstream": "ca5c21f26c2c53b1574cf67a1a32fb1ffb69b647",
+        "commit": "12a73f11c8f197aa8d38cc5187708213da9c2b3a"
+      },
+      "cardsfolder/t/the_second_doctor.txt": {
+        "sha": "ada3e3de8dc90a5c11c85dbc3295e524fdae6d28",
+        "upstream": "ada3e3de8dc90a5c11c85dbc3295e524fdae6d28",
+        "commit": "12a73f11c8f197aa8d38cc5187708213da9c2b3a"
+      },
+      "cardsfolder/t/thought_knot_seer.txt": {
+        "sha": "3645c8563f0f8e291d7a65f1d985da8f6872915c",
+        "upstream": "3645c8563f0f8e291d7a65f1d985da8f6872915c",
+        "commit": "12a73f11c8f197aa8d38cc5187708213da9c2b3a"
+      },
+      "cardsfolder/t/tithe_taker.txt": {
+        "sha": "d0d52f9a2b159456a64912b1cd59fbe712b860ba",
+        "upstream": "d0d52f9a2b159456a64912b1cd59fbe712b860ba",
+        "commit": "12a73f11c8f197aa8d38cc5187708213da9c2b3a"
+      },
+      "cardsfolder/t/tower_defense.txt": {
+        "sha": "6ab66bbcd3f3d8dfbe8b29ff5c458926ed984705",
+        "upstream": "6ab66bbcd3f3d8dfbe8b29ff5c458926ed984705",
+        "commit": "12a73f11c8f197aa8d38cc5187708213da9c2b3a"
+      },
+      "cardsfolder/t/trace_of_abundance.txt": {
+        "sha": "7fe90ab00352bae96d20fc490fee4e0aea5abb8c",
+        "upstream": "7fe90ab00352bae96d20fc490fee4e0aea5abb8c",
+        "commit": "12a73f11c8f197aa8d38cc5187708213da9c2b3a"
+      },
+      "cardsfolder/t/tresserhorns_lord_returned.txt": {
+        "sha": "f1ceddd1bdf46832dafca344743aa6c6fcbbfc00",
+        "upstream": "f1ceddd1bdf46832dafca344743aa6c6fcbbfc00",
+        "commit": "12a73f11c8f197aa8d38cc5187708213da9c2b3a"
+      },
+      "cardsfolder/t/turnabout.txt": {
+        "sha": "ba407972905377d33344f6af634ec594ce3d8458",
+        "upstream": "ba407972905377d33344f6af634ec594ce3d8458",
+        "commit": "12a73f11c8f197aa8d38cc5187708213da9c2b3a"
+      },
+      "cardsfolder/u/uchbenbak_the_great_mistake.txt": {
+        "sha": "06712fc3c6f9ad1ab811301ba953bc375629e6a9",
+        "upstream": "06712fc3c6f9ad1ab811301ba953bc375629e6a9",
+        "commit": "12a73f11c8f197aa8d38cc5187708213da9c2b3a"
+      },
+      "cardsfolder/u/ugins_labyrinth.txt": {
+        "sha": "27a1ae1acab8fc670489f03be1dabfbe44f4e506",
+        "upstream": "27a1ae1acab8fc670489f03be1dabfbe44f4e506",
+        "commit": "12a73f11c8f197aa8d38cc5187708213da9c2b3a"
+      },
+      "cardsfolder/u/unidentified_hovership.txt": {
+        "sha": "3c86ffdc56d054806213a67725643aa1f77b00fa",
+        "upstream": "3c86ffdc56d054806213a67725643aa1f77b00fa",
+        "commit": "12a73f11c8f197aa8d38cc5187708213da9c2b3a"
+      },
+      "cardsfolder/u/unyielding_gatekeeper.txt": {
+        "sha": "8681f9eb299b72b9d7f64f82126c6e697522ab3a",
+        "upstream": "8681f9eb299b72b9d7f64f82126c6e697522ab3a",
+        "commit": "12a73f11c8f197aa8d38cc5187708213da9c2b3a"
+      },
+      "cardsfolder/u/uro_titan_of_natures_wrath.txt": {
+        "sha": "df64a21604dbd4db0075befd423bc44bb8f0d4e3",
+        "upstream": "df64a21604dbd4db0075befd423bc44bb8f0d4e3",
+        "commit": "12a73f11c8f197aa8d38cc5187708213da9c2b3a"
+      },
+      "cardsfolder/u/ursine_champion.txt": {
+        "sha": "e2ee934e20cdc9b7eabbddf1b2bf3c1c89e00fb5",
+        "upstream": "e2ee934e20cdc9b7eabbddf1b2bf3c1c89e00fb5",
+        "commit": "12a73f11c8f197aa8d38cc5187708213da9c2b3a"
+      },
+      "cardsfolder/u/utopia_sprawl.txt": {
+        "sha": "3d3f716eeaa464866852333150bf6b27ac34fd70",
+        "upstream": "3d3f716eeaa464866852333150bf6b27ac34fd70",
+        "commit": "12a73f11c8f197aa8d38cc5187708213da9c2b3a"
+      },
+      "cardsfolder/upcoming/abyssal_lotus.txt": {
+        "sha": "bbec88bbc6d7d28055ff360d43013192bc7ec4b0",
+        "upstream": "bbec88bbc6d7d28055ff360d43013192bc7ec4b0",
+        "commit": "12a73f11c8f197aa8d38cc5187708213da9c2b3a"
+      },
+      "cardsfolder/upcoming/baron_vladimir_harkonnen.txt": {
+        "sha": "dc3b28b60970c7417ed42857b28cd959c1ebb095",
+        "upstream": "dc3b28b60970c7417ed42857b28cd959c1ebb095",
+        "commit": "12a73f11c8f197aa8d38cc5187708213da9c2b3a"
+      },
+      "cardsfolder/upcoming/calmwater_mentor.txt": {
+        "sha": "2ab2e6b12a8ae5651ba2c5362a27a59d62838034",
+        "upstream": "2ab2e6b12a8ae5651ba2c5362a27a59d62838034",
+        "commit": "12a73f11c8f197aa8d38cc5187708213da9c2b3a"
+      },
+      "cardsfolder/upcoming/chani_blade_of_sietch_tabr.txt": {
+        "sha": "8b5dd6dfac4ef74329b5ddc3749919232e2058f5",
+        "upstream": "8b5dd6dfac4ef74329b5ddc3749919232e2058f5",
+        "commit": "12a73f11c8f197aa8d38cc5187708213da9c2b3a"
+      },
+      "cardsfolder/upcoming/goramou_the_coral_taken.txt": {
+        "sha": "f639d4075d21dc72e3aa61cabb665fe2d1f0b935",
+        "upstream": "f639d4075d21dc72e3aa61cabb665fe2d1f0b935",
+        "commit": "12a73f11c8f197aa8d38cc5187708213da9c2b3a"
+      },
+      "cardsfolder/upcoming/mohiam_imperial_truthsayer.txt": {
+        "sha": "74645b92b0830739a2e9fdc4eae532f4fdd0046f",
+        "upstream": "74645b92b0830739a2e9fdc4eae532f4fdd0046f",
+        "commit": "12a73f11c8f197aa8d38cc5187708213da9c2b3a"
+      },
+      "cardsfolder/upcoming/muaddib_prophet_foretold.txt": {
+        "sha": "66d9aa3e1a89bb82397dfd451021e427215f58dd",
+        "upstream": "66d9aa3e1a89bb82397dfd451021e427215f58dd",
+        "commit": "12a73f11c8f197aa8d38cc5187708213da9c2b3a"
+      },
+      "cardsfolder/upcoming/padishah_emperor_shaddam_iv.txt": {
+        "sha": "2b7a2ac371c8739a4dcedc32d7cc56dfd5df8b8b",
+        "upstream": "2b7a2ac371c8739a4dcedc32d7cc56dfd5df8b8b",
+        "commit": "12a73f11c8f197aa8d38cc5187708213da9c2b3a"
+      },
+      "cardsfolder/upcoming/ring_of_unity.txt": {
+        "sha": "d575d432bb7609daa708ad13bf01f6fede8270b5",
+        "upstream": "d575d432bb7609daa708ad13bf01f6fede8270b5",
+        "commit": "12a73f11c8f197aa8d38cc5187708213da9c2b3a"
+      },
+      "cardsfolder/upcoming/salinae_the_ocean_mother.txt": {
+        "sha": "6703af66866ba858aa5fcd5898fbed71a65b2ab1",
+        "upstream": "6703af66866ba858aa5fcd5898fbed71a65b2ab1",
+        "commit": "12a73f11c8f197aa8d38cc5187708213da9c2b3a"
+      },
+      "cardsfolder/upcoming/shai_hulud.txt": {
+        "sha": "11d0cc474f3778b79b385bba7cfbb9e113bdff92",
+        "upstream": "11d0cc474f3778b79b385bba7cfbb9e113bdff92",
+        "commit": "12a73f11c8f197aa8d38cc5187708213da9c2b3a"
+      },
+      "cardsfolder/upcoming/shimmering_citadel.txt": {
+        "sha": "21d1bb25a9b68e6111341afa9c2b3e0a210b3d6f",
+        "upstream": "21d1bb25a9b68e6111341afa9c2b3e0a210b3d6f",
+        "commit": "12a73f11c8f197aa8d38cc5187708213da9c2b3a"
+      },
+      "cardsfolder/upcoming/tecton_malignant_ruin.txt": {
+        "sha": "5b90718ebbe7a37b66033a4f75bd525b90cd84db",
+        "upstream": "5b90718ebbe7a37b66033a4f75bd525b90cd84db",
+        "commit": "12a73f11c8f197aa8d38cc5187708213da9c2b3a"
+      },
+      "cardsfolder/v/valleymaker.txt": {
+        "sha": "f94d5ce9dc539898aeba7b8d9d92482f798de264",
+        "upstream": "f94d5ce9dc539898aeba7b8d9d92482f798de264",
+        "commit": "12a73f11c8f197aa8d38cc5187708213da9c2b3a"
+      },
+      "cardsfolder/v/vanish_into_memory.txt": {
+        "sha": "1837d455df10ee6a42ac9aade0554e225d2e0710",
+        "upstream": "1837d455df10ee6a42ac9aade0554e225d2e0710",
+        "commit": "12a73f11c8f197aa8d38cc5187708213da9c2b3a"
+      },
+      "cardsfolder/v/verdant_haven.txt": {
+        "sha": "da83c3959dc748477cf2be7b5b2f11c40b9d4896",
+        "upstream": "da83c3959dc748477cf2be7b5b2f11c40b9d4896",
+        "commit": "12a73f11c8f197aa8d38cc5187708213da9c2b3a"
+      },
+      "cardsfolder/w/wakanda_forever.txt": {
+        "sha": "ae417cbaef3a7c49684a781aa9f012b3afdbeab4",
+        "upstream": "ae417cbaef3a7c49684a781aa9f012b3afdbeab4",
+        "commit": "12a73f11c8f197aa8d38cc5187708213da9c2b3a"
+      },
+      "cardsfolder/w/white_mana_battery.txt": {
+        "sha": "7806ffb814e35db0198872a0d8b75bac215d799f",
+        "upstream": "7806ffb814e35db0198872a0d8b75bac215d799f",
+        "commit": "12a73f11c8f197aa8d38cc5187708213da9c2b3a"
+      },
+      "cardsfolder/w/wild_growth.txt": {
+        "sha": "9822defa8d3069c3fb6b9ef8b2c909ff1166004a",
+        "upstream": "9822defa8d3069c3fb6b9ef8b2c909ff1166004a",
+        "commit": "12a73f11c8f197aa8d38cc5187708213da9c2b3a"
+      },
+      "cardsfolder/w/will_of_the_jeskai.txt": {
+        "sha": "19de9de258bdc66d0ba1435d1d7736f8ed3871df",
+        "upstream": "19de9de258bdc66d0ba1435d1d7736f8ed3871df",
+        "commit": "12a73f11c8f197aa8d38cc5187708213da9c2b3a"
+      },
+      "cardsfolder/w/willie_lumpkin_postman.txt": {
+        "sha": "e15b67fc2ba359ad5fe8987f72c83c80019ed569",
+        "upstream": "e15b67fc2ba359ad5fe8987f72c83c80019ed569",
+        "commit": "12a73f11c8f197aa8d38cc5187708213da9c2b3a"
+      },
+      "cardsfolder/z/zagorka_mother_of_sanctum.txt": {
+        "sha": "8088611aecc4de54efc7a85c794537ac5e42ed5a",
+        "upstream": "8088611aecc4de54efc7a85c794537ac5e42ed5a",
+        "commit": "12a73f11c8f197aa8d38cc5187708213da9c2b3a"
+      },
+      "cardsfolder/z/zephyr_sentinel.txt": {
+        "sha": "20b2a7f3c3b87b3b267b785d00093320a745aef8",
+        "upstream": "20b2a7f3c3b87b3b267b785d00093320a745aef8",
+        "commit": "12a73f11c8f197aa8d38cc5187708213da9c2b3a"
+      }
+    },
+    "keptManual": {
+      "cardsfolder/d/dark_deal.txt": {
+        "sha": "8f390801680a4271f1a0ec0127484a3b48a068b1",
+        "time": "2026-12-09T17:26:12Z",
+        "why": "installed by hand 2026-12-09T17:26:12Z; upstream last changed it 2024-04-22T06:59:13Z"
+      },
+      "cardsfolder/d/dualcaster_mage.txt": {
+        "sha": "89e633278e913e299e1705084c9cea581f02ef62",
+        "time": "2026-12-09T20:38:18Z",
+        "why": "installed by hand 2026-12-09T20:38:18Z; upstream last changed it 2024-08-03T14:49:42Z"
+      },
+      "cardsfolder/f/freed_from_the_real.txt": {
+        "sha": "69a3ebc4c4549af2f677fcc2e22fc144427529de",
+        "time": "2026-12-09T16:56:28Z",
+        "why": "installed by hand 2026-12-09T16:56:28Z; upstream last changed it 2025-04-13T11:36:31Z"
+      },
+      "cardsfolder/j/jaces_archivist.txt": {
+        "sha": "3b0a6c79bb346eb8654fb7b8342530e126586e23",
+        "time": "2026-12-09T17:26:12Z",
+        "why": "installed by hand 2026-12-09T17:26:12Z; upstream last changed it 2022-01-30T15:10:54Z"
+      },
+      "cardsfolder/m/magewrights_stone.txt": {
+        "sha": "c696baa447cf2b38a39ab160725b03a9125a36d8",
+        "time": "2026-12-09T16:56:30Z",
+        "why": "installed by hand 2026-12-09T16:56:30Z; upstream last changed it 2025-03-13T09:13:44Z"
+      },
+      "cardsfolder/m/mind_over_matter.txt": {
+        "sha": "f6b89c9a88b9fc350aa5ddfa9c135677ce94bc8f",
+        "time": "2026-12-09T16:56:32Z",
+        "why": "installed by hand 2026-12-09T16:56:32Z; upstream last changed it 2022-01-30T15:10:54Z"
+      },
+      "cardsfolder/p/psychosis_crawler.txt": {
+        "sha": "a091cb9c69e63c63d48c20821a039b477ff69c7e",
+        "time": "2026-12-09T17:26:12Z",
+        "why": "installed by hand 2026-12-09T17:26:12Z; upstream last changed it 2025-04-04T07:58:01Z"
+      },
+      "cardsfolder/r/riot_control.txt": {
+        "sha": "cfefe8625f57245e2f281c5d6037415d5dfdc8f4",
+        "time": "2026-12-09T20:38:18Z",
+        "why": "installed by hand 2026-12-09T20:38:18Z; upstream last changed it 2024-04-24T01:27:16Z"
+      },
+      "cardsfolder/upcoming/princess_irulan_corrino.txt": {
+        "sha": "4b4fc1cd23855237fccf6301dbb2e77786b8d97e",
+        "time": "2026-12-09T16:46:58Z",
+        "why": "installed by hand 2026-12-09T16:46:58Z; upstream last changed it 2026-11-16T11:30:02Z"
+      },
+      "cardsfolder/v/vizier_of_tumbling_sands.txt": {
+        "sha": "9d2ad4bb3aeb34a81643605fd010e77d94919348",
+        "time": "2026-12-09T17:26:12Z",
+        "why": "installed by hand 2026-12-09T17:26:12Z; upstream last changed it 2025-12-17T10:03:47Z"
+      },
+      "cardsfolder/w/whispering_madness.txt": {
+        "sha": "d9ab64f30e80fd3f99f537c2eee626181bdc996e",
+        "time": "2026-12-09T17:26:12Z",
+        "why": "installed by hand 2026-12-09T17:26:12Z; upstream last changed it 2024-11-04T10:27:51Z"
+      },
+      "cardsfolder/w/windfall.txt": {
+        "sha": "7d991dacb0c2ccb2da77b3f6982875d337b5340c",
+        "time": "2026-12-09T17:26:12Z",
+        "why": "installed by hand 2026-12-09T17:26:12Z; upstream last changed it 2024-10-13T08:31:21Z"
+      }
+    },
+    "lastUpdate": {
+      "at": "2026-12-10T08:45:00.017574800Z",
+      "upstreamCommit": "12a73f11c8f197aa8d38cc5187708213da9c2b3a",
+      "installed": {
+        "cards": 143,
+        "tokens": 0,
+        "editions": 20
+      },
+      "newCards": [
+        "Abyssal Lotus",
+        "Baron Vladimir Harkonnen",
+        "Calmwater Mentor",
+        "Chani, Blade of Sietch Tabr",
+        "Goramou the Coral-Taken",
+        "Mohiam, Imperial Truthsayer",
+        "Muad'Dib, Prophet Foretold",
+        "Padishah Emperor Shaddam IV",
+        "Ring of Unity",
+        "Salinae, the Ocean Mother",
+        "Shai-Hulud",
+        "Shimmering Citadel",
+        "Tecton, Malignant Ruin"
+      ],
+      "installedCards": [
+        "Absorb Identity",
+        "Ajani Unyielding",
+        "Anikthea, Hand of Erebos",
+        "Ardenn, Intrepid Archaeologist",
+        "Barrowgoyf",
+        "Black Mana Battery",
+        "Bladehold Cleaver",
+        "Blighted Burgeoning",
+        "Blue Mana Battery",
+        "Boomerang Basics",
+        "Bottomless Vault",
+        "Carrion Feeder",
+        "Charred Foyer",
+        "City Hall",
+        "Containment Priest",
+        "Cosima, God of the Voyage",
+        "Dawnbreak Reclaimer",
+        "Dawn's Reflection",
+        "Declaration in Stone",
+        "Deepway Navigator",
+        "Dispatch",
+        "Divergent Transformations",
+        "Donnie & April, Adorkable Duo",
+        "Doors of Durin",
+        "Dragonstorm Globe",
+        "Dwarven Hold",
+        "Elixir of Immortality",
+        "Enigmatic Incarnation",
+        "Eradicate",
+        "Faerie Dragon",
+        "Felothar the Steadfast",
+        "Fertile Ground",
+        "Fountain of Cho",
+        "Fractured Identity",
+        "Geistwave",
+        "Gigantoplasm",
+        "Green Mana Battery",
+        "Grist, Voracious Larva",
+        "Guff Rewrites History",
+        "Hexhaven Invigorator",
+        "Hoarding Dragon",
+        "Hollow Trees",
+        "Hotshot Investigators",
+        "Hour of Glory",
+        "Hundred-Battle Veteran",
+        "Icatian Store",
+        "Ifnir Deadlands",
+        "Indebted Spirit",
+        "Introduction to Annihilation",
+        "Jace, Multiverse Architect",
+        "Jund",
+        "Kaya, Intangible Slayer",
+        "Kiora Bests the Sea God",
+        "Kozilek's Command",
+        "Kyren Toy",
+        "Laboratory Drudge",
+        "Lazotep Quarry",
+        "Lorehold Archivist",
+        "Mage-Ring Network",
+        "March of Burgeoning Life",
+        "March of Otherworldly Light",
+        "March of Reckless Joy",
+        "March of Swirling Mist",
+        "March of Wretched Sorrow",
+        "Mardu Siegebreaker",
+        "Market Festival",
+        "Martyr's Cry",
+        "Meekstone",
+        "Mercadian Bazaar",
+        "Ministrant of Obligation",
+        "Nemesis Trap",
+        "Nihil Spellbomb",
+        "Niko, Light of Hope",
+        "Obscura Confluence",
+        "Olórin's Searing Light",
+        "Orzhov Enforcer",
+        "Planetarium of Wan Shi Tong",
+        "Psychic Battle",
+        "Reality Scramble",
+        "Reaping Willow",
+        "Red Mana Battery",
+        "Reflector Mage",
+        "Rushwood Grove",
+        "Sand Silos",
+        "Saprazzan Cove",
+        "Scour",
+        "Scroll Rack",
+        "Season of the Burrow",
+        "See Beyond",
+        "Shadrix Silverquill",
+        "Shimmerwilds Growth",
+        "Shiv",
+        "Siren's Ruse",
+        "Sleeper Agent",
+        "Sowing Salt",
+        "Spectral Searchlight",
+        "Splinter",
+        "Splinter Twin",
+        "Storied Veteran",
+        "Subterranean Hangar",
+        "Summitfest Closing Ceremony",
+        "Supplant Form",
+        "Tevesh Szat, Doom of Fools",
+        "The Dark Barony",
+        "The Mindskinner",
+        "The Scarab God",
+        "The Second Doctor",
+        "Thought-Knot Seer",
+        "Tithe Taker",
+        "Tower Defense",
+        "Trace of Abundance",
+        "Tresserhorn's Lord, Returned",
+        "Turnabout",
+        "Uchbenbak, the Great Mistake",
+        "Ugin's Labyrinth",
+        "Unidentified Hovership",
+        "Unyielding Gatekeeper",
+        "Uro, Titan of Nature's Wrath",
+        "Ursine Champion",
+        "Utopia Sprawl",
+        "Abyssal Lotus",
+        "Baron Vladimir Harkonnen",
+        "Calmwater Mentor",
+        "Chani, Blade of Sietch Tabr",
+        "Goramou the Coral-Taken",
+        "Mohiam, Imperial Truthsayer",
+        "Muad'Dib, Prophet Foretold",
+        "Padishah Emperor Shaddam IV",
+        "Ring of Unity",
+        "Salinae, the Ocean Mother",
+        "Shai-Hulud",
+        "Shimmering Citadel",
+        "Tecton, Malignant Ruin",
+        "Valleymaker",
+        "Vanish into Memory",
+        "Verdant Haven",
+        "Wakanda Forever!",
+        "White Mana Battery",
+        "Wild Growth",
+        "Will of the Jeskai",
+        "Willie Lumpkin, Postman",
+        "Zagorka, Mother of Sanctum",
+        "Zephyr Sentinel"
+      ],
+      "removed": [],
+      "failed": [
+        {
+          "name": "Adagia, Windswept Bastion",
+          "file": "cardsfolder/a/adagia_windswept_bastion.txt",
+          "error": "uses Station$, which this engine does not know",
+          "newerEngine": true,
+          "isNew": false
+        },
+        {
+          "name": "Akoum",
+          "file": "cardsfolder/a/akoum.txt",
+          "error": "uses HasValidCardInZone$, which this engine does not know",
+          "newerEngine": true,
+          "isNew": false
+        },
+        {
+          "name": "Atmospheric Greenhouse",
+          "file": "cardsfolder/a/atmospheric_greenhouse.txt",
+          "error": "uses Station$, which this engine does not know",
+          "newerEngine": true,
+          "isNew": false
+        },
+        {
+          "name": "Bant",
+          "file": "cardsfolder/b/bant.txt",
+          "error": "uses HasValidCardInZone$, which this engine does not know",
+          "newerEngine": true,
+          "isNew": false
+        },
+        {
+          "name": "Bloodhill Bastion",
+          "file": "cardsfolder/b/bloodhill_bastion.txt",
+          "error": "uses HasValidCardInZone$, which this engine does not know",
+          "newerEngine": true,
+          "isNew": false
+        },
+        {
+          "name": "Borg Cube",
+          "file": "cardsfolder/b/borg_cube.txt",
+          "error": "uses Station$, which this engine does not know",
+          "newerEngine": true,
+          "isNew": false
+        },
+        {
+          "name": "Borg Scout Sphere",
+          "file": "cardsfolder/b/borg_scout_sphere.txt",
+          "error": "uses Station$, which this engine does not know",
+          "newerEngine": true,
+          "isNew": false
+        },
+        {
+          "name": "Bumi, Unleashed",
+          "file": "cardsfolder/b/bumi_unleashed.txt",
+          "error": "uses ExtraPhaseDelayedTriggerExecute$, which this engine does not know",
+          "newerEngine": true,
+          "isNew": false
+        },
+        {
+          "name": "Candela, Aegis of Adagia",
+          "file": "cardsfolder/c/candela_aegis_of_adagia.txt",
+          "error": "uses Station$, which this engine does not know",
+          "newerEngine": true,
+          "isNew": false
+        },
+        {
+          "name": "Class-4 Tactical Cube",
+          "file": "cardsfolder/c/class_4_tactical_cube.txt",
+          "error": "uses Station$, which this engine does not know",
+          "newerEngine": true,
+          "isNew": false
+        },
+        {
+          "name": "Class-F Shuttlecraft",
+          "file": "cardsfolder/c/class_f_shuttlecraft.txt",
+          "error": "uses Station$, which this engine does not know",
+          "newerEngine": true,
+          "isNew": false
+        },
+        {
+          "name": "D-7 Battle Cruiser",
+          "file": "cardsfolder/d/d_7_battle_cruiser.txt",
+          "error": "uses Station$, which this engine does not know",
+          "newerEngine": true,
+          "isNew": false
+        },
+        {
+          "name": "Dawnsire, Sunstar Dreadnought",
+          "file": "cardsfolder/d/dawnsire_sunstar_dreadnought.txt",
+          "error": "uses Station$, which this engine does not know",
+          "newerEngine": true,
+          "isNew": false
+        },
+        {
+          "name": "Debris Field Crusher",
+          "file": "cardsfolder/d/debris_field_crusher.txt",
+          "error": "uses Station$, which this engine does not know",
+          "newerEngine": true,
+          "isNew": false
+        },
+        {
+          "name": "Deep Space 9",
+          "file": "cardsfolder/d/deep_space_9.txt",
+          "error": "uses Station$, which this engine does not know",
+          "newerEngine": true,
+          "isNew": false
+        },
+        {
+          "name": "Edge of Malacol",
+          "file": "cardsfolder/e/edge_of_malacol.txt",
+          "error": "uses HasValidCardInZone$, which this engine does not know",
+          "newerEngine": true,
+          "isNew": false
+        },
+        {
+          "name": "Enterprise NX-01",
+          "file": "cardsfolder/e/enterprise_nx_01.txt",
+          "error": "uses Station$, which this engine does not know",
+          "newerEngine": true,
+          "isNew": false
+        },
+        {
+          "name": "Entropic Battlecruiser",
+          "file": "cardsfolder/e/entropic_battlecruiser.txt",
+          "error": "uses Station$, which this engine does not know",
+          "newerEngine": true,
+          "isNew": false
+        },
+        {
+          "name": "Esper",
+          "file": "cardsfolder/e/esper.txt",
+          "error": "uses HasValidCardInZone$, which this engine does not know",
+          "newerEngine": true,
+          "isNew": false
+        },
+        {
+          "name": "Evendo, Waking Haven",
+          "file": "cardsfolder/e/evendo_waking_haven.txt",
+          "error": "uses Station$, which this engine does not know",
+          "newerEngine": true,
+          "isNew": false
+        },
+        {
+          "name": "Exploration Broodship",
+          "file": "cardsfolder/e/exploration_broodship.txt",
+          "error": "uses Station$, which this engine does not know",
+          "newerEngine": true,
+          "isNew": false
+        },
+        {
+          "name": "Extinguisher Battleship",
+          "file": "cardsfolder/e/extinguisher_battleship.txt",
+          "error": "uses Station$, which this engine does not know",
+          "newerEngine": true,
+          "isNew": false
+        },
+        {
+          "name": "Feeding Grounds",
+          "file": "cardsfolder/f/feeding_grounds.txt",
+          "error": "uses HasValidCardInZone$, which this engine does not know",
+          "newerEngine": true,
+          "isNew": false
+        },
+        {
+          "name": "Fell Gravship",
+          "file": "cardsfolder/f/fell_gravship.txt",
+          "error": "uses Station$, which this engine does not know",
+          "newerEngine": true,
+          "isNew": false
+        },
+        {
+          "name": "Galvanizing Sawship",
+          "file": "cardsfolder/g/galvanizing_sawship.txt",
+          "error": "uses Station$, which this engine does not know",
+          "newerEngine": true,
+          "isNew": false
+        },
+        {
+          "name": "Grand Ossuary",
+          "file": "cardsfolder/g/grand_ossuary.txt",
+          "error": "uses HasValidCardInZone$, which this engine does not know",
+          "newerEngine": true,
+          "isNew": false
+        },
+        {
+          "name": "Grixis",
+          "file": "cardsfolder/g/grixis.txt",
+          "error": "uses HasValidCardInZone$, which this engine does not know",
+          "newerEngine": true,
+          "isNew": false
+        },
+        {
+          "name": "H.M.S. Bounty, Unlikely Timeship",
+          "file": "cardsfolder/h/h_m_s_bounty_unlikely_timeship.txt",
+          "error": "uses Station$, which this engine does not know",
+          "newerEngine": true,
+          "isNew": false
+        },
+        {
+          "name": "Hearthhull, the Worldseed",
+          "file": "cardsfolder/h/hearthhull_the_worldseed.txt",
+          "error": "uses Station$, which this engine does not know",
+          "newerEngine": true,
+          "isNew": false
+        },
+        {
+          "name": "I.K.S. Negh'Var, Imperial Flagship",
+          "file": "cardsfolder/i/i_k_s_neghvar_imperial_flagship.txt",
+          "error": "uses Station$, which this engine does not know",
+          "newerEngine": true,
+          "isNew": false
+        },
+        {
+          "name": "Immersturm",
+          "file": "cardsfolder/i/immersturm.txt",
+          "error": "uses HasValidCardInZone$, which this engine does not know",
+          "newerEngine": true,
+          "isNew": false
+        },
+        {
+          "name": "Infinite Guideline Station",
+          "file": "cardsfolder/i/infinite_guideline_station.txt",
+          "error": "uses Station$, which this engine does not know",
+          "newerEngine": true,
+          "isNew": false
+        },
+        {
+          "name": "Inspirit, Flagship Vessel",
+          "file": "cardsfolder/i/inspirit_flagship_vessel.txt",
+          "error": "uses Station$, which this engine does not know",
+          "newerEngine": true,
+          "isNew": false
+        },
+        {
+          "name": "Isle of Vesuva",
+          "file": "cardsfolder/i/isle_of_vesuva.txt",
+          "error": "uses HasValidCardInZone$, which this engine does not know",
+          "newerEngine": true,
+          "isNew": false
+        },
+        {
+          "name": "Izzet Steam Maze",
+          "file": "cardsfolder/i/izzet_steam_maze.txt",
+          "error": "uses HasAvailableInstantSorcery$, which this engine does not know",
+          "newerEngine": true,
+          "isNew": false
+        },
+        {
+          "name": "Kavaron, Memorial World",
+          "file": "cardsfolder/k/kavaron_memorial_world.txt",
+          "error": "uses Station$, which this engine does not know",
+          "newerEngine": true,
+          "isNew": false
+        },
+        {
+          "name": "Kessig",
+          "file": "cardsfolder/k/kessig.txt",
+          "error": "uses HasValidCardInZone$, which this engine does not know",
+          "newerEngine": true,
+          "isNew": false
+        },
+        {
+          "name": "K't'inga-Class Battle Cruiser",
+          "file": "cardsfolder/k/ktinga_class_battle_cruiser.txt",
+          "error": "uses Station$, which this engine does not know",
+          "newerEngine": true,
+          "isNew": false
+        },
+        {
+          "name": "K'Vort-Class Raider",
+          "file": "cardsfolder/k/kvort_class_raider.txt",
+          "error": "uses Station$, which this engine does not know",
+          "newerEngine": true,
+          "isNew": false
+        },
+        {
+          "name": "Larval Scoutlander",
+          "file": "cardsfolder/l/larval_scoutlander.txt",
+          "error": "uses Station$, which this engine does not know",
+          "newerEngine": true,
+          "isNew": false
+        },
+        {
+          "name": "Last Night Together",
+          "file": "cardsfolder/l/last_night_together.txt",
+          "error": "uses ExtraPhaseDelayedTriggerExecute$, which this engine does not know",
+          "newerEngine": true,
+          "isNew": false
+        },
+        {
+          "name": "Llanowar",
+          "file": "cardsfolder/l/llanowar.txt",
+          "error": "uses HasValidCardInZone$, StrictMaxRolls$, which this engine does not know",
+          "newerEngine": true,
+          "isNew": false
+        },
+        {
+          "name": "Lumen-Class Frigate",
+          "file": "cardsfolder/l/lumen_class_frigate.txt",
+          "error": "uses Station$, which this engine does not know",
+          "newerEngine": true,
+          "isNew": false
+        },
+        {
+          "name": "Minamo",
+          "file": "cardsfolder/m/minamo.txt",
+          "error": "uses HasValidCardInZone$, which this engine does not know",
+          "newerEngine": true,
+          "isNew": false
+        },
+        {
+          "name": "Monoist Gravliner",
+          "file": "cardsfolder/m/monoist_gravliner.txt",
+          "error": "uses Station$, which this engine does not know",
+          "newerEngine": true,
+          "isNew": false
+        },
+        {
+          "name": "Moraug, Fury of Akoum",
+          "file": "cardsfolder/m/moraug_fury_of_akoum.txt",
+          "error": "uses ExtraPhaseDelayedTriggerExecute$, which this engine does not know",
+          "newerEngine": true,
+          "isNew": false
+        },
+        {
+          "name": "Naya",
+          "file": "cardsfolder/n/naya.txt",
+          "error": "uses HasAttackableCreature$, HasValidCardInZone$, which this engine does not know",
+          "newerEngine": true,
+          "isNew": false
+        },
+        {
+          "name": "Nephalia",
+          "file": "cardsfolder/n/nephalia.txt",
+          "error": "uses HasValidCardInZone$, which this engine does not know",
+          "newerEngine": true,
+          "isNew": false
+        },
+        {
+          "name": "Nyx",
+          "file": "cardsfolder/n/nyx.txt",
+          "error": "uses DevotionExceedsRollCost$, which this engine does not know",
+          "newerEngine": true,
+          "isNew": false
+        },
+        {
+          "name": "Oberth-Class Starship",
+          "file": "cardsfolder/o/oberth_class_starship.txt",
+          "error": "uses Station$, which this engine does not know",
+          "newerEngine": true,
+          "isNew": false
+        },
+        {
+          "name": "Onakke Catacomb",
+          "file": "cardsfolder/o/onakke_catacomb.txt",
+          "error": "uses HasAttackableCreature$, which this engine does not know",
+          "newerEngine": true,
+          "isNew": false
+        },
+        {
+          "name": "Orochi Colony",
+          "file": "cardsfolder/o/orochi_colony.txt",
+          "error": "uses HasValidCardInZone$, which this engine does not know",
+          "newerEngine": true,
+          "isNew": false
+        },
+        {
+          "name": "Orzhova",
+          "file": "cardsfolder/o/orzhova.txt",
+          "error": "uses HasValidCardInZone$, which this engine does not know",
+          "newerEngine": true,
+          "isNew": false
+        },
+        {
+          "name": "Pinnacle Kill-Ship",
+          "file": "cardsfolder/p/pinnacle_kill_ship.txt",
+          "error": "uses Station$, which this engine does not know",
+          "newerEngine": true,
+          "isNew": false
+        },
+        {
+          "name": "Queen's Diamond",
+          "file": "cardsfolder/q/queens_diamond.txt",
+          "error": "uses Station$, which this engine does not know",
+          "newerEngine": true,
+          "isNew": false
+        },
+        {
+          "name": "Raven's Run",
+          "file": "cardsfolder/r/ravens_run.txt",
+          "error": "uses HasValidCardInZone$, which this engine does not know",
+          "newerEngine": true,
+          "isNew": false
+        },
+        {
+          "name": "Rescue Skiff",
+          "file": "cardsfolder/r/rescue_skiff.txt",
+          "error": "uses Station$, which this engine does not know",
+          "newerEngine": true,
+          "isNew": false
+        },
+        {
+          "name": "Romulan Bird-of-Prey",
+          "file": "cardsfolder/r/romulan_bird_of_prey.txt",
+          "error": "uses Station$, which this engine does not know",
+          "newerEngine": true,
+          "isNew": false
+        },
+        {
+          "name": "S.S. Botany Bay",
+          "file": "cardsfolder/s/s_s_botany_bay.txt",
+          "error": "uses Station$, which this engine does not know",
+          "newerEngine": true,
+          "isNew": false
+        },
+        {
+          "name": "Sarcophagus, Ship of the Dead",
+          "file": "cardsfolder/s/sarcophagus_ship_of_the_dead.txt",
+          "error": "uses Station$, which this engine does not know",
+          "newerEngine": true,
+          "isNew": false
+        },
+        {
+          "name": "Shuttlecraft Galileo",
+          "file": "cardsfolder/s/shuttlecraft_galileo.txt",
+          "error": "uses Station$, which this engine does not know",
+          "newerEngine": true,
+          "isNew": false
+        },
+        {
+          "name": "Sledge-Class Seedship",
+          "file": "cardsfolder/s/sledge_class_seedship.txt",
+          "error": "uses Station$, which this engine does not know",
+          "newerEngine": true,
+          "isNew": false
+        },
+        {
+          "name": "Specimen Freighter",
+          "file": "cardsfolder/s/specimen_freighter.txt",
+          "error": "uses Station$, which this engine does not know",
+          "newerEngine": true,
+          "isNew": false
+        },
+        {
+          "name": "Squadron Carrier",
+          "file": "cardsfolder/s/squadron_carrier.txt",
+          "error": "uses Station$, which this engine does not know",
+          "newerEngine": true,
+          "isNew": false
+        },
+        {
+          "name": "Starship Enterprise",
+          "file": "cardsfolder/s/starship_enterprise.txt",
+          "error": "uses Station$, which this engine does not know",
+          "newerEngine": true,
+          "isNew": false
+        },
+        {
+          "name": "Stronghold Furnace",
+          "file": "cardsfolder/s/stronghold_furnace.txt",
+          "error": "uses HasValidOpponentTarget$, which this engine does not know",
+          "newerEngine": true,
+          "isNew": false
+        },
+        {
+          "name": "Susur Secundi, Void Altar",
+          "file": "cardsfolder/s/susur_secundi_void_altar.txt",
+          "error": "uses Station$, which this engine does not know",
+          "newerEngine": true,
+          "isNew": false
+        },
+        {
+          "name": "Susurian Dirgecraft",
+          "file": "cardsfolder/s/susurian_dirgecraft.txt",
+          "error": "uses Station$, which this engine does not know",
+          "newerEngine": true,
+          "isNew": false
+        },
+        {
+          "name": "Suurok-Class Science Vessel",
+          "file": "cardsfolder/s/suurok_class_science_vessel.txt",
+          "error": "uses Station$, which this engine does not know",
+          "newerEngine": true,
+          "isNew": false
+        },
+        {
+          "name": "Synthesizer Labship",
+          "file": "cardsfolder/s/synthesizer_labship.txt",
+          "error": "uses Station$, which this engine does not know",
+          "newerEngine": true,
+          "isNew": false
+        },
+        {
+          "name": "Takenuma",
+          "file": "cardsfolder/t/takenuma.txt",
+          "error": "uses HasValidCardInZone$, which this engine does not know",
+          "newerEngine": true,
+          "isNew": false
+        },
+        {
+          "name": "Ten Wizards Mountain",
+          "file": "cardsfolder/t/ten_wizards_mountain.txt",
+          "error": "uses HasValidCardInZone$, which this engine does not know",
+          "newerEngine": true,
+          "isNew": false
+        },
+        {
+          "name": "The Eternity Elevator",
+          "file": "cardsfolder/t/the_eternity_elevator.txt",
+          "error": "uses Station$, which this engine does not know",
+          "newerEngine": true,
+          "isNew": false
+        },
+        {
+          "name": "The Great Forest",
+          "file": "cardsfolder/t/the_great_forest.txt",
+          "error": "uses HasAttackableCreature$, HasValidCardInZone$, which this engine does not know",
+          "newerEngine": true,
+          "isNew": false
+        },
+        {
+          "name": "The Lux Foundation Library",
+          "file": "cardsfolder/t/the_lux_foundation_library.txt",
+          "error": "uses HasValidCardInZone$, which this engine does not know",
+          "newerEngine": true,
+          "isNew": false
+        },
+        {
+          "name": "The Maelstrom",
+          "file": "cardsfolder/t/the_maelstrom.txt",
+          "error": "uses HasValidCardInZone$, which this engine does not know",
+          "newerEngine": true,
+          "isNew": false
+        },
+        {
+          "name": "The Seriema",
+          "file": "cardsfolder/t/the_seriema.txt",
+          "error": "uses Station$, which this engine does not know",
+          "newerEngine": true,
+          "isNew": false
+        },
+        {
+          "name": "The Wilds",
+          "file": "cardsfolder/t/the_wilds.txt",
+          "error": "uses HasValidCardInZone$, which this engine does not know",
+          "newerEngine": true,
+          "isNew": false
+        },
+        {
+          "name": "The Zephyr Maze",
+          "file": "cardsfolder/t/the_zephyr_maze.txt",
+          "error": "uses HasAttackableCreature$, HasValidCardInZone$, which this engine does not know",
+          "newerEngine": true,
+          "isNew": false
+        },
+        {
+          "name": "Towashi",
+          "file": "cardsfolder/t/towashi.txt",
+          "error": "uses HasValidCardInZone$, which this engine does not know",
+          "newerEngine": true,
+          "isNew": false
+        },
+        {
+          "name": "Transwarp Hub",
+          "file": "cardsfolder/t/transwarp_hub.txt",
+          "error": "uses Station$, which this engine does not know",
+          "newerEngine": true,
+          "isNew": false
+        },
+        {
+          "name": "Type-03 Borg Vessel",
+          "file": "cardsfolder/t/type_03_borg_vessel.txt",
+          "error": "uses Station$, which this engine does not know",
+          "newerEngine": true,
+          "isNew": false
+        },
+        {
+          "name": "U.S.S. Cerritos, Following Up",
+          "file": "cardsfolder/u/u_s_s_cerritos_following_up.txt",
+          "error": "uses Station$, which this engine does not know",
+          "newerEngine": true,
+          "isNew": false
+        },
+        {
+          "name": "U.S.S. Defiant, Mirror Migrant",
+          "file": "cardsfolder/u/u_s_s_defiant_mirror_migrant.txt",
+          "error": "uses Station$, which this engine does not know",
+          "newerEngine": true,
+          "isNew": false
+        },
+        {
+          "name": "U.S.S. Defiant, Tough Little Ship",
+          "file": "cardsfolder/u/u_s_s_defiant_tough_little_ship.txt",
+          "error": "uses Station$, which this engine does not know",
+          "newerEngine": true,
+          "isNew": false
+        },
+        {
+          "name": "U.S.S. Discovery, at Black Alert",
+          "file": "cardsfolder/u/u_s_s_discovery_at_black_alert.txt",
+          "error": "uses Station$, which this engine does not know",
+          "newerEngine": true,
+          "isNew": false
+        },
+        {
+          "name": "U.S.S. Enterprise-A, Free Spirit",
+          "file": "cardsfolder/u/u_s_s_enterprise_a_free_spirit.txt",
+          "error": "uses Station$, which this engine does not know",
+          "newerEngine": true,
+          "isNew": false
+        },
+        {
+          "name": "U.S.S. Enterprise-C, Time-Tossed",
+          "file": "cardsfolder/u/u_s_s_enterprise_c_time_tossed.txt",
+          "error": "uses Station$, which this engine does not know",
+          "newerEngine": true,
+          "isNew": false
+        },
+        {
+          "name": "U.S.S. Enterprise-D, Galaxy-Class",
+          "file": "cardsfolder/u/u_s_s_enterprise_d_galaxy_class.txt",
+          "error": "uses Station$, which this engine does not know",
+          "newerEngine": true,
+          "isNew": false
+        },
+        {
+          "name": "U.S.S. Enterprise-E, Sovereign",
+          "file": "cardsfolder/u/u_s_s_enterprise_e_sovereign.txt",
+          "error": "uses Station$, which this engine does not know",
+          "newerEngine": true,
+          "isNew": false
+        },
+        {
+          "name": "U.S.S. Excelsior, Cutting Edge",
+          "file": "cardsfolder/u/u_s_s_excelsior_cutting_edge.txt",
+          "error": "uses Station$, which this engine does not know",
+          "newerEngine": true,
+          "isNew": false
+        },
+        {
+          "name": "U.S.S. Farragut, Bold Explorer",
+          "file": "cardsfolder/u/u_s_s_farragut_bold_explorer.txt",
+          "error": "uses Station$, which this engine does not know",
+          "newerEngine": true,
+          "isNew": false
+        },
+        {
+          "name": "U.S.S. Prometheus, Prototype",
+          "file": "cardsfolder/u/u_s_s_prometheus_prototype.txt",
+          "error": "uses Station$, which this engine does not know",
+          "newerEngine": true,
+          "isNew": false
+        },
+        {
+          "name": "U.S.S. Reliant, From Hell's Heart",
+          "file": "cardsfolder/u/u_s_s_reliant_from_hells_heart.txt",
+          "error": "uses Station$, which this engine does not know",
+          "newerEngine": true,
+          "isNew": false
+        },
+        {
+          "name": "U.S.S. Stargazer, Here and There",
+          "file": "cardsfolder/u/u_s_s_stargazer_here_and_there.txt",
+          "error": "uses Station$, which this engine does not know",
+          "newerEngine": true,
+          "isNew": false
+        },
+        {
+          "name": "U.S.S. Voyager, Lone Wanderer",
+          "file": "cardsfolder/u/u_s_s_voyager_lone_wanderer.txt",
+          "error": "uses Station$, which this engine does not know",
+          "newerEngine": true,
+          "isNew": false
+        },
+        {
+          "name": "Undercity Reaches",
+          "file": "cardsfolder/u/undercity_reaches.txt",
+          "error": "uses StopIfUnlimitedHandSize$, which this engine does not know",
+          "newerEngine": true,
+          "isNew": false
+        },
+        {
+          "name": "Uthros Research Craft",
+          "file": "cardsfolder/u/uthros_research_craft.txt",
+          "error": "uses Station$, which this engine does not know",
+          "newerEngine": true,
+          "isNew": false
+        },
+        {
+          "name": "Uthros Scanship",
+          "file": "cardsfolder/u/uthros_scanship.txt",
+          "error": "uses Station$, which this engine does not know",
+          "newerEngine": true,
+          "isNew": false
+        },
+        {
+          "name": "Uthros, Titanic Godcore",
+          "file": "cardsfolder/u/uthros_titanic_godcore.txt",
+          "error": "uses Station$, which this engine does not know",
+          "newerEngine": true,
+          "isNew": false
+        },
+        {
+          "name": "Velis Vel",
+          "file": "cardsfolder/v/velis_vel.txt",
+          "error": "uses HasValidCardInZone$, which this engine does not know",
+          "newerEngine": true,
+          "isNew": false
+        },
+        {
+          "name": "Warmaker Gunship",
+          "file": "cardsfolder/w/warmaker_gunship.txt",
+          "error": "uses Station$, which this engine does not know",
+          "newerEngine": true,
+          "isNew": false
+        },
+        {
+          "name": "Wedgelight Rammer",
+          "file": "cardsfolder/w/wedgelight_rammer.txt",
+          "error": "uses Station$, which this engine does not know",
+          "newerEngine": true,
+          "isNew": false
+        },
+        {
+          "name": "World at War",
+          "file": "cardsfolder/w/world_at_war.txt",
+          "error": "uses ExtraPhaseDelayedTriggerExecute$, which this engine does not know",
+          "newerEngine": true,
+          "isNew": false
+        },
+        {
+          "name": "Wurmwall Sweeper",
+          "file": "cardsfolder/w/wurmwall_sweeper.txt",
+          "error": "uses Station$, which this engine does not know",
+          "newerEngine": true,
+          "isNew": false
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,14 @@
+Deck tester: http://localhost:7778/tester   (your decks: C:\Users\Alex\Documents\Proliferate\decks)
+Proliferate app: http://127.0.0.1:7778/app/
+Language 'en-US' loaded successfully.
+(ThreadUtil first call): Running with priority 5
+Read cards: 34485 archived files in 2 ms (25 parts) using thread pool
+Upcoming set Marvel: Darkhold Destiny (MDD) dated in the future. All `upcoming` cards will be added to this set with unknown rarity.
+Upcoming set Marvel: Darkhold Destiny (MDD) dated in the future. All `upcoming` cards will be added to this set with unknown rarity.
+Read cards: 864 archived files in 0 ms (25 parts) using thread pool
+App warm-up done in 1901 ms
+Dec 22, 2026 12:34:37 PM sun.net.httpserver.ExchangeImpl sendResponseHeaders
+WARNING: sendResponseHeaders: rCode = 204: forcing contentLen = -1
+Dec 22, 2026 12:34:41 PM sun.net.httpserver.ExchangeImpl sendResponseHeaders
+WARNING: sendResponseHeaders: rCode = 204: forcing contentLen = -1
+No app window for 18 s: the server is exiting.

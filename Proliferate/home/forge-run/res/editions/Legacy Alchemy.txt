@@ -1,0 +1,22 @@
+[metadata]
+Code=LALC
+Date=2026-09-22
+Name=Legacy Alchemy (Local Archive)
+Type=Online
+ScryfallCode=LALC
+
+[cards]
+1 M A-Alrund's Epiphany @Kieran Yanner
+2 R A-Baba Lysaga, Night Witch @Slawomir Maniak
+3 U A-Divide by Zero @Liiga Smilshkalne
+4 R A-Esika's Chariot @Raoul Vitale
+5 R A-Faceless Haven @Titus Lunter
+6 R A-Fires of Invention @Stanton Feng
+7 M A-Goldspan Dragon @Andrew Mar
+8 R A-Hullbreaker Horror @Svetlin Velinov
+9 U A-Kumano Faces Kakkazan @Mike Bierek
+10 R A-Luminarch Aspirant @Mads Ahm
+11 R A-Monster Manual @David Gaillet
+12 M A-Omnath, Locus of Creation @Chris Rahn
+13 M A-The Meathook Massacre @Chris Seaman
+14 C A-Unholy Heat @Kari Christensen
