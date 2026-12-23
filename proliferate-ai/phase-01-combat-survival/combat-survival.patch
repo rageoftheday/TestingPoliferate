@@ -50,7 +50,7 @@
              case "aiBlockTrade40" -> {   // off in the app too
                  forge.ai.SmartAi.test = (p, piece) -> true;
                  try { blockTrade40(); } finally { forge.ai.SmartAi.test = null; }
-@@ -687,6 +688,29 @@
+@@ -687,6 +688,30 @@
          // two Bears could kill the Fire Elemental, but both would die: no. Three of them kill the Mastodon and lose one.
          Seat b = board(2, 2, attackAll(), "p1life=20", "p1battlefield=" + many("Grizzly Bears", 3), "p0battlefield=Fire Elemental;Siege Mastodon");
          f.check(b.on("You", "Siege Mastodon") == 0 && b.on("Opponent", "Grizzly Bears") >= 2, "three Bears block the Siege Mastodon beside a Fire Elemental not worth blocking");
@@ -61,7 +61,8 @@
 +    private static void survivalChumps() throws Exception {
 +        Findings f = new Findings();
 +        for (String card : List.of("Lotus Cobra", "Solemn Simulacrum")) {
-+            Seat safe = board(2, 2, attackAll(), "p1life=30", "p1battlefield=" + card, "p0battlefield=Hill Giant");
++            String own = "p1battlefield=" + card + (card.equals("Solemn Simulacrum") ? ";Conjurer's Closet" : "");
++            Seat safe = board(2, 2, attackAll(), "p1life=30", own, "p1hand=Forest", "p1library=" + many("Forest", 12), "p0battlefield=Hill Giant");
 +            f.check(safe.life("Opponent") == 27 && safe.on("Opponent", card) == 1,
 +                    card + ": take nonlethal damage and preserve the engine");
 +            Seat lethal = board(2, 2, attackAll(), "p1life=3", "p1battlefield=" + card, "p0battlefield=Hill Giant");
