@@ -51,3 +51,7 @@ See [All-card and ability intelligence](CARD-UNDERSTANDING.md). A read-only pack
 ## Whole-game strategic intelligence
 
 See [Strategic intelligence roadmap](STRATEGIC-INTELLIGENCE.md) for priority, resource sequencing, mulligans, threat assessment, multiplayer, hidden-information boundaries, multi-turn planning, format adaptation and safe learning. Proposed requirements and scenarios; no Java implementation or gameplay verification yet.
+
+## Phase 1 implementation — survival-aware blocks
+
+See [phase-01-combat-survival](phase-01-combat-survival/README.md). Experimental Java source patch and six focused in-game cases registered through existing bridge test framework. Patch applicability and split/reverse application verified against the audited 0.3.4 ZIP; pinned Forge compilation, actual baseline/candidate gameplay outcomes, Windows launcher execution and full regression remain pending. No installation attempted. This phase does not yet implement the comprehensive contextual valuation engine.
