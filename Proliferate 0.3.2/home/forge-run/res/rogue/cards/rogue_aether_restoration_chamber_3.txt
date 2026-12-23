@@ -1,5 +1,0 @@
-Name:Aetherwork - Restoration Chamber 3
-ManaCost:no cost
-Types:Trait
-Text:Gain 6 life after each match victory.
-Oracle:Gain 6 life after each match victory.

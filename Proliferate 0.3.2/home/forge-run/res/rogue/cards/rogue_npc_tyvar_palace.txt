@@ -1,5 +1,0 @@
-Name:Tyvar Trait - Tyvar's Palace
-ManaCost:no cost
-Types:Trait
-Text:Start each match with an Opal Palace on the battlefield.
-Oracle:Start each match with an Opal Palace on the battlefield.
