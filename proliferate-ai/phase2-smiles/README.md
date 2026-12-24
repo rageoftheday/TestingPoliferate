@@ -1,3 +1,9 @@
+## Reconstruct all 185 archived Forge source files
+
+The [Python reconstruction utility](reconstruct_forge_overlay.py) and [Windows BAT launcher](RECONSTRUCT-PHASE2.bat) can retrieve **all 185 files** directly from the archived `desktop-backup` source tree. Each file must match the checked-in SHA-256 digest and byte count before being written to an isolated `phase2-verified-forge-overlay` directory. This avoids depending on the legacy Windows D: drive or ZIP extraction and includes all 170 tracked modified files plus 15 untracked files.
+
+Run `RECONSTRUCT-PHASE2.bat` on Windows with Python 3.10+ and network access, or `python reconstruct_forge_overlay.py --output phase2-verified-forge-overlay` on another platform. A JSON file records individual verification results. **This utility has been committed but has not been executed successfully in the current environment, where public GitHub raw-host DNS is unavailable.** Its existence is not a certification of source integrity, build, or regression results. Do not apply this overlay directly to a production Forge installation without reviewing the differences.
+
 # Phase 2 — Smiles source and integration entry point
 
 **Project:** Proliferate AI 0.3.4 (not the separate Spellweaver project).  
