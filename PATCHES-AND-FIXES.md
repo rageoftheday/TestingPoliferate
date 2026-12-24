@@ -167,3 +167,10 @@ User supplied updated Cockatrice XML v4 `cards(20261224-190617).xml` (~64 MB, 36
 - [ ] **Regression cases:** (1) one Privileged Position vs two with targeted enchantment removal; (2) valuable protected board vs imminent lethal combat; (3) two Ghostly Prisons vs attackers with insufficient/sufficient mana; (4) untargeted Farewell vs doubled Privileged Position; (5) copying after attackers declared; (6) creature-only clone unable to copy either enchantment; (7) removal of one source and dynamic re-evaluation.
 
 **Status:** design notes only; not implemented or tested.
+
+### Phase 2D classifier compilation verification — 2026-12-24
+
+- **User-run PowerShell 5.1:** `PHASE2D-CLASSIFIER.bat DRY-RUN` passed, `APPLY` updated `engine/forge/forge-ai/src/main/java/forge/ai/ComputerUtil.java` with backup at `.proliferate-backups/phase2d-classifier/ComputerUtil.java`, and `TEST` passed its source predicate check (old occurrences 0, new occurrences 1).
+- **Launcher issue:** The BAT/PS1 TEST command invoked Maven from `engine/forge/forge-ai`, but `engine/forge/.mvn/maven.config` refers to `./.mvn/local-settings.xml` relative to the Forge root. This caused a missing-settings-file error before compilation. The launcher still needs its Maven working directory corrected.
+- **Verified manual workaround:** From `engine/forge`, `mvn -pl forge-ai -am -DskipTests compile` completed **BUILD SUCCESS** at **2026-12-24T12:50:40-07:00**, total **22.653 seconds**. Forge Parent, Core, Game and AI modules all SUCCESS; zero Checkstyle violations. Warnings about deprecated/unchecked APIs were nonfatal.
+- **Scope:** The classifier source change is **compile-verified only**; tests were skipped, and no defensive-behavior regression or installed-game deployment is claimed. Next: fix launcher, add focused negative-toughness curse classification and reactive survival regression tests, then rerun the test gate.
