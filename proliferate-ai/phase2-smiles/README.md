@@ -21,6 +21,16 @@
 | [Targeted Maven test log](https://github.com/rageoftheday/TestingPoliferate/blob/desktop-backup/Poliferate-Patches/0.3.4/Proliferate-Patches/Proliferate-Phase2-Final-Audit-r2/Proliferate-Phase2-Final-Audit-r2/reports/20261224-150243/MAVEN-TEST.log) | 35 tests passed in the recorded run; full regression not established |
 | [Original handoff](../PHASE2-SMILES-INTEGRATION-HANDOFF.md) | Architecture, scope, risks and integration overview |
 
+## Verified source files published in this branch
+
+The following three test files have been copied from the archived working tree into [`forge-overlay/forge-gui-desktop/src/test/java/forge/ai/`](forge-overlay/forge-gui-desktop/src/test/java/forge/ai/). Each was re-fetched from the destination branch and compared byte-for-byte as UTF-8 text with the backup source; all three matched:
+
+- `Phase2DThreatClassifierTest.java`
+- `Phase2GEmergencyCounterTest.java`
+- `Phase2ILethalCounterProbeTest.java`
+
+This is a **partial, directly browsable source overlay**. The remaining Forge source is still available in the archived source ZIP and working tree; no complete 185-file overlay has been pushed here. No new Maven test run was performed after this copy.
+
 ## Addition/change inventory
 
 The Forge manifest identifies **170 tracked changes** and **15 untracked source files** included in the compact export, relative to nested Forge HEAD `50b6a8fa93451e515a292cabe90690a4a1dbe299`. These are exporter classifications, not evidence of successful cherry-picking. The original audit reports **171 tracked changes** overall; the compact export includes 170. Investigate the discrepancy before claiming completeness.
