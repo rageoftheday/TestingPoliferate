@@ -217,3 +217,11 @@ User supplied updated Cockatrice XML v4 `cards(20261224-190617).xml` (~64 MB, 36
 - `ROLLBACK` attempted from the new Hotfix 1 folder before applying it reported `No saved rollback state`; no production rollback was performed. Hotfix 1 APPLY subsequently created its own backup.
 - **Unresolved:** console still says `Lightning Bolt (2): A spell - [Couldn't add to stack, failed to target][[]]` despite green tests. Review validity of targeted spell fixture and stack state; passing test suite alone does not establish all in-game defensive behavior. The package changes test source, not production AI logic.
 - **Next:** actual source-level 2D/2E fixes with focused legal-target/board-wipe regression and backup/rollback; avoid pushing unverified Java.
+
+### Phase 2D+2E source batch 1 — Windows result 2026-12-24
+
+- `Proliferate-Phase2DE-Source-Batch1` **DRY-RUN and APPLY succeeded**. Installer applied `ComputerUtil.java` production AI change plus `Phase2DThreatClassifierTest.java` to source checkout (not installed game).
+- `TEST`: **14 tests passed**, 0 failures/errors/skips; 6/6 Maven modules **BUILD SUCCESS**; 0 Checkstyle violations; **35.573s** total.
+- This verifies compilation and focused regression only; it does **not** yet establish end-to-end gameplay behavior or prove the negative-toughness decision is correct in all board states.
+- **Open test fixture concern:** `Lightning Bolt (2): A spell - [Couldn't add to stack, failed to target][[]]` still appears in console. Ensure targeted spell is legally on stack and correctly linked to target, and add direct behavioral assertions before declaring 2D/2E complete.
+- Java source has not been pushed to GitHub pending review and more specific regression evidence.
