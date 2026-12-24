@@ -21,3 +21,7 @@ mvn -pl forge-gui-desktop -am test '-Dtest=BasicBlockTests' '-Dsurefire.failIfNo
 ```
 
 Do not modify `D:\Proliferate` (installed game) when applying these source test patches.
+
+### 2026-12-24 source-sync validation
+
+User ran `PHASE2.bat APPLY` from the separate `Phase2-Verified-Overlay-Sync` package. Console confirmed main Forge `AiBlockController.java` synchronized from the existing `engine/patches` overlay, and backup saved to `phase2-sync-backup/AiBlockController.java`. Then `PHASE2.bat TEST` rebuilt all six Maven reactor modules successfully; `forge.ai.blocking.BasicBlockTests` reported **6 tests, 0 failures, 0 errors, 0 skipped**, `BUILD SUCCESS`, at 2026-12-24 11:25:19 -07:00. This confirms the local source-sync milestone; it is not a full regression run or an installed-game update. The source-sync ZIP is not yet stored in this GitHub folder.
