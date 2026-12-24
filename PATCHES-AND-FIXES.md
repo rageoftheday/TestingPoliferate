@@ -203,3 +203,9 @@ User supplied updated Cockatrice XML v4 `cards(20261224-190617).xml` (~64 MB, 36
 - Tested source workspace: `D:\Poliferate-Patches\0.3.4\ai-survival-20261223-132011-f66e4bd5\Proliferate-main\engine\forge`. Installed `D:\Proliferate` unchanged. Source test file `forge-gui-desktop/src/test/java/forge/ai/Phase2DThreatClassifierTest.java`; backup in expanded-test package folder.
 - Coverage reported: own/opponent harmless Giant Growth, lethal Lightning Bolt and Dismember; plus existing illegal-target casting tests. **This is focused test coverage, not proof of all defensive decisions or production readiness.** Further verify stack-response choices, mass -X/-X, destroy vs exile, indestructible, hexproof/shroud and blink/counterspell decisions.
 - Expanded Java test source and installer are currently in the user's local Windows workspace; **not asserted committed to GitHub**. Next step: review exact test implementation and relevant AI diff before promoting code. 
+
+### Phase 2D boundary regression — Windows run 2026-12-24
+
+- **PASS:** `Proliferate-Phase2D-Boundary-Tests` DRY-RUN / APPLY / TEST. TestNG **12 tests, 0 failures, 0 errors, 0 skipped**, 6/6 Maven modules **BUILD SUCCESS**, zero Checkstyle violations, total 40.935s. Adds 3 boundary tests to prior 9-test baseline.
+- **Caveat / action:** Test console emitted `Lightning Bolt (2): A spell - [Couldn't add to stack, failed to target][[]]`. Review test setup and assert the intended spell is legally on the stack before claiming lethal-damage prediction is fully validated. Current test helper directly calls `ability.getTargets().add(target); game.getStack().add(ability)`; strengthen setup/assertions before promoting source changes.
+- **Next batch:** Combine 2D/2E (threat detection and board wipes) with valid-stack assertions; then 2F (counter/protection/blink) and 2G (multiplayer), keeping Windows BAT backup/rollback and installed game separate.
