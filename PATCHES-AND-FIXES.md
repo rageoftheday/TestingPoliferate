@@ -103,3 +103,14 @@ User ran `PHASE2C-MULTI.bat DRY-RUN`, `APPLY`, `TEST`: source guards for both Ph
 **Status:** notes/requirements only; no implementation or test pass claimed. Counterspell prioritization should also be expanded in Phase 5.
 
 - [ ] **Generalize beyond example cards:** Teferi's Protection, Clever Concealment, Eerie Interlude, Ghostway, Heroic Intervention, and Counterspell are illustrative test cases, **not** an exhaustive whitelist. Evaluate any legal instant-speed spell, activated ability, triggered ability, alternative cost, or other available response using actual Oracle/engine effects, stack timing, targets, zones, duration, and resulting board state. Include phase-out, delayed blink, bounce, countering, regeneration where applicable, hexproof/ward where relevant, indestructible, toughness buffs, replacement/prevention effects, sacrifice/recursion lines, and other context-sensitive defenses; account for what each effect can and cannot stop. Prefer effect-driven evaluation over hardcoded card-name matching.
+
+### Phase 2D expansion — reactive protection against targeted theft and hostile abilities (PLANNED)
+
+- [ ] Defend against targeted **control-change effects** (e.g., Agent of Treachery ETB, targeted theft spells/abilities), not only board wipes. Analyze the actual stack object, targets, controller, effect duration, and available responses.
+- [ ] Consider instant-speed **Momentary Blink** and other immediate-return blink effects for eligible creature targets: exiling and returning creates a new object, invalidating the original target. Do not generalize blink to noncreature permanents or assume it protects against untargeted effects.
+- [ ] Consider instant-speed **hexproof/shroud** granted by spells, enchantments or activated abilities when legal and relevant. Recheck target legality at resolution, including which player controls the hostile spell/ability. Distinguish hexproof from ward (ward generally taxes targeting when the target is chosen, so gaining ward afterward does not retroactively counter an existing ability).
+- [ ] Consider **phasing**, bounce, sacrificing in response, ability-countering effects and other legal lines, comparing cost and board value. Avoid spending a card if the theft is harmless or a stronger response exists.
+- [ ] Evaluate hostile **targeted removal, exile, bounce, theft, tap/disable and other targeted spells/abilities** generically by mechanics, not by a small hardcoded card-name whitelist. Consider effects from creatures, artifacts, enchantments, planeswalkers, spells and abilities.
+- [ ] Test Agent of Treachery targeted ETB vs instant blink, hexproof and phasing; test illegal targets/fizzle, noncreature targets, multiple targets, and untargeted theft; verify stack-priority windows and post-blink ETB triggers.
+
+**Status:** requirements only; no implementation or test pass claimed.
