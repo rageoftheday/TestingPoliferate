@@ -1,10 +1,10 @@
 # Proliferate AI knowledge expansion — 0.3.4
 
-Spellweaver is paused. This is an independent contribution workspace for upstream Proliferate, not a released patch. Original Proliferate by Smiles; preserve all licensing and attribution. Source pin bf63ce768c43071185aea5b60a471f496470aea0; Forge pin 50b6a8fa93451e515a292cabe90690a4a1dbe299. Windows workspace D:\Poliferate-Patches\0.3.4; installed D:\Poliferate is untouched.
+This is an independent contribution workspace for upstream Proliferate, not a released patch. Original Proliferate by Smiles; preserve all licensing and attribution. Source pin bf63ce768c43071185aea5b60a471f496470aea0; Forge pin 50b6a8fa93451e515a292cabe90690a4a1dbe299. Windows workspace D:\Poliferate-Patches\0.3.4; installed D:\Poliferate is untouched.
 
 ## Repository ownership and handoff
 
-TestingPoliferate is the canonical workspace for contributions to the main Proliferate application, including AI development, shared fixes, testing and upstream contribution work. Use `rageoftheday/TestingPoliferate` branch `development/proliferate-ai-0.3.4` for this roadmap and development changes; keep verified patch releases separate from experimental branch work. `rageoftheday/Proliferate-Enhanced` is reserved for Alex's personal projects and experiments (including paused Spellweaver). Do not continue main-program development there. The prior roadmap copy was retained for history, but this repository is authoritative for future changes. Preserve original licensing and attribution.
+TestingPoliferate is the canonical workspace for contributions to the main Proliferate application, including AI development, shared fixes, testing and upstream contribution work. Use `rageoftheday/TestingPoliferate` branch `development/proliferate-ai-0.3.4` for this roadmap and development changes; keep verified patch releases separate from experimental branch work. Keep personal experiments in separate repositories; do not mix them into this upstream development workspace. The prior roadmap copy was retained for history, but this repository is authoritative for future changes. Preserve original licensing and attribution.
 
 ## Current capability and gaps
 
