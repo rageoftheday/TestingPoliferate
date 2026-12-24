@@ -1,0 +1,4 @@
+-------------------------------------------------------------------------------
+Test set: forge.ai.blocking.BasicBlockTests
+-------------------------------------------------------------------------------
+Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 5.470 s -- in forge.ai.blocking.BasicBlockTests

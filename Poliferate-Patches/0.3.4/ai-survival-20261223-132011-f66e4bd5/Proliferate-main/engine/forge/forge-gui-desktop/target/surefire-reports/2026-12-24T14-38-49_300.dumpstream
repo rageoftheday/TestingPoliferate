@@ -1,0 +1,5 @@
+# Created at 2026-12-24T14:39:11.142
+Boot Manifest-JAR contains absolute paths in classpath 'D:\Poliferate-Patches\0.3.4\ai-survival-20261223-132011-f66e4bd5\Proliferate-main\engine\forge\forge-gui-desktop\target\test-classes'
+Hint: <argLine>-Djdk.net.URLClassPath.disableClassPathURLCheck=true</argLine>
+'other' has different root
+

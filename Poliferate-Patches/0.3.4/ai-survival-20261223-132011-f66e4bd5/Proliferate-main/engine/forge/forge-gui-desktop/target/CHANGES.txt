@@ -1,0 +1,5 @@
+**Clean up AIManaPref logic (#12901)**
+
+
+[50b6a8fa93451e5](https://github.com/Card-Forge/forge/commit/50b6a8fa93451e5) tool4ever *2026-11-15 14:19:46*
+

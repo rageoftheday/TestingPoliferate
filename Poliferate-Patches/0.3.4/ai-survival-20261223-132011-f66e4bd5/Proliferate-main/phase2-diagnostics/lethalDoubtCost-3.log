@@ -1,0 +1,21 @@
+Note: D:\Poliferate-Patches\0.3.4\ai-survival-20261223-132011-f66e4bd5\Proliferate-main\bridge\test\mtgar\bridge\LeaveTests.java uses or overrides a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+Note: D:\Poliferate-Patches\0.3.4\ai-survival-20261223-132011-f66e4bd5\Proliferate-main\bridge\src\mtgar\bridge\HeadlessGui.java uses unchecked or unsafe operations.
+Note: Recompile with -Xlint:unchecked for details.
+Running tests (Forge's own messages go to bridge\out\test-live-forge.log) ...
+Language 'en-US' loaded successfully.
+(ThreadUtil first call): Running with priority 5
+Read cards: 34469 archived files in 1 ms (25 parts) using thread pool
+Read cards: 864 archived files in 0 ms (25 parts) using thread pool
+  a big board, all harmless: lethalDoubt null, lethalDoubtFirst null, cantLoseLife null, savedOnce null, hits White Knight null White Knight null White Knight null White Knight null White Knight null White Knight null White Knight null White Knight null White Knight null White Knight null White Knight null White Knight null White Knight null White Knight null White Knight null Grizzly Bears null Grizzly Bears null Grizzly Bears null Grizzly Bears null Grizzly Bears null Grizzly Bears null Grizzly Bears null Grizzly Bears null Grizzly Bears null Grizzly Bears null Grizzly Bears null Grizzly Bears null Grizzly Bears null Grizzly Bears null Grizzly Bears null; in the end life 790; 
+  both questions for one view: 5.145 ms
+FAIL lethalDoubtCost: java.lang.AssertionError: all boards as expected; missed: both questions take 5.14462 ms
+java.lang.AssertionError: all boards as expected; missed: both questions take 5.14462 ms
+	at mtgar.bridge.LiveTests.check(LiveTests.java:2265)
+	at mtgar.bridge.LethalDoubtTests.run(LethalDoubtTests.java:30)
+	at mtgar.bridge.LiveTests.lambda$main$21(LiveTests.java:474)
+	at mtgar.bridge.LiveTests.run(LiveTests.java:666)
+	at mtgar.bridge.LiveTests.main(LiveTests.java:474)
+FAILED TESTS: lethalDoubtCost
+SKIPPED TESTS: 0 (missing optional private deck fixture)
+1 LIVE TEST(S) FAILED

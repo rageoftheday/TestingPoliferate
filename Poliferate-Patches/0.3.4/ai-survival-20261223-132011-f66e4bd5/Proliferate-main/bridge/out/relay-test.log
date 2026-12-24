@@ -1,0 +1,5 @@
+2026-12-24T09:19:50 Proliferate relay listening on 127.0.0.1:60261; budgets: 1 MB per room, 6144 MB per address a day, 2 rooms per address; client address from the last X-Forwarded-For entry
+2026-12-24T09:19:50 room registered, 1 open
+2026-12-24T09:19:50 room registered, 2 open
+2026-12-24T09:19:50 room registered, 3 open
+2026-12-24T09:19:52 room closed (traffic limit (host)), 2 open

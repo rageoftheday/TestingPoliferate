@@ -1,0 +1,13 @@
+forge\gamemodes\net\client\TrackerLifecycleShould.class
+forge\player\ConcedeShould$1.class
+forge\player\PlayerControllerHumanShould.class
+forge\gui\interfaces\FakeGuiGame$CombatDamagePrompt.class
+forge\player\HumanControlledGame.class
+forge\gamemodes\replay\ReplayRecordingShould.class
+forge\player\ChooseSourceEffectShould$ScriptedChooser.class
+forge\player\ConcedeShould.class
+forge\player\HumanControlledGame$1.class
+forge\player\ChooseSourceEffectShould.class
+forge\gamemodes\net\client\TrackerLifecycleShould$1.class
+forge\gamemodes\net\NetworkReferenceResolutionShould.class
+forge\gui\interfaces\FakeGuiGame.class

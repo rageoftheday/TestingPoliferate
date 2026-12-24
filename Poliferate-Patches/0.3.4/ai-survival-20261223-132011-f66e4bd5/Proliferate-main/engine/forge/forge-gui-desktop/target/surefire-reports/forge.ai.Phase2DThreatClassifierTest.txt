@@ -1,0 +1,4 @@
+-------------------------------------------------------------------------------
+Test set: forge.ai.Phase2DThreatClassifierTest
+-------------------------------------------------------------------------------
+Tests run: 16, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 5.278 s -- in forge.ai.Phase2DThreatClassifierTest

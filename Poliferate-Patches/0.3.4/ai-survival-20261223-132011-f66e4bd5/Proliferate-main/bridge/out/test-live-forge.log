@@ -1,0 +1,2910 @@
+Upcoming set Marvel: Darkhold Destiny (MDD) dated in the future. All `upcoming` cards will be added to this set with unknown rarity.
+The card A-Alrund's Epiphany was not assigned to any set. Adding it to UNKNOWN set... to fix see res/editions/ folder. 
+The card A-Baba Lysaga, Night Witch was not assigned to any set. Adding it to UNKNOWN set... to fix see res/editions/ folder. 
+The card A-Divide by Zero was not assigned to any set. Adding it to UNKNOWN set... to fix see res/editions/ folder. 
+The card A-Esika's Chariot was not assigned to any set. Adding it to UNKNOWN set... to fix see res/editions/ folder. 
+The card A-Faceless Haven was not assigned to any set. Adding it to UNKNOWN set... to fix see res/editions/ folder. 
+The card A-Fires of Invention was not assigned to any set. Adding it to UNKNOWN set... to fix see res/editions/ folder. 
+The card A-Goldspan Dragon was not assigned to any set. Adding it to UNKNOWN set... to fix see res/editions/ folder. 
+The card A-Hullbreaker Horror was not assigned to any set. Adding it to UNKNOWN set... to fix see res/editions/ folder. 
+The card A-Kumano Faces Kakkazan was not assigned to any set. Adding it to UNKNOWN set... to fix see res/editions/ folder. 
+The card A-Luminarch Aspirant was not assigned to any set. Adding it to UNKNOWN set... to fix see res/editions/ folder. 
+The card A-Monster Manual was not assigned to any set. Adding it to UNKNOWN set... to fix see res/editions/ folder. 
+The card A-Omnath, Locus of Creation was not assigned to any set. Adding it to UNKNOWN set... to fix see res/editions/ folder. 
+The card A-The Meathook Massacre was not assigned to any set. Adding it to UNKNOWN set... to fix see res/editions/ folder. 
+The card A-Unholy Heat was not assigned to any set. Adding it to UNKNOWN set... to fix see res/editions/ folder. 
+The card Blinding Radiance was not assigned to any set. Adding it to UNKNOWN set... to fix see res/editions/ folder. 
+The card Goblin Bruiser was not assigned to any set. Adding it to UNKNOWN set... to fix see res/editions/ folder. 
+The card Ogre Painbringer was not assigned to any set. Adding it to UNKNOWN set... to fix see res/editions/ folder. 
+The card Titanic Pelagosaur was not assigned to any set. Adding it to UNKNOWN set... to fix see res/editions/ folder. 
+The card Treetop Recluse was not assigned to any set. Adding it to UNKNOWN set... to fix see res/editions/ folder. 
+Upcoming set Marvel: Darkhold Destiny (MDD) dated in the future. All `upcoming` cards will be added to this set with unknown rarity.
+Warning: default (ie. inherited from base class) implementation of confirmAction is used by Dr. Madison Li for forge.ai.ability.PermanentCreatureAi. Consider declaring an overloaded method
+Warning: default (ie. inherited from base class) implementation of confirmAction is used by Captain America, Team Leader for forge.ai.ability.PermanentCreatureAi. Consider declaring an overloaded method
+Winter Soldier, Reborn Avenger (402): Winter Soldier, Reborn Avenger (402) - [Couldn't add to stack, failed to target] - [[]]
+Winter Soldier, Reborn Avenger (402): Winter Soldier, Reborn Avenger (402) - [Couldn't add to stack, failed to target] - [[]]
+Warning: default (ie. inherited from base class) implementation of confirmAction is used by Dr. Madison Li for forge.ai.ability.PermanentCreatureAi. Consider declaring an overloaded method
+Warning: default (ie. inherited from base class) implementation of confirmAction is used by Captain America, Team Leader for forge.ai.ability.PermanentCreatureAi. Consider declaring an overloaded method
+Warning: default (ie. inherited from base class) implementation of confirmAction is used by Mister Fantastic for forge.ai.ability.PermanentCreatureAi. Consider declaring an overloaded method
+Warning: default (ie. inherited from base class) implementation of confirmAction is used by Mister Fantastic for forge.ai.ability.PermanentCreatureAi. Consider declaring an overloaded method
+Warning: default (ie. inherited from base class) implementation of confirmAction is used by Captain America, Team Leader for forge.ai.ability.PermanentCreatureAi. Consider declaring an overloaded method
+Bridge WebSocket server listening on ws://127.0.0.1:60071/
+[ws seat 1 09:04:50] joined
+[ws seat 1 09:04:50] -> decision seq=1 kind=confirm
+[ws seat 1 09:04:50] <- reply seq=1 choose=[0]
+[ws seat 1 09:04:50] -> decision seq=2 kind=mulligan
+[ws seat 1 09:04:50] <- reply seq=2 choose=[0]
+[ws seat 1 09:04:50] -> decision seq=3 kind=priority
+[ws seat 1 09:04:50] <- reply seq=3 choose=[2]
+[ws seat 1 09:04:50] -> decision seq=4 kind=priority
+[ws seat 1 09:04:50] <- reply seq=4 choose=[2]
+[ws seat 1 09:04:50] -> decision seq=5 kind=payMana
+[ws seat 1 09:04:50] <- reply seq=5 choose=[2]
+[ws seat 1 09:04:50] -> decision seq=6 kind=priority
+[ws seat 1 09:04:50] <- reply seq=6 choose=[1]
+[ws seat 1 09:04:50] -> decision seq=7 kind=attack
+[ws seat 1 09:04:50] <- reply seq=7 choose=[0]
+[ws seat 1 09:04:50] -> decision seq=8 kind=priority
+[ws seat 1 09:04:50] <- reply seq=8 choose=[0]
+[ws seat 1 09:04:50] -> decision seq=9 kind=attack
+[ws seat 1 09:04:50] <- reply seq=9 choose=[]
+[ws seat 1 09:04:50] -> decision seq=10 kind=priority
+[ws seat 1 09:04:50] <- reply seq=10 choose=[0]
+[ws seat 1 09:04:50] -> decision seq=11 kind=priority
+[ws seat 1 09:04:50] <- reply concede=true
+Bridge WebSocket server listening on ws://127.0.0.1:60073/
+[ws seat 1 09:04:51] joined
+[ws seat 2 09:04:51] joined
+[ws seat 1 09:04:51] -> decision seq=1 kind=confirm
+[ws seat 1 09:04:51] <- reply seq=1 choose=[0]
+[ws seat 1 09:04:51] -> decision seq=2 kind=mulligan
+[ws seat 1 09:04:51] <- reply seq=2 choose=[0]
+[ws seat 2 09:04:51] -> decision seq=1 kind=mulligan
+[ws seat 2 09:04:51] <- reply seq=1 choose=[0]
+[ws seat 1 09:04:51] -> decision seq=3 kind=priority
+[ws seat 1 09:04:51] <- reply seq=3 choose=[0]
+[ws seat 2 09:04:51] -> decision seq=2 kind=priority
+[ws seat 2 09:04:51] <- reply seq=2 choose=[0]
+[ws seat 1 09:04:51] -> decision seq=4 kind=attack
+[ws seat 1 09:04:51] <- reply seq=4 choose=[0]
+[ws seat 1 09:04:51] -> decision seq=5 kind=priority
+[ws seat 1 09:04:51] <- reply seq=5 choose=[0]
+[ws seat 2 09:04:51] -> decision seq=3 kind=priority
+[ws seat 2 09:04:51] <- reply seq=3 choose=[2]
+[ws seat 2 09:04:51] -> decision seq=4 kind=target
+[ws seat 2 09:04:51] <- reply seq=4 choose=[1]
+[ws seat 2 09:04:51] -> decision seq=5 kind=payMana
+[ws seat 2 09:04:51] <- reply seq=5 choose=[0]
+[ws seat 1 09:04:51] -> decision seq=6 kind=priority
+[ws seat 1 09:04:51] <- reply seq=6 choose=[2]
+[ws seat 1 09:04:51] -> decision seq=7 kind=target
+[ws seat 1 09:04:51] <- reply seq=7 choose=[1]
+[ws seat 1 09:04:51] -> decision seq=8 kind=payMana
+[ws seat 1 09:04:51] <- reply seq=8 choose=[0]
+[ws seat 2 09:04:51] -> decision seq=6 kind=block
+[ws seat 2 09:04:51] <- reply seq=6 choose=[]
+[ws seat 2 09:04:51] -> decision seq=7 kind=priority
+[ws seat 2 09:04:51] <- reply seq=7 choose=[0]
+[ws seat 2 09:04:51] -> decision seq=8 kind=attack
+[ws seat 2 09:04:51] <- reply seq=8 choose=[]
+[ws seat 2 09:04:51] -> decision seq=9 kind=priority
+[ws seat 2 09:04:51] <- reply seq=9 choose=[0]
+[ws seat 1 09:04:51] -> decision seq=9 kind=priority
+[ws seat 1 09:04:51] <- reply concede=true
+Bridge WebSocket server listening on ws://127.0.0.1:60076/
+[ws seat 1 09:04:52] joined
+[ws seat 1 09:04:52] -> decision seq=1 kind=confirm
+[ws seat 1 09:04:52] <- reply seq=1 choose=[0]
+[ws seat 1 09:04:52] -> decision seq=2 kind=mulligan
+[ws seat 1 09:04:52] <- reply seq=2 choose=[0]
+[ws seat 1 09:04:52] -> decision seq=3 kind=priority
+[ws seat 1 09:04:52] <- reply seq=3 choose=[2]
+[ws seat 1 09:04:52] -> decision seq=4 kind=payMana
+[ws seat 1 09:04:52] <- reply seq=4 choose=[0]
+[ws seat 1 09:04:52] -> decision seq=5 kind=priority
+[ws seat 1 09:04:52] <- reply seq=5 choose=[3]
+[ws seat 1 09:04:52] -> decision seq=6 kind=priority
+[ws seat 1 09:04:52] <- reply seq=6 choose=[4]
+[ws seat 1 09:04:52] -> decision seq=7 kind=payMana
+[ws seat 1 09:04:52] <- reply seq=7 choose=[1]
+[ws seat 1 09:04:52] -> decision seq=8 kind=payMana
+[ws seat 1 09:04:52] <- reply seq=8 choose=[1]
+[ws seat 1 09:04:52] -> decision seq=9 kind=payMana
+[ws seat 1 09:04:52] <- reply seq=9 choose=[1]
+[ws seat 1 09:04:52] -> decision seq=10 kind=payMana
+[ws seat 1 09:04:52] <- reply seq=10 choose=[1]
+[ws seat 1 09:04:52] -> decision seq=11 kind=payMana
+[ws seat 1 09:04:52] <- reply seq=11 choose=[1]
+[ws seat 1 09:04:52] -> decision seq=12 kind=payMana
+[ws seat 1 09:04:52] <- reply seq=12 choose=[1]
+[ws seat 1 09:04:52] -> decision seq=13 kind=payMana
+[ws seat 1 09:04:52] <- reply seq=13 choose=[1]
+[ws seat 1 09:04:52] -> decision seq=14 kind=payMana
+[ws seat 1 09:04:52] <- reply seq=14 choose=[1]
+[ws seat 1 09:04:52] -> decision seq=15 kind=payMana
+Seat 1 (You) disconnected; waiting 60 s for it to rejoin
+Seat 1 (You) rejoined
+[ws seat 1 09:04:53] rejoined; re-sent decision seq=15 kind=payMana
+[ws seat 1 09:04:53] <- reply seq=15 choose=[1]
+[ws seat 1 09:04:53] -> decision seq=16 kind=payMana
+[ws seat 1 09:04:53] <- reply seq=16 choose=[1]
+[ws seat 1 09:04:53] -> decision seq=17 kind=payMana
+[ws seat 1 09:04:53] <- reply seq=17 choose=[1]
+[ws seat 1 09:04:53] -> decision seq=18 kind=payMana
+[ws seat 1 09:04:53] <- reply seq=18 choose=[1]
+[ws seat 1 09:04:53] -> decision seq=19 kind=payMana
+[ws seat 1 09:04:53] <- reply seq=19 choose=[1]
+[ws seat 1 09:04:53] -> decision seq=20 kind=payMana
+[ws seat 1 09:04:53] <- reply seq=20 choose=[1]
+[ws seat 1 09:04:53] -> decision seq=21 kind=payMana
+[ws seat 1 09:04:53] <- reply seq=21 choose=[1]
+[ws seat 1 09:04:53] -> decision seq=22 kind=payMana
+[ws seat 1 09:04:53] <- reply seq=22 choose=[1]
+[ws seat 1 09:04:53] -> decision seq=23 kind=payMana
+[ws seat 1 09:04:53] <- reply seq=23 choose=[1]
+[ws seat 1 09:04:53] -> decision seq=24 kind=payMana
+[ws seat 1 09:04:53] <- reply seq=24 choose=[1]
+[ws seat 1 09:04:53] -> decision seq=25 kind=payMana
+[ws seat 1 09:04:53] <- reply seq=25 choose=[1]
+[ws seat 1 09:04:53] -> decision seq=26 kind=payMana
+[ws seat 1 09:04:53] <- reply seq=26 choose=[1]
+[ws seat 1 09:04:53] -> decision seq=27 kind=payMana
+[ws seat 1 09:04:53] <- reply seq=27 choose=[1]
+[ws seat 1 09:04:53] -> decision seq=28 kind=payMana
+[ws seat 1 09:04:53] <- reply seq=28 choose=[0]
+[ws seat 1 09:04:53] -> decision seq=29 kind=priority
+[ws seat 1 09:04:53] <- reply seq=29 choose=[2]
+[ws seat 1 09:04:53] -> decision seq=30 kind=payMana
+[ws seat 1 09:04:53] <- reply seq=30 choose=[1]
+[ws seat 1 09:04:53] -> decision seq=31 kind=payMana
+[ws seat 1 09:04:53] <- reply seq=31 choose=[1]
+[ws seat 1 09:04:53] -> decision seq=32 kind=payMana
+[ws seat 1 09:04:53] <- reply seq=32 choose=[0]
+[ws seat 1 09:04:53] -> decision seq=33 kind=priority
+[ws seat 1 09:04:53] <- reply seq=33 choose=[6]
+[ws seat 1 09:04:53] -> decision seq=34 kind=priority
+[ws seat 1 09:04:53] <- reply seq=34 choose=[5]
+[ws seat 1 09:04:53] -> decision seq=35 kind=payMana
+[ws seat 1 09:04:53] <- reply seq=35 choose=[1]
+[ws seat 1 09:04:53] -> decision seq=36 kind=payMana
+[ws seat 1 09:04:53] <- reply seq=36 choose=[0]
+[ws seat 1 09:04:53] -> decision seq=37 kind=priority
+[ws seat 1 09:04:53] <- reply seq=37 choose=[0]
+[ws seat 1 09:04:53] -> decision seq=38 kind=priority
+[ws seat 1 09:04:53] <- reply seq=38 choose=[8]
+[ws seat 1 09:04:53] -> decision seq=39 kind=priority
+[ws seat 1 09:04:53] <- reply seq=39 choose=[2]
+[ws seat 1 09:04:53] -> decision seq=40 kind=payMana
+[ws seat 1 09:04:53] <- reply seq=40 choose=[1]
+[ws seat 1 09:04:53] -> decision seq=41 kind=payMana
+[ws seat 1 09:04:53] <- reply seq=41 choose=[1]
+[ws seat 1 09:04:53] -> decision seq=42 kind=payMana
+[ws seat 1 09:04:53] <- reply seq=42 choose=[1]
+[ws seat 1 09:04:53] -> decision seq=43 kind=payMana
+[ws seat 1 09:04:53] <- reply seq=43 choose=[1]
+[ws seat 1 09:04:53] -> decision seq=44 kind=payMana
+[ws seat 1 09:04:53] <- reply seq=44 choose=[2]
+[ws seat 1 09:04:53] -> decision seq=45 kind=payMana
+[ws seat 1 09:04:53] <- reply seq=45 choose=[2]
+[ws seat 1 09:04:53] -> decision seq=46 kind=payMana
+[ws seat 1 09:04:53] <- reply seq=46 choose=[0]
+[ws seat 1 09:04:53] -> decision seq=47 kind=priority
+[ws seat 1 09:04:53] <- reply seq=47 choose=[0]
+[ws seat 1 09:04:53] -> decision seq=48 kind=priority
+[ws seat 1 09:04:53] <- reply seq=48 choose=[5]
+[ws seat 1 09:04:53] -> decision seq=49 kind=payMana
+[ws seat 1 09:04:53] <- reply seq=49 choose=[2]
+[ws seat 1 09:04:53] -> decision seq=50 kind=payMana
+[ws seat 1 09:04:53] <- reply seq=50 choose=[3]
+[ws seat 1 09:04:53] -> decision seq=51 kind=payMana
+[ws seat 1 09:04:53] <- reply seq=51 choose=[0]
+[ws seat 1 09:04:53] -> decision seq=52 kind=priority
+[ws seat 1 09:04:53] <- reply seq=52 choose=[7]
+[ws seat 1 09:04:53] -> decision seq=53 kind=priority
+[ws seat 1 09:04:53] <- reply seq=53 choose=[2]
+[ws seat 1 09:04:53] -> decision seq=54 kind=payMana
+[ws seat 1 09:04:53] <- reply seq=54 choose=[0]
+[ws seat 1 09:04:53] -> decision seq=55 kind=attack
+[ws seat 1 09:04:53] <- reply seq=55 choose=[]
+[ws seat 1 09:04:53] -> decision seq=56 kind=priority
+[ws seat 1 09:04:53] <- reply seq=56 choose=[4]
+[ws seat 1 09:04:53] -> decision seq=57 kind=payMana
+[ws seat 1 09:04:53] <- reply seq=57 choose=[1]
+[ws seat 1 09:04:53] -> decision seq=58 kind=payMana
+[ws seat 1 09:04:53] <- reply seq=58 choose=[3]
+[ws seat 1 09:04:53] -> decision seq=59 kind=payMana
+[ws seat 1 09:04:53] <- reply seq=59 choose=[2]
+[ws seat 1 09:04:53] -> decision seq=60 kind=payMana
+[ws seat 1 09:04:53] <- reply seq=60 choose=[2]
+[ws seat 1 09:04:53] -> decision seq=61 kind=payMana
+[ws seat 1 09:04:53] <- reply seq=61 choose=[2]
+[ws seat 1 09:04:53] -> decision seq=62 kind=payMana
+[ws seat 1 09:04:53] <- reply seq=62 choose=[1]
+[ws seat 1 09:04:53] -> decision seq=63 kind=payMana
+[ws seat 1 09:04:53] <- reply seq=63 choose=[1]
+[ws seat 1 09:04:53] -> decision seq=64 kind=payMana
+[ws seat 1 09:04:54] <- reply seq=64 choose=[3]
+[ws seat 1 09:04:54] -> decision seq=65 kind=payMana
+[ws seat 1 09:04:54] <- reply seq=65 choose=[1]
+[ws seat 1 09:04:54] -> decision seq=66 kind=payMana
+[ws seat 1 09:04:54] <- reply seq=66 choose=[1]
+[ws seat 1 09:04:54] -> decision seq=67 kind=payMana
+[ws seat 1 09:04:54] <- reply seq=67 choose=[1]
+[ws seat 1 09:04:54] -> decision seq=68 kind=payMana
+[ws seat 1 09:04:54] <- reply seq=68 choose=[2]
+[ws seat 1 09:04:54] -> decision seq=69 kind=payMana
+[ws seat 1 09:04:54] <- reply seq=69 choose=[0]
+[ws seat 1 09:04:54] -> decision seq=70 kind=priority
+[ws seat 1 09:04:54] <- reply seq=70 choose=[9]
+[ws seat 1 09:04:54] -> decision seq=71 kind=priority
+[ws seat 1 09:04:54] <- reply seq=71 choose=[7]
+[ws seat 1 09:04:54] -> decision seq=72 kind=priority
+[ws seat 1 09:04:54] <- reply seq=72 choose=[1]
+[ws seat 1 09:04:54] -> decision seq=73 kind=attack
+[ws seat 1 09:04:54] <- reply seq=73 choose=[]
+[ws seat 1 09:04:54] -> decision seq=74 kind=priority
+[ws seat 1 09:04:54] <- reply seq=74 choose=[3]
+[ws seat 1 09:04:54] -> decision seq=75 kind=priority
+[ws seat 1 09:04:54] <- reply seq=75 choose=[6]
+[ws seat 1 09:04:54] -> decision seq=76 kind=priority
+[ws seat 1 09:04:54] <- reply seq=76 choose=[1]
+[ws seat 1 09:04:54] -> decision seq=77 kind=attack
+[ws seat 1 09:04:54] <- reply seq=77 choose=[]
+[ws seat 1 09:04:54] -> decision seq=78 kind=priority
+[ws seat 1 09:04:54] <- reply seq=78 choose=[7]
+[ws seat 1 09:04:54] -> decision seq=79 kind=payMana
+[ws seat 1 09:04:54] <- reply seq=79 choose=[4]
+[ws seat 1 09:04:54] -> decision seq=80 kind=payMana
+[ws seat 1 09:04:54] <- reply seq=80 choose=[5]
+[ws seat 1 09:04:54] -> decision seq=81 kind=payMana
+[ws seat 1 09:04:54] <- reply seq=81 choose=[4]
+[ws seat 1 09:04:54] -> decision seq=82 kind=payMana
+[ws seat 1 09:04:54] <- reply seq=82 choose=[0]
+[ws seat 1 09:04:54] -> decision seq=83 kind=priority
+[ws seat 1 09:04:54] <- reply seq=83 choose=[1]
+[ws seat 1 09:04:54] -> decision seq=84 kind=attack
+[ws seat 1 09:04:54] <- reply seq=84 choose=[1,0]
+[ws seat 1 09:04:54] -> decision seq=85 kind=block
+[ws seat 1 09:04:54] <- reply seq=85 choose=[]
+[ws seat 1 09:04:54] -> decision seq=86 kind=priority
+[ws seat 1 09:04:54] <- reply seq=86 choose=[1]
+[ws seat 1 09:04:54] -> decision seq=87 kind=attack
+[ws seat 1 09:04:54] <- reply seq=87 choose=[]
+[ws seat 1 09:04:54] -> decision seq=88 kind=block
+[ws seat 1 09:04:54] <- reply seq=88 choose=[0]
+[ws seat 1 09:04:54] -> decision seq=89 kind=priority
+[ws seat 1 09:04:54] <- reply seq=89 choose=[6]
+[ws seat 1 09:04:54] -> decision seq=90 kind=payMana
+[ws seat 1 09:04:54] <- reply seq=90 choose=[3]
+[ws seat 1 09:04:54] -> decision seq=91 kind=payMana
+[ws seat 1 09:04:54] <- reply seq=91 choose=[3]
+[ws seat 1 09:04:54] -> decision seq=92 kind=priority
+[ws seat 1 09:04:54] <- reply seq=92 choose=[9]
+[ws seat 1 09:04:54] -> decision seq=93 kind=priority
+[ws seat 1 09:04:54] <- reply seq=93 choose=[3]
+[ws seat 1 09:04:54] -> decision seq=94 kind=payMana
+[ws seat 1 09:04:54] <- reply seq=94 choose=[2]
+[ws seat 1 09:04:54] -> decision seq=95 kind=payMana
+[ws seat 1 09:04:54] <- reply seq=95 choose=[1]
+[ws seat 1 09:04:54] -> decision seq=96 kind=payMana
+[ws seat 1 09:04:54] <- reply seq=96 choose=[1]
+[ws seat 1 09:04:54] -> decision seq=97 kind=payMana
+[ws seat 1 09:04:54] <- reply seq=97 choose=[1]
+[ws seat 1 09:04:54] -> decision seq=98 kind=payMana
+[ws seat 1 09:04:54] <- reply seq=98 choose=[1]
+[ws seat 1 09:04:54] -> decision seq=99 kind=payMana
+[ws seat 1 09:04:54] <- reply seq=99 choose=[1]
+[ws seat 1 09:04:54] -> decision seq=100 kind=payMana
+[ws seat 1 09:04:54] <- reply seq=100 choose=[1]
+[ws seat 1 09:04:54] -> decision seq=101 kind=payMana
+[ws seat 1 09:04:54] <- reply seq=101 choose=[1]
+[ws seat 1 09:04:54] -> decision seq=102 kind=payMana
+[ws seat 1 09:04:54] <- reply seq=102 choose=[1]
+[ws seat 1 09:04:54] -> decision seq=103 kind=payMana
+[ws seat 1 09:04:54] <- reply seq=103 choose=[1]
+[ws seat 1 09:04:54] -> decision seq=104 kind=payMana
+[ws seat 1 09:04:54] <- reply seq=104 choose=[1]
+[ws seat 1 09:04:54] -> decision seq=105 kind=payMana
+[ws seat 1 09:04:54] <- reply seq=105 choose=[1]
+[ws seat 1 09:04:54] -> decision seq=106 kind=payMana
+[ws seat 1 09:04:54] <- reply seq=106 choose=[1]
+[ws seat 1 09:04:54] -> decision seq=107 kind=payMana
+[ws seat 1 09:04:54] <- reply seq=107 choose=[1]
+[ws seat 1 09:04:54] -> decision seq=108 kind=payMana
+[ws seat 1 09:04:54] <- reply seq=108 choose=[1]
+[ws seat 1 09:04:54] -> decision seq=109 kind=payMana
+[ws seat 1 09:04:54] <- reply seq=109 choose=[1]
+[ws seat 1 09:04:54] -> decision seq=110 kind=payMana
+[ws seat 1 09:04:54] <- reply seq=110 choose=[1]
+[ws seat 1 09:04:54] -> decision seq=111 kind=payMana
+[ws seat 1 09:04:54] <- reply seq=111 choose=[1]
+[ws seat 1 09:04:54] -> decision seq=112 kind=payMana
+[ws seat 1 09:04:54] <- reply seq=112 choose=[1]
+[ws seat 1 09:04:54] -> decision seq=113 kind=payMana
+[ws seat 1 09:04:54] <- reply seq=113 choose=[1]
+[ws seat 1 09:04:54] -> decision seq=114 kind=payMana
+[ws seat 1 09:04:54] <- reply seq=114 choose=[1]
+[ws seat 1 09:04:54] -> decision seq=115 kind=payMana
+[ws seat 1 09:04:54] <- reply seq=115 choose=[1]
+[ws seat 1 09:04:54] -> decision seq=116 kind=payMana
+[ws seat 1 09:04:54] <- reply seq=116 choose=[1]
+[ws seat 1 09:04:54] -> decision seq=117 kind=payMana
+[ws seat 1 09:04:54] <- reply seq=117 choose=[1]
+[ws seat 1 09:04:54] -> decision seq=118 kind=payMana
+[ws seat 1 09:04:54] <- reply seq=118 choose=[1]
+[ws seat 1 09:04:54] -> decision seq=119 kind=payMana
+[ws seat 1 09:04:54] <- reply seq=119 choose=[1]
+[ws seat 1 09:04:54] -> decision seq=120 kind=payMana
+[ws seat 1 09:04:54] <- reply seq=120 choose=[1]
+[ws seat 1 09:04:54] -> decision seq=121 kind=payMana
+[ws seat 1 09:04:54] <- reply seq=121 choose=[1]
+[ws seat 1 09:04:54] -> decision seq=122 kind=payMana
+[ws seat 1 09:04:54] <- reply seq=122 choose=[1]
+[ws seat 1 09:04:54] -> decision seq=123 kind=payMana
+[ws seat 1 09:04:54] <- reply seq=123 choose=[1]
+[ws seat 1 09:04:54] -> decision seq=124 kind=payMana
+[ws seat 1 09:04:54] <- reply seq=124 choose=[1]
+[ws seat 1 09:04:54] -> decision seq=125 kind=payMana
+[ws seat 1 09:04:54] <- reply seq=125 choose=[0]
+[ws seat 1 09:04:54] -> decision seq=126 kind=priority
+[ws seat 1 09:04:54] <- reply seq=126 choose=[1]
+[ws seat 1 09:04:54] -> decision seq=127 kind=attack
+[ws seat 1 09:04:54] <- reply seq=127 choose=[0]
+[ws seat 1 09:04:54] -> decision seq=128 kind=block
+[ws seat 1 09:04:54] <- reply seq=128 choose=[1,2,0]
+[ws seat 1 09:04:54] -> decision seq=129 kind=block
+[ws seat 1 09:04:54] <- reply seq=129 choose=[2,1,0]
+[ws seat 1 09:04:54] -> decision seq=130 kind=block
+[ws seat 1 09:04:54] <- reply seq=130 choose=[0,1,2]
+[ws seat 1 09:04:54] -> decision seq=131 kind=block
+[ws seat 1 09:04:54] <- reply seq=131 choose=[]
+[ws seat 1 09:04:54] -> decision seq=132 kind=priority
+[ws seat 1 09:04:54] <- reply seq=132 choose=[6]
+[ws seat 1 09:04:54] -> decision seq=133 kind=priority
+[ws seat 1 09:04:54] <- reply seq=133 choose=[0]
+[ws seat 1 09:04:54] -> decision seq=134 kind=attack
+[ws seat 1 09:04:54] <- reply seq=134 choose=[]
+[ws seat 1 09:04:54] -> decision seq=135 kind=priority
+[ws seat 1 09:04:54] <- reply seq=135 choose=[0]
+Bridge WebSocket server listening on ws://127.0.0.1:59193/
+[ws seat 1 09:04:55] joined
+[ws seat 1 09:04:55] -> decision seq=1 kind=confirm
+Seat 1 (You) disconnected; waiting 2 s for it to rejoin
+Bridge WebSocket server listening on ws://127.0.0.1:59209/
+[ws seat 1 09:05:12] joined
+Warning: default (ie. inherited from base class) implementation of confirmAction is used by Kitt Kanto, Mayhem Diva for forge.ai.ability.PermanentCreatureAi. Consider declaring an overloaded method
+Warning: default (ie. inherited from base class) implementation of confirmAction is used by Bright-Palm, Soul Awakener for forge.ai.ability.PermanentCreatureAi. Consider declaring an overloaded method
+Warning: default (ie. inherited from base class) implementation of confirmAction is used by Daxos the Returned for forge.ai.ability.PermanentCreatureAi. Consider declaring an overloaded method
+Warning: default (ie. inherited from base class) implementation of confirmAction is used by Kitt Kanto, Mayhem Diva for forge.ai.ability.PermanentCreatureAi. Consider declaring an overloaded method
+Warning: default (ie. inherited from base class) implementation of confirmAction is used by Bright-Palm, Soul Awakener for forge.ai.ability.PermanentCreatureAi. Consider declaring an overloaded method
+Warning: default (ie. inherited from base class) implementation of confirmAction is used by Giada, Font of Hope for forge.ai.ability.PermanentCreatureAi. Consider declaring an overloaded method
+Warning: default (ie. inherited from base class) implementation of confirmAction is used by Bright-Palm, Soul Awakener for forge.ai.ability.PermanentCreatureAi. Consider declaring an overloaded method
+Warning: default (ie. inherited from base class) implementation of confirmAction is used by Kitt Kanto, Mayhem Diva for forge.ai.ability.PermanentCreatureAi. Consider declaring an overloaded method
+Warning: default (ie. inherited from base class) implementation of confirmAction is used by Kitt Kanto, Mayhem Diva for forge.ai.ability.PermanentCreatureAi. Consider declaring an overloaded method
+Warning: default (ie. inherited from base class) implementation of confirmAction is used by Giada, Font of Hope for forge.ai.ability.PermanentCreatureAi. Consider declaring an overloaded method
+AI Attack declaration invalid, defaulting to: {Juggernaut (259)=Rival1}
+AI Attack declaration invalid, defaulting to: {Juggernaut (259)=Rival1}
+[decider] loop bookkeeping failed: java.lang.NullPointerException: Cannot invoke "forge.game.zone.MagicStack.isEmpty()" because the return value of "forge.game.Game.getStack()" is null
+[game] the game engine failed: java.lang.NullPointerException: Cannot invoke "forge.game.zone.MagicStack.isFrozen()" because the return value of "forge.game.Game.getStack()" is null
+java.lang.NullPointerException: Cannot invoke "forge.game.zone.MagicStack.isFrozen()" because the return value of "forge.game.Game.getStack()" is null
+	at forge.game.GameAction.checkStateEffects(GameAction.java:1527)
+	at forge.game.phase.PhaseHandler.checkStateBasedEffects(PhaseHandler.java:1316)
+	at forge.game.phase.PhaseHandler.mainLoopStep(PhaseHandler.java:1182)
+	at forge.game.phase.PhaseHandler.mainGameLoop(PhaseHandler.java:1167)
+	at forge.game.phase.PhaseHandler.startFirstTurn(PhaseHandler.java:1161)
+	at forge.game.GameAction.startGame(GameAction.java:2518)
+	at forge.game.Match.startGame(Match.java:92)
+	at mtgar.bridge.LiveGame.lambda$playGame$4(LiveGame.java:275)
+	at mtgar.bridge.GoneSeat.run(GoneSeat.java:51)
+	at mtgar.bridge.LiveGame.lambda$playGame$5(LiveGame.java:275)
+	at java.base/java.lang.Thread.run(Thread.java:840)
+Bridge WebSocket server listening on ws://127.0.0.1:54958/
+[ws seat 1 09:07:58] joined
+Bridge WebSocket server listening on ws://127.0.0.1:54962/
+[ws seat 1 09:07:58] joined
+Bridge WebSocket server listening on ws://127.0.0.1:54966/
+[ws seat 1 09:07:58] joined
+Bridge WebSocket server listening on ws://127.0.0.1:54970/
+[ws seat 1 09:07:59] joined
+Seat 1 (You) rejoined
+[ws seat 1 09:07:59] rejoined; no decision open
+[ws seat 1 09:07:59] -> decision seq=3 kind=priority
+Bridge WebSocket server listening on ws://127.0.0.1:54973/
+[ws seat 1 09:07:59] joined
+Seat 1 (You) disconnected; waiting 300 s for it to rejoin
+Seat 1 (You) rejoined
+[ws seat 1 09:07:59] rejoined; no decision open
+Seat 1 (You) rejoined
+[ws seat 1 09:07:59] rejoined; no decision open
+[ws seat 1 09:08] -> decision seq=3 kind=priority
+Bridge WebSocket server listening on ws://127.0.0.1:54977/
+[ws seat 1 09:08] joined
+Seat 1 (You) rejoined
+[ws seat 1 09:08] rejoined; no decision open
+[ws seat 1 09:08] -> decision seq=3 kind=priority
+Bridge WebSocket server listening on ws://127.0.0.1:54980/
+[ws seat 1 09:08] joined
+Seat 1 (You) disconnected; waiting 300 s for it to rejoin
+Seat 1 (You) rejoined
+[ws seat 1 09:08:01] rejoined; no decision open
+Seat 1 (You) rejoined
+[ws seat 1 09:08:01] rejoined; no decision open
+[ws seat 1 09:08:01] -> decision seq=3 kind=priority
+Bridge WebSocket server listening on ws://127.0.0.1:54984/
+[ws seat 1 09:08:01] joined
+Seat 1 (You) rejoined
+[ws seat 1 09:08:01] rejoined; no decision open
+[ws seat 1 09:08:01] -> decision seq=3 kind=priority
+Bridge WebSocket server listening on ws://127.0.0.1:54987/
+[ws seat 1 09:08:02] joined
+Seat 1 (You) disconnected; waiting 300 s for it to rejoin
+Seat 1 (You) rejoined
+[ws seat 1 09:08:02] rejoined; no decision open
+Seat 1 (You) rejoined
+[ws seat 1 09:08:02] rejoined; no decision open
+[ws seat 1 09:08:02] -> decision seq=3 kind=priority
+Bridge WebSocket server listening on ws://127.0.0.1:54991/
+[ws seat 1 09:08:02] joined
+Seat 1 (You) rejoined
+[ws seat 1 09:08:02] rejoined; no decision open
+[ws seat 1 09:08:03] -> decision seq=3 kind=priority
+Bridge WebSocket server listening on ws://127.0.0.1:54994/
+[ws seat 1 09:08:03] joined
+Seat 1 (You) disconnected; waiting 300 s for it to rejoin
+Seat 1 (You) rejoined
+[ws seat 1 09:08:03] rejoined; no decision open
+Seat 1 (You) rejoined
+[ws seat 1 09:08:03] rejoined; no decision open
+[ws seat 1 09:08:03] -> decision seq=3 kind=priority
+Bridge WebSocket server listening on ws://127.0.0.1:54998/
+[ws seat 1 09:08:04] joined
+Seat 1 (You) rejoined
+[ws seat 1 09:08:04] rejoined; no decision open
+[ws seat 1 09:08:04] -> decision seq=3 kind=priority
+Bridge WebSocket server listening on ws://127.0.0.1:55001/
+[ws seat 1 09:08:04] joined
+Seat 1 (You) disconnected; waiting 300 s for it to rejoin
+Seat 1 (You) rejoined
+[ws seat 1 09:08:04] rejoined; no decision open
+Seat 1 (You) rejoined
+[ws seat 1 09:08:04] rejoined; no decision open
+[ws seat 1 09:08:05] -> decision seq=3 kind=priority
+Bridge WebSocket server listening on ws://127.0.0.1:55005/
+[ws seat 1 09:08:05] joined
+Seat 1 (You) rejoined
+[ws seat 1 09:08:05] rejoined; no decision open
+[ws seat 1 09:08:05] -> decision seq=3 kind=priority
+Bridge WebSocket server listening on ws://127.0.0.1:55008/
+[ws seat 1 09:08:05] joined
+Seat 1 (You) disconnected; waiting 300 s for it to rejoin
+Seat 1 (You) rejoined
+[ws seat 1 09:08:06] rejoined; no decision open
+Seat 1 (You) rejoined
+[ws seat 1 09:08:06] rejoined; no decision open
+[ws seat 1 09:08:06] -> decision seq=3 kind=priority
+Bridge WebSocket server listening on ws://127.0.0.1:55020/
+[ws seat 1 09:08:06] joined
+[ws seat 1 09:08:06] -> decision seq=7 kind=priority
+Seat 1 (You) rejoined
+[ws seat 1 09:08:06] rejoined; re-sent decision seq=7 kind=priority
+[ws seat 1 09:08:07] <- reply seq=7 choose=[0]
+Seat 1 (You) disconnected; waiting 300 s for it to rejoin
+Seat 1 (You) rejoined
+[ws seat 1 09:08:07] rejoined; no decision open
+Seat 1 (You) rejoined
+[ws seat 1 09:08:07] rejoined; no decision open
+Seat 1 (You) rejoined
+[ws seat 1 09:08:07] rejoined; no decision open
+Bridge WebSocket server listening on ws://127.0.0.1:55028/
+[ws seat 1 09:08:07] joined
+[game] an error after the end of the game, the result stands: java.lang.NullPointerException: Cannot invoke "forge.game.player.Player.getCreaturesInPlay()" because "p" is null
+java.lang.NullPointerException: Cannot invoke "forge.game.player.Player.getCreaturesInPlay()" because "p" is null
+	at forge.game.ability.effects.ChooseCardEffect.resolve(ChooseCardEffect.java:147)
+	at forge.game.ability.SpellApiBased.resolve(SpellApiBased.java:44)
+	at forge.game.ability.AbilityUtils.resolveApiAbility(AbilityUtils.java:1399)
+	at forge.game.ability.AbilityUtils.resolve(AbilityUtils.java:1335)
+	at forge.game.zone.MagicStack.resolveStack(MagicStack.java:840)
+	at forge.game.phase.PhaseHandler.mainLoopStep(PhaseHandler.java:1293)
+	at forge.game.phase.PhaseHandler.mainGameLoop(PhaseHandler.java:1167)
+	at forge.game.phase.PhaseHandler.startFirstTurn(PhaseHandler.java:1161)
+	at forge.game.GameAction.startGame(GameAction.java:2518)
+	at forge.game.Match.startGame(Match.java:92)
+	at mtgar.bridge.LiveGame.lambda$playGame$4(LiveGame.java:275)
+	at mtgar.bridge.GoneSeat.run(GoneSeat.java:51)
+	at mtgar.bridge.LiveGame.lambda$playGame$5(LiveGame.java:275)
+	at java.base/java.lang.Thread.run(Thread.java:840)
+SVar 'Result' not found in ability, fallback to Card (Adorable Kitten). Ability is ()
+SVar 'Result' not defined in Card (Adorable Kitten)
+SVar 'Result' not found in ability, fallback to Card (Adorable Kitten). Ability is ()
+SVar 'Result' not defined in Card (Adorable Kitten)
+SVar 'Result' not found in ability, fallback to Card (Adorable Kitten). Ability is ()
+SVar 'Result' not defined in Card (Adorable Kitten)
+SVar 'Result' not found in ability, fallback to Card (Adorable Kitten). Ability is ()
+SVar 'Result' not defined in Card (Adorable Kitten)
+SVar 'Result' not found in ability, fallback to Card (Adorable Kitten). Ability is ()
+SVar 'Result' not defined in Card (Adorable Kitten)
+SVar 'Result' not found in ability, fallback to Card (Adorable Kitten). Ability is ()
+SVar 'Result' not defined in Card (Adorable Kitten)
+SVar 'Result' not found in ability, fallback to Card (Adorable Kitten). Ability is ()
+SVar 'Result' not defined in Card (Adorable Kitten)
+SVar 'Result' not found in ability, fallback to Card (Adorable Kitten). Ability is ()
+SVar 'Result' not defined in Card (Adorable Kitten)
+SVar 'Result' not found in ability, fallback to Card (Adorable Kitten). Ability is ()
+SVar 'Result' not defined in Card (Adorable Kitten)
+SVar 'Result' not found in ability, fallback to Card (Adorable Kitten). Ability is ()
+SVar 'Result' not defined in Card (Adorable Kitten)
+SVar 'Result' not found in ability, fallback to Card (Adorable Kitten). Ability is ()
+SVar 'Result' not defined in Card (Adorable Kitten)
+SVar 'Result' not found in ability, fallback to Card (Adorable Kitten). Ability is ()
+SVar 'Result' not defined in Card (Adorable Kitten)
+SVar 'Result' not found in ability, fallback to Card (Adorable Kitten). Ability is ()
+SVar 'Result' not defined in Card (Adorable Kitten)
+SVar 'Result' not found in ability, fallback to Card (Adorable Kitten). Ability is ()
+SVar 'Result' not defined in Card (Adorable Kitten)
+SVar 'Result' not found in ability, fallback to Card (Adorable Kitten). Ability is ()
+SVar 'Result' not defined in Card (Adorable Kitten)
+SVar 'Result' not found in ability, fallback to Card (Adorable Kitten). Ability is ()
+SVar 'Result' not defined in Card (Adorable Kitten)
+SVar 'Result' not found in ability, fallback to Card (Adorable Kitten). Ability is ()
+SVar 'Result' not defined in Card (Adorable Kitten)
+SVar 'Result' not found in ability, fallback to Card (Adorable Kitten). Ability is ()
+SVar 'Result' not defined in Card (Adorable Kitten)
+SVar 'Result' not found in ability, fallback to Card (Adorable Kitten). Ability is ()
+SVar 'Result' not defined in Card (Adorable Kitten)
+SVar 'Result' not found in ability, fallback to Card (Adorable Kitten). Ability is ()
+SVar 'Result' not defined in Card (Adorable Kitten)
+SVar 'Result' not found in ability, fallback to Card (Adorable Kitten). Ability is ()
+SVar 'Result' not defined in Card (Adorable Kitten)
+SVar 'Result' not found in ability, fallback to Card (Adorable Kitten). Ability is ()
+SVar 'Result' not defined in Card (Adorable Kitten)
+SVar 'Result' not found in ability, fallback to Card (Adorable Kitten). Ability is ()
+SVar 'Result' not defined in Card (Adorable Kitten)
+SVar 'Result' not found in ability, fallback to Card (Adorable Kitten). Ability is ()
+SVar 'Result' not defined in Card (Adorable Kitten)
+java.lang.CloneNotSupportedException: mtgar.bridge.LeaveTests$3$1
+[game] stopped resolving : asked 200 times with nobody there to answer
+java.lang.CloneNotSupportedException: mtgar.bridge.LeaveTests$3$1
+[game] stopped resolving : asked 200 times with nobody there to answer
+java.lang.CloneNotSupportedException: mtgar.bridge.LeaveTests$3$1
+[game] asked 200 times with nobody there to answer: the game is over
+java.lang.CloneNotSupportedException: mtgar.bridge.LeaveTests$3$1
+[game] asked 200 times with nobody there to answer: the game is over
+java.lang.CloneNotSupportedException: mtgar.bridge.LeaveTests$3$1
+[game] asked 200 times with nobody there to answer: the game is over
+java.lang.CloneNotSupportedException: mtgar.bridge.LeaveTests$3$1
+[game] asked 200 times with nobody there to answer: the game is over
+java.lang.CloneNotSupportedException: mtgar.bridge.LeaveTests$3$1
+java.lang.CloneNotSupportedException: mtgar.bridge.LeaveTests$3$1
+Bridge WebSocket server listening on ws://127.0.0.1:55043/
+[ws seat 1 09:08:38] joined
+[ws seat 1 09:08:38] -> decision seq=1 kind=mulligan
+[ws seat 1 09:08:38] <- reply seq=1 choose=[0]
+[ws seat 1 09:08:38] -> decision seq=2 kind=priority
+Seat 1 (You) disconnected; waiting 60 s for it to rejoin
+Seat 1 (You) rejoined
+[ws seat 1 09:08:39] rejoined; re-sent decision seq=2 kind=priority
+[ws seat 1 09:08:39] <- reply concede=true
+Bridge WebSocket server listening on ws://127.0.0.1:55046/
+[ws seat 1 09:08:39] joined
+[ws seat 1 09:08:39] -> decision seq=1 kind=mulligan
+[ws seat 1 09:08:39] <- reply seq=1 choose=[0]
+[ws seat 1 09:08:39] -> decision seq=2 kind=priority
+Seat 1 (You) disconnected; waiting 1 s for it to rejoin
+Seat 1 (You) rejoined
+[ws seat 1 09:08:43] rejoined; no decision open
+[ws seat 1 09:08:43] ignored, this player's time ran out: reply seq=2 choose=[2]
+[ws seat 1 09:08:43] resend requested: no decision open
+[ws seat 1 09:08:43] resend requested: no decision open
+Bridge WebSocket server listening on ws://127.0.0.1:55049/
+[ws seat 1 09:08:43] joined
+[ws seat 1 09:08:43] -> decision seq=1 kind=mulligan
+[ws seat 1 09:08:43] <- reply seq=1 choose=[0]
+[ws seat 1 09:08:43] -> decision seq=2 kind=priority
+Seat 1 (You) disconnected; waiting 1 s for it to rejoin
+Seat 1 (You) rejoined
+[ws seat 1 09:08:44] rejoined; no decision open
+[ws seat 1 09:08:44] ignored, this player's time ran out: reply seq=2 choose=[2]
+[ws seat 1 09:08:44] resend requested: no decision open
+[ws seat 1 09:08:44] resend requested: no decision open
+Bridge WebSocket server listening on ws://127.0.0.1:55056/
+[ws seat 1 09:08:45] joined
+[ws seat 2 09:08:45] joined
+[ws seat 1 09:08:45] -> decision seq=1 kind=confirm
+[ws seat 1 09:08:45] <- reply seq=1 choose=[0]
+[ws seat 1 09:08:45] -> decision seq=2 kind=mulligan
+[ws seat 1 09:08:45] <- reply seq=2 choose=[0]
+[ws seat 2 09:08:45] -> decision seq=1 kind=mulligan
+[ws seat 2 09:08:45] <- reply seq=1 choose=[0]
+[ws seat 2 09:08:45] -> decision seq=2 kind=priority
+Seat 2 (Ashling) disconnected; waiting 3 s for it to rejoin
+Seat 2 (Ashling) rejoined
+[ws seat 2 09:08:48] rejoined; no decision open
+[ws seat 2 09:08:48] resend requested: no decision open
+[ws seat 2 09:08:48] -> decision seq=1 kind=confirm
+Seat 2 (Ashling) disconnected; waiting 3 s for it to rejoin
+Seat 2 (Ashling) rejoined
+[ws seat 2 09:08:48] rejoined; re-sent decision seq=1 kind=confirm
+[ws seat 2 09:08:48] resend requested: re-sent decision seq=1 kind=confirm
+[ws seat 2 09:08:48] <- reply concede=true
+Bridge WebSocket server listening on ws://127.0.0.1:55061/
+[ws seat 1 09:08:48] joined
+[ws seat 1 09:08:48] -> decision seq=1 kind=priority
+Seat 1 (You) disconnected; waiting 0 s for it to rejoin
+Seat 1 (You) rejoined
+[ws seat 1 09:08:48] rejoined; re-sent decision seq=1 kind=priority
+[ws seat 1 09:08:48] resend requested: re-sent decision seq=1 kind=priority
+[ws seat 1 09:08:49] <- reply seq=1 choose=[0]
+[ws seat 1 09:08:49] -> decision seq=2 kind=priority
+Seat 1 (You) disconnected; waiting 0 s for it to rejoin
+Seat 1 (You) rejoined
+[ws seat 1 09:08:50] rejoined; no decision open
+[ws seat 1 09:08:50] ignored, this player's time ran out: reply seq=2 choose=[0]
+[ws seat 1 09:08:50] resend requested: no decision open
+[ws seat 1 09:08:50] <- newGame
+Seat 1 (You) disconnected; waiting 0 s for it to rejoin
+Seat 1 (You) rejoined
+[ws seat 1 09:08:50] rejoined; no decision open
+[ws seat 1 09:08:50] resend requested: no decision open
+[ws seat 1 09:08:50] -> decision seq=3 kind=priority
+Seat 1 (You) disconnected; waiting 0 s for it to rejoin
+Seat 1 (You) rejoined
+[ws seat 1 09:08:50] rejoined; re-sent decision seq=3 kind=priority
+[ws seat 1 09:08:50] resend requested: re-sent decision seq=3 kind=priority
+[ws seat 1 09:08:50] <- reply seq=3 choose=[0]
+[ws seat 1 09:08:50] -> decision seq=4 kind=priority
+Seat 1 (You) disconnected; waiting 0 s for it to rejoin
+Seat 1 (You) rejoined
+[ws seat 1 09:08:51] rejoined; re-sent decision seq=4 kind=priority
+[ws seat 1 09:08:51] resend requested: re-sent decision seq=4 kind=priority
+[ws seat 1 09:08:51] <- reply seq=4 choose=[0]
+[ws seat 1 09:08:51] -> decision seq=5 kind=priority
+Seat 1 (You) disconnected; waiting 0 s for it to rejoin
+Seat 1 (You) rejoined
+[ws seat 1 09:08:51] rejoined; re-sent decision seq=5 kind=priority
+[ws seat 1 09:08:51] resend requested: re-sent decision seq=5 kind=priority
+[ws seat 1 09:08:51] <- reply seq=5 choose=[0]
+[ws seat 1 09:08:51] -> decision seq=6 kind=priority
+Seat 1 (You) disconnected; waiting 0 s for it to rejoin
+Seat 1 (You) rejoined
+[ws seat 1 09:08:52] rejoined; re-sent decision seq=6 kind=priority
+[ws seat 1 09:08:52] resend requested: re-sent decision seq=6 kind=priority
+[ws seat 1 09:08:52] <- reply seq=6 choose=[0]
+[ws seat 1 09:08:52] -> decision seq=7 kind=priority
+Seat 1 (You) disconnected; waiting 0 s for it to rejoin
+Seat 1 (You) rejoined
+[ws seat 1 09:08:52] rejoined; re-sent decision seq=7 kind=priority
+[ws seat 1 09:08:52] resend requested: re-sent decision seq=7 kind=priority
+[ws seat 1 09:08:52] <- reply seq=7 choose=[0]
+[ws seat 1 09:08:52] -> decision seq=8 kind=priority
+Seat 1 (You) disconnected; waiting 0 s for it to rejoin
+Seat 1 (You) rejoined
+[ws seat 1 09:08:52] rejoined; no decision open
+[ws seat 1 09:08:52] ignored, this player's time ran out: reply seq=8 choose=[0]
+[ws seat 1 09:08:52] resend requested: no decision open
+[ws seat 1 09:08:52] <- newGame
+Seat 1 (You) disconnected; waiting 0 s for it to rejoin
+Seat 1 (You) rejoined
+[ws seat 1 09:08:52] rejoined; no decision open
+[ws seat 1 09:08:52] resend requested: no decision open
+[ws seat 1 09:08:52] -> decision seq=9 kind=priority
+Seat 1 (You) disconnected; waiting 0 s for it to rejoin
+Seat 1 (You) rejoined
+[ws seat 1 09:08:53] rejoined; no decision open
+[ws seat 1 09:08:53] ignored, this player's time ran out: reply seq=9 choose=[0]
+[ws seat 1 09:08:53] resend requested: no decision open
+[ws seat 1 09:08:53] <- newGame
+Seat 1 (You) disconnected; waiting 0 s for it to rejoin
+Seat 1 (You) rejoined
+[ws seat 1 09:08:53] rejoined; no decision open
+[ws seat 1 09:08:53] resend requested: no decision open
+[ws seat 1 09:08:53] -> decision seq=10 kind=priority
+Seat 1 (You) disconnected; waiting 0 s for it to rejoin
+Seat 1 (You) rejoined
+[ws seat 1 09:08:53] rejoined; no decision open
+[ws seat 1 09:08:53] ignored, this player's time ran out: reply seq=10 choose=[0]
+[ws seat 1 09:08:53] resend requested: no decision open
+[ws seat 1 09:08:53] <- newGame
+Seat 1 (You) disconnected; waiting 0 s for it to rejoin
+Seat 1 (You) rejoined
+[ws seat 1 09:08:53] rejoined; no decision open
+[ws seat 1 09:08:53] resend requested: no decision open
+[ws seat 1 09:08:53] -> decision seq=11 kind=priority
+Seat 1 (You) disconnected; waiting 0 s for it to rejoin
+Seat 1 (You) rejoined
+[ws seat 1 09:08:54] rejoined; no decision open
+[ws seat 1 09:08:54] ignored, this player's time ran out: reply seq=11 choose=[0]
+[ws seat 1 09:08:54] resend requested: no decision open
+[ws seat 1 09:08:54] <- newGame
+Seat 1 (You) disconnected; waiting 0 s for it to rejoin
+Seat 1 (You) rejoined
+[ws seat 1 09:08:54] rejoined; no decision open
+[ws seat 1 09:08:54] resend requested: no decision open
+[ws seat 1 09:08:54] -> decision seq=12 kind=priority
+Seat 1 (You) disconnected; waiting 0 s for it to rejoin
+Seat 1 (You) rejoined
+[ws seat 1 09:08:54] rejoined; no decision open
+[ws seat 1 09:08:54] ignored, this player's time ran out: reply seq=12 choose=[0]
+[ws seat 1 09:08:54] resend requested: no decision open
+[ws seat 1 09:08:54] <- newGame
+Seat 1 (You) disconnected; waiting 0 s for it to rejoin
+Seat 1 (You) rejoined
+[ws seat 1 09:08:54] rejoined; no decision open
+[ws seat 1 09:08:54] resend requested: no decision open
+[ws seat 1 09:08:54] -> decision seq=13 kind=priority
+Seat 1 (You) disconnected; waiting 0 s for it to rejoin
+Seat 1 (You) rejoined
+[ws seat 1 09:08:55] rejoined; no decision open
+[ws seat 1 09:08:55] ignored, this player's time ran out: reply seq=13 choose=[0]
+[ws seat 1 09:08:55] resend requested: no decision open
+[ws seat 1 09:08:55] <- newGame
+Seat 1 (You) disconnected; waiting 0 s for it to rejoin
+Seat 1 (You) rejoined
+[ws seat 1 09:08:55] rejoined; no decision open
+[ws seat 1 09:08:55] resend requested: no decision open
+[ws seat 1 09:08:55] -> decision seq=14 kind=priority
+Seat 1 (You) disconnected; waiting 0 s for it to rejoin
+Seat 1 (You) rejoined
+[ws seat 1 09:08:55] rejoined; no decision open
+[ws seat 1 09:08:55] ignored, this player's time ran out: reply seq=14 choose=[0]
+[ws seat 1 09:08:55] resend requested: no decision open
+[ws seat 1 09:08:55] <- newGame
+Seat 1 (You) disconnected; waiting 0 s for it to rejoin
+Seat 1 (You) rejoined
+[ws seat 1 09:08:55] rejoined; no decision open
+[ws seat 1 09:08:55] resend requested: no decision open
+[ws seat 1 09:08:55] -> decision seq=15 kind=priority
+Seat 1 (You) disconnected; waiting 0 s for it to rejoin
+Seat 1 (You) rejoined
+[ws seat 1 09:08:56] rejoined; no decision open
+[ws seat 1 09:08:56] ignored, this player's time ran out: reply seq=15 choose=[0]
+[ws seat 1 09:08:56] resend requested: no decision open
+[ws seat 1 09:08:56] <- newGame
+Seat 1 (You) disconnected; waiting 0 s for it to rejoin
+Seat 1 (You) rejoined
+[ws seat 1 09:08:56] rejoined; no decision open
+[ws seat 1 09:08:56] resend requested: no decision open
+[ws seat 1 09:08:56] -> decision seq=16 kind=priority
+Seat 1 (You) disconnected; waiting 0 s for it to rejoin
+Seat 1 (You) rejoined
+[ws seat 1 09:08:56] rejoined; no decision open
+[ws seat 1 09:08:56] ignored, this player's time ran out: reply seq=16 choose=[0]
+[ws seat 1 09:08:56] resend requested: no decision open
+[ws seat 1 09:08:56] <- newGame
+Seat 1 (You) disconnected; waiting 0 s for it to rejoin
+Seat 1 (You) rejoined
+[ws seat 1 09:08:56] rejoined; no decision open
+[ws seat 1 09:08:56] resend requested: no decision open
+[ws seat 1 09:08:56] -> decision seq=17 kind=priority
+Seat 1 (You) disconnected; waiting 0 s for it to rejoin
+Seat 1 (You) rejoined
+[ws seat 1 09:08:57] rejoined; no decision open
+[ws seat 1 09:08:57] ignored, this player's time ran out: reply seq=17 choose=[0]
+[ws seat 1 09:08:57] resend requested: no decision open
+[ws seat 1 09:08:57] <- newGame
+Seat 1 (You) disconnected; waiting 0 s for it to rejoin
+Seat 1 (You) rejoined
+[ws seat 1 09:08:57] rejoined; no decision open
+[ws seat 1 09:08:57] resend requested: no decision open
+[ws seat 1 09:08:57] -> decision seq=18 kind=priority
+Seat 1 (You) disconnected; waiting 0 s for it to rejoin
+Seat 1 (You) rejoined
+[ws seat 1 09:08:57] rejoined; no decision open
+[ws seat 1 09:08:57] ignored, this player's time ran out: reply seq=18 choose=[0]
+[ws seat 1 09:08:57] resend requested: no decision open
+[ws seat 1 09:08:57] <- newGame
+Seat 1 (You) disconnected; waiting 0 s for it to rejoin
+Seat 1 (You) rejoined
+[ws seat 1 09:08:57] rejoined; no decision open
+[ws seat 1 09:08:57] resend requested: no decision open
+[ws seat 1 09:08:57] -> decision seq=19 kind=priority
+Seat 1 (You) disconnected; waiting 0 s for it to rejoin
+Seat 1 (You) rejoined
+[ws seat 1 09:08:58] rejoined; no decision open
+[ws seat 1 09:08:58] ignored, this player's time ran out: reply seq=19 choose=[0]
+[ws seat 1 09:08:58] resend requested: no decision open
+[ws seat 1 09:08:58] <- newGame
+Seat 1 (You) disconnected; waiting 0 s for it to rejoin
+Seat 1 (You) rejoined
+[ws seat 1 09:08:58] rejoined; no decision open
+[ws seat 1 09:08:58] resend requested: no decision open
+[ws seat 1 09:08:58] -> decision seq=20 kind=priority
+Seat 1 (You) disconnected; waiting 0 s for it to rejoin
+Seat 1 (You) rejoined
+[ws seat 1 09:08:59] rejoined; no decision open
+[ws seat 1 09:08:59] ignored, this player's time ran out: reply seq=20 choose=[0]
+[ws seat 1 09:08:59] resend requested: no decision open
+[ws seat 1 09:08:59] <- newGame
+Seat 1 (You) disconnected; waiting 0 s for it to rejoin
+Seat 1 (You) rejoined
+[ws seat 1 09:08:59] rejoined; no decision open
+[ws seat 1 09:08:59] resend requested: no decision open
+[ws seat 1 09:08:59] -> decision seq=21 kind=priority
+Seat 1 (You) disconnected; waiting 0 s for it to rejoin
+Seat 1 (You) rejoined
+[ws seat 1 09:08:59] rejoined; no decision open
+[ws seat 1 09:08:59] ignored, this player's time ran out: reply seq=21 choose=[0]
+[ws seat 1 09:08:59] resend requested: no decision open
+[ws seat 1 09:08:59] <- newGame
+Seat 1 (You) disconnected; waiting 0 s for it to rejoin
+Seat 1 (You) rejoined
+[ws seat 1 09:08:59] rejoined; no decision open
+[ws seat 1 09:08:59] resend requested: no decision open
+[ws seat 1 09:08:59] -> decision seq=22 kind=priority
+Seat 1 (You) disconnected; waiting 0 s for it to rejoin
+Seat 1 (You) rejoined
+[ws seat 1 09:09] rejoined; no decision open
+[ws seat 1 09:09] ignored, this player's time ran out: reply seq=22 choose=[0]
+[ws seat 1 09:09] resend requested: no decision open
+[ws seat 1 09:09] <- newGame
+Seat 1 (You) disconnected; waiting 0 s for it to rejoin
+Seat 1 (You) rejoined
+[ws seat 1 09:09] rejoined; no decision open
+[ws seat 1 09:09] resend requested: no decision open
+[ws seat 1 09:09] -> decision seq=23 kind=priority
+Seat 1 (You) disconnected; waiting 0 s for it to rejoin
+Seat 1 (You) rejoined
+[ws seat 1 09:09] rejoined; no decision open
+[ws seat 1 09:09] ignored, this player's time ran out: reply seq=23 choose=[0]
+[ws seat 1 09:09] resend requested: no decision open
+[ws seat 1 09:09] <- newGame
+Seat 1 (You) disconnected; waiting 0 s for it to rejoin
+Seat 1 (You) rejoined
+[ws seat 1 09:09] rejoined; no decision open
+[ws seat 1 09:09] resend requested: no decision open
+[ws seat 1 09:09] -> decision seq=24 kind=priority
+Seat 1 (You) disconnected; waiting 0 s for it to rejoin
+Seat 1 (You) rejoined
+[ws seat 1 09:09:01] rejoined; no decision open
+[ws seat 1 09:09:01] ignored, this player's time ran out: reply seq=24 choose=[0]
+[ws seat 1 09:09:01] resend requested: no decision open
+[ws seat 1 09:09:01] <- newGame
+Seat 1 (You) disconnected; waiting 0 s for it to rejoin
+Seat 1 (You) rejoined
+[ws seat 1 09:09:01] rejoined; no decision open
+[ws seat 1 09:09:01] resend requested: no decision open
+Seat 1 (You) disconnected; waiting 0 s for it to rejoin
+Seat 1 (You) rejoined
+[ws seat 1 09:09:01] rejoined; no decision open
+[ws seat 1 09:09:01] resend requested: no decision open
+Seat 1 (You) disconnected; waiting 0 s for it to rejoin
+Seat 1 (You) rejoined
+[ws seat 1 09:09:01] rejoined; no decision open
+[ws seat 1 09:09:01] resend requested: no decision open
+Seat 1 (You) disconnected; waiting 0 s for it to rejoin
+Seat 1 (You) rejoined
+[ws seat 1 09:09:01] rejoined; no decision open
+[ws seat 1 09:09:01] resend requested: no decision open
+Seat 1 (You) disconnected; waiting 0 s for it to rejoin
+Seat 1 (You) rejoined
+[ws seat 1 09:09:01] rejoined; no decision open
+[ws seat 1 09:09:01] resend requested: no decision open
+[ws seat 1 09:09:01] -> decision seq=99 kind=priority
+[ws] error on seat 1: java.io.IOException: An established connection was aborted by the software in your host machine
+Seat 1 (You) disconnected; waiting 0 s for it to rejoin
+Seat 1 (You) rejoined
+[ws seat 1 09:09:01] rejoined; no decision open
+[ws seat 1 09:09:01] resend requested: no decision open
+Bridge WebSocket server listening on ws://127.0.0.1:55116/
+[ws seat 1 09:09:02] joined
+[ws seat 2 09:09:02] joined
+[ws seat 1 09:09:02] -> decision seq=1 kind=confirm
+[ws seat 1 09:09:02] <- reply seq=1 choose=[0]
+[ws seat 1 09:09:02] -> decision seq=2 kind=mulligan
+[ws seat 1 09:09:02] <- reply seq=2 choose=[0]
+[ws seat 2 09:09:02] -> decision seq=1 kind=mulligan
+[ws seat 2 09:09:02] <- reply seq=1 choose=[0]
+[ws seat 1 09:09:02] -> decision seq=3 kind=priority
+[ws seat 1 09:09:02] <- reply seq=3 choose=[0]
+[ws seat 2 09:09:03] -> decision seq=1 kind=confirm
+[ws seat 2 09:09:03] <- reply seq=1 choose=[0]
+[ws seat 2 09:09:03] -> decision seq=2 kind=mulligan
+[ws seat 2 09:09:03] <- reply seq=2 choose=[0]
+[ws seat 1 09:09:03] -> decision seq=1 kind=mulligan
+[ws seat 1 09:09:03] <- reply seq=1 choose=[0]
+[ws seat 2 09:09:03] -> decision seq=3 kind=priority
+[ws seat 2 09:09:03] <- reply concede=true
+Bridge WebSocket server listening on ws://127.0.0.1:55120/
+[ws seat 1 09:09:04] joined
+[ws seat 2 09:09:04] joined
+[ws seat 1 09:09:04] -> decision seq=1 kind=confirm
+[ws seat 1 09:09:04] <- reply seq=1 choose=[0]
+[ws seat 1 09:09:04] -> decision seq=2 kind=mulligan
+[ws seat 1 09:09:04] <- reply seq=2 choose=[0]
+[ws seat 2 09:09:04] -> decision seq=1 kind=mulligan
+[ws seat 2 09:09:04] <- reply seq=1 choose=[0]
+[ws seat 1 09:09:04] -> decision seq=3 kind=priority
+[ws seat 1 09:09:04] <- reply seq=3 choose=[0]
+[ws seat 2 09:09:05] -> decision seq=1 kind=confirm
+[ws seat 2 09:09:05] <- reply seq=1 choose=[0]
+[ws seat 2 09:09:05] -> decision seq=2 kind=mulligan
+[ws seat 2 09:09:05] <- reply seq=2 choose=[0]
+[ws seat 1 09:09:05] -> decision seq=1 kind=mulligan
+[ws seat 1 09:09:05] <- reply seq=1 choose=[0]
+[ws seat 2 09:09:05] -> decision seq=3 kind=priority
+[ws seat 2 09:09:05] <- reply concede=true
+Bridge WebSocket server listening on ws://127.0.0.1:55123/
+[ws seat 1 09:09:06] joined
+[ws seat 2 09:09:06] joined
+[ws seat 1 09:09:06] -> decision seq=1 kind=confirm
+[ws seat 1 09:09:06] <- reply seq=1 choose=[0]
+[ws seat 1 09:09:06] -> decision seq=2 kind=mulligan
+[ws seat 1 09:09:06] <- reply seq=2 choose=[0]
+[ws seat 2 09:09:06] -> decision seq=1 kind=mulligan
+[ws seat 2 09:09:06] <- reply seq=1 choose=[0]
+[ws seat 1 09:09:06] -> decision seq=3 kind=priority
+[ws seat 1 09:09:06] <- reply seq=3 choose=[0]
+[ws seat 2 09:09:06] ignored, that game is over: reply concede=true
+[ws seat 2 09:09:07] -> decision seq=1 kind=confirm
+[ws seat 2 09:09:08] <- reply seq=1 choose=[0]
+[ws seat 2 09:09:08] -> decision seq=2 kind=mulligan
+[ws seat 2 09:09:08] <- reply seq=2 choose=[0]
+[ws seat 1 09:09:08] -> decision seq=1 kind=mulligan
+[ws seat 1 09:09:08] <- reply seq=1 choose=[0]
+[ws seat 2 09:09:08] -> decision seq=3 kind=priority
+[ws seat 2 09:09:08] <- reply concede=true
+Bridge WebSocket server listening on ws://127.0.0.1:55126/
+[ws seat 1 09:09:08] joined
+[ws seat 2 09:09:08] joined
+[ws seat 1 09:09:08] -> decision seq=1 kind=confirm
+[ws seat 1 09:09:08] <- reply seq=1 choose=[0]
+[ws seat 1 09:09:08] -> decision seq=2 kind=mulligan
+[ws seat 1 09:09:08] <- reply seq=2 choose=[0]
+[ws seat 2 09:09:08] -> decision seq=1 kind=mulligan
+[ws seat 2 09:09:08] <- reply seq=1 choose=[0]
+[ws seat 1 09:09:08] -> decision seq=3 kind=priority
+[ws seat 1 09:09:08] <- reply seq=3 choose=[0]
+[ws seat 2 09:09:09] ignored, that game is over: reply seq=1 choose=[0]
+[ws seat 2 09:09:09] ignored, that game is over: reply seq=2 choose=[0]
+[ws seat 2 09:09:09] ignored, that game is over: reply seq=3 choose=[0]
+[ws seat 2 09:09:09] -> decision seq=1 kind=confirm
+[ws seat 2 09:09:10] <- reply seq=1 choose=[0]
+[ws seat 2 09:09:10] -> decision seq=2 kind=mulligan
+[ws seat 2 09:09:10] <- reply seq=2 choose=[0]
+[ws seat 1 09:09:10] -> decision seq=1 kind=mulligan
+[ws seat 1 09:09:10] <- reply seq=1 choose=[0]
+[ws seat 2 09:09:10] -> decision seq=3 kind=priority
+[ws seat 2 09:09:10] <- reply concede=true
+Bridge WebSocket server listening on ws://127.0.0.1:55129/
+[ws seat 1 09:09:10] joined
+[ws seat 2 09:09:10] joined
+[ws seat 1 09:09:10] -> decision seq=1 kind=confirm
+[ws seat 1 09:09:10] <- reply seq=1 choose=[0]
+[ws seat 1 09:09:10] -> decision seq=2 kind=mulligan
+[ws seat 1 09:09:10] <- reply seq=2 choose=[0]
+[ws seat 2 09:09:10] -> decision seq=1 kind=mulligan
+[ws seat 2 09:09:10] <- reply seq=1 choose=[0]
+[ws seat 1 09:09:10] -> decision seq=3 kind=priority
+Seat 2 (Ashling) disconnected; waiting 6 s for it to rejoin
+[ws seat 1 09:09:10] <- reply seq=3 choose=[0]
+[ws seat 2 09:09:14] -> decision seq=1 kind=confirm (NOT CONNECTED: kept for the rejoin)
+Bridge WebSocket server listening on ws://127.0.0.1:55140/
+[ws seat 1 09:09:17] joined
+[ws seat 2 09:09:17] joined
+[ws seat 1 09:09:17] -> decision seq=1 kind=confirm
+[ws seat 1 09:09:17] <- reply seq=1 choose=[0]
+[ws seat 1 09:09:17] -> decision seq=2 kind=mulligan
+[ws seat 1 09:09:17] <- reply seq=2 choose=[0]
+[ws seat 2 09:09:17] -> decision seq=1 kind=mulligan
+[ws seat 2 09:09:17] <- reply seq=1 choose=[0]
+[ws seat 2 09:09:17] -> decision seq=2 kind=priority
+Seat 2 (Ashling) disconnected; waiting 1 s for it to rejoin
+[ws seat 2 09:09:19] -> decision seq=1 kind=confirm (NOT CONNECTED: kept for the rejoin)
+Bridge WebSocket server listening on ws://127.0.0.1:55143/
+[ws seat 1 09:09:19] joined
+[ws seat 2 09:09:19] joined
+[ws seat 1 09:09:19] -> decision seq=1 kind=confirm
+[ws seat 1 09:09:19] <- reply seq=1 choose=[0]
+[ws seat 1 09:09:19] -> decision seq=2 kind=mulligan
+[ws seat 1 09:09:19] <- reply seq=2 choose=[0]
+[ws seat 2 09:09:19] -> decision seq=1 kind=mulligan
+[ws seat 2 09:09:19] <- reply seq=1 choose=[0]
+[ws seat 1 09:09:19] -> decision seq=3 kind=priority
+Seat 2 (Ashling) disconnected; waiting 60 s for it to rejoin
+[ws seat 1 09:09:20] <- reply seq=3 choose=[0]
+Seat 2 (Ashling) rejoined
+[ws seat 2 09:09:20] rejoined; no decision open
+[ws seat 2 09:09:20] -> decision seq=1 kind=confirm
+[ws seat 2 09:09:21] <- reply seq=1 choose=[0]
+[ws seat 2 09:09:21] -> decision seq=2 kind=mulligan
+[ws seat 2 09:09:21] <- reply seq=2 choose=[0]
+[ws seat 1 09:09:21] -> decision seq=1 kind=mulligan
+[ws seat 1 09:09:21] <- reply seq=1 choose=[0]
+[ws seat 2 09:09:21] -> decision seq=3 kind=priority
+[ws seat 2 09:09:21] <- reply concede=true
+Seat 1 (You) disconnected; waiting 60 s for it to rejoin
+Bridge WebSocket server listening on ws://127.0.0.1:55147/
+[ws seat 1 09:09:21] joined
+[ws seat 2 09:09:21] joined
+[ws seat 1 09:09:21] -> decision seq=1 kind=confirm
+[ws seat 1 09:09:21] <- reply seq=1 choose=[0]
+[ws seat 1 09:09:21] -> decision seq=2 kind=mulligan
+[ws seat 1 09:09:21] <- reply seq=2 choose=[0]
+[ws seat 2 09:09:21] -> decision seq=1 kind=mulligan
+[ws seat 2 09:09:21] <- reply seq=1 choose=[0]
+[ws seat 1 09:09:21] -> decision seq=3 kind=priority
+Seat 2 (Ashling) was removed by the host; it concedes
+[ws seat 1 09:09:22] <- reply seq=3 choose=[0]
+[ws seat 2 09:09:22] -> decision seq=1 kind=confirm (NOT CONNECTED: kept for the rejoin)
+Bridge WebSocket server listening on ws://127.0.0.1:55156/
+[ws seat 1 09:09:22] joined
+[ws seat 2 09:09:22] joined
+[ws seat 1 09:09:22] -> decision seq=1 kind=confirm
+[ws seat 1 09:09:22] <- reply seq=1 choose=[0]
+[ws seat 1 09:09:22] -> decision seq=2 kind=mulligan
+[ws seat 1 09:09:22] <- reply seq=2 choose=[0]
+[ws seat 2 09:09:23] -> decision seq=1 kind=mulligan
+[ws seat 2 09:09:23] <- reply seq=1 choose=[0]
+[ws seat 2 09:09:23] -> decision seq=2 kind=priority
+Seat 2 (Ashling) was removed by the host; it concedes
+[ws seat 2 09:09:23] -> decision seq=1 kind=confirm (NOT CONNECTED: kept for the rejoin)
+Bridge WebSocket server listening on ws://127.0.0.1:55160/
+[ws seat 1 09:09:24] joined
+[ws seat 1 09:09:24] resend requested: no decision open
+[ws seat 1 09:09:24] ignored, that game is over: reply concede=true
+[ws seat 1 09:09:24] resend requested: no decision open
+[ws seat 1 09:09:24] -> decision seq=1 kind=priority
+[ws seat 1 09:09:24] <- reply seq=1 choose=[0]
+java.lang.CloneNotSupportedException: mtgar.bridge.LeaveTests$3$1
+[game] over, but its thread is still busy: the result goes out without it
+[game] an error after the end of the game, the result stands: java.lang.IllegalStateException: test: the rest of an effect
+java.lang.IllegalStateException: test: the rest of an effect
+	at mtgar.bridge.LeaveTests.lambda$leaveBusy$97(LeaveTests.java:1708)
+	at mtgar.bridge.GoneSeat.run(GoneSeat.java:51)
+	at mtgar.bridge.LeaveTests.leaveBusy(LeaveTests.java:1708)
+	at mtgar.bridge.LiveTests.run(LiveTests.java:666)
+	at mtgar.bridge.LiveTests.main(LiveTests.java:127)
+java.lang.CloneNotSupportedException: mtgar.bridge.LeaveTests$3$1
+[watchdog] The game got stuck after a player left or was out, so it was stopped. It doesn't count for those who were still playing
+[watchdog] The game got stuck after a player left or was out, so it was stopped. It doesn't count for those who were still playing
+[watchdog] game ended: The game got stuck after a player left or was out, so it was stopped. It doesn't count for those who were still playing
+[game] an error after the end of the game, the result stands: java.lang.ThreadDeath
+java.lang.ThreadDeath
+	at java.base/java.lang.Thread.stop(Thread.java:949)
+	at mtgar.bridge.LeaveTests$Case.run(LeaveTests.java:205)
+	at mtgar.bridge.LeaveTests$Case.run(LeaveTests.java:103)
+	at mtgar.bridge.LeaveTests.leaveStuck(LeaveTests.java:1637)
+	at mtgar.bridge.LiveTests.run(LiveTests.java:666)
+	at mtgar.bridge.LiveTests.main(LiveTests.java:128)
+java.lang.CloneNotSupportedException: mtgar.bridge.LeaveTests$3$1
+java.lang.CloneNotSupportedException: mtgar.bridge.LeaveTests$3$1
+Bridge WebSocket server listening on ws://127.0.0.1:58187/
+[ws seat 1 09:10:14] joined
+[ws seat 1 09:10:14] -> decision seq=1 kind=confirm
+[ws seat 1 09:10:14] <- reply seq=1 choose=[0]
+[ws seat 1 09:10:14] -> decision seq=2 kind=mulligan
+[ws seat 1 09:10:14] <- reply seq=2 choose=[0]
+Bridge WebSocket server listening on ws://127.0.0.1:58189/
+[ws seat 1 09:10:16] joined
+[ws seat 1 09:10:16] -> decision seq=1 kind=confirm
+[ws seat 1 09:10:16] <- reply seq=1 choose=[0]
+[ws seat 1 09:10:16] -> decision seq=2 kind=mulligan
+[ws seat 1 09:10:16] <- reply seq=2 choose=[0]
+Bridge WebSocket server listening on ws://127.0.0.1:58191/
+[ws seat 1 09:10:17] joined
+[ws seat 1 09:10:17] -> decision seq=1 kind=confirm
+[ws seat 1 09:10:17] <- reply seq=1 choose=[0]
+[ws seat 1 09:10:17] -> decision seq=2 kind=mulligan
+[ws seat 1 09:10:17] <- reply seq=2 choose=[0]
+Bridge WebSocket server listening on ws://127.0.0.1:58193/
+[ws seat 1 09:10:18] joined
+[ws seat 1 09:10:19] -> decision seq=1 kind=mulligan
+[ws seat 1 09:10:19] <- reply seq=1 choose=[0]
+Bridge WebSocket server listening on ws://127.0.0.1:58196/
+[ws seat 1 09:10:20] joined
+[ws seat 1 09:10:20] -> decision seq=1 kind=mulligan
+[ws seat 1 09:10:20] <- reply seq=1 choose=[0]
+Bridge WebSocket server listening on ws://127.0.0.1:58198/
+[ws seat 1 09:10:22] joined
+[ws seat 1 09:10:22] -> decision seq=1 kind=mulligan
+[ws seat 1 09:10:22] <- reply seq=1 choose=[0]
+Bridge WebSocket server listening on ws://127.0.0.1:58201/
+Desktop test window: http://localhost:58201/window
+App game start: decks 12 ms, ending the old game 0 ms, opening the seat 6 ms
+[ws seat 1 09:10:23] joined
+[ws seat 1 09:10:23] -> decision seq=1 kind=mulligan
+[ws seat 1 09:10:23] <- reply seq=1 choose=[0]
+Bridge WebSocket server listening on ws://127.0.0.1:58203/
+Desktop test window: http://localhost:58203/window
+App game start: decks 10 ms, ending the old game 0 ms, opening the seat 8 ms
+[ws seat 1 09:10:25] joined
+[ws seat 1 09:10:25] -> decision seq=1 kind=mulligan
+[ws seat 1 09:10:25] <- reply seq=1 choose=[0]
+Bridge WebSocket server listening on ws://127.0.0.1:58213/
+Desktop test window: http://localhost:58213/window
+App game start: decks 18 ms, ending the old game 0 ms, opening the seat 5 ms
+[ws seat 1 09:10:26] joined
+[ws seat 1 09:10:26] -> decision seq=1 kind=mulligan
+[ws seat 1 09:10:26] <- reply seq=1 choose=[0]
+Bridge WebSocket server listening on ws://127.0.0.1:58215/
+Desktop test window: http://localhost:58215/window
+App game start: decks 17 ms, ending the old game 0 ms, opening the seat 6 ms
+[ws seat 1 09:10:29] joined
+[ws seat 1 09:10:29] -> decision seq=1 kind=mulligan
+[ws seat 1 09:10:29] <- reply seq=1 choose=[0]
+An unsupported card was requested: "When Will You Learn" from "E01". 
+
+Forge could not find this card in the Database. Any chance you might have mistyped the card name?
+An unsupported card was requested: "When Will You Learn" from "[N.A.]". 
+
+Forge could not find this card in the Database. Any chance you might have mistyped the card name?
+An unsupported card was requested: "With Great Power..." from "null". 
+
+Forge could not find this card in the Database. Any chance you might have mistyped the card name?
+An unsupported card was requested: "With Great Power..." from "null". 
+
+Forge could not find this card in the Database. Any chance you might have mistyped the card name?
+An unsupported card was requested: "With Great Power..." from "null". 
+
+Forge could not find this card in the Database. Any chance you might have mistyped the card name?
+An unsupported card was requested: "With Great Power..." from "null". 
+
+Forge could not find this card in the Database. Any chance you might have mistyped the card name?
+An unsupported card was requested: "Weatherseed Fairies" from "ULG". 
+
+Forge could not find this card in the Database. Any chance you might have mistyped the card name?
+An unsupported card was requested: "Weatherseed Fairies" from "[N.A.]". 
+
+Forge could not find this card in the Database. Any chance you might have mistyped the card name?
+An unsupported card was requested: "Goblin Marshall" from "null". 
+
+Forge could not find this card in the Database. Any chance you might have mistyped the card name?
+An unsupported card was requested: "Goblin Marshall" from "null". 
+
+Forge could not find this card in the Database. Any chance you might have mistyped the card name?
+SVar '1+' not found in ability, fallback to Card (Baron Helmut Zemo). Ability is (Boast —  Exile any number of black cards from your graveyard with fifteen or more black mana symbols among their mana costs: Copy those exiled cards. You may cast up to three of the copies without paying their mana costs. (Activate only if this creature attacked this turn and only once each turn.))
+SVar '1+' not defined in Card (Baron Helmut Zemo)
+SVar '1+' not found in ability, fallback to Card (Baron Helmut Zemo). Ability is (Boast —  Exile any number of black cards from your graveyard with fifteen or more black mana symbols among their mana costs: Copy those exiled cards. You may cast up to three of the copies without paying their mana costs. (Activate only if this creature attacked this turn and only once each turn.))
+SVar '1+' not defined in Card (Baron Helmut Zemo)
+SVar '1+' not found in ability, fallback to Card (Baron Helmut Zemo). Ability is (Boast —  Exile any number of black cards from your graveyard with fifteen or more black mana symbols among their mana costs: Copy those exiled cards. You may cast up to three of the copies without paying their mana costs. (Activate only if this creature attacked this turn and only once each turn.))
+SVar '1+' not defined in Card (Baron Helmut Zemo)
+SVar '1+' not found in ability, fallback to Card (Baron Helmut Zemo). Ability is (Boast —  Exile any number of black cards from your graveyard with fifteen or more black mana symbols among their mana costs: Copy those exiled cards. You may cast up to three of the copies without paying their mana costs. (Activate only if this creature attacked this turn and only once each turn.))
+SVar '1+' not defined in Card (Baron Helmut Zemo)
+Records: could not read C:\Users\Alex\AppData\Local\Temp\proliferate-records-test13770505106624651397\records.json: com.google.gson.JsonSyntaxException: java.io.EOFException: End of input at line 1 column 8 path $.broken
+Records: could not read C:\Users\Alex\AppData\Local\Temp\proliferate-records-test13770505106624651397\records.json: com.google.gson.JsonSyntaxException: java.io.EOFException: End of input at line 1 column 8 path $.broken
+Records: C:\Users\Alex\AppData\Local\Temp\proliferate-records-test13770505106624651397\records.json was unreadable; the .bak is kept as it is
+SVar 'Double' not found in ability, fallback to Card (Nylea's Colossus). Ability is ()
+SVar 'Double' not defined in Card (Nylea's Colossus)
+SVar 'Double' not found in ability, fallback to Card (Nylea's Colossus). Ability is ()
+SVar 'Double' not defined in Card (Nylea's Colossus)
+Online: hosting room GZHZM6 (home network port 60163) (online via relay)
+Online: room GZHZM6 is open on the relay
+Online: Gus joined room GZHZM6 (home)
+Online: Gus (2) joined room GZHZM6 (online)
+Bridge WebSocket server listening on ws://127.0.0.1:60162/
+Desktop test window: http://localhost:60162/window
+Online: room GZHZM6 started a game: [Hana, Gus, Gus (2), Aria]
+[ws seat 1 09:19:43] joined
+[ws seat 2 09:19:43] joined
+[ws seat 3 09:19:43] joined
+[ws seat 3 09:19:43] -> decision seq=1 kind=select
+[ws seat 3 09:19:43] <- reply seq=1 choose=[1]
+[ws seat 2 09:19:43] -> decision seq=1 kind=mulligan
+[ws seat 2 09:19:43] <- reply seq=1 choose=[0]
+[ws seat 3 09:19:43] -> decision seq=2 kind=mulligan
+[ws seat 3 09:19:43] <- reply seq=2 choose=[1]
+[ws seat 3 09:19:43] -> decision seq=3 kind=mulliganBottom
+[ws seat 3 09:19:43] <- reply seq=3 choose=[4]
+[ws seat 3 09:19:43] -> decision seq=4 kind=mulliganBottom
+[ws seat 3 09:19:43] <- reply seq=4 choose=[4]
+[ws seat 3 09:19:43] -> decision seq=5 kind=mulliganBottom
+[ws seat 3 09:19:43] <- reply seq=5 choose=[0]
+[ws seat 1 09:19:44] -> decision seq=1 kind=mulligan
+[ws seat 1 09:19:44] <- reply seq=1 choose=[0]
+[ws seat 3 09:19:44] -> decision seq=6 kind=mulligan
+[ws seat 3 09:19:44] <- reply seq=6 choose=[0]
+[ws seat 2 09:19:44] -> decision seq=2 kind=priority
+[ws seat 2 09:19:44] <- reply seq=2 choose=[1]
+[ws seat 2 09:19:44] -> decision seq=3 kind=select
+[ws seat 2 09:19:44] <- reply seq=3 choose=[1]
+[ws seat 3 09:19:44] -> decision seq=7 kind=priority
+[ws seat 3 09:19:44] <- reply seq=7 choose=[1]
+[ws seat 3 09:19:44] -> decision seq=8 kind=select
+[ws seat 3 09:19:44] <- reply seq=8 choose=[0]
+[ws seat 1 09:19:44] -> decision seq=2 kind=priority
+[ws seat 1 09:19:44] <- reply seq=2 choose=[3]
+[ws seat 1 09:19:44] -> decision seq=3 kind=payMana
+[ws seat 1 09:19:44] <- reply seq=3 choose=[0]
+[ws seat 1 09:19:44] -> decision seq=4 kind=priority
+[ws seat 1 09:19:44] <- reply seq=4 choose=[11]
+[ws seat 1 09:19:44] -> decision seq=5 kind=payMana
+[ws seat 1 09:19:44] <- reply seq=5 choose=[0]
+[ws seat 1 09:19:44] -> decision seq=6 kind=priority
+[ws seat 1 09:19:44] <- reply seq=6 choose=[2]
+[ws seat 1 09:19:44] -> decision seq=7 kind=payMana
+[ws seat 1 09:19:44] <- reply seq=7 choose=[0]
+[ws seat 1 09:19:44] -> decision seq=8 kind=priority
+[ws seat 1 09:19:44] <- reply seq=8 choose=[10]
+[ws seat 2 09:19:44] -> decision seq=4 kind=priority
+Seat 2 (Gus) disconnected; waiting 180 s for it to rejoin
+Seat 2 (Gus) rejoined
+[ws seat 2 09:19:45] rejoined; re-sent decision seq=4 kind=priority
+[ws seat 2 09:19:45] resend requested: re-sent decision seq=4 kind=priority
+[ws seat 2 09:19:45] <- reply seq=4 choose=[5]
+Seat 3 (Gus (2)) disconnected; waiting 180 s for it to rejoin
+[ws seat 3 09:19:45] -> decision seq=9 kind=priority (NOT CONNECTED: kept for the rejoin)
+Seat 3 (Gus (2)) rejoined
+[ws seat 3 09:19:45] rejoined; re-sent decision seq=9 kind=priority
+[ws seat 3 09:19:45] <- reply seq=9 choose=[8]
+[ws seat 3 09:19:45] -> decision seq=10 kind=payMana
+[ws seat 3 09:19:45] <- reply seq=10 choose=[0]
+[ws seat 3 09:19:46] -> decision seq=11 kind=priority
+[ws seat 3 09:19:46] <- reply seq=11 choose=[2]
+[ws seat 3 09:19:46] -> decision seq=12 kind=payMana
+Seat 3 (Gus (2)) was removed by the host; it concedes
+Online: the host removed Gus (2) from the game in room GZHZM6 (the seat concedes)
+[ws seat 1 09:19:47] -> decision seq=9 kind=priority
+[ws seat 1 09:19:47] <- reply seq=9 choose=[3]
+[ws seat 1 09:19:47] -> decision seq=10 kind=payMana
+[ws seat 1 09:19:47] <- reply seq=10 choose=[1]
+[ws seat 1 09:19:47] -> decision seq=11 kind=payMana
+[ws seat 1 09:19:47] <- reply seq=11 choose=[1]
+[ws seat 1 09:19:47] -> decision seq=12 kind=payMana
+[ws seat 1 09:19:47] <- reply seq=12 choose=[1]
+[ws seat 1 09:19:47] -> decision seq=13 kind=payMana
+[ws seat 1 09:19:47] <- reply seq=13 choose=[1]
+[ws seat 1 09:19:47] -> decision seq=14 kind=payMana
+[ws seat 1 09:19:47] <- reply seq=14 choose=[1]
+[ws seat 1 09:19:47] -> decision seq=15 kind=payMana
+[ws seat 1 09:19:47] <- reply seq=15 choose=[1]
+[ws seat 1 09:19:47] -> decision seq=16 kind=payMana
+[ws seat 1 09:19:47] <- reply seq=16 choose=[1]
+[ws seat 1 09:19:47] -> decision seq=17 kind=payMana
+[ws seat 1 09:19:47] <- reply seq=17 choose=[1]
+[ws seat 1 09:19:47] -> decision seq=18 kind=payMana
+[ws seat 1 09:19:47] <- reply seq=18 choose=[1]
+[ws seat 1 09:19:47] -> decision seq=19 kind=payMana
+[ws seat 1 09:19:47] <- reply seq=19 choose=[1]
+[ws seat 1 09:19:47] -> decision seq=20 kind=payMana
+[ws seat 1 09:19:47] <- reply seq=20 choose=[1]
+[ws seat 1 09:19:47] -> decision seq=21 kind=payMana
+[ws seat 1 09:19:47] <- reply seq=21 choose=[1]
+[ws seat 1 09:19:47] -> decision seq=22 kind=payMana
+[ws seat 1 09:19:47] <- reply seq=22 choose=[1]
+[ws seat 1 09:19:47] -> decision seq=23 kind=payMana
+[ws seat 1 09:19:47] <- reply seq=23 choose=[1]
+[ws seat 1 09:19:47] -> decision seq=24 kind=payMana
+[ws seat 1 09:19:47] <- reply seq=24 choose=[1]
+[ws seat 1 09:19:47] -> decision seq=25 kind=payMana
+[ws seat 1 09:19:47] <- reply seq=25 choose=[1]
+[ws seat 1 09:19:47] -> decision seq=26 kind=payMana
+[ws seat 1 09:19:47] <- reply seq=26 choose=[1]
+[ws seat 1 09:19:47] -> decision seq=27 kind=payMana
+[ws seat 1 09:19:47] <- reply seq=27 choose=[1]
+[ws seat 1 09:19:47] -> decision seq=28 kind=payMana
+[ws seat 1 09:19:47] <- reply seq=28 choose=[1]
+[ws seat 1 09:19:47] -> decision seq=29 kind=payMana
+[ws seat 1 09:19:47] <- reply seq=29 choose=[0]
+[ws seat 1 09:19:47] -> decision seq=30 kind=priority
+[ws seat 1 09:19:47] <- reply seq=30 choose=[3]
+[ws seat 1 09:19:47] -> decision seq=31 kind=payMana
+[ws seat 1 09:19:47] <- reply seq=31 choose=[1]
+[ws seat 1 09:19:47] -> decision seq=32 kind=payMana
+[ws seat 1 09:19:47] <- reply seq=32 choose=[1]
+[ws seat 1 09:19:47] -> decision seq=33 kind=payMana
+[ws seat 1 09:19:47] <- reply seq=33 choose=[1]
+[ws seat 1 09:19:47] -> decision seq=34 kind=payMana
+[ws seat 1 09:19:47] <- reply seq=34 choose=[0]
+[ws seat 1 09:19:47] -> decision seq=35 kind=priority
+[ws seat 1 09:19:47] <- reply seq=35 choose=[6]
+[ws seat 1 09:19:47] -> decision seq=36 kind=payMana
+[ws seat 1 09:19:47] <- reply seq=36 choose=[1]
+[ws seat 1 09:19:47] -> decision seq=37 kind=payMana
+[ws seat 1 09:19:47] <- reply seq=37 choose=[1]
+[ws seat 1 09:19:47] -> decision seq=38 kind=payMana
+[ws seat 1 09:19:47] <- reply seq=38 choose=[1]
+[ws seat 1 09:19:47] -> decision seq=39 kind=payMana
+[ws seat 1 09:19:47] <- reply seq=39 choose=[1]
+[ws seat 1 09:19:47] -> decision seq=40 kind=payMana
+[ws seat 1 09:19:47] <- reply seq=40 choose=[1]
+[ws seat 1 09:19:47] -> decision seq=41 kind=payMana
+[ws seat 1 09:19:47] <- reply seq=41 choose=[1]
+[ws seat 1 09:19:47] -> decision seq=42 kind=payMana
+[ws seat 1 09:19:47] <- reply seq=42 choose=[1]
+[ws seat 1 09:19:47] -> decision seq=43 kind=payMana
+[ws seat 1 09:19:47] <- reply seq=43 choose=[0]
+[ws seat 1 09:19:47] -> decision seq=44 kind=priority
+[ws seat 1 09:19:47] <- reply seq=44 choose=[10]
+[ws seat 1 09:19:47] -> decision seq=45 kind=payMana
+[ws seat 1 09:19:47] <- reply seq=45 choose=[1]
+[ws seat 1 09:19:47] -> decision seq=46 kind=payMana
+[ws seat 1 09:19:47] <- reply seq=46 choose=[1]
+[ws seat 1 09:19:47] -> decision seq=47 kind=payMana
+[ws seat 1 09:19:47] <- reply seq=47 choose=[1]
+[ws seat 1 09:19:47] -> decision seq=48 kind=payMana
+[ws seat 1 09:19:47] <- reply seq=48 choose=[1]
+[ws seat 1 09:19:47] -> decision seq=49 kind=payMana
+[ws seat 1 09:19:47] <- reply seq=49 choose=[1]
+[ws seat 1 09:19:47] -> decision seq=50 kind=payMana
+[ws seat 1 09:19:47] <- reply seq=50 choose=[1]
+[ws seat 1 09:19:47] -> decision seq=51 kind=payMana
+[ws seat 1 09:19:47] <- reply seq=51 choose=[1]
+[ws seat 1 09:19:47] -> decision seq=52 kind=payMana
+[ws seat 1 09:19:47] <- reply seq=52 choose=[1]
+[ws seat 1 09:19:47] -> decision seq=53 kind=payMana
+[ws seat 1 09:19:47] <- reply seq=53 choose=[1]
+[ws seat 1 09:19:47] -> decision seq=54 kind=payMana
+[ws seat 1 09:19:47] <- reply seq=54 choose=[1]
+[ws seat 1 09:19:47] -> decision seq=55 kind=payMana
+[ws seat 1 09:19:47] <- reply seq=55 choose=[0]
+[ws seat 1 09:19:47] -> decision seq=56 kind=priority
+[ws seat 1 09:19:47] <- reply seq=56 choose=[1]
+[ws seat 1 09:19:47] -> decision seq=57 kind=select
+[ws seat 1 09:19:47] <- reply seq=57 choose=[2]
+[ws seat 2 09:19:47] -> decision seq=5 kind=priority
+[ws seat 2 09:19:47] <- reply seq=5 choose=[9]
+[ws seat 2 09:19:47] -> decision seq=6 kind=priority
+[ws seat 2 09:19:47] <- reply seq=6 choose=[1]
+[ws seat 2 09:19:47] -> decision seq=7 kind=select
+[ws seat 2 09:19:47] <- reply seq=7 choose=[2]
+Online: room GZHZM6 closed
+Online: hosting room SAHQ2J (home network port 60280)
+Online: room SAHQ2J closed
+Internet: the router no longer forwards port 8242
+Internet: could not remove the port forward (UPnP error 714 NoSuchEntryInArray); the router drops it when its lease ends
+Internet: the router no longer forwards port 35967
+Internet: the router no longer forwards port 8242
+Internet: the router no longer forwards port 8242
+Internet: the router no longer forwards port 8242
+Internet: the router no longer forwards port 8243
+Internet: the router no longer forwards port 8242
+Internet: the router no longer forwards port 8242
+Internet: the router no longer forwards port 8242
+Internet: the router no longer forwards port 8243
+Online: hosting room KYMKUX (home network port 8242)
+Online: Gus joined room KYMKUX (home)
+Online: room KYMKUX closed
+Online: hosting room 8F63GW (internet through the router)
+Internet: ready (external port 8245): UPnP urn:schemas-upnp-org:service:WANIPConnection:1 lease 3600
+Online: Gus joined room 8F63GW (home)
+Online: Gil joined room 8F63GW (home)
+Bridge WebSocket server listening on ws://127.0.0.1:8241/
+Desktop test window: http://localhost:8241/window
+Online: room 8F63GW started a game: [Hana, Gus, Gil]
+[ws seat 1 09:20:16] joined
+[ws seat 3 09:20:16] joined
+[ws seat 2 09:20:16] joined
+[ws seat 3 09:20:16] -> decision seq=1 kind=select
+[ws seat 3 09:20:16] <- reply seq=1 choose=[2]
+[ws seat 3 09:20:16] -> decision seq=2 kind=mulligan
+[ws seat 3 09:20:16] <- reply seq=2 choose=[0]
+[ws seat 1 09:20:16] -> decision seq=1 kind=mulligan
+[ws seat 1 09:20:16] <- reply seq=1 choose=[0]
+[ws seat 2 09:20:16] -> decision seq=1 kind=mulligan
+[ws seat 2 09:20:16] <- reply seq=1 choose=[0]
+[ws seat 3 09:20:16] -> decision seq=3 kind=priority
+[ws seat 3 09:20:16] <- reply seq=3 choose=[5]
+[ws seat 3 09:20:16] -> decision seq=4 kind=payMana
+[ws seat 3 09:20:16] <- reply seq=4 choose=[0]
+[ws seat 3 09:20:16] -> decision seq=5 kind=priority
+[ws seat 3 09:20:16] <- reply seq=5 choose=[5]
+[ws seat 3 09:20:16] -> decision seq=6 kind=payMana
+[ws seat 3 09:20:16] <- reply seq=6 choose=[0]
+[ws seat 3 09:20:16] -> decision seq=7 kind=priority
+[ws seat 3 09:20:16] <- reply seq=7 choose=[2]
+[ws seat 3 09:20:16] -> decision seq=8 kind=payMana
+[ws seat 3 09:20:16] <- reply seq=8 choose=[0]
+[ws seat 3 09:20:16] -> decision seq=9 kind=priority
+[ws seat 3 09:20:16] <- reply seq=9 choose=[4]
+[ws seat 3 09:20:16] -> decision seq=10 kind=payMana
+[ws seat 3 09:20:16] <- reply seq=10 choose=[0]
+[ws seat 3 09:20:16] -> decision seq=11 kind=priority
+[ws seat 3 09:20:16] <- reply seq=11 choose=[5]
+[ws seat 3 09:20:16] -> decision seq=12 kind=payMana
+[ws seat 3 09:20:16] <- reply seq=12 choose=[0]
+[ws seat 3 09:20:16] -> decision seq=13 kind=priority
+[ws seat 3 09:20:16] <- reply seq=13 choose=[0]
+[ws seat 3 09:20:16] -> decision seq=14 kind=priority
+[ws seat 3 09:20:16] <- reply seq=14 choose=[1]
+[ws seat 3 09:20:16] -> decision seq=15 kind=select
+[ws seat 3 09:20:16] <- reply seq=15 choose=[1]
+[ws seat 1 09:20:16] -> decision seq=2 kind=priority
+[ws seat 1 09:20:16] <- reply seq=2 choose=[4]
+[ws seat 1 09:20:16] -> decision seq=3 kind=payMana
+[ws seat 1 09:20:16] <- reply seq=3 choose=[0]
+[ws seat 1 09:20:16] -> decision seq=4 kind=priority
+[ws seat 1 09:20:16] <- reply seq=4 choose=[2]
+[ws seat 1 09:20:16] -> decision seq=5 kind=payMana
+[ws seat 1 09:20:16] <- reply seq=5 choose=[0]
+[ws seat 1 09:20:16] -> decision seq=6 kind=priority
+[ws seat 1 09:20:16] <- reply seq=6 choose=[0]
+[ws seat 1 09:20:16] -> decision seq=7 kind=priority
+[ws seat 1 09:20:16] <- reply seq=7 choose=[3]
+[ws seat 1 09:20:16] -> decision seq=8 kind=libraryBottom
+[ws seat 1 09:20:16] <- reply seq=8 choose=[]
+[ws seat 2 09:20:16] -> decision seq=2 kind=priority
+[ws seat 2 09:20:16] <- reply seq=2 choose=[4]
+[ws seat 2 09:20:16] -> decision seq=3 kind=priority
+[ws seat 2 09:20:16] <- reply seq=3 choose=[7]
+[ws seat 2 09:20:16] -> decision seq=4 kind=target
+[ws seat 2 09:20:16] <- reply seq=4 choose=[1]
+[ws seat 2 09:20:16] -> decision seq=5 kind=payMana
+[ws seat 2 09:20:16] <- reply seq=5 choose=[1]
+[ws seat 2 09:20:16] -> decision seq=6 kind=payMana
+[ws seat 2 09:20:16] <- reply seq=6 choose=[1]
+[ws seat 2 09:20:16] -> decision seq=7 kind=payMana
+[ws seat 2 09:20:16] <- reply seq=7 choose=[1]
+[ws seat 2 09:20:16] -> decision seq=8 kind=payMana
+[ws seat 2 09:20:16] <- reply seq=8 choose=[1]
+[ws seat 2 09:20:16] -> decision seq=9 kind=payMana
+[ws seat 2 09:20:16] <- reply seq=9 choose=[0]
+[ws seat 2 09:20:16] -> decision seq=10 kind=priority
+[ws seat 2 09:20:16] <- reply seq=10 choose=[5]
+[ws seat 2 09:20:16] -> decision seq=11 kind=payMana
+[ws seat 2 09:20:16] <- reply seq=11 choose=[1]
+[ws seat 2 09:20:16] -> decision seq=12 kind=payMana
+[ws seat 2 09:20:16] <- reply seq=12 choose=[1]
+[ws seat 2 09:20:16] -> decision seq=13 kind=payMana
+[ws seat 2 09:20:16] <- reply seq=13 choose=[1]
+[ws seat 2 09:20:16] -> decision seq=14 kind=payMana
+[ws seat 2 09:20:16] <- reply seq=14 choose=[1]
+[ws seat 2 09:20:16] -> decision seq=15 kind=payMana
+[ws seat 2 09:20:16] <- reply seq=15 choose=[1]
+[ws seat 2 09:20:16] -> decision seq=16 kind=payMana
+[ws seat 2 09:20:16] <- reply seq=16 choose=[1]
+[ws seat 2 09:20:16] -> decision seq=17 kind=payMana
+[ws seat 2 09:20:16] <- reply seq=17 choose=[1]
+[ws seat 2 09:20:16] -> decision seq=18 kind=payMana
+[ws seat 2 09:20:16] <- reply seq=18 choose=[1]
+[ws seat 2 09:20:16] -> decision seq=19 kind=payMana
+[ws seat 2 09:20:16] <- reply seq=19 choose=[1]
+[ws seat 2 09:20:16] -> decision seq=20 kind=payMana
+[ws seat 2 09:20:16] <- reply seq=20 choose=[1]
+[ws seat 2 09:20:16] -> decision seq=21 kind=payMana
+[ws seat 2 09:20:16] <- reply seq=21 choose=[1]
+[ws seat 2 09:20:16] -> decision seq=22 kind=payMana
+[ws seat 2 09:20:16] <- reply seq=22 choose=[1]
+[ws seat 2 09:20:16] -> decision seq=23 kind=payMana
+[ws seat 2 09:20:16] <- reply seq=23 choose=[1]
+[ws seat 2 09:20:16] -> decision seq=24 kind=payMana
+[ws seat 2 09:20:16] <- reply seq=24 choose=[1]
+[ws seat 2 09:20:16] -> decision seq=25 kind=payMana
+[ws seat 2 09:20:16] <- reply seq=25 choose=[1]
+[ws seat 2 09:20:16] -> decision seq=26 kind=payMana
+[ws seat 2 09:20:16] <- reply seq=26 choose=[1]
+[ws seat 2 09:20:16] -> decision seq=27 kind=payMana
+[ws seat 2 09:20:16] <- reply seq=27 choose=[1]
+[ws seat 2 09:20:16] -> decision seq=28 kind=payMana
+[ws seat 2 09:20:16] <- reply seq=28 choose=[1]
+[ws seat 2 09:20:16] -> decision seq=29 kind=payMana
+[ws seat 2 09:20:16] <- reply seq=29 choose=[1]
+[ws seat 2 09:20:17] -> decision seq=30 kind=payMana
+[ws seat 2 09:20:17] <- reply seq=30 choose=[1]
+[ws seat 2 09:20:17] -> decision seq=31 kind=payMana
+[ws seat 2 09:20:17] <- reply seq=31 choose=[1]
+[ws seat 2 09:20:17] -> decision seq=32 kind=payMana
+[ws seat 2 09:20:17] <- reply seq=32 choose=[1]
+[ws seat 2 09:20:17] -> decision seq=33 kind=payMana
+[ws seat 2 09:20:17] <- reply seq=33 choose=[1]
+[ws seat 2 09:20:17] -> decision seq=34 kind=payMana
+[ws seat 2 09:20:17] <- reply seq=34 choose=[1]
+[ws seat 2 09:20:17] -> decision seq=35 kind=payMana
+[ws seat 2 09:20:17] <- reply seq=35 choose=[1]
+[ws seat 2 09:20:17] -> decision seq=36 kind=payMana
+[ws seat 2 09:20:17] <- reply seq=36 choose=[1]
+[ws seat 2 09:20:17] -> decision seq=37 kind=payMana
+[ws seat 2 09:20:17] <- reply seq=37 choose=[1]
+[ws seat 2 09:20:17] -> decision seq=38 kind=payMana
+[ws seat 2 09:20:17] <- reply seq=38 choose=[1]
+[ws seat 2 09:20:17] -> decision seq=39 kind=payMana
+[ws seat 2 09:20:17] <- reply seq=39 choose=[1]
+[ws seat 2 09:20:17] -> decision seq=40 kind=payMana
+[ws seat 2 09:20:17] <- reply seq=40 choose=[1]
+[ws seat 2 09:20:17] -> decision seq=41 kind=payMana
+[ws seat 2 09:20:17] <- reply seq=41 choose=[1]
+[ws seat 2 09:20:17] -> decision seq=42 kind=payMana
+[ws seat 2 09:20:17] <- reply seq=42 choose=[1]
+[ws seat 2 09:20:17] -> decision seq=43 kind=payMana
+[ws seat 2 09:20:17] <- reply seq=43 choose=[1]
+[ws seat 2 09:20:17] -> decision seq=44 kind=payMana
+[ws seat 2 09:20:17] <- reply seq=44 choose=[1]
+[ws seat 2 09:20:17] -> decision seq=45 kind=payMana
+[ws seat 2 09:20:17] <- reply seq=45 choose=[1]
+[ws seat 2 09:20:17] -> decision seq=46 kind=payMana
+[ws seat 2 09:20:17] <- reply seq=46 choose=[1]
+[ws seat 2 09:20:17] -> decision seq=47 kind=payMana
+[ws seat 2 09:20:17] <- reply seq=47 choose=[1]
+[ws seat 2 09:20:17] -> decision seq=48 kind=payMana
+[ws seat 2 09:20:17] <- reply seq=48 choose=[1]
+[ws seat 2 09:20:17] -> decision seq=49 kind=payMana
+[ws seat 2 09:20:17] <- reply seq=49 choose=[1]
+[ws seat 2 09:20:17] -> decision seq=50 kind=payMana
+[ws seat 2 09:20:17] <- reply seq=50 choose=[1]
+[ws seat 2 09:20:17] -> decision seq=51 kind=payMana
+[ws seat 2 09:20:17] <- reply seq=51 choose=[1]
+[ws seat 2 09:20:17] -> decision seq=52 kind=payMana
+[ws seat 2 09:20:17] <- reply seq=52 choose=[1]
+[ws seat 2 09:20:17] -> decision seq=53 kind=payMana
+[ws seat 2 09:20:17] <- reply seq=53 choose=[1]
+[ws seat 2 09:20:17] -> decision seq=54 kind=payMana
+[ws seat 2 09:20:17] <- reply seq=54 choose=[1]
+[ws seat 2 09:20:17] -> decision seq=55 kind=payMana
+[ws seat 2 09:20:17] <- reply seq=55 choose=[1]
+[ws seat 2 09:20:17] -> decision seq=56 kind=payMana
+[ws seat 2 09:20:17] <- reply seq=56 choose=[1]
+[ws seat 2 09:20:17] -> decision seq=57 kind=payMana
+[ws seat 2 09:20:17] <- reply seq=57 choose=[1]
+[ws seat 2 09:20:17] -> decision seq=58 kind=payMana
+[ws seat 2 09:20:17] <- reply seq=58 choose=[1]
+[ws seat 2 09:20:17] -> decision seq=59 kind=payMana
+[ws seat 2 09:20:17] <- reply seq=59 choose=[1]
+[ws seat 2 09:20:17] -> decision seq=60 kind=payMana
+[ws seat 2 09:20:17] <- reply seq=60 choose=[1]
+[ws seat 2 09:20:17] -> decision seq=61 kind=payMana
+[ws seat 2 09:20:17] <- reply seq=61 choose=[1]
+[ws seat 2 09:20:17] -> decision seq=62 kind=payMana
+[ws seat 2 09:20:17] <- reply seq=62 choose=[1]
+[ws seat 2 09:20:17] -> decision seq=63 kind=payMana
+[ws seat 2 09:20:17] <- reply seq=63 choose=[1]
+[ws seat 2 09:20:17] -> decision seq=64 kind=payMana
+[ws seat 2 09:20:17] <- reply seq=64 choose=[1]
+[ws seat 2 09:20:17] -> decision seq=65 kind=payMana
+[ws seat 2 09:20:17] <- reply seq=65 choose=[1]
+[ws seat 2 09:20:17] -> decision seq=66 kind=payMana
+[ws seat 2 09:20:17] <- reply seq=66 choose=[1]
+[ws seat 2 09:20:17] -> decision seq=67 kind=payMana
+[ws seat 2 09:20:17] <- reply seq=67 choose=[1]
+[ws seat 2 09:20:17] -> decision seq=68 kind=payMana
+[ws seat 2 09:20:17] <- reply seq=68 choose=[1]
+[ws seat 2 09:20:17] -> decision seq=69 kind=payMana
+[ws seat 2 09:20:17] <- reply seq=69 choose=[1]
+[ws seat 2 09:20:17] -> decision seq=70 kind=payMana
+[ws seat 2 09:20:17] <- reply seq=70 choose=[1]
+[ws seat 2 09:20:17] -> decision seq=71 kind=payMana
+[ws seat 2 09:20:17] <- reply seq=71 choose=[1]
+[ws seat 2 09:20:17] -> decision seq=72 kind=payMana
+[ws seat 2 09:20:17] <- reply seq=72 choose=[1]
+[ws seat 2 09:20:17] -> decision seq=73 kind=payMana
+[ws seat 2 09:20:17] <- reply seq=73 choose=[1]
+[ws seat 2 09:20:17] -> decision seq=74 kind=payMana
+[ws seat 2 09:20:17] <- reply seq=74 choose=[1]
+[ws seat 2 09:20:17] -> decision seq=75 kind=payMana
+[ws seat 2 09:20:17] <- reply seq=75 choose=[1]
+[ws seat 2 09:20:17] -> decision seq=76 kind=payMana
+[ws seat 2 09:20:17] <- reply seq=76 choose=[1]
+[ws seat 2 09:20:17] -> decision seq=77 kind=payMana
+[ws seat 2 09:20:17] <- reply seq=77 choose=[1]
+[ws seat 2 09:20:17] -> decision seq=78 kind=payMana
+[ws seat 2 09:20:17] <- reply seq=78 choose=[1]
+[ws seat 2 09:20:17] -> decision seq=79 kind=payMana
+[ws seat 2 09:20:17] <- reply seq=79 choose=[1]
+[ws seat 2 09:20:17] -> decision seq=80 kind=payMana
+[ws seat 2 09:20:17] <- reply seq=80 choose=[1]
+[ws seat 2 09:20:17] -> decision seq=81 kind=payMana
+[ws seat 2 09:20:17] <- reply seq=81 choose=[1]
+[ws seat 2 09:20:17] -> decision seq=82 kind=payMana
+[ws seat 2 09:20:17] <- reply seq=82 choose=[1]
+[ws seat 2 09:20:17] -> decision seq=83 kind=payMana
+[ws seat 2 09:20:17] <- reply seq=83 choose=[1]
+[ws seat 2 09:20:17] -> decision seq=84 kind=payMana
+[ws seat 2 09:20:17] <- reply seq=84 choose=[1]
+[ws seat 2 09:20:17] -> decision seq=85 kind=payMana
+[ws seat 2 09:20:17] <- reply seq=85 choose=[1]
+[ws seat 2 09:20:17] -> decision seq=86 kind=payMana
+[ws seat 2 09:20:17] <- reply seq=86 choose=[1]
+[ws seat 2 09:20:17] -> decision seq=87 kind=payMana
+[ws seat 2 09:20:17] <- reply seq=87 choose=[1]
+[ws seat 2 09:20:17] -> decision seq=88 kind=payMana
+[ws seat 2 09:20:17] <- reply seq=88 choose=[1]
+[ws seat 2 09:20:17] -> decision seq=89 kind=payMana
+[ws seat 2 09:20:17] <- reply seq=89 choose=[1]
+[ws seat 2 09:20:17] -> decision seq=90 kind=payMana
+[ws seat 2 09:20:17] <- reply seq=90 choose=[1]
+[ws seat 2 09:20:17] -> decision seq=91 kind=payMana
+[ws seat 2 09:20:17] <- reply seq=91 choose=[1]
+[ws seat 2 09:20:17] -> decision seq=92 kind=payMana
+[ws seat 2 09:20:17] <- reply seq=92 choose=[1]
+[ws seat 2 09:20:17] -> decision seq=93 kind=payMana
+[ws seat 2 09:20:17] <- reply seq=93 choose=[1]
+[ws seat 2 09:20:17] -> decision seq=94 kind=payMana
+[ws seat 2 09:20:17] <- reply seq=94 choose=[1]
+[ws seat 2 09:20:17] -> decision seq=95 kind=payMana
+[ws seat 2 09:20:17] <- reply seq=95 choose=[1]
+[ws seat 2 09:20:17] -> decision seq=96 kind=payMana
+[ws seat 2 09:20:17] <- reply seq=96 choose=[1]
+[ws seat 2 09:20:17] -> decision seq=97 kind=payMana
+[ws seat 2 09:20:17] <- reply seq=97 choose=[1]
+[ws seat 2 09:20:17] -> decision seq=98 kind=payMana
+[ws seat 2 09:20:17] <- reply seq=98 choose=[1]
+[ws seat 2 09:20:17] -> decision seq=99 kind=payMana
+[ws seat 2 09:20:17] <- reply seq=99 choose=[1]
+[ws seat 2 09:20:17] -> decision seq=100 kind=payMana
+[ws seat 2 09:20:17] <- reply seq=100 choose=[1]
+[ws seat 2 09:20:17] -> decision seq=101 kind=payMana
+[ws seat 2 09:20:17] <- reply seq=101 choose=[1]
+[ws seat 2 09:20:17] -> decision seq=102 kind=payMana
+[ws seat 2 09:20:17] <- reply seq=102 choose=[1]
+[ws seat 2 09:20:17] -> decision seq=103 kind=payMana
+[ws seat 2 09:20:17] <- reply seq=103 choose=[1]
+[ws seat 2 09:20:17] -> decision seq=104 kind=payMana
+[ws seat 2 09:20:17] <- reply seq=104 choose=[1]
+[ws seat 2 09:20:17] -> decision seq=105 kind=payMana
+[ws seat 2 09:20:17] <- reply seq=105 choose=[1]
+[ws seat 2 09:20:17] -> decision seq=106 kind=payMana
+[ws seat 2 09:20:17] <- reply seq=106 choose=[1]
+[ws seat 2 09:20:17] -> decision seq=107 kind=payMana
+[ws seat 2 09:20:17] <- reply seq=107 choose=[1]
+[ws seat 2 09:20:17] -> decision seq=108 kind=payMana
+[ws seat 2 09:20:17] <- reply seq=108 choose=[1]
+[ws seat 2 09:20:17] -> decision seq=109 kind=payMana
+[ws seat 2 09:20:17] <- reply seq=109 choose=[1]
+[ws seat 2 09:20:17] -> decision seq=110 kind=payMana
+[ws seat 2 09:20:17] <- reply seq=110 choose=[1]
+[ws seat 2 09:20:17] -> decision seq=111 kind=payMana
+[ws seat 2 09:20:17] <- reply seq=111 choose=[1]
+[ws seat 2 09:20:17] -> decision seq=112 kind=payMana
+[ws seat 2 09:20:17] <- reply seq=112 choose=[1]
+[ws seat 2 09:20:17] -> decision seq=113 kind=payMana
+[ws seat 2 09:20:17] <- reply seq=113 choose=[1]
+[ws seat 2 09:20:17] -> decision seq=114 kind=payMana
+[ws seat 2 09:20:17] <- reply seq=114 choose=[1]
+[ws seat 2 09:20:17] -> decision seq=115 kind=payMana
+[ws seat 2 09:20:17] <- reply seq=115 choose=[0]
+[ws seat 2 09:20:17] -> decision seq=116 kind=priority
+[ws seat 2 09:20:17] <- reply seq=116 choose=[1]
+[ws seat 3 09:20:17] -> decision seq=16 kind=priority
+[ws seat 3 09:20:17] <- reply seq=16 choose=[1]
+[ws seat 3 09:20:17] -> decision seq=17 kind=select
+[ws seat 3 09:20:17] <- reply seq=17 choose=[0]
+[ws seat 1 09:20:17] -> decision seq=9 kind=priority
+[ws seat 1 09:20:17] <- reply seq=9 choose=[7]
+[ws seat 1 09:20:17] -> decision seq=10 kind=payMana
+[ws seat 1 09:20:17] <- reply seq=10 choose=[1]
+[ws seat 1 09:20:17] -> decision seq=11 kind=payMana
+[ws seat 1 09:20:17] <- reply seq=11 choose=[1]
+[ws seat 1 09:20:17] -> decision seq=12 kind=payMana
+[ws seat 1 09:20:17] <- reply seq=12 choose=[0]
+[ws seat 1 09:20:17] -> decision seq=13 kind=priority
+[ws seat 1 09:20:17] <- reply seq=13 choose=[2]
+[ws seat 1 09:20:17] -> decision seq=14 kind=payMana
+[ws seat 1 09:20:17] <- reply seq=14 choose=[1]
+[ws seat 1 09:20:17] -> decision seq=15 kind=payMana
+[ws seat 1 09:20:17] <- reply seq=15 choose=[1]
+[ws seat 1 09:20:17] -> decision seq=16 kind=payMana
+[ws seat 1 09:20:17] <- reply seq=16 choose=[1]
+[ws seat 1 09:20:17] -> decision seq=17 kind=payMana
+[ws seat 1 09:20:17] <- reply seq=17 choose=[0]
+[ws seat 1 09:20:17] -> decision seq=18 kind=priority
+[ws seat 1 09:20:17] <- reply seq=18 choose=[2]
+[ws seat 1 09:20:17] -> decision seq=19 kind=payMana
+[ws seat 1 09:20:17] <- reply seq=19 choose=[1]
+[ws seat 1 09:20:17] -> decision seq=20 kind=payMana
+[ws seat 1 09:20:17] <- reply seq=20 choose=[1]
+[ws seat 1 09:20:17] -> decision seq=21 kind=payMana
+[ws seat 1 09:20:17] <- reply seq=21 choose=[1]
+[ws seat 1 09:20:17] -> decision seq=22 kind=payMana
+[ws seat 1 09:20:17] <- reply seq=22 choose=[1]
+[ws seat 1 09:20:17] -> decision seq=23 kind=payMana
+[ws seat 1 09:20:17] <- reply seq=23 choose=[1]
+[ws seat 1 09:20:17] -> decision seq=24 kind=payMana
+[ws seat 1 09:20:17] <- reply seq=24 choose=[1]
+[ws seat 1 09:20:17] -> decision seq=25 kind=payMana
+[ws seat 1 09:20:17] <- reply seq=25 choose=[1]
+[ws seat 1 09:20:17] -> decision seq=26 kind=payMana
+[ws seat 1 09:20:17] <- reply seq=26 choose=[1]
+[ws seat 1 09:20:17] -> decision seq=27 kind=payMana
+[ws seat 1 09:20:17] <- reply seq=27 choose=[1]
+[ws seat 1 09:20:17] -> decision seq=28 kind=payMana
+[ws seat 1 09:20:17] <- reply seq=28 choose=[1]
+[ws seat 1 09:20:17] -> decision seq=29 kind=payMana
+[ws seat 1 09:20:17] <- reply seq=29 choose=[1]
+[ws seat 1 09:20:17] -> decision seq=30 kind=payMana
+[ws seat 1 09:20:17] <- reply seq=30 choose=[1]
+[ws seat 1 09:20:17] -> decision seq=31 kind=payMana
+[ws seat 1 09:20:17] <- reply seq=31 choose=[1]
+[ws seat 1 09:20:17] -> decision seq=32 kind=payMana
+[ws seat 1 09:20:17] <- reply seq=32 choose=[1]
+[ws seat 1 09:20:17] -> decision seq=33 kind=payMana
+[ws seat 1 09:20:17] <- reply seq=33 choose=[1]
+[ws seat 1 09:20:17] -> decision seq=34 kind=payMana
+[ws seat 1 09:20:17] <- reply seq=34 choose=[1]
+[ws seat 1 09:20:17] -> decision seq=35 kind=payMana
+[ws seat 1 09:20:17] <- reply seq=35 choose=[1]
+[ws seat 1 09:20:17] -> decision seq=36 kind=payMana
+[ws seat 1 09:20:17] <- reply seq=36 choose=[1]
+[ws seat 1 09:20:17] -> decision seq=37 kind=payMana
+[ws seat 1 09:20:17] <- reply seq=37 choose=[1]
+[ws seat 1 09:20:17] -> decision seq=38 kind=payMana
+[ws seat 1 09:20:17] <- reply seq=38 choose=[1]
+[ws seat 1 09:20:17] -> decision seq=39 kind=payMana
+[ws seat 1 09:20:17] <- reply seq=39 choose=[1]
+[ws seat 1 09:20:17] -> decision seq=40 kind=payMana
+[ws seat 1 09:20:17] <- reply seq=40 choose=[1]
+[ws seat 1 09:20:17] -> decision seq=41 kind=payMana
+[ws seat 1 09:20:17] <- reply seq=41 choose=[1]
+[ws seat 1 09:20:17] -> decision seq=42 kind=payMana
+[ws seat 1 09:20:17] <- reply seq=42 choose=[1]
+[ws seat 1 09:20:17] -> decision seq=43 kind=payMana
+[ws seat 1 09:20:17] <- reply seq=43 choose=[1]
+[ws seat 1 09:20:17] -> decision seq=44 kind=payMana
+[ws seat 1 09:20:17] <- reply seq=44 choose=[0]
+[ws seat 1 09:20:17] -> decision seq=45 kind=priority
+[ws seat 1 09:20:17] <- reply seq=45 choose=[10]
+[ws seat 1 09:20:17] -> decision seq=46 kind=payMana
+[ws seat 1 09:20:17] <- reply seq=46 choose=[1]
+[ws seat 1 09:20:17] -> decision seq=47 kind=choose
+[ws seat 1 09:20:17] <- reply seq=47 choose=[1]
+[ws seat 1 09:20:17] -> decision seq=48 kind=payMana
+[ws seat 1 09:20:17] <- reply seq=48 choose=[1]
+[ws seat 1 09:20:17] -> decision seq=49 kind=payMana
+[ws seat 1 09:20:17] <- reply seq=49 choose=[1]
+[ws seat 1 09:20:17] -> decision seq=50 kind=choose
+[ws seat 1 09:20:17] <- reply seq=50 choose=[0]
+[ws seat 1 09:20:17] -> decision seq=51 kind=payMana
+[ws seat 1 09:20:17] <- reply seq=51 choose=[1]
+[ws seat 1 09:20:17] -> decision seq=52 kind=payMana
+[ws seat 1 09:20:17] <- reply seq=52 choose=[0]
+[ws seat 1 09:20:17] -> decision seq=53 kind=priority
+[ws seat 1 09:20:17] <- reply seq=53 choose=[0]
+[ws seat 1 09:20:17] -> decision seq=54 kind=priority
+[ws seat 1 09:20:17] <- reply seq=54 choose=[11]
+[ws seat 1 09:20:17] -> decision seq=55 kind=choose
+[ws seat 1 09:20:17] <- reply seq=55 choose=[1]
+[ws seat 1 09:20:17] -> decision seq=56 kind=priority
+[ws seat 1 09:20:17] <- reply seq=56 choose=[0]
+[ws seat 1 09:20:17] -> decision seq=57 kind=select
+[ws seat 1 09:20:17] <- reply seq=57 choose=[0]
+[ws seat 2 09:20:17] -> decision seq=117 kind=priority
+[ws seat 2 09:20:17] <- reply seq=117 choose=[4]
+[ws seat 2 09:20:17] -> decision seq=118 kind=priority
+[ws seat 2 09:20:17] <- reply seq=118 choose=[4]
+Internet: the router no longer forwards port 8245
+Internet: ready (external port 8245): UPnP urn:schemas-upnp-org:service:WANIPConnection:1 lease 3600
+Online: room 8F63GW closed
+Internet: the router no longer forwards port 8245
+Bridge WebSocket server listening on ws://127.0.0.1:60334/
+Desktop test window: http://localhost:60334/window
+App game start: decks 3 ms, ending the old game 0 ms, opening the seat 4 ms
+[ws seat 1 09:20:19] joined
+[ws seat 1 09:20:19] -> decision seq=1 kind=confirm
+Seat 1 (You) disconnected; waiting 315360000 s for it to rejoin
+Bridge WebSocket server listening on ws://127.0.0.1:60336/
+Desktop test window: http://localhost:60336/window
+App game start: decks 10 ms, ending the old game 0 ms, opening the seat 21 ms
+[ws seat 1 09:20:20] joined
+[ws seat 1 09:20:20] -> decision seq=1 kind=confirm
+[ws seat 1 09:20:20] <- reply seq=1 choose=[0]
+[ws seat 1 09:20:20] -> decision seq=2 kind=mulligan
+[ws seat 1 09:20:20] <- reply concede=true
+Bridge WebSocket server listening on ws://127.0.0.1:60336/
+Desktop test window: http://localhost:60336/window
+App game start: decks 16 ms, ending the old game 0 ms, opening the seat 21 ms
+[ws seat 1 09:20:20] joined
+[ws seat 1 09:20:20] -> decision seq=1 kind=mulligan
+[ws seat 1 09:20:20] <- reply concede=true
+Bridge WebSocket server listening on ws://127.0.0.1:60336/
+Desktop test window: http://localhost:60336/window
+App game start: decks 15 ms, ending the old game 0 ms, opening the seat 15 ms
+[ws seat 1 09:20:21] joined
+[ws seat 1 09:20:21] -> decision seq=1 kind=confirm
+[ws seat 1 09:20:21] <- reply seq=1 choose=[0]
+[ws seat 1 09:20:21] -> decision seq=2 kind=mulligan
+[ws seat 1 09:20:21] <- reply concede=true
+Bridge WebSocket server listening on ws://127.0.0.1:60336/
+Desktop test window: http://localhost:60336/window
+App game start: decks 17 ms, ending the old game 0 ms, opening the seat 15 ms
+[ws seat 1 09:20:21] joined
+[ws seat 1 09:20:21] -> decision seq=1 kind=mulligan
+[ws seat 1 09:20:21] <- reply concede=true
+Bridge WebSocket server listening on ws://127.0.0.1:60336/
+Desktop test window: http://localhost:60336/window
+App game start: decks 18 ms, ending the old game 0 ms, opening the seat 12 ms
+[ws seat 1 09:20:22] joined
+[ws seat 1 09:20:22] -> decision seq=1 kind=confirm
+[ws seat 1 09:20:22] <- reply seq=1 choose=[0]
+[ws seat 1 09:20:22] -> decision seq=2 kind=mulligan
+[ws seat 1 09:20:22] <- reply concede=true
+Bridge WebSocket server listening on ws://127.0.0.1:60336/
+Desktop test window: http://localhost:60336/window
+App game start: decks 4 ms, ending the old game 0 ms, opening the seat 5 ms
+[ws seat 1 09:20:22] joined
+[ws seat 1 09:20:22] -> decision seq=1 kind=mulligan
+[ws seat 1 09:20:22] <- reply concede=true
+Bridge WebSocket server listening on ws://127.0.0.1:60336/
+Desktop test window: http://localhost:60336/window
+App game start: decks 20 ms, ending the old game 0 ms, opening the seat 10 ms
+[ws seat 1 09:20:23] joined
+[ws seat 1 09:20:23] -> decision seq=1 kind=mulligan
+[ws seat 1 09:20:23] <- reply concede=true
+Bridge WebSocket server listening on ws://127.0.0.1:60336/
+Desktop test window: http://localhost:60336/window
+App game start: decks 8 ms, ending the old game 0 ms, opening the seat 5 ms
+[ws seat 1 09:20:23] joined
+[ws seat 1 09:20:23] -> decision seq=1 kind=confirm
+[ws seat 1 09:20:23] <- reply seq=1 choose=[0]
+[ws seat 1 09:20:23] -> decision seq=2 kind=mulligan
+[ws seat 1 09:20:23] <- reply concede=true
+Bridge WebSocket server listening on ws://127.0.0.1:60336/
+Desktop test window: http://localhost:60336/window
+App game start: decks 4 ms, ending the old game 0 ms, opening the seat 5 ms
+[ws seat 1 09:20:23] joined
+[ws seat 1 09:20:23] -> decision seq=1 kind=mulligan
+[ws seat 1 09:20:23] <- reply concede=true
+Bridge WebSocket server listening on ws://127.0.0.1:60336/
+Desktop test window: http://localhost:60336/window
+App game start: decks 5 ms, ending the old game 0 ms, opening the seat 4 ms
+[ws seat 1 09:20:24] joined
+[ws seat 1 09:20:24] -> decision seq=1 kind=confirm
+[ws seat 1 09:20:24] <- reply seq=1 choose=[0]
+[ws seat 1 09:20:24] -> decision seq=2 kind=mulligan
+[ws seat 1 09:20:24] <- reply concede=true
+Bridge WebSocket server listening on ws://127.0.0.1:60336/
+Desktop test window: http://localhost:60336/window
+App game start: decks 9 ms, ending the old game 0 ms, opening the seat 9 ms
+[ws seat 1 09:20:24] joined
+[ws seat 1 09:20:24] -> decision seq=1 kind=mulligan
+[ws seat 1 09:20:24] <- reply concede=true
+Bridge WebSocket server listening on ws://127.0.0.1:60336/
+Desktop test window: http://localhost:60336/window
+App game start: decks 14 ms, ending the old game 0 ms, opening the seat 7 ms
+[ws seat 1 09:20:25] joined
+[ws seat 1 09:20:25] -> decision seq=1 kind=confirm
+[ws seat 1 09:20:25] <- reply seq=1 choose=[0]
+[ws seat 1 09:20:25] -> decision seq=2 kind=mulligan
+[ws seat 1 09:20:25] <- reply concede=true
+Bridge WebSocket server listening on ws://127.0.0.1:60336/
+Desktop test window: http://localhost:60336/window
+App game start: decks 7 ms, ending the old game 0 ms, opening the seat 7 ms
+[ws seat 1 09:20:25] joined
+[ws seat 1 09:20:25] -> decision seq=1 kind=confirm
+[ws seat 1 09:20:25] <- reply seq=1 choose=[0]
+[ws seat 1 09:20:25] -> decision seq=2 kind=mulligan
+[ws seat 1 09:20:25] <- reply concede=true
+Bridge WebSocket server listening on ws://127.0.0.1:60336/
+Desktop test window: http://localhost:60336/window
+App game start: decks 16 ms, ending the old game 0 ms, opening the seat 7 ms
+[ws seat 1 09:20:26] joined
+[ws seat 1 09:20:26] -> decision seq=1 kind=mulligan
+[ws seat 1 09:20:26] <- reply concede=true
+Bridge WebSocket server listening on ws://127.0.0.1:60336/
+Desktop test window: http://localhost:60336/window
+App game start: decks 7 ms, ending the old game 0 ms, opening the seat 6 ms
+[ws seat 1 09:20:26] joined
+[ws seat 1 09:20:26] -> decision seq=1 kind=confirm
+[ws seat 1 09:20:26] <- reply seq=1 choose=[0]
+[ws seat 1 09:20:26] -> decision seq=2 kind=mulligan
+[ws seat 1 09:20:26] <- reply concede=true
+Bridge WebSocket server listening on ws://127.0.0.1:60336/
+Desktop test window: http://localhost:60336/window
+App game start: decks 17 ms, ending the old game 0 ms, opening the seat 15 ms
+[ws seat 1 09:20:27] joined
+[ws seat 1 09:20:27] -> decision seq=1 kind=confirm
+[ws seat 1 09:20:27] <- reply seq=1 choose=[0]
+[ws seat 1 09:20:27] -> decision seq=2 kind=mulligan
+[ws seat 1 09:20:27] <- reply concede=true
+Bridge WebSocket server listening on ws://127.0.0.1:60336/
+Desktop test window: http://localhost:60336/window
+App game start: decks 9 ms, ending the old game 0 ms, opening the seat 7 ms
+[ws seat 1 09:20:27] joined
+[ws seat 1 09:20:27] -> decision seq=1 kind=mulligan
+[ws seat 1 09:20:27] <- reply concede=true
+Bridge WebSocket server listening on ws://127.0.0.1:60336/
+Desktop test window: http://localhost:60336/window
+App game start: decks 19 ms, ending the old game 0 ms, opening the seat 7 ms
+[ws seat 1 09:20:28] joined
+[ws seat 1 09:20:28] -> decision seq=1 kind=confirm
+[ws seat 1 09:20:28] <- reply seq=1 choose=[0]
+[ws seat 1 09:20:28] -> decision seq=2 kind=mulligan
+[ws seat 1 09:20:28] <- reply concede=true
+Bridge WebSocket server listening on ws://127.0.0.1:60336/
+Desktop test window: http://localhost:60336/window
+App game start: decks 12 ms, ending the old game 0 ms, opening the seat 8 ms
+[ws seat 1 09:20:28] joined
+[ws seat 1 09:20:28] -> decision seq=1 kind=confirm
+[ws seat 1 09:20:28] <- reply seq=1 choose=[0]
+[ws seat 1 09:20:28] -> decision seq=2 kind=mulligan
+[ws seat 1 09:20:28] <- reply concede=true
+Bridge WebSocket server listening on ws://127.0.0.1:60336/
+Desktop test window: http://localhost:60336/window
+App game start: decks 4 ms, ending the old game 0 ms, opening the seat 6 ms
+[ws seat 1 09:20:29] joined
+[ws seat 1 09:20:29] -> decision seq=1 kind=mulligan
+[ws seat 1 09:20:29] <- reply concede=true
+Bridge WebSocket server listening on ws://127.0.0.1:60336/
+Desktop test window: http://localhost:60336/window
+App game start: decks 10 ms, ending the old game 0 ms, opening the seat 7 ms
+[ws seat 1 09:20:29] joined
+[ws seat 1 09:20:29] -> decision seq=1 kind=confirm
+[ws seat 1 09:20:29] <- reply seq=1 choose=[0]
+[ws seat 1 09:20:29] -> decision seq=2 kind=mulligan
+[ws seat 1 09:20:29] <- reply concede=true
+Bridge WebSocket server listening on ws://127.0.0.1:60336/
+Desktop test window: http://localhost:60336/window
+App game start: decks 7 ms, ending the old game 0 ms, opening the seat 9 ms
+[ws seat 1 09:20:30] joined
+[ws seat 1 09:20:30] -> decision seq=1 kind=mulligan
+[ws seat 1 09:20:30] <- reply concede=true
+Bridge WebSocket server listening on ws://127.0.0.1:60336/
+Desktop test window: http://localhost:60336/window
+App game start: decks 8 ms, ending the old game 0 ms, opening the seat 6 ms
+[ws seat 1 09:20:30] joined
+[ws seat 1 09:20:30] -> decision seq=1 kind=mulligan
+[ws seat 1 09:20:30] <- reply concede=true
+Bridge WebSocket server listening on ws://127.0.0.1:60336/
+Desktop test window: http://localhost:60336/window
+App game start: decks 15 ms, ending the old game 0 ms, opening the seat 6 ms
+[ws seat 1 09:20:31] joined
+[ws seat 1 09:20:31] -> decision seq=1 kind=confirm
+[ws seat 1 09:20:31] <- reply seq=1 choose=[0]
+[ws seat 1 09:20:31] -> decision seq=2 kind=mulligan
+[ws seat 1 09:20:31] <- reply concede=true
+[ws seat 1 09:20:31] <- newGame
+[ws seat 1 09:20:31] -> decision seq=1 kind=confirm
+[ws seat 1 09:20:31] <- reply seq=1 choose=[0]
+[ws seat 1 09:20:31] -> decision seq=2 kind=mulligan
+[ws seat 1 09:20:31] <- reply concede=true
+[ws seat 1 09:20:31] <- newGame
+[ws seat 1 09:20:31] -> decision seq=1 kind=mulligan
+[ws seat 1 09:20:31] <- reply concede=true
+[ws seat 1 09:20:31] <- newGame
+[ws seat 1 09:20:31] -> decision seq=1 kind=confirm
+[ws seat 1 09:20:31] <- reply seq=1 choose=[0]
+[ws seat 1 09:20:32] -> decision seq=2 kind=mulligan
+[ws seat 1 09:20:32] <- reply concede=true
+[ws seat 1 09:20:32] <- newGame
+[ws seat 1 09:20:32] -> decision seq=1 kind=mulligan
+[ws seat 1 09:20:32] <- reply concede=true
+[ws seat 1 09:20:32] <- newGame
+[ws seat 1 09:20:32] -> decision seq=1 kind=confirm
+[ws seat 1 09:20:32] <- reply seq=1 choose=[0]
+[ws seat 1 09:20:32] -> decision seq=2 kind=mulligan
+[ws seat 1 09:20:32] <- reply concede=true
+[ws seat 1 09:20:32] <- newGame
+[ws seat 1 09:20:32] -> decision seq=1 kind=confirm
+[ws seat 1 09:20:32] <- reply seq=1 choose=[0]
+[ws seat 1 09:20:32] -> decision seq=2 kind=mulligan
+[ws seat 1 09:20:32] <- reply concede=true
+[ws seat 1 09:20:33] <- newGame
+[ws seat 1 09:20:33] -> decision seq=1 kind=confirm
+[ws seat 1 09:20:33] <- reply seq=1 choose=[0]
+[ws seat 1 09:20:33] -> decision seq=2 kind=mulligan
+[ws seat 1 09:20:33] <- reply concede=true
+[ws seat 1 09:20:33] <- newGame
+[ws seat 1 09:20:33] -> decision seq=1 kind=mulligan
+[ws seat 1 09:20:33] <- reply concede=true
+[ws seat 1 09:20:33] <- newGame
+[ws seat 1 09:20:33] -> decision seq=1 kind=mulligan
+[ws seat 1 09:20:33] <- reply concede=true
+[ws seat 1 09:20:33] <- newGame
+[ws seat 1 09:20:33] -> decision seq=1 kind=confirm
+[ws seat 1 09:20:33] <- reply seq=1 choose=[0]
+[ws seat 1 09:20:33] -> decision seq=2 kind=mulligan
+[ws seat 1 09:20:33] <- reply concede=true
+[ws seat 1 09:20:34] <- newGame
+[ws seat 1 09:20:34] -> decision seq=1 kind=mulligan
+[ws seat 1 09:20:34] <- reply concede=true
+[ws seat 1 09:20:34] <- newGame
+[ws seat 1 09:20:34] -> decision seq=1 kind=confirm
+[ws seat 1 09:20:34] <- reply seq=1 choose=[0]
+[ws seat 1 09:20:34] -> decision seq=2 kind=mulligan
+[ws seat 1 09:20:34] <- reply concede=true
+[ws seat 1 09:20:34] <- newGame
+[ws seat 1 09:20:34] -> decision seq=1 kind=confirm
+[ws seat 1 09:20:34] <- reply seq=1 choose=[0]
+[ws seat 1 09:20:34] -> decision seq=2 kind=mulligan
+[ws seat 1 09:20:34] <- reply concede=true
+[ws seat 1 09:20:35] <- newGame
+[ws seat 1 09:20:35] -> decision seq=1 kind=mulligan
+[ws seat 1 09:20:35] <- reply concede=true
+[ws seat 1 09:20:35] <- newGame
+[ws seat 1 09:20:35] -> decision seq=1 kind=confirm
+[ws seat 1 09:20:35] <- reply seq=1 choose=[0]
+[ws seat 1 09:20:35] -> decision seq=2 kind=mulligan
+[ws seat 1 09:20:35] <- reply concede=true
+[ws seat 1 09:20:35] <- newGame
+[ws seat 1 09:20:35] -> decision seq=1 kind=mulligan
+[ws seat 1 09:20:35] <- reply concede=true
+[ws seat 1 09:20:35] <- newGame
+[ws seat 1 09:20:35] -> decision seq=1 kind=confirm
+[ws seat 1 09:20:35] <- reply seq=1 choose=[0]
+[ws seat 1 09:20:35] -> decision seq=2 kind=mulligan
+[ws seat 1 09:20:35] <- reply concede=true
+[ws seat 1 09:20:36] <- newGame
+[ws seat 1 09:20:36] -> decision seq=1 kind=mulligan
+[ws seat 1 09:20:36] <- reply concede=true
+[ws seat 1 09:20:36] <- newGame
+[ws seat 1 09:20:36] -> decision seq=1 kind=confirm
+[ws seat 1 09:20:36] <- reply seq=1 choose=[0]
+[ws seat 1 09:20:36] -> decision seq=2 kind=mulligan
+[ws seat 1 09:20:36] <- reply concede=true
+[ws seat 1 09:20:36] <- newGame
+[ws seat 1 09:20:36] -> decision seq=1 kind=mulligan
+[ws seat 1 09:20:36] <- reply concede=true
+Bridge WebSocket server listening on ws://127.0.0.1:60336/
+Desktop test window: http://localhost:60336/window
+App game start: decks 5 ms, ending the old game 0 ms, opening the seat 6 ms
+[ws seat 1 09:20:37] joined
+[ws seat 1 09:20:37] -> decision seq=1 kind=confirm
+[ws seat 1 09:20:37] <- reply seq=1 choose=[0]
+[ws seat 1 09:20:37] -> decision seq=2 kind=mulligan
+[ws seat 1 09:20:37] <- reply concede=true
+Bridge WebSocket server listening on ws://127.0.0.1:60336/
+Desktop test window: http://localhost:60336/window
+App game start: decks 2 ms, ending the old game 0 ms, opening the seat 8 ms
+[ws seat 1 09:20:37] joined
+[ws seat 1 09:20:37] -> decision seq=1 kind=confirm
+[ws seat 1 09:20:37] <- reply seq=1 choose=[0]
+[ws seat 1 09:20:37] -> decision seq=2 kind=mulligan
+[ws seat 1 09:20:37] <- reply concede=true
+Bridge WebSocket server listening on ws://127.0.0.1:60336/
+Desktop test window: http://localhost:60336/window
+App game start: decks 1 ms, ending the old game 0 ms, opening the seat 6 ms
+[ws seat 1 09:20:38] joined
+[ws seat 1 09:20:38] -> decision seq=1 kind=mulligan
+[ws seat 1 09:20:38] <- reply concede=true
+Bridge WebSocket server listening on ws://127.0.0.1:60336/
+Desktop test window: http://localhost:60336/window
+App game start: decks 9 ms, ending the old game 0 ms, opening the seat 11 ms
+[ws seat 1 09:20:38] joined
+[ws seat 1 09:20:38] -> decision seq=1 kind=confirm
+[ws seat 1 09:20:38] <- reply seq=1 choose=[0]
+[ws seat 1 09:20:38] -> decision seq=2 kind=mulligan
+[ws seat 1 09:20:38] <- reply concede=true
+Bridge WebSocket server listening on ws://127.0.0.1:60336/
+Desktop test window: http://localhost:60336/window
+App game start: decks 5 ms, ending the old game 0 ms, opening the seat 13 ms
+[ws seat 1 09:20:38] joined
+[ws seat 1 09:20:39] -> decision seq=1 kind=mulligan
+[ws seat 1 09:20:39] <- reply concede=true
+Bridge WebSocket server listening on ws://127.0.0.1:60336/
+Desktop test window: http://localhost:60336/window
+App game start: decks 7 ms, ending the old game 0 ms, opening the seat 19 ms
+[ws seat 1 09:20:39] joined
+[ws seat 1 09:20:39] -> decision seq=1 kind=confirm
+[ws seat 1 09:20:39] <- reply seq=1 choose=[0]
+[ws seat 1 09:20:39] -> decision seq=2 kind=mulligan
+[ws seat 1 09:20:39] <- reply concede=true
+Bridge WebSocket server listening on ws://127.0.0.1:60336/
+Desktop test window: http://localhost:60336/window
+App game start: decks 5 ms, ending the old game 0 ms, opening the seat 11 ms
+[ws seat 1 09:20:39] joined
+[ws seat 1 09:20:39] -> decision seq=1 kind=confirm
+[ws seat 1 09:20:39] <- reply seq=1 choose=[0]
+[ws seat 1 09:20:39] -> decision seq=2 kind=mulligan
+[ws seat 1 09:20:39] <- reply concede=true
+Bridge WebSocket server listening on ws://127.0.0.1:60336/
+Desktop test window: http://localhost:60336/window
+App game start: decks 6 ms, ending the old game 0 ms, opening the seat 19 ms
+[ws seat 1 09:20:40] joined
+[ws seat 1 09:20:40] -> decision seq=1 kind=confirm
+[ws seat 1 09:20:40] <- reply seq=1 choose=[0]
+[ws seat 1 09:20:40] -> decision seq=2 kind=mulligan
+[ws seat 1 09:20:40] <- reply concede=true
+Bridge WebSocket server listening on ws://127.0.0.1:60336/
+Desktop test window: http://localhost:60336/window
+App game start: decks 6 ms, ending the old game 0 ms, opening the seat 7 ms
+[ws seat 1 09:20:40] joined
+[ws seat 1 09:20:40] -> decision seq=1 kind=confirm
+[ws seat 1 09:20:40] <- reply seq=1 choose=[0]
+[ws seat 1 09:20:40] -> decision seq=2 kind=mulligan
+[ws seat 1 09:20:40] <- reply concede=true
+Bridge WebSocket server listening on ws://127.0.0.1:60336/
+Desktop test window: http://localhost:60336/window
+App game start: decks 5 ms, ending the old game 0 ms, opening the seat 7 ms
+[ws seat 1 09:20:41] joined
+[ws seat 1 09:20:41] -> decision seq=1 kind=mulligan
+[ws seat 1 09:20:41] <- reply concede=true
+[ws seat 1 09:20:41] <- newGame
+[ws seat 1 09:20:41] -> decision seq=1 kind=confirm
+[ws seat 1 09:20:41] <- reply seq=1 choose=[0]
+[ws seat 1 09:20:41] -> decision seq=2 kind=mulligan
+[ws seat 1 09:20:41] <- reply concede=true
+[ws seat 1 09:20:41] <- newGame
+[ws seat 1 09:20:41] -> decision seq=1 kind=mulligan
+[ws seat 1 09:20:41] <- reply concede=true
+[ws seat 1 09:20:42] <- newGame
+[ws seat 1 09:20:42] -> decision seq=1 kind=mulligan
+[ws seat 1 09:20:42] <- reply concede=true
+[ws seat 1 09:20:42] <- newGame
+[ws seat 1 09:20:42] -> decision seq=1 kind=mulligan
+[ws seat 1 09:20:42] <- reply concede=true
+[ws seat 1 09:20:42] <- newGame
+[ws seat 1 09:20:42] -> decision seq=1 kind=confirm
+[ws seat 1 09:20:42] <- reply seq=1 choose=[0]
+[ws seat 1 09:20:42] -> decision seq=2 kind=mulligan
+[ws seat 1 09:20:42] <- reply concede=true
+[ws seat 1 09:20:42] <- newGame
+[ws seat 1 09:20:42] -> decision seq=1 kind=confirm
+[ws seat 1 09:20:42] <- reply seq=1 choose=[0]
+[ws seat 1 09:20:42] -> decision seq=2 kind=mulligan
+[ws seat 1 09:20:42] <- reply concede=true
+[ws seat 1 09:20:42] <- newGame
+[ws seat 1 09:20:42] -> decision seq=1 kind=mulligan
+[ws seat 1 09:20:42] <- reply concede=true
+[ws seat 1 09:20:43] <- newGame
+[ws seat 1 09:20:43] -> decision seq=1 kind=confirm
+[ws seat 1 09:20:43] <- reply seq=1 choose=[0]
+[ws seat 1 09:20:43] -> decision seq=2 kind=mulligan
+[ws seat 1 09:20:43] <- reply concede=true
+[ws seat 1 09:20:43] <- newGame
+[ws seat 1 09:20:43] -> decision seq=1 kind=mulligan
+[ws seat 1 09:20:43] <- reply concede=true
+[ws seat 1 09:20:43] <- newGame
+[ws seat 1 09:20:43] -> decision seq=1 kind=confirm
+[ws seat 1 09:20:43] <- reply seq=1 choose=[0]
+[ws seat 1 09:20:43] -> decision seq=2 kind=mulligan
+[ws seat 1 09:20:43] <- reply concede=true
+Bridge WebSocket server listening on ws://127.0.0.1:60336/
+Desktop test window: http://localhost:60336/window
+App game start: decks 3 ms, ending the old game 0 ms, opening the seat 6 ms
+[ws seat 1 09:20:44] joined
+[ws seat 1 09:20:44] -> decision seq=1 kind=confirm
+[ws seat 1 09:20:44] <- reply seq=1 choose=[0]
+[ws seat 1 09:20:44] -> decision seq=2 kind=mulligan
+[ws seat 1 09:20:44] <- reply concede=true
+[ws seat 1 09:20:44] <- newGame
+[ws seat 1 09:20:44] -> decision seq=1 kind=mulligan
+[ws seat 1 09:20:44] <- reply concede=true
+Bridge WebSocket server listening on ws://127.0.0.1:60336/
+Desktop test window: http://localhost:60336/window
+App game start: decks 10 ms, ending the old game 0 ms, opening the seat 18 ms
+[ws seat 1 09:20:44] joined
+[ws seat 1 09:20:44] -> decision seq=1 kind=confirm
+[ws seat 1 09:20:44] <- reply seq=1 choose=[0]
+[ws seat 1 09:20:44] -> decision seq=2 kind=mulligan
+[ws seat 1 09:20:44] <- reply concede=true
+[ws seat 1 09:20:45] <- newGame
+[ws seat 1 09:20:45] -> decision seq=1 kind=mulligan
+[ws seat 1 09:20:45] <- reply concede=true
+Bridge WebSocket server listening on ws://127.0.0.1:60390/
+Desktop test window: http://localhost:60390/window
+App game start: decks 13 ms, ending the old game 0 ms, opening the seat 10 ms
+[ws seat 1 09:20:45] joined
+[ws seat 1 09:20:45] -> decision seq=1 kind=mulligan
+[ws seat 1 09:20:45] <- reply concede=true
+[ws seat 1 09:20:45] <- newGame
+[ws seat 1 09:20:46] -> decision seq=1 kind=mulligan
+[ws seat 1 09:20:46] <- reply concede=true
+[ws seat 1 09:20:46] <- newGame
+[ws seat 1 09:20:46] -> decision seq=1 kind=confirm
+[ws seat 1 09:20:46] <- reply seq=1 choose=[0]
+[ws seat 1 09:20:46] -> decision seq=2 kind=mulligan
+[ws seat 1 09:20:46] <- reply concede=true
+[ws seat 1 09:20:46] <- newGame
+[ws seat 1 09:20:46] -> decision seq=1 kind=mulligan
+[ws seat 1 09:20:46] <- reply concede=true
+[ws seat 1 09:20:46] <- newGame
+[ws seat 1 09:20:46] -> error: Your deck was changed and is not legal now: it should have at least 99 cards. Go to Play setup to change it or play it anyway.
+[ws seat 1 09:20:46] <- newGame
+[ws seat 1 09:20:46] -> error: Your deck contains 1 banned card: Mana Crypt. Turn on House rules > Allow banned cards in Play setup to play them by agreement.
+[ws seat 1 09:20:46] <- newGame
+[ws seat 1 09:20:46] -> error: Your deck has no commander any more. Pick one in the Deck Lab and save the deck.
+[ws seat 1 09:20:46] <- newGame
+[ws seat 1 09:20:46] -> decision seq=1 kind=confirm
+[ws seat 1 09:20:46] <- reply seq=1 choose=[0]
+[ws seat 1 09:20:47] -> decision seq=2 kind=mulligan
+[ws seat 1 09:20:47] <- reply concede=true
+[ws seat 1 09:20:47] <- newGame
+[ws seat 1 09:20:47] -> decision seq=1 kind=confirm
+[ws seat 1 09:20:47] <- reply seq=1 choose=[0]
+[ws seat 1 09:20:47] -> decision seq=2 kind=mulligan
+[ws seat 1 09:20:47] <- reply concede=true
+[ws seat 1 09:20:47] <- newGame
+[ws seat 1 09:20:47] -> decision seq=1 kind=confirm
+[ws seat 1 09:20:47] <- reply seq=1 choose=[0]
+[ws seat 1 09:20:47] -> decision seq=2 kind=mulligan
+[ws seat 1 09:20:47] <- reply concede=true
+[ws seat 1 09:20:47] <- newGame
+[ws seat 1 09:20:47] -> decision seq=1 kind=confirm
+[ws seat 1 09:20:47] <- reply seq=1 choose=[0]
+[ws seat 1 09:20:47] -> decision seq=2 kind=mulligan
+[ws seat 1 09:20:47] <- reply concede=true
+[ws seat 1 09:20:47] <- newGame
+[ws seat 1 09:20:47] -> error: Ashling's deck contains 1 banned card: Mana Crypt. House rules cover your own deck only; AI rivals play legal decks.
+[ws seat 1 09:20:47] <- newGame
+[ws seat 1 09:20:47] -> error: Ashling's deck has no commander any more. Pick one in the Deck Lab and save the deck.
+[ws seat 1 09:20:47] <- newGame
+[ws seat 1 09:20:47] -> error: Ashling's deck was changed and is not legal now: it should have at least 99 cards. Go to Play setup to change it or play it anyway.
+[ws seat 1 09:20:47] <- newGame
+[ws seat 1 09:20:47] -> error: Ashling's deck "Rival" is not in your decks any more: it was renamed or deleted. Pick another deck in Play setup.
+[ws seat 1 09:20:47] <- newGame
+[ws seat 1 09:20:47] -> decision seq=1 kind=mulligan
+[ws seat 1 09:20:47] <- reply concede=true
+Bridge WebSocket server listening on ws://127.0.0.1:60390/
+Desktop test window: http://localhost:60390/window
+App game start: decks 14 ms, ending the old game 0 ms, opening the seat 5 ms
+[ws seat 1 09:20:48] joined
+[ws seat 1 09:20:48] -> decision seq=1 kind=confirm
+[ws seat 1 09:20:48] <- reply seq=1 choose=[0]
+[ws seat 1 09:20:48] -> decision seq=2 kind=mulligan
+[ws seat 1 09:20:48] <- reply concede=true
+[ws seat 1 09:20:48] <- newGame
+[ws seat 1 09:20:48] -> decision seq=1 kind=confirm
+[ws seat 1 09:20:48] <- reply seq=1 choose=[0]
+[ws seat 1 09:20:48] -> decision seq=2 kind=mulligan
+[ws seat 1 09:20:48] <- reply concede=true
+[ws seat 1 09:20:48] <- newGame
+[ws seat 1 09:20:48] -> error: Ashling's deck was changed and is not legal now: it should have at least 99 cards. Go to Play setup to change it or play it anyway.
+[ws seat 1 09:20:48] <- newGame
+[ws seat 1 09:20:48] -> decision seq=1 kind=confirm
+[ws seat 1 09:20:48] <- reply seq=1 choose=[0]
+[ws seat 1 09:20:48] -> decision seq=2 kind=mulligan
+[ws seat 1 09:20:48] <- reply concede=true
+[ws seat 1 09:20:49] <- newGame
+[ws seat 1 09:20:49] -> decision seq=1 kind=confirm
+[ws seat 1 09:20:49] <- reply seq=1 choose=[0]
+[ws seat 1 09:20:49] -> decision seq=2 kind=mulligan
+[ws seat 1 09:20:49] <- reply concede=true
+Bridge WebSocket server listening on ws://127.0.0.1:60393/
+Desktop test window: http://localhost:60393/window
+App game start: decks 17 ms, ending the old game 0 ms, opening the seat 5 ms
+Bridge WebSocket server listening on ws://127.0.0.1:60393/
+Desktop test window: http://localhost:60393/window
+App game start: decks 12 ms, ending the old game 208 ms, opening the seat 10 ms
+Bridge WebSocket server listening on ws://127.0.0.1:60393/
+Desktop test window: http://localhost:60393/window
+App game start: decks 12 ms, ending the old game 214 ms, opening the seat 11 ms
+Bridge WebSocket server listening on ws://127.0.0.1:60393/
+Desktop test window: http://localhost:60393/window
+App game start: decks 11 ms, ending the old game 214 ms, opening the seat 12 ms
+Bridge WebSocket server listening on ws://127.0.0.1:60393/
+Desktop test window: http://localhost:60393/window
+App game start: decks 16 ms, ending the old game 209 ms, opening the seat 5 ms
+Bridge WebSocket server listening on ws://127.0.0.1:60393/
+Desktop test window: http://localhost:60393/window
+App game start: decks 4 ms, ending the old game 210 ms, opening the seat 8 ms
+Bridge WebSocket server listening on ws://127.0.0.1:60393/
+Desktop test window: http://localhost:60393/window
+App game start: decks 5 ms, ending the old game 207 ms, opening the seat 4 ms
+Bridge WebSocket server listening on ws://127.0.0.1:60393/
+Desktop test window: http://localhost:60393/window
+App game start: decks 5 ms, ending the old game 209 ms, opening the seat 4 ms
+Bridge WebSocket server listening on ws://127.0.0.1:60393/
+Desktop test window: http://localhost:60393/window
+App game start: decks 6 ms, ending the old game 207 ms, opening the seat 10 ms
+Bridge WebSocket server listening on ws://127.0.0.1:60393/
+Desktop test window: http://localhost:60393/window
+App game start: decks 5 ms, ending the old game 203 ms, opening the seat 8 ms
+Bridge WebSocket server listening on ws://127.0.0.1:60393/
+Desktop test window: http://localhost:60393/window
+App game start: decks 4 ms, ending the old game 211 ms, opening the seat 18 ms
+Bridge WebSocket server listening on ws://127.0.0.1:60393/
+Desktop test window: http://localhost:60393/window
+App game start: decks 9 ms, ending the old game 211 ms, opening the seat 23 ms
+Bridge WebSocket server listening on ws://127.0.0.1:60393/
+Desktop test window: http://localhost:60393/window
+App game start: decks 32 ms, ending the old game 212 ms, opening the seat 18 ms
+Bridge WebSocket server listening on ws://127.0.0.1:60393/
+Desktop test window: http://localhost:60393/window
+App game start: decks 17 ms, ending the old game 204 ms, opening the seat 9 ms
+Bridge WebSocket server listening on ws://127.0.0.1:60393/
+Desktop test window: http://localhost:60393/window
+App game start: decks 10 ms, ending the old game 214 ms, opening the seat 6 ms
+Bridge WebSocket server listening on ws://127.0.0.1:60393/
+Desktop test window: http://localhost:60393/window
+App game start: decks 6 ms, ending the old game 207 ms, opening the seat 7 ms
+Bridge WebSocket server listening on ws://127.0.0.1:60393/
+Desktop test window: http://localhost:60393/window
+App game start: decks 6 ms, ending the old game 207 ms, opening the seat 8 ms
+Bridge WebSocket server listening on ws://127.0.0.1:60393/
+Desktop test window: http://localhost:60393/window
+App game start: decks 5 ms, ending the old game 204 ms, opening the seat 4 ms
+Bridge WebSocket server listening on ws://127.0.0.1:60393/
+Desktop test window: http://localhost:60393/window
+App game start: decks 7 ms, ending the old game 207 ms, opening the seat 9 ms
+Bridge WebSocket server listening on ws://127.0.0.1:60393/
+Desktop test window: http://localhost:60393/window
+App game start: decks 5 ms, ending the old game 204 ms, opening the seat 14 ms
+Bridge WebSocket server listening on ws://127.0.0.1:60393/
+Desktop test window: http://localhost:60393/window
+App game start: decks 19 ms, ending the old game 213 ms, opening the seat 8 ms
+Bridge WebSocket server listening on ws://127.0.0.1:60393/
+Desktop test window: http://localhost:60393/window
+App game start: decks 7 ms, ending the old game 205 ms, opening the seat 8 ms
+Bridge WebSocket server listening on ws://127.0.0.1:60393/
+Desktop test window: http://localhost:60393/window
+App game start: decks 9 ms, ending the old game 208 ms, opening the seat 9 ms
+Bridge WebSocket server listening on ws://127.0.0.1:60393/
+Desktop test window: http://localhost:60393/window
+App game start: decks 9 ms, ending the old game 205 ms, opening the seat 17 ms
+Bridge WebSocket server listening on ws://127.0.0.1:60393/
+Desktop test window: http://localhost:60393/window
+App game start: decks 9 ms, ending the old game 207 ms, opening the seat 6 ms
+Bridge WebSocket server listening on ws://127.0.0.1:60393/
+Desktop test window: http://localhost:60393/window
+App game start: decks 5 ms, ending the old game 208 ms, opening the seat 5 ms
+Bridge WebSocket server listening on ws://127.0.0.1:60393/
+Desktop test window: http://localhost:60393/window
+App game start: decks 6 ms, ending the old game 211 ms, opening the seat 17 ms
+Bridge WebSocket server listening on ws://127.0.0.1:60393/
+Desktop test window: http://localhost:60393/window
+App game start: decks 20 ms, ending the old game 216 ms, opening the seat 17 ms
+Bridge WebSocket server listening on ws://127.0.0.1:60393/
+Desktop test window: http://localhost:60393/window
+App game start: decks 9 ms, ending the old game 209 ms, opening the seat 18 ms
+Bridge WebSocket server listening on ws://127.0.0.1:60393/
+Desktop test window: http://localhost:60393/window
+App game start: decks 9 ms, ending the old game 206 ms, opening the seat 20 ms
+Bridge WebSocket server listening on ws://127.0.0.1:60393/
+Desktop test window: http://localhost:60393/window
+App game start: decks 27 ms, ending the old game 203 ms, opening the seat 9 ms
+Bridge WebSocket server listening on ws://127.0.0.1:60393/
+Desktop test window: http://localhost:60393/window
+App game start: decks 21 ms, ending the old game 208 ms, opening the seat 15 ms
+Bridge WebSocket server listening on ws://127.0.0.1:60393/
+Desktop test window: http://localhost:60393/window
+App game start: decks 16 ms, ending the old game 204 ms, opening the seat 7 ms
+Bridge WebSocket server listening on ws://127.0.0.1:60393/
+Desktop test window: http://localhost:60393/window
+App game start: decks 6 ms, ending the old game 203 ms, opening the seat 6 ms
+Bridge WebSocket server listening on ws://127.0.0.1:60393/
+Desktop test window: http://localhost:60393/window
+App game start: decks 5 ms, ending the old game 208 ms, opening the seat 4 ms
+Bridge WebSocket server listening on ws://127.0.0.1:60393/
+Desktop test window: http://localhost:60393/window
+App game start: decks 5 ms, ending the old game 210 ms, opening the seat 5 ms
+Bridge WebSocket server listening on ws://127.0.0.1:60405/
+Desktop test window: http://localhost:60405/window
+App game start: decks 8 ms, ending the old game 0 ms, opening the seat 6 ms
+[ws seat 1 09:20:57] joined
+[ws seat 1 09:20:57] -> decision seq=1 kind=mulligan
+Warning: default (ie. inherited from base class) implementation of confirmAction is used by Mister Fantastic for forge.ai.ability.PermanentCreatureAi. Consider declaring an overloaded method
+Records: could not read C:\Users\Alex\AppData\Local\Temp\lab-qa-records12009928334419269850\records.json: com.google.gson.JsonSyntaxException: java.io.EOFException: End of input at line 1 column 31 path $.records[0].id
+Records: could not read C:\Users\Alex\AppData\Local\Temp\lab-qa-records12009928334419269850\records.json: com.google.gson.JsonSyntaxException: java.io.EOFException: End of input at line 1 column 31 path $.records[0].id
+Records: C:\Users\Alex\AppData\Local\Temp\lab-qa-records12009928334419269850\records.json was unreadable; the .bak is kept as it is
+Records: could not read C:\Users\Alex\AppData\Local\Temp\prolif-rec4022436289172449727\records.json: com.google.gson.JsonSyntaxException: com.google.gson.stream.MalformedJsonException: Unterminated string at line 1 column 31 path $.records[0].
+See https://github.com/google/gson/blob/main/Troubleshooting.md#malformed-json
+Records: could not read C:\Users\Alex\AppData\Local\Temp\prolif-rec4022436289172449727\records.json: com.google.gson.JsonSyntaxException: com.google.gson.stream.MalformedJsonException: Unterminated string at line 1 column 31 path $.records[0].
+See https://github.com/google/gson/blob/main/Troubleshooting.md#malformed-json
+Bridge WebSocket server listening on ws://127.0.0.1:63544/
+[headless] t: Overwrite? (dismissed, no option chosen)
+[headless] t: n? (using initial input: 7)
+[headless] t: n? (using initial input: 0)
+[headless] t: file chooser (cancelled)
+[watchdog] An endless loop that no one can stop (394 stack resolutions in one step): the game is a draw (rule 104.4b)
+[watchdog] An endless loop that no one can stop (394 stack resolutions in one step): the game is a draw (rule 104.4b)
+[watchdog] game ended: An endless loop that no one can stop (394 stack resolutions in one step): the game is a draw (rule 104.4b)
+[decider You] ignored a reply for seq 2 while seq 3 is open
+[decider You] ignored a reply for seq 4 while seq 5 is open
+[decider You] ignored a reply for seq 5 while seq 6 is open
+[decider You] ignored a reply for seq 15 while seq 16 is open
+[decider You] ignored a reply for seq 17 while seq 18 is open
+[decider You] ignored a reply for seq 17 while seq 18 is open
+[decider You] ignored a reply for seq -1 while seq 21 is open
+[decider You] ignored a reply for seq 20 while seq 21 is open
+[decider You] ignored a reply for seq 20 while seq 21 is open
+[decider You] ignored a reply for seq 22 while seq 23 is open
+[decider You] ignored a reply for seq 23 while seq 24 is open
+[decider You] ignored a reply for seq 23 while seq 24 is open
+[decider You] ignored a reply for seq -1 while seq 27 is open
+[decider You] ignored a reply for seq 30 while seq 31 is open
+[decider You] ignored a reply for seq 33 while seq 34 is open
+[decider You] ignored a reply for seq 34 while seq 35 is open
+[decider You] ignored a reply for seq 34 while seq 35 is open
+[decider You] ignored a reply for seq 37 while seq 38 is open
+[decider You] ignored a reply for seq 37 while seq 38 is open
+[decider You] ignored a reply for seq 39 while seq 40 is open
+[decider You] ignored a reply for seq -1 while seq 41 is open
+[decider You] ignored a reply for seq 43 while seq 44 is open
+[decider You] ignored a reply for seq 46 while seq 47 is open
+[decider You] ignored a reply for seq 47 while seq 48 is open
+[decider You] ignored a reply for seq 48 while seq 49 is open
+[decider You] ignored a reply for seq 48 while seq 49 is open
+[decider You] ignored a reply for seq 50 while seq 51 is open
+[decider You] ignored a reply for seq 51 while seq 52 is open
+[decider You] ignored a reply for seq 53 while seq 54 is open
+[decider You] ignored a reply for seq 56 while seq 57 is open
+[decider You] ignored a reply for seq 56 while seq 57 is open
+[decider You] ignored a reply for seq 57 while seq 58 is open
+[decider You] ignored a reply for seq 59 while seq 60 is open
+[decider You] ignored a reply for seq 60 while seq 61 is open
+[decider You] ignored a reply for seq 112 while seq 62 is open
+[decider You] ignored a reply for seq 68 while seq 69 is open
+[decider You] ignored a reply for seq 70 while seq 71 is open
+[decider You] ignored a reply for seq 121 while seq 71 is open
+[decider You] ignored a reply for seq 125 while seq 75 is open
+[decider You] ignored a reply for seq 78 while seq 79 is open
+[decider You] ignored a reply for seq 78 while seq 79 is open
+[decider You] ignored a reply for seq 79 while seq 80 is open
+[decider You] ignored a reply for seq 79 while seq 80 is open
+[decider You] ignored a reply for seq 81 while seq 82 is open
+[decider You] ignored a reply for seq 135 while seq 85 is open
+[decider You] ignored a reply for seq 85 while seq 86 is open
+[decider You] ignored a reply for seq 88 while seq 89 is open
+[decider You] ignored a reply for seq -1 while seq 89 is open
+[decider You] ignored a reply for seq 144 while seq 94 is open
+[decider You] ignored a reply for seq 96 while seq 97 is open
+[decider You] ignored a reply for seq 98 while seq 99 is open
+[decider You] ignored a reply for seq 102 while seq 103 is open
+[decider You] ignored a reply for seq 102 while seq 103 is open
+[decider You] ignored a reply for seq 103 while seq 104 is open
+[decider You] ignored a reply for seq 103 while seq 104 is open
+[decider You] ignored a reply for seq 103 while seq 104 is open
+[decider You] ignored a reply for seq 2 while seq 3 is open
+[decider You] ignored a reply for seq 2 while seq 3 is open
+[decider You] ignored a reply for seq -1 while seq 5 is open
+[decider You] ignored a reply for seq -1 while seq 7 is open
+[decider You] ignored a reply for seq 7 while seq 8 is open
+[decider You] ignored a reply for seq 9 while seq 10 is open
+[decider You] ignored a reply for seq 10 while seq 11 is open
+[decider You] ignored a reply for seq 11 while seq 12 is open
+[decider You] ignored a reply for seq 14 while seq 15 is open
+[decider You] ignored a reply for seq 16 while seq 17 is open
+[decider You] ignored a reply for seq 17 while seq 18 is open
+[decider You] ignored a reply for seq 18 while seq 19 is open
+[decider You] ignored a reply for seq 19 while seq 20 is open
+[decider You] ignored a reply for seq 20 while seq 21 is open
+[decider You] ignored a reply for seq 21 while seq 22 is open
+[decider You] ignored a reply for seq 1 while seq 2 is open
+[decider You] ignored a reply for seq 2 while seq 3 is open
+[decider You] ignored a reply for seq 2 while seq 3 is open
+[decider You] ignored a reply for seq 4 while seq 5 is open
+[decider You] ignored a reply for seq 4 while seq 5 is open
+[decider You] ignored a reply for seq 5 while seq 6 is open
+[decider You] ignored a reply for seq 5 while seq 6 is open
+[decider You] ignored a reply for seq 5 while seq 6 is open
+[decider You] ignored a reply for seq 7 while seq 8 is open
+[decider You] ignored a reply for seq 8 while seq 9 is open
+[decider You] ignored a reply for seq 11 while seq 12 is open
+[decider You] ignored a reply for seq 19 while seq 20 is open
+[decider You] ignored a reply for seq 19 while seq 21 is open
+[decider You] ignored a reply for seq 20 while seq 21 is open
+[decider You] ignored a reply for seq 23 while seq 24 is open
+[decider You] ignored a reply for seq 24 while seq 25 is open
+[decider You] ignored a reply for seq 24 while seq 25 is open
+[decider You] ignored a reply for seq 4 while seq 5 is open
+[decider You] ignored a reply for seq 5 while seq 6 is open
+[decider You] ignored a reply for seq 6 while seq 7 is open
+[decider You] ignored a reply for seq -1 while seq 8 is open
+[decider You] ignored a reply for seq 10 while seq 11 is open
+[decider You] ignored a reply for seq 12 while seq 13 is open
+[decider You] ignored a reply for seq 12 while seq 13 is open
+[decider You] ignored a reply for seq 16 while seq 17 is open
+[decider You] ignored a reply for seq 17 while seq 18 is open
+[decider You] ignored a reply for seq 17 while seq 18 is open
+[decider You] ignored a reply for seq 18 while seq 19 is open
+[decider You] ignored a reply for seq 19 while seq 20 is open
+[decider You] ignored a reply for seq 20 while seq 21 is open
+[decider You] ignored a reply for seq 20 while seq 21 is open
+[decider You] ignored a reply for seq 23 while seq 24 is open
+[decider You] ignored a reply for seq 26 while seq 27 is open
+[decider You] ignored a reply for seq 28 while seq 29 is open
+[decider You] ignored a reply for seq 29 while seq 30 is open
+[decider You] ignored a reply for seq 29 while seq 30 is open
+[decider You] ignored a reply for seq 29 while seq 30 is open
+[decider You] ignored a reply for seq 29 while seq 30 is open
+[decider You] ignored a reply for seq 29 while seq 30 is open
+[decider You] ignored a reply for seq 32 while seq 33 is open
+[decider You] ignored a reply for seq 36 while seq 37 is open
+[decider You] ignored a reply for seq 36 while seq 37 is open
+[decider You] ignored a reply for seq 39 while seq 40 is open
+[decider You] ignored a reply for seq 43 while seq 44 is open
+[decider You] ignored a reply for seq 44 while seq 45 is open
+[decider You] ignored a reply for seq 44 while seq 45 is open
+[decider You] ignored a reply for seq 98 while seq 48 is open
+[decider You] ignored a reply for seq 56 while seq 57 is open
+[decider You] ignored a reply for seq 58 while seq 59 is open
+[decider You] ignored a reply for seq 58 while seq 59 is open
+[decider You] ignored a reply for seq 59 while seq 60 is open
+[decider You] ignored a reply for seq 60 while seq 61 is open
+[decider You] ignored a reply for seq 60 while seq 61 is open
+[decider You] ignored a reply for seq 60 while seq 61 is open
+[decider You] ignored a reply for seq 62 while seq 63 is open
+[decider You] ignored a reply for seq 62 while seq 63 is open
+[decider You] ignored a reply for seq 62 while seq 63 is open
+[decider You] ignored a reply for seq 63 while seq 64 is open
+[decider You] ignored a reply for seq 64 while seq 65 is open
+[decider You] ignored a reply for seq 67 while seq 68 is open
+[decider You] ignored a reply for seq -1 while seq 69 is open
+[decider You] ignored a reply for seq 68 while seq 69 is open
+[decider You] ignored a reply for seq 70 while seq 71 is open
+[decider You] ignored a reply for seq 72 while seq 73 is open
+[decider You] ignored a reply for seq 72 while seq 73 is open
+[decider You] ignored a reply for seq 73 while seq 74 is open
+[decider You] ignored a reply for seq 74 while seq 75 is open
+[decider You] ignored a reply for seq 78 while seq 79 is open
+[decider You] ignored a reply for seq 79 while seq 80 is open
+[decider You] ignored a reply for seq 81 while seq 82 is open
+[decider You] ignored a reply for seq 82 while seq 83 is open
+[decider You] ignored a reply for seq 82 while seq 83 is open
+Bridge WebSocket server listening on ws://127.0.0.1:60339/
+Desktop test window: http://localhost:60339/window
+App game start: decks 25 ms, ending the old game 0 ms, opening the seat 17 ms
+[ws seat 1 09:37:27] joined
+[ws seat 1 09:37:27] -> decision seq=1 kind=confirm
+Seat 1 (You) disconnected; waiting 315360000 s for it to rejoin
+Seat 1 (You) rejoined
+[ws seat 1 09:37:29] rejoined; re-sent decision seq=1 kind=confirm
+Seat 1 (You) disconnected; waiting 315360000 s for it to rejoin
+Bridge WebSocket server listening on ws://127.0.0.1:60339/
+Desktop test window: http://localhost:60339/window
+[watchdog] This board is very big, so the game is still working on this step. It goes on by itself.
+[watchdog] The game is still working on this step (5 s so far). It goes on by itself.
+[watchdog] This board is very big, so the game is still working on this step. It goes on by itself.
+Bridge WebSocket server listening on ws://127.0.0.1:51227/
+Desktop test window: http://localhost:51227/window
+App game start: decks 40 ms, ending the old game 0 ms, opening the seat 11 ms
+[ws seat 1 09:44:19] joined
+[ws seat 1 09:44:19] -> decision seq=1 kind=mulligan
+Seat 1 (You) disconnected; waiting 315360000 s for it to rejoin
+Bridge WebSocket server listening on ws://127.0.0.1:51229/
+Desktop test window: http://localhost:51229/window
+App game start: decks 29 ms, ending the old game 0 ms, opening the seat 10 ms
+[ws seat 1 09:44:20] joined
+[ws seat 1 09:44:20] -> decision seq=1 kind=mulligan
+Seat 1 (You) disconnected; waiting 315360000 s for it to rejoin
+Bridge WebSocket server listening on ws://127.0.0.1:51231/
+Desktop test window: http://localhost:51231/window
+App game start: decks 36 ms, ending the old game 0 ms, opening the seat 14 ms
+[ws seat 1 09:44:21] joined
+[ws seat 1 09:44:21] -> decision seq=1 kind=mulligan
+Seat 1 (You) disconnected; waiting 315360000 s for it to rejoin
+Bridge WebSocket server listening on ws://127.0.0.1:51233/
+Desktop test window: http://localhost:51233/window
+App game start: decks 33 ms, ending the old game 0 ms, opening the seat 25 ms
+[ws seat 1 09:44:22] joined
+[ws seat 1 09:44:22] -> decision seq=1 kind=mulligan
+Seat 1 (You) disconnected; waiting 315360000 s for it to rejoin
+Bridge WebSocket server listening on ws://127.0.0.1:51235/
+Desktop test window: http://localhost:51235/window
+App game start: decks 31 ms, ending the old game 0 ms, opening the seat 15 ms
+[ws seat 1 09:44:23] joined
+[ws seat 1 09:44:23] -> decision seq=1 kind=mulligan
+Seat 1 (You) disconnected; waiting 315360000 s for it to rejoin
+Bridge WebSocket server listening on ws://127.0.0.1:51237/
+Desktop test window: http://localhost:51237/window
+App game start: decks 31 ms, ending the old game 0 ms, opening the seat 13 ms
+[ws seat 1 09:44:24] joined
+Seat 1 (Your AI) disconnected; waiting 315360000 s for it to rejoin
+hidden has neither ManaCost nor Color
+Bridge WebSocket server listening on ws://127.0.0.1:52189/
+Desktop test window: http://localhost:52189/window
+App game start: decks 31 ms, ending the old game 0 ms, opening the seat 14 ms
+[ws seat 1 09:45:15] joined
+[ws seat 1 09:45:16] -> decision seq=1 kind=select
+Bridge WebSocket server listening on ws://127.0.0.1:52191/
+Desktop test window: http://localhost:52191/window
+App game start: decks 32 ms, ending the old game 0 ms, opening the seat 15 ms
+[ws seat 1 09:45:16] joined
+Bridge WebSocket server listening on ws://127.0.0.1:52193/
+Desktop test window: http://localhost:52193/window
+App game start: decks 28 ms, ending the old game 0 ms, opening the seat 16 ms
+[ws seat 1 09:45:16] -> decision seq=1 kind=select
+[ws seat 1 09:45:16] joined
+[ws seat 1 09:45:16] -> decision seq=1 kind=confirm
+[ws seat 1 09:45:16] <- reply seq=1 concede=true
+Warning: default (ie. inherited from base class) implementation of confirmAction is used by Derevi, Empyrial Tactician for forge.ai.ability.PermanentCreatureAi. Consider declaring an overloaded method
+Warning: default (ie. inherited from base class) implementation of confirmAction is used by Derevi, Empyrial Tactician for forge.ai.ability.PermanentCreatureAi. Consider declaring an overloaded method
+Warning: default (ie. inherited from base class) implementation of confirmAction is used by Derevi, Empyrial Tactician for forge.ai.ability.PermanentCreatureAi. Consider declaring an overloaded method
+Warning: default (ie. inherited from base class) implementation of confirmAction is used by Derevi, Empyrial Tactician for forge.ai.ability.PermanentCreatureAi. Consider declaring an overloaded method
+[ws seat 1 09:45:28] <- newGame
+[ws seat 1 09:45:28] -> decision seq=1 kind=mulligan
+Seat 1 (You) disconnected; waiting 315360000 s for it to rejoin
+Seat 1 (You) disconnected; waiting 315360000 s for it to rejoin
+Seat 1 (You) disconnected; waiting 315360000 s for it to rejoin
+DiscoverEffect Error: Geological Appraiser (121) found Thrill of Possibility (123) but couldn't play sa
+SVar 'VoteNum' not found in ability, fallback to Card (Truth or Consequences). Ability is ()
+SVar 'VoteNum' not defined in Card (Truth or Consequences)
+Crashing Wave has neither ManaCost nor Color
+TokenDb: no edition with code 'XYZ', using a fallback printing for its tokens
+Villainous Wrath has neither ManaCost nor Color
+Undercity's Embrace has neither ManaCost nor Color
+Their Number Is Legion has neither ManaCost nor Color
+Titania's Command has neither ManaCost nor Color
+Crashing Wave has neither ManaCost nor Color
+Blessing of Frost has neither ManaCost nor Color
+Invasion of Alara has neither ManaCost nor Color
+Haphazard Bombardment has neither ManaCost nor Color
+Scroll Rack has neither ManaCost nor Color
+Gleeful Demolition has neither ManaCost nor Color
+[watchdog] An endless loop that no one can stop (494 stack resolutions in one step): the game is a draw (rule 104.4b)
+[watchdog] An endless loop that no one can stop (494 stack resolutions in one step): the game is a draw (rule 104.4b)
+[watchdog] game ended: An endless loop that no one can stop (494 stack resolutions in one step): the game is a draw (rule 104.4b)
+[watchdog] An endless loop that no one can stop (1065 stack resolutions in one step): the game is a draw (rule 104.4b)
+[watchdog] An endless loop that no one can stop (1065 stack resolutions in one step): the game is a draw (rule 104.4b)
+[watchdog] game ended: An endless loop that no one can stop (1065 stack resolutions in one step): the game is a draw (rule 104.4b)
+Bridge WebSocket server listening on ws://127.0.0.1:64987/
+[ws seat 1 10:01:33] joined
+[ws seat 1 10:01:33] -> decision seq=1 kind=priority
+[ws seat 1 10:01:33] <- reply seq=1 choose=[0]
+[ws seat 1 10:01:33] -> decision seq=2 kind=priority
+Seat 1 (You) disconnected; waiting 300 s for it to rejoin
+Seat 1 (You) rejoined
+[ws seat 1 10:01:33] rejoined; re-sent decision seq=2 kind=priority
+[ws seat 1 10:01:33] -> decision seq=3 kind=priority
+Murder (1): A spell - [Couldn't add to stack, failed to target][[]]
+Murder (1): Murder (1) - [Couldn't add to stack, failed to target] - Destroy target creature.[[]]
+Murder (1): Murder (1) - [Couldn't add to stack, failed to target] - Destroy target creature.[[]]
+Online: hosting room SWBKYR (home network port 55348)
+Online: Gus joined room SWBKYR (home)
+Bridge WebSocket server listening on ws://127.0.0.1:55347/
+Desktop test window: http://localhost:55347/window
+Online: room SWBKYR started a game: [Hana, Gus]
+[ws seat 1 10:02:17] joined
+[ws seat 2 10:02:17] joined
+[ws seat 2 10:02:17] -> decision seq=1 kind=confirm
+[ws seat 2 10:02:17] <- reply seq=1 choose=[0]
+[ws seat 2 10:02:17] -> decision seq=2 kind=mulligan
+[ws seat 2 10:02:17] <- reply seq=2 choose=[0]
+[ws seat 1 10:02:17] -> decision seq=1 kind=mulligan
+[ws seat 1 10:02:17] <- reply seq=1 choose=[0]
+[ws seat 2 10:02:17] -> decision seq=3 kind=priority
+[ws seat 2 10:02:17] <- reply seq=3 choose=[1]
+[ws seat 1 10:02:17] -> decision seq=2 kind=priority
+[ws seat 1 10:02:17] <- reply seq=2 choose=[3]
+[ws seat 1 10:02:17] -> decision seq=3 kind=priority
+[ws seat 1 10:02:17] <- reply seq=3 choose=[7]
+[ws seat 1 10:02:17] -> decision seq=4 kind=payMana
+[ws seat 1 10:02:17] <- reply seq=4 choose=[1]
+[ws seat 1 10:02:17] -> decision seq=5 kind=payMana
+[ws seat 1 10:02:17] <- reply seq=5 choose=[1]
+[ws seat 1 10:02:17] -> decision seq=6 kind=payMana
+[ws seat 1 10:02:17] <- reply seq=6 choose=[1]
+[ws seat 1 10:02:17] -> decision seq=7 kind=payMana
+[ws seat 1 10:02:17] <- reply seq=7 choose=[1]
+[ws seat 1 10:02:17] -> decision seq=8 kind=payMana
+[ws seat 1 10:02:17] <- reply seq=8 choose=[1]
+[ws seat 1 10:02:17] -> decision seq=9 kind=payMana
+[ws seat 1 10:02:17] <- reply seq=9 choose=[1]
+[ws seat 1 10:02:17] -> decision seq=10 kind=payMana
+[ws seat 1 10:02:17] <- reply seq=10 choose=[1]
+[ws seat 1 10:02:17] -> decision seq=11 kind=payMana
+[ws seat 1 10:02:17] <- reply seq=11 choose=[1]
+[ws seat 1 10:02:17] -> decision seq=12 kind=payMana
+[ws seat 1 10:02:17] <- reply seq=12 choose=[1]
+[ws seat 1 10:02:17] -> decision seq=13 kind=payMana
+[ws seat 1 10:02:17] <- reply seq=13 choose=[1]
+[ws seat 1 10:02:17] -> decision seq=14 kind=payMana
+[ws seat 1 10:02:17] <- reply seq=14 choose=[1]
+[ws seat 1 10:02:17] -> decision seq=15 kind=payMana
+[ws seat 1 10:02:17] <- reply seq=15 choose=[1]
+[ws seat 1 10:02:17] -> decision seq=16 kind=payMana
+[ws seat 1 10:02:17] <- reply seq=16 choose=[1]
+[ws seat 1 10:02:17] -> decision seq=17 kind=payMana
+[ws seat 1 10:02:17] <- reply seq=17 choose=[1]
+[ws seat 1 10:02:17] -> decision seq=18 kind=payMana
+[ws seat 1 10:02:17] <- reply seq=18 choose=[1]
+[ws seat 1 10:02:17] -> decision seq=19 kind=payMana
+[ws seat 1 10:02:17] <- reply seq=19 choose=[1]
+[ws seat 1 10:02:17] -> decision seq=20 kind=payMana
+[ws seat 1 10:02:17] <- reply seq=20 choose=[1]
+[ws seat 1 10:02:17] -> decision seq=21 kind=payMana
+[ws seat 1 10:02:17] <- reply seq=21 choose=[1]
+[ws seat 1 10:02:17] -> decision seq=22 kind=payMana
+[ws seat 1 10:02:17] <- reply seq=22 choose=[1]
+[ws seat 1 10:02:17] -> decision seq=23 kind=payMana
+[ws seat 1 10:02:17] <- reply seq=23 choose=[1]
+[ws seat 1 10:02:17] -> decision seq=24 kind=payMana
+[ws seat 1 10:02:17] <- reply seq=24 choose=[1]
+[ws seat 1 10:02:17] -> decision seq=25 kind=payMana
+[ws seat 1 10:02:17] <- reply seq=25 choose=[1]
+[ws seat 1 10:02:17] -> decision seq=26 kind=payMana
+[ws seat 1 10:02:17] <- reply seq=26 choose=[1]
+[ws seat 1 10:02:17] -> decision seq=27 kind=payMana
+[ws seat 1 10:02:17] <- reply seq=27 choose=[1]
+[ws seat 1 10:02:17] -> decision seq=28 kind=payMana
+[ws seat 1 10:02:17] <- reply seq=28 choose=[1]
+[ws seat 1 10:02:17] -> decision seq=29 kind=payMana
+[ws seat 1 10:02:17] <- reply seq=29 choose=[1]
+[ws seat 1 10:02:17] -> decision seq=30 kind=payMana
+[ws seat 1 10:02:17] <- reply seq=30 choose=[1]
+[ws seat 1 10:02:17] -> decision seq=31 kind=payMana
+[ws seat 1 10:02:17] <- reply seq=31 choose=[1]
+[ws seat 1 10:02:17] -> decision seq=32 kind=payMana
+[ws seat 1 10:02:17] <- reply seq=32 choose=[1]
+[ws seat 1 10:02:17] -> decision seq=33 kind=payMana
+[ws seat 1 10:02:17] <- reply seq=33 choose=[1]
+[ws seat 1 10:02:17] -> decision seq=34 kind=payMana
+[ws seat 1 10:02:17] <- reply seq=34 choose=[1]
+[ws seat 1 10:02:17] -> decision seq=35 kind=payMana
+[ws seat 1 10:02:17] <- reply seq=35 choose=[1]
+[ws seat 1 10:02:17] -> decision seq=36 kind=payMana
+[ws seat 1 10:02:17] <- reply seq=36 choose=[1]
+[ws seat 1 10:02:17] -> decision seq=37 kind=payMana
+[ws seat 1 10:02:17] <- reply seq=37 choose=[1]
+[ws seat 1 10:02:17] -> decision seq=38 kind=payMana
+[ws seat 1 10:02:17] <- reply seq=38 choose=[1]
+[ws seat 1 10:02:17] -> decision seq=39 kind=payMana
+[ws seat 1 10:02:17] <- reply seq=39 choose=[1]
+[ws seat 1 10:02:17] -> decision seq=40 kind=payMana
+[ws seat 1 10:02:17] <- reply seq=40 choose=[1]
+[ws seat 1 10:02:17] -> decision seq=41 kind=payMana
+[ws seat 1 10:02:17] <- reply seq=41 choose=[1]
+[ws seat 1 10:02:17] -> decision seq=42 kind=payMana
+[ws seat 1 10:02:17] <- reply seq=42 choose=[1]
+[ws seat 1 10:02:17] -> decision seq=43 kind=payMana
+[ws seat 1 10:02:17] <- reply seq=43 choose=[1]
+[ws seat 1 10:02:17] -> decision seq=44 kind=payMana
+[ws seat 1 10:02:17] <- reply seq=44 choose=[1]
+[ws seat 1 10:02:17] -> decision seq=45 kind=payMana
+[ws seat 1 10:02:17] <- reply seq=45 choose=[1]
+[ws seat 1 10:02:17] -> decision seq=46 kind=payMana
+[ws seat 1 10:02:17] <- reply seq=46 choose=[1]
+[ws seat 1 10:02:17] -> decision seq=47 kind=payMana
+[ws seat 1 10:02:17] <- reply seq=47 choose=[1]
+[ws seat 1 10:02:17] -> decision seq=48 kind=payMana
+[ws seat 1 10:02:17] <- reply seq=48 choose=[1]
+[ws seat 1 10:02:17] -> decision seq=49 kind=payMana
+[ws seat 1 10:02:17] <- reply seq=49 choose=[1]
+[ws seat 1 10:02:17] -> decision seq=50 kind=payMana
+[ws seat 1 10:02:17] <- reply seq=50 choose=[0]
+[ws seat 1 10:02:17] -> decision seq=51 kind=priority
+[ws seat 1 10:02:17] <- reply seq=51 choose=[3]
+[ws seat 1 10:02:17] -> decision seq=52 kind=choose
+[ws seat 1 10:02:17] <- reply seq=52 choose=[]
+[ws seat 1 10:02:17] -> decision seq=53 kind=payMana
+[ws seat 1 10:02:17] <- reply seq=53 choose=[0]
+[ws seat 2 10:02:17] -> decision seq=4 kind=priority
+[ws seat 2 10:02:17] <- reply seq=4 choose=[3]
+[ws seat 2 10:02:17] -> decision seq=5 kind=number
+[ws seat 2 10:02:17] <- reply seq=5 number=4
+[ws seat 2 10:02:17] -> decision seq=6 kind=payMana
+[ws seat 2 10:02:17] <- reply seq=6 choose=[0]
+[ws seat 2 10:02:17] -> decision seq=7 kind=priority
+[ws seat 2 10:02:17] <- reply seq=7 choose=[3]
+[ws seat 2 10:02:17] -> decision seq=8 kind=number
+[ws seat 2 10:02:17] <- reply seq=8 number=2
+[ws seat 2 10:02:17] -> decision seq=9 kind=payMana
+[ws seat 2 10:02:17] <- reply seq=9 choose=[0]
+[ws seat 2 10:02:18] -> decision seq=10 kind=priority
+[ws seat 2 10:02:18] <- reply seq=10 choose=[5]
+[ws seat 2 10:02:18] -> decision seq=11 kind=number
+[ws seat 2 10:02:18] <- reply seq=11 number=4
+[ws seat 2 10:02:18] -> decision seq=12 kind=payMana
+[ws seat 2 10:02:18] <- reply seq=12 choose=[0]
+[ws seat 2 10:02:18] -> decision seq=13 kind=priority
+[ws seat 2 10:02:18] <- reply seq=13 choose=[0]
+[ws seat 2 10:02:18] -> decision seq=14 kind=priority
+[ws seat 2 10:02:18] <- reply seq=14 choose=[4]
+[ws seat 2 10:02:18] -> decision seq=15 kind=number
+[ws seat 2 10:02:18] <- reply seq=15 number=0
+[ws seat 2 10:02:18] -> decision seq=16 kind=payMana
+[ws seat 2 10:02:18] <- reply seq=16 choose=[0]
+[ws seat 2 10:02:18] -> decision seq=17 kind=priority
+[ws seat 2 10:02:18] <- reply seq=17 choose=[3]
+[ws seat 2 10:02:18] -> decision seq=18 kind=number
+[ws seat 2 10:02:18] <- reply seq=18 number=2
+[ws seat 2 10:02:18] -> decision seq=19 kind=payMana
+[ws seat 2 10:02:18] <- reply seq=19 choose=[0]
+[ws seat 2 10:02:18] -> decision seq=20 kind=priority
+[ws seat 2 10:02:18] <- reply seq=20 choose=[4]
+[ws seat 2 10:02:18] -> decision seq=21 kind=number
+[ws seat 2 10:02:18] <- reply seq=21 number=4
+[ws seat 2 10:02:18] -> decision seq=22 kind=payMana
+[ws seat 2 10:02:18] <- reply seq=22 choose=[0]
+[ws seat 2 10:02:18] -> decision seq=23 kind=priority
+[ws seat 2 10:02:18] <- reply seq=23 choose=[6]
+[ws seat 2 10:02:18] -> decision seq=24 kind=payMana
+[ws seat 2 10:02:18] <- reply seq=24 choose=[0]
+[ws seat 2 10:02:18] -> decision seq=25 kind=priority
+[ws seat 2 10:02:18] <- reply seq=25 choose=[0]
+[ws seat 2 10:02:18] -> decision seq=26 kind=select
+[ws seat 2 10:02:18] <- reply seq=26 choose=[3]
+[ws seat 1 10:02:18] -> decision seq=54 kind=priority
+[ws seat 1 10:02:18] <- reply concede=true
+Seat 2 (Gus) disconnected; waiting 180 s for it to rejoin
+Online: room SWBKYR closed
+Scroll Rack has neither ManaCost nor Color
+Apple of Eden, Isu Relic has neither ManaCost nor Color
+Become Anonymous has neither ManaCost nor Color
+Jeskai Infiltrator has neither ManaCost nor Color
+Murder (1): A spell - [Couldn't add to stack, failed to target][[]]
+Murder (1): A spell - [Couldn't add to stack, failed to target][[]]
+Murder (1): Murder (1) - [Couldn't add to stack, failed to target] - Destroy target creature.[[]]
+Murder (1): A spell - [Couldn't add to stack, failed to target][[]]
+Demon Bolt (1): A spell - [Couldn't add to stack, failed to target][[]]
+Murder (1): Murder (1) - [Couldn't add to stack, failed to target] - Destroy target creature. (without paying its mana cost)[[]]
+Murder (1): Murder (1) - [Couldn't add to stack, failed to target] - Destroy target creature. by Abbot of Keral Keep (17)[[]]
+Murder (1): Murder (1) - [Couldn't add to stack, failed to target] - Destroy target creature. by Dire Fleet Daredevil (17) (may spend mana as though it were mana of any type to cast it)[[]]
+Murder (1): Murder (1) - [Couldn't add to stack, failed to target] - Destroy target creature. by Light Up the Stage (2)[[]]
+Murder (1): A spell - [Couldn't add to stack, failed to target][[]]
+Truth or Consequences has neither ManaCost nor Color
+Dyfed, the Guiding Hand has neither ManaCost nor Color
+Dyfed, the Guiding Hand has neither ManaCost nor Color
+[game] still running 60 s after the time limit: abandoned as a timed-out draw
+Dyfed, the Guiding Hand has neither ManaCost nor Color
+Bridge WebSocket server listening on ws://127.0.0.1:53725/
+[ws seat 1 10:04:31] joined
+[ws seat 1 10:04:31] -> decision seq=1 kind=confirm
+[ws seat 1 10:04:31] <- reply seq=1 choose=[0]
+[ws seat 1 10:04:31] -> decision seq=2 kind=mulligan
+[ws seat 1 10:04:31] <- reply seq=2 choose=[0]
+[ws seat 1 10:04:31] -> decision seq=3 kind=priority
+[ws seat 1 10:04:31] <- reply seq=3 choose=[3]
+[ws seat 1 10:04:31] -> decision seq=4 kind=number
+[ws seat 1 10:04:31] <- reply seq=4 choose=[2]
+[ws seat 1 10:04:31] -> decision seq=5 kind=target
+[ws seat 1 10:04:31] <- reply seq=5 choose=[1]
+[ws seat 1 10:04:31] -> decision seq=6 kind=target
+Seat 1 (You) disconnected; waiting 20 s for it to rejoin
+Seat 1 (You) rejoined
+[ws seat 1 10:04:32] rejoined; re-sent decision seq=6 kind=target
+[ws seat 1 10:04:32] <- reply seq=6 choose=[1]
+[ws seat 1 10:04:32] -> decision seq=7 kind=priority
+[ws seat 1 10:04:32] <- reply concede=true
+Bridge WebSocket server listening on ws://127.0.0.1:53728/
+[ws seat 1 10:04:32] joined
+[ws seat 1 10:04:32] -> decision seq=1 kind=confirm
+[ws seat 1 10:04:32] <- reply seq=1 choose=[0]
+[ws seat 1 10:04:32] -> decision seq=2 kind=mulligan
+[ws seat 1 10:04:32] <- reply seq=2 choose=[0]
+[ws seat 1 10:04:32] -> decision seq=3 kind=priority
+[ws seat 1 10:04:32] <- reply seq=3 choose=[2]
+[ws seat 1 10:04:32] -> decision seq=4 kind=target
+[ws seat 1 10:04:32] <- reply seq=4 choose=[2]
+[ws seat 1 10:04:32] -> decision seq=5 kind=target
+Seat 1 (You) disconnected; waiting 20 s for it to rejoin
+Seat 1 (You) rejoined
+[ws seat 1 10:04:33] rejoined; re-sent decision seq=5 kind=target
+[ws seat 1 10:04:34] <- reply seq=5 choose=[2]
+[ws seat 1 10:04:34] -> decision seq=6 kind=target
+[ws seat 1 10:04:34] <- reply seq=6 choose=[0]
+[ws seat 1 10:04:34] -> decision seq=7 kind=priority
+[ws seat 1 10:04:34] <- reply seq=7 choose=[0]
+[ws seat 1 10:04:34] -> decision seq=8 kind=priority
+[ws seat 1 10:04:34] <- reply seq=8 choose=[0]
+[ws seat 1 10:04:34] -> decision seq=9 kind=priority
+[ws seat 1 10:04:34] <- reply concede=true
+Hulk's Thunderclap has neither ManaCost nor Color
+Probe has neither ManaCost nor Color
+Unstable Footing has neither ManaCost nor Color
+Hulk's Thunderclap has neither ManaCost nor Color
+Probe has neither ManaCost nor Color
+Soul Warden has neither ManaCost nor Color
+Shredder's Armor has neither ManaCost nor Color
+Ride's End has neither ManaCost nor Color
+Swat Away has neither ManaCost nor Color
+Team Avatar has neither ManaCost nor Color
+Mjölnir, Storm Hammer has neither ManaCost nor Color
+Leatherhead, Swamp Stalker has neither ManaCost nor Color
+Revival of the Ancestors has neither ManaCost nor Color
+Wizard's Staff has neither ManaCost nor Color
+Mjölnir, Hammer of Thor has neither ManaCost nor Color
+Hulkbuster Armor has neither ManaCost nor Color
+Bilbo's Ring has neither ManaCost nor Color
+Chocobo Kick has neither ManaCost nor Color
+Swooping Pteranodon has neither ManaCost nor Color
+Equipoise has neither ManaCost nor Color
+Recursive Recruitment has neither ManaCost nor Color
+Typhoid Mary, Fractured has neither ManaCost nor Color
+Chandra, Spark Hunter has neither ManaCost nor Color
+Perilous Snare has neither ManaCost nor Color
+Pride of the Road has neither ManaCost nor Color
+Songcrafter Mage has neither ManaCost nor Color
+Rikala, Homarid King has neither ManaCost nor Color
+Berta, Wise Extrapolator has neither ManaCost nor Color
+Virtual Assistant has neither ManaCost nor Color
+Carrion Cruiser has neither ManaCost nor Color
+The Weaver King has neither ManaCost nor Color
+Temporal Intervention has neither ManaCost nor Color
+The Torment of Gollum has neither ManaCost nor Color
+Down for Repairs has neither ManaCost nor Color
+Dispossess has neither ManaCost nor Color
+Rag Man has neither ManaCost nor Color
+Dread Rider has neither ManaCost nor Color
+Pilfering Imp has neither ManaCost nor Color
+Corpse Traders has neither ManaCost nor Color
+Orcish Squatters Avatar has neither ManaCost nor Color
+Silt Crawler has neither ManaCost nor Color
+[undo] paused: snapshots took 13459 ms with 4 cards on the battlefield
+[undo] paused: snapshots took 6273 ms with 4 cards on the battlefield
+[undo] paused: snapshots took 13993 ms with 6 cards on the battlefield
+[undo] paused: snapshots took 13405 ms with 4 cards on the battlefield
+[undo] paused: snapshots took 6670 ms with 5 cards on the battlefield
+[undo] paused: snapshots took 13066 ms with 4 cards on the battlefield
+Bridge WebSocket server listening on ws://127.0.0.1:50394/
+[ws seat 1 10:10:27] joined
+[ws seat 2 10:10:27] joined
+[ws seat 1 10:10:29] <- reply seq=7 choose=[1]
+[ws seat 1 10:10:29] <- reply seq=8
+[ws] closing a connection: message too big (compressed message over 4096 KB inflated, or broken)
+Seat 1 (You) disconnected; waiting 300 s for it to rejoin
+Seat 1 (You) rejoined
+[ws seat 1 10:10:29] rejoined; no decision open
+Online: hosting room 4HEKHB (home network port 50399)
+Online: Zed joined room 4HEKHB (home)
+Online: Pip joined room 4HEKHB (home)
+[ws] closing a connection: message too big (compressed message over 64 KB inflated, or broken)
+Online: room 4HEKHB closed
+[wire] decision of 2294 KB is over the relay's frame limit: sent without its state (3 KB)
+[wire] decision of 4509 KB is over the relay's frame limit even without its state: replaced by a notice
+[undo] paused: the undo history (1 MB) is over this device's budget (1 MB), 5 cards on the battlefield
+[watchdog] This board is getting very big (4 permanents) and uses most of the memory set aside for the game. You can keep playing; if it grows much more, the game will end as a draw to keep the app running.
+[watchdog] This board grew too big for this computer's memory (4 permanents, 315 of 4096 MB). To keep the app running, the game ends here as a draw
+[watchdog] This board grew too big for this computer's memory (4 permanents, 315 of 4096 MB). To keep the app running, the game ends here as a draw
+[watchdog] game ended: This board grew too big for this computer's memory (4 permanents, 315 of 4096 MB). To keep the app running, the game ends here as a draw
+Unknown key: p1gravyard
+ERROR: Tried to create a non-existent card named Elrond, Moon Reader (set: any) when loading game state!
+ERROR: Tried to create a non-existent card named Grizzly Baers (set: M21) when loading game state!
+ERROR: Tried to create a non-existent token named T:c_a_no_such_token when loading game state!
+ERROR: Unable to find SVar NoSuchPart on card Grizzly Bears (147) + to execute!
+ERROR: Could not find a card with name Lightning Blot to precast!

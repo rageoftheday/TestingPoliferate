@@ -1,0 +1,14 @@
+Note: D:\Poliferate-Patches\0.3.4\ai-survival-20261223-132011-f66e4bd5\Proliferate-main\bridge\test\mtgar\bridge\LeaveTests.java uses or overrides a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+Note: D:\Poliferate-Patches\0.3.4\ai-survival-20261223-132011-f66e4bd5\Proliferate-main\bridge\src\mtgar\bridge\HeadlessGui.java uses unchecked or unsafe operations.
+Note: Recompile with -Xlint:unchecked for details.
+Running tests (Forge's own messages go to bridge\out\test-live-forge.log) ...
+Language 'en-US' loaded successfully.
+(ThreadUtil first call): Running with priority 5
+Read cards: 34469 archived files in 1 ms (25 parts) using thread pool
+Read cards: 864 archived files in 0 ms (25 parts) using thread pool
+  a big board, all harmless: lethalDoubt null, lethalDoubtFirst null, cantLoseLife null, savedOnce null, hits White Knight null White Knight null White Knight null White Knight null White Knight null White Knight null White Knight null White Knight null White Knight null White Knight null White Knight null White Knight null White Knight null White Knight null White Knight null Grizzly Bears null Grizzly Bears null Grizzly Bears null Grizzly Bears null Grizzly Bears null Grizzly Bears null Grizzly Bears null Grizzly Bears null Grizzly Bears null Grizzly Bears null Grizzly Bears null Grizzly Bears null Grizzly Bears null Grizzly Bears null Grizzly Bears null; in the end life 790; 
+  both questions for one view: 2.291 ms
+PASS lethalDoubtCost (5.054 s)
+SKIPPED TESTS: 0 (missing optional private deck fixture)
+ALL EXECUTED LIVE TESTS PASSED

@@ -1,0 +1,9 @@
+forge\game\undo\GameMementoTest.class
+forge\game\mementotest\Model$Item.class
+forge\game\ability\AbilityKeyTest.class
+forge\game\mementotest\Model$KeyedItem.class
+forge\util\ComparatorUtilTest.class
+forge\game\mana\ManaCostBeingPaidTest.class
+forge\game\mementotest\Model$Root.class
+forge\game\mementotest\Model$ExplodingList.class
+forge\game\mementotest\Model.class

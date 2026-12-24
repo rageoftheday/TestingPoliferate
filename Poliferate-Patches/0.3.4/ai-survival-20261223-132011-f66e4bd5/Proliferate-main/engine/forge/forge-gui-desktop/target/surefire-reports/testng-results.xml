@@ -1,0 +1,305 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testng-results ignored="0" total="35" passed="35" failed="0" skipped="0">
+  <reporter-output>
+  </reporter-output>
+  <suite started-at="2026-12-24T15:04:39 MST" name="Surefire suite" finished-at="2026-12-24T15:04:44 MST" duration-ms="5126">
+    <groups>
+    </groups>
+    <test started-at="2026-12-24T15:04:39 MST" name="Surefire test" finished-at="2026-12-24T15:04:44 MST" duration-ms="5126">
+      <class name="forge.ai.Phase2GEmergencyCounterTest">
+        <test-method signature="boltTargetingOpponentIsNotAnImmediateThreatToAi()[pri:0, instance:forge.ai.Phase2GEmergencyCounterTest@1fa121e2]" started-at="2026-12-24T15:04:44 MST" name="boltTargetingOpponentIsNotAnImmediateThreatToAi" finished-at="2026-12-24T15:04:44 MST" duration-ms="2" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- boltTargetingOpponentIsNotAnImmediateThreatToAi -->
+        <test-method is-config="true" signature="initializeModel()[pri:0, instance:forge.ai.Phase2GEmergencyCounterTest@1fa121e2]" started-at="2026-12-24T15:04:44 MST" name="initializeModel" finished-at="2026-12-24T15:04:44 MST" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- initializeModel -->
+        <test-method signature="lightningBoltAimedAtAiIsMoreUrgentWhenLethal()[pri:0, instance:forge.ai.Phase2GEmergencyCounterTest@1fa121e2]" started-at="2026-12-24T15:04:44 MST" name="lightningBoltAimedAtAiIsMoreUrgentWhenLethal" finished-at="2026-12-24T15:04:44 MST" duration-ms="6" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- lightningBoltAimedAtAiIsMoreUrgentWhenLethal -->
+        <test-method is-config="true" signature="initializeModel()[pri:0, instance:forge.ai.Phase2GEmergencyCounterTest@1fa121e2]" started-at="2026-12-24T15:04:44 MST" name="initializeModel" finished-at="2026-12-24T15:04:44 MST" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- initializeModel -->
+      </class> <!-- forge.ai.Phase2GEmergencyCounterTest -->
+      <class name="forge.ai.FlatMonteCarloCounterWallTest">
+        <test-method signature="aChaliceAtOneRefusesTheSpellsWithManaValueOneOnly()[pri:0, instance:forge.ai.FlatMonteCarloCounterWallTest@3b0090a4]" started-at="2026-12-24T15:04:44 MST" name="aChaliceAtOneRefusesTheSpellsWithManaValueOneOnly" finished-at="2026-12-24T15:04:44 MST" duration-ms="34" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- aChaliceAtOneRefusesTheSpellsWithManaValueOneOnly -->
+        <test-method is-config="true" signature="initializeModel()[pri:0, instance:forge.ai.FlatMonteCarloCounterWallTest@3b0090a4]" started-at="2026-12-24T15:04:44 MST" name="initializeModel" finished-at="2026-12-24T15:04:44 MST" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- initializeModel -->
+        <test-method signature="aChaliceWithNoCountersRefusesTheFreeSpells()[pri:0, instance:forge.ai.FlatMonteCarloCounterWallTest@3b0090a4]" started-at="2026-12-24T15:04:44 MST" name="aChaliceWithNoCountersRefusesTheFreeSpells" finished-at="2026-12-24T15:04:44 MST" duration-ms="4" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- aChaliceWithNoCountersRefusesTheFreeSpells -->
+        <test-method is-config="true" signature="initializeModel()[pri:0, instance:forge.ai.FlatMonteCarloCounterWallTest@3b0090a4]" started-at="2026-12-24T15:04:44 MST" name="initializeModel" finished-at="2026-12-24T15:04:44 MST" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- initializeModel -->
+        <test-method signature="aSpellThatCostsNothingIsRefusedWithAVoidMirrorInPlay()[pri:0, instance:forge.ai.FlatMonteCarloCounterWallTest@3b0090a4]" started-at="2026-12-24T15:04:44 MST" name="aSpellThatCostsNothingIsRefusedWithAVoidMirrorInPlay" finished-at="2026-12-24T15:04:44 MST" duration-ms="2" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- aSpellThatCostsNothingIsRefusedWithAVoidMirrorInPlay -->
+        <test-method is-config="true" signature="initializeModel()[pri:0, instance:forge.ai.FlatMonteCarloCounterWallTest@3b0090a4]" started-at="2026-12-24T15:04:44 MST" name="initializeModel" finished-at="2026-12-24T15:04:44 MST" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- initializeModel -->
+        <test-method signature="aSpellWithACostIsLeftToTheRolloutsAndWithoutTheMirrorNothingIsRefused()[pri:0, instance:forge.ai.FlatMonteCarloCounterWallTest@3b0090a4]" started-at="2026-12-24T15:04:44 MST" name="aSpellWithACostIsLeftToTheRolloutsAndWithoutTheMirrorNothingIsRefused" finished-at="2026-12-24T15:04:44 MST" duration-ms="2" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- aSpellWithACostIsLeftToTheRolloutsAndWithoutTheMirrorNothingIsRefused -->
+        <test-method is-config="true" signature="initializeModel()[pri:0, instance:forge.ai.FlatMonteCarloCounterWallTest@3b0090a4]" started-at="2026-12-24T15:04:44 MST" name="initializeModel" finished-at="2026-12-24T15:04:44 MST" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- initializeModel -->
+        <test-method signature="anOpponentsChaliceCountersTheAisSpellsToo()[pri:0, instance:forge.ai.FlatMonteCarloCounterWallTest@3b0090a4]" started-at="2026-12-24T15:04:44 MST" name="anOpponentsChaliceCountersTheAisSpellsToo" finished-at="2026-12-24T15:04:44 MST" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- anOpponentsChaliceCountersTheAisSpellsToo -->
+        <test-method is-config="true" signature="initializeModel()[pri:0, instance:forge.ai.FlatMonteCarloCounterWallTest@3b0090a4]" started-at="2026-12-24T15:04:44 MST" name="initializeModel" finished-at="2026-12-24T15:04:44 MST" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- initializeModel -->
+      </class> <!-- forge.ai.FlatMonteCarloCounterWallTest -->
+      <class name="forge.ai.ability.CountersProliferateAiTest">
+        <test-method is-config="true" signature="initializeModel()[pri:0, instance:forge.ai.ability.CountersProliferateAiTest@3754a4bf]" started-at="2026-12-24T15:04:39 MST" name="initializeModel" finished-at="2026-12-24T15:04:43 MST" duration-ms="4338" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- initializeModel -->
+        <test-method signature="testProliferate_lethalPoison_aiActivates()[pri:0, instance:forge.ai.ability.CountersProliferateAiTest@3754a4bf]" started-at="2026-12-24T15:04:43 MST" name="testProliferate_lethalPoison_aiActivates" finished-at="2026-12-24T15:04:43 MST" duration-ms="394" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testProliferate_lethalPoison_aiActivates -->
+        <test-method signature="testProliferate_noCounters_aiDoesNotActivate()[pri:0, instance:forge.ai.ability.CountersProliferateAiTest@3754a4bf]" started-at="2026-12-24T15:04:43 MST" name="testProliferate_noCounters_aiDoesNotActivate" finished-at="2026-12-24T15:04:43 MST" duration-ms="6" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testProliferate_noCounters_aiDoesNotActivate -->
+        <test-method is-config="true" signature="initializeModel()[pri:0, instance:forge.ai.ability.CountersProliferateAiTest@3754a4bf]" started-at="2026-12-24T15:04:43 MST" name="initializeModel" finished-at="2026-12-24T15:04:43 MST" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- initializeModel -->
+        <test-method is-config="true" signature="initializeModel()[pri:0, instance:forge.ai.ability.CountersProliferateAiTest@3754a4bf]" started-at="2026-12-24T15:04:43 MST" name="initializeModel" finished-at="2026-12-24T15:04:43 MST" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- initializeModel -->
+        <test-method signature="testProliferate_valueBelowCost_aiDoesNotActivate()[pri:0, instance:forge.ai.ability.CountersProliferateAiTest@3754a4bf]" started-at="2026-12-24T15:04:43 MST" name="testProliferate_valueBelowCost_aiDoesNotActivate" finished-at="2026-12-24T15:04:43 MST" duration-ms="8" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testProliferate_valueBelowCost_aiDoesNotActivate -->
+        <test-method signature="testProliferate_valueMeetsCost_aiActivates()[pri:0, instance:forge.ai.ability.CountersProliferateAiTest@3754a4bf]" started-at="2026-12-24T15:04:43 MST" name="testProliferate_valueMeetsCost_aiActivates" finished-at="2026-12-24T15:04:43 MST" duration-ms="15" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testProliferate_valueMeetsCost_aiActivates -->
+        <test-method is-config="true" signature="initializeModel()[pri:0, instance:forge.ai.ability.CountersProliferateAiTest@3754a4bf]" started-at="2026-12-24T15:04:43 MST" name="initializeModel" finished-at="2026-12-24T15:04:43 MST" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- initializeModel -->
+      </class> <!-- forge.ai.ability.CountersProliferateAiTest -->
+      <class name="forge.ai.AiIllegalTargetCastTest">
+        <test-method signature="aiRollbackSnapshotIsOff()[pri:0, instance:forge.ai.AiIllegalTargetCastTest@179ece50]" started-at="2026-12-24T15:04:43 MST" name="aiRollbackSnapshotIsOff" finished-at="2026-12-24T15:04:43 MST" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- aiRollbackSnapshotIsOff -->
+        <test-method is-config="true" signature="initializeModel()[pri:0, instance:forge.ai.AiIllegalTargetCastTest@179ece50]" started-at="2026-12-24T15:04:43 MST" name="initializeModel" finished-at="2026-12-24T15:04:43 MST" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- initializeModel -->
+        <test-method signature="deferredTargetChoiceThatFindsNothingReturnsTheSpell()[pri:0, instance:forge.ai.AiIllegalTargetCastTest@179ece50]" started-at="2026-12-24T15:04:43 MST" name="deferredTargetChoiceThatFindsNothingReturnsTheSpell" finished-at="2026-12-24T15:04:43 MST" duration-ms="46" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- deferredTargetChoiceThatFindsNothingReturnsTheSpell -->
+        <test-method is-config="true" signature="initializeModel()[pri:0, instance:forge.ai.AiIllegalTargetCastTest@179ece50]" started-at="2026-12-24T15:04:43 MST" name="initializeModel" finished-at="2026-12-24T15:04:43 MST" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- initializeModel -->
+        <test-method signature="noTargetsMeansNothingIsPaidAndTheAiRemembers()[pri:0, instance:forge.ai.AiIllegalTargetCastTest@179ece50]" started-at="2026-12-24T15:04:43 MST" name="noTargetsMeansNothingIsPaidAndTheAiRemembers" finished-at="2026-12-24T15:04:43 MST" duration-ms="18" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- noTargetsMeansNothingIsPaidAndTheAiRemembers -->
+        <test-method is-config="true" signature="initializeModel()[pri:0, instance:forge.ai.AiIllegalTargetCastTest@179ece50]" started-at="2026-12-24T15:04:43 MST" name="initializeModel" finished-at="2026-12-24T15:04:43 MST" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- initializeModel -->
+        <test-method signature="normalCastStillWorks()[pri:0, instance:forge.ai.AiIllegalTargetCastTest@179ece50]" started-at="2026-12-24T15:04:43 MST" name="normalCastStillWorks" finished-at="2026-12-24T15:04:44 MST" duration-ms="44" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- normalCastStillWorks -->
+        <test-method is-config="true" signature="initializeModel()[pri:0, instance:forge.ai.AiIllegalTargetCastTest@179ece50]" started-at="2026-12-24T15:04:43 MST" name="initializeModel" finished-at="2026-12-24T15:04:43 MST" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- initializeModel -->
+        <test-method signature="targetsThatTurnIllegalWhilePayingGiveEverythingBack()[pri:0, instance:forge.ai.AiIllegalTargetCastTest@179ece50]" started-at="2026-12-24T15:04:44 MST" name="targetsThatTurnIllegalWhilePayingGiveEverythingBack" finished-at="2026-12-24T15:04:44 MST" duration-ms="21" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- targetsThatTurnIllegalWhilePayingGiveEverythingBack -->
+        <test-method is-config="true" signature="initializeModel()[pri:0, instance:forge.ai.AiIllegalTargetCastTest@179ece50]" started-at="2026-12-24T15:04:44 MST" name="initializeModel" finished-at="2026-12-24T15:04:44 MST" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- initializeModel -->
+      </class> <!-- forge.ai.AiIllegalTargetCastTest -->
+      <class name="forge.ai.ability.CountersPutAiTest">
+        <test-method is-config="true" signature="initializeModel()[pri:0, instance:forge.ai.ability.CountersPutAiTest@9d5509a]" started-at="2026-12-24T15:04:43 MST" name="initializeModel" finished-at="2026-12-24T15:04:43 MST" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- initializeModel -->
+        <test-method signature="testPowerUp_savesAttackerFromLethalCombat_aiActivates()[pri:0, instance:forge.ai.ability.CountersPutAiTest@9d5509a]" started-at="2026-12-24T15:04:43 MST" name="testPowerUp_savesAttackerFromLethalCombat_aiActivates" finished-at="2026-12-24T15:04:43 MST" duration-ms="84" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- testPowerUp_savesAttackerFromLethalCombat_aiActivates -->
+      </class> <!-- forge.ai.ability.CountersPutAiTest -->
+      <class name="forge.ai.Phase2ILethalCounterProbeTest">
+        <test-method signature="boltTargetingOpponentIsNotAnImmediateThreatToAi()[pri:0, instance:forge.ai.Phase2ILethalCounterProbeTest@7eac9008]" started-at="2026-12-24T15:04:44 MST" name="boltTargetingOpponentIsNotAnImmediateThreatToAi" finished-at="2026-12-24T15:04:44 MST" duration-ms="4" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- boltTargetingOpponentIsNotAnImmediateThreatToAi -->
+        <test-method is-config="true" signature="initializeModel()[pri:0, instance:forge.ai.Phase2ILethalCounterProbeTest@7eac9008]" started-at="2026-12-24T15:04:44 MST" name="initializeModel" finished-at="2026-12-24T15:04:44 MST" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- initializeModel -->
+        <test-method signature="lightningBoltAimedAtAiIsMoreUrgentWhenLethal()[pri:0, instance:forge.ai.Phase2ILethalCounterProbeTest@7eac9008]" started-at="2026-12-24T15:04:44 MST" name="lightningBoltAimedAtAiIsMoreUrgentWhenLethal" finished-at="2026-12-24T15:04:44 MST" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- lightningBoltAimedAtAiIsMoreUrgentWhenLethal -->
+        <test-method is-config="true" signature="initializeModel()[pri:0, instance:forge.ai.Phase2ILethalCounterProbeTest@7eac9008]" started-at="2026-12-24T15:04:44 MST" name="initializeModel" finished-at="2026-12-24T15:04:44 MST" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- initializeModel -->
+      </class> <!-- forge.ai.Phase2ILethalCounterProbeTest -->
+      <class name="forge.ai.Phase2DThreatClassifierTest">
+        <test-method signature="opponentBuffingOurCreatureIsNotLethal()[pri:0, instance:forge.ai.Phase2DThreatClassifierTest@3cd3e762]" started-at="2026-12-24T15:04:44 MST" name="opponentBuffingOurCreatureIsNotLethal" finished-at="2026-12-24T15:04:44 MST" duration-ms="4" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- opponentBuffingOurCreatureIsNotLethal -->
+        <test-method is-config="true" signature="initializeModel()[pri:0, instance:forge.ai.Phase2DThreatClassifierTest@3cd3e762]" started-at="2026-12-24T15:04:44 MST" name="initializeModel" finished-at="2026-12-24T15:04:44 MST" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- initializeModel -->
+        <test-method signature="opponentGiantGrowthIsNotLethal()[pri:0, instance:forge.ai.Phase2DThreatClassifierTest@3cd3e762]" started-at="2026-12-24T15:04:44 MST" name="opponentGiantGrowthIsNotLethal" finished-at="2026-12-24T15:04:44 MST" duration-ms="2" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- opponentGiantGrowthIsNotLethal -->
+        <test-method is-config="true" signature="initializeModel()[pri:0, instance:forge.ai.Phase2DThreatClassifierTest@3cd3e762]" started-at="2026-12-24T15:04:44 MST" name="initializeModel" finished-at="2026-12-24T15:04:44 MST" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- initializeModel -->
+        <test-method signature="opposingDismemberDoesNotThreatenSixToughnessCreature()[pri:0, instance:forge.ai.Phase2DThreatClassifierTest@3cd3e762]" started-at="2026-12-24T15:04:44 MST" name="opposingDismemberDoesNotThreatenSixToughnessCreature" finished-at="2026-12-24T15:04:44 MST" duration-ms="2" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- opposingDismemberDoesNotThreatenSixToughnessCreature -->
+        <test-method is-config="true" signature="initializeModel()[pri:0, instance:forge.ai.Phase2DThreatClassifierTest@3cd3e762]" started-at="2026-12-24T15:04:44 MST" name="initializeModel" finished-at="2026-12-24T15:04:44 MST" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- initializeModel -->
+        <test-method signature="opposingDismemberThreatensFourToughnessAngel()[pri:0, instance:forge.ai.Phase2DThreatClassifierTest@3cd3e762]" started-at="2026-12-24T15:04:44 MST" name="opposingDismemberThreatensFourToughnessAngel" finished-at="2026-12-24T15:04:44 MST" duration-ms="3" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- opposingDismemberThreatensFourToughnessAngel -->
+        <test-method is-config="true" signature="initializeModel()[pri:0, instance:forge.ai.Phase2DThreatClassifierTest@3cd3e762]" started-at="2026-12-24T15:04:44 MST" name="initializeModel" finished-at="2026-12-24T15:04:44 MST" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- initializeModel -->
+        <test-method signature="opposingDismemberThreatensIndestructibleMyr()[pri:0, instance:forge.ai.Phase2DThreatClassifierTest@3cd3e762]" started-at="2026-12-24T15:04:44 MST" name="opposingDismemberThreatensIndestructibleMyr" finished-at="2026-12-24T15:04:44 MST" duration-ms="2" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- opposingDismemberThreatensIndestructibleMyr -->
+        <test-method is-config="true" signature="initializeModel()[pri:0, instance:forge.ai.Phase2DThreatClassifierTest@3cd3e762]" started-at="2026-12-24T15:04:44 MST" name="initializeModel" finished-at="2026-12-24T15:04:44 MST" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- initializeModel -->
+        <test-method signature="opposingDismemberThreatensTwoToughnessCreature()[pri:0, instance:forge.ai.Phase2DThreatClassifierTest@3cd3e762]" started-at="2026-12-24T15:04:44 MST" name="opposingDismemberThreatensTwoToughnessCreature" finished-at="2026-12-24T15:04:44 MST" duration-ms="2" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- opposingDismemberThreatensTwoToughnessCreature -->
+        <test-method is-config="true" signature="initializeModel()[pri:0, instance:forge.ai.Phase2DThreatClassifierTest@3cd3e762]" started-at="2026-12-24T15:04:44 MST" name="initializeModel" finished-at="2026-12-24T15:04:44 MST" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- initializeModel -->
+        <test-method is-config="true" signature="initializeModel()[pri:0, instance:forge.ai.Phase2DThreatClassifierTest@3cd3e762]" started-at="2026-12-24T15:04:44 MST" name="initializeModel" finished-at="2026-12-24T15:04:44 MST" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- initializeModel -->
+        <test-method signature="opposingFinalJudgmentDoesNotThreatenNonCreatureArtifact()[pri:0, instance:forge.ai.Phase2DThreatClassifierTest@3cd3e762]" started-at="2026-12-24T15:04:44 MST" name="opposingFinalJudgmentDoesNotThreatenNonCreatureArtifact" finished-at="2026-12-24T15:04:44 MST" duration-ms="4" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- opposingFinalJudgmentDoesNotThreatenNonCreatureArtifact -->
+        <test-method signature="opposingFinalJudgmentThreatensIndestructibleMyr()[pri:0, instance:forge.ai.Phase2DThreatClassifierTest@3cd3e762]" started-at="2026-12-24T15:04:44 MST" name="opposingFinalJudgmentThreatensIndestructibleMyr" finished-at="2026-12-24T15:04:44 MST" duration-ms="2" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- opposingFinalJudgmentThreatensIndestructibleMyr -->
+        <test-method is-config="true" signature="initializeModel()[pri:0, instance:forge.ai.Phase2DThreatClassifierTest@3cd3e762]" started-at="2026-12-24T15:04:44 MST" name="initializeModel" finished-at="2026-12-24T15:04:44 MST" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- initializeModel -->
+        <test-method signature="opposingFinalJudgmentThreatensOrdinaryCreature()[pri:0, instance:forge.ai.Phase2DThreatClassifierTest@3cd3e762]" started-at="2026-12-24T15:04:44 MST" name="opposingFinalJudgmentThreatensOrdinaryCreature" finished-at="2026-12-24T15:04:44 MST" duration-ms="2" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- opposingFinalJudgmentThreatensOrdinaryCreature -->
+        <test-method is-config="true" signature="initializeModel()[pri:0, instance:forge.ai.Phase2DThreatClassifierTest@3cd3e762]" started-at="2026-12-24T15:04:44 MST" name="initializeModel" finished-at="2026-12-24T15:04:44 MST" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- initializeModel -->
+        <test-method signature="opposingLightningBoltDoesNotThreatenFourToughnessCreature()[pri:0, instance:forge.ai.Phase2DThreatClassifierTest@3cd3e762]" started-at="2026-12-24T15:04:44 MST" name="opposingLightningBoltDoesNotThreatenFourToughnessCreature" finished-at="2026-12-24T15:04:44 MST" duration-ms="3" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- opposingLightningBoltDoesNotThreatenFourToughnessCreature -->
+        <test-method is-config="true" signature="initializeModel()[pri:0, instance:forge.ai.Phase2DThreatClassifierTest@3cd3e762]" started-at="2026-12-24T15:04:44 MST" name="initializeModel" finished-at="2026-12-24T15:04:44 MST" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- initializeModel -->
+        <test-method signature="opposingLightningBoltThreatensTwoToughnessCreature()[pri:0, instance:forge.ai.Phase2DThreatClassifierTest@3cd3e762]" started-at="2026-12-24T15:04:44 MST" name="opposingLightningBoltThreatensTwoToughnessCreature" finished-at="2026-12-24T15:04:44 MST" duration-ms="2" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- opposingLightningBoltThreatensTwoToughnessCreature -->
+        <test-method is-config="true" signature="initializeModel()[pri:0, instance:forge.ai.Phase2DThreatClassifierTest@3cd3e762]" started-at="2026-12-24T15:04:44 MST" name="initializeModel" finished-at="2026-12-24T15:04:44 MST" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- initializeModel -->
+        <test-method signature="opposingPathToExileThreatensIndestructibleMyr()[pri:0, instance:forge.ai.Phase2DThreatClassifierTest@3cd3e762]" started-at="2026-12-24T15:04:44 MST" name="opposingPathToExileThreatensIndestructibleMyr" finished-at="2026-12-24T15:04:44 MST" duration-ms="2" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- opposingPathToExileThreatensIndestructibleMyr -->
+        <test-method is-config="true" signature="initializeModel()[pri:0, instance:forge.ai.Phase2DThreatClassifierTest@3cd3e762]" started-at="2026-12-24T15:04:44 MST" name="initializeModel" finished-at="2026-12-24T15:04:44 MST" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- initializeModel -->
+        <test-method signature="opposingWrathDoesNotThreatenIndestructibleCreature()[pri:0, instance:forge.ai.Phase2DThreatClassifierTest@3cd3e762]" started-at="2026-12-24T15:04:44 MST" name="opposingWrathDoesNotThreatenIndestructibleCreature" finished-at="2026-12-24T15:04:44 MST" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- opposingWrathDoesNotThreatenIndestructibleCreature -->
+        <test-method is-config="true" signature="initializeModel()[pri:0, instance:forge.ai.Phase2DThreatClassifierTest@3cd3e762]" started-at="2026-12-24T15:04:44 MST" name="initializeModel" finished-at="2026-12-24T15:04:44 MST" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- initializeModel -->
+        <test-method signature="opposingWrathDoesNotThreatenNonCreatureArtifact()[pri:0, instance:forge.ai.Phase2DThreatClassifierTest@3cd3e762]" started-at="2026-12-24T15:04:44 MST" name="opposingWrathDoesNotThreatenNonCreatureArtifact" finished-at="2026-12-24T15:04:44 MST" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- opposingWrathDoesNotThreatenNonCreatureArtifact -->
+        <test-method is-config="true" signature="initializeModel()[pri:0, instance:forge.ai.Phase2DThreatClassifierTest@3cd3e762]" started-at="2026-12-24T15:04:44 MST" name="initializeModel" finished-at="2026-12-24T15:04:44 MST" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- initializeModel -->
+        <test-method signature="opposingWrathThreatensOrdinaryCreature()[pri:0, instance:forge.ai.Phase2DThreatClassifierTest@3cd3e762]" started-at="2026-12-24T15:04:44 MST" name="opposingWrathThreatensOrdinaryCreature" finished-at="2026-12-24T15:04:44 MST" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- opposingWrathThreatensOrdinaryCreature -->
+        <test-method is-config="true" signature="initializeModel()[pri:0, instance:forge.ai.Phase2DThreatClassifierTest@3cd3e762]" started-at="2026-12-24T15:04:44 MST" name="initializeModel" finished-at="2026-12-24T15:04:44 MST" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- initializeModel -->
+        <test-method signature="ownGiantGrowthIsNotLethal()[pri:0, instance:forge.ai.Phase2DThreatClassifierTest@3cd3e762]" started-at="2026-12-24T15:04:44 MST" name="ownGiantGrowthIsNotLethal" finished-at="2026-12-24T15:04:44 MST" duration-ms="2" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- ownGiantGrowthIsNotLethal -->
+        <test-method is-config="true" signature="initializeModel()[pri:0, instance:forge.ai.Phase2DThreatClassifierTest@3cd3e762]" started-at="2026-12-24T15:04:44 MST" name="initializeModel" finished-at="2026-12-24T15:04:44 MST" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- initializeModel -->
+      </class> <!-- forge.ai.Phase2DThreatClassifierTest -->
+    </test> <!-- Surefire test -->
+  </suite> <!-- Surefire suite -->
+</testng-results>

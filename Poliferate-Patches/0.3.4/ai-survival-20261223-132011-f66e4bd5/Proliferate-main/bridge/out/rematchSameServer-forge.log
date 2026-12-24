@@ -1,0 +1,41 @@
+Language 'en-US' loaded successfully.
+(ThreadUtil first call): Running with priority 5
+Bridge WebSocket server listening on ws://127.0.0.1:59197/
+Desktop test window: http://localhost:59197/window
+Waiting for players to connect...
+[ws seat 1 09:05:06] joined
+Read cards: 34469 archived files in 1 ms (25 parts) using thread pool
+Upcoming set Marvel: Darkhold Destiny (MDD) dated in the future. All `upcoming` cards will be added to this set with unknown rarity.
+The card A-Alrund's Epiphany was not assigned to any set. Adding it to UNKNOWN set... to fix see res/editions/ folder. 
+The card A-Baba Lysaga, Night Witch was not assigned to any set. Adding it to UNKNOWN set... to fix see res/editions/ folder. 
+The card A-Divide by Zero was not assigned to any set. Adding it to UNKNOWN set... to fix see res/editions/ folder. 
+The card A-Esika's Chariot was not assigned to any set. Adding it to UNKNOWN set... to fix see res/editions/ folder. 
+The card A-Faceless Haven was not assigned to any set. Adding it to UNKNOWN set... to fix see res/editions/ folder. 
+The card A-Fires of Invention was not assigned to any set. Adding it to UNKNOWN set... to fix see res/editions/ folder. 
+The card A-Goldspan Dragon was not assigned to any set. Adding it to UNKNOWN set... to fix see res/editions/ folder. 
+The card A-Hullbreaker Horror was not assigned to any set. Adding it to UNKNOWN set... to fix see res/editions/ folder. 
+The card A-Kumano Faces Kakkazan was not assigned to any set. Adding it to UNKNOWN set... to fix see res/editions/ folder. 
+The card A-Luminarch Aspirant was not assigned to any set. Adding it to UNKNOWN set... to fix see res/editions/ folder. 
+The card A-Monster Manual was not assigned to any set. Adding it to UNKNOWN set... to fix see res/editions/ folder. 
+The card A-Omnath, Locus of Creation was not assigned to any set. Adding it to UNKNOWN set... to fix see res/editions/ folder. 
+The card A-The Meathook Massacre was not assigned to any set. Adding it to UNKNOWN set... to fix see res/editions/ folder. 
+The card A-Unholy Heat was not assigned to any set. Adding it to UNKNOWN set... to fix see res/editions/ folder. 
+The card Blinding Radiance was not assigned to any set. Adding it to UNKNOWN set... to fix see res/editions/ folder. 
+The card Goblin Bruiser was not assigned to any set. Adding it to UNKNOWN set... to fix see res/editions/ folder. 
+The card Ogre Painbringer was not assigned to any set. Adding it to UNKNOWN set... to fix see res/editions/ folder. 
+The card Titanic Pelagosaur was not assigned to any set. Adding it to UNKNOWN set... to fix see res/editions/ folder. 
+The card Treetop Recluse was not assigned to any set. Adding it to UNKNOWN set... to fix see res/editions/ folder. 
+Upcoming set Marvel: Darkhold Destiny (MDD) dated in the future. All `upcoming` cards will be added to this set with unknown rarity.
+Read cards: 864 archived files in 0 ms (25 parts) using thread pool
+[ws seat 1 09:05:11] -> decision seq=1 kind=confirm
+[ws seat 1 09:05:11] <- reply seq=1 choose=[0]
+[ws seat 1 09:05:11] -> decision seq=2 kind=mulligan
+[ws seat 1 09:05:11] <- reply concede=true
+Game 1 over: {"type":"gameOver","winner":"Opponent","draw":false,"survivors":["Opponent"],"turns":0,"turnCapReached":false,"eliminated":[{"player":"You","reason":"Conceded","how":"conceded","turn":0}],"cast":{},"durationMs":561,"playerStats":{"You":{"turns":0,"decisions":2,"autoPassed":0},"Opponent":{"turns":0}}}
+[ws seat 1 09:05:11] <- newGame
+Starting game 2
+[ws seat 1 09:05:11] -> decision seq=1 kind=mulligan
+[ws seat 1 09:05:11] <- reply concede=true
+Game 2 over: {"type":"gameOver","winner":"Opponent","draw":false,"survivors":["Opponent"],"turns":0,"turnCapReached":false,"eliminated":[{"player":"You","reason":"Conceded","how":"conceded","turn":0}],"cast":{},"durationMs":275,"playerStats":{"You":{"turns":0,"decisions":1,"autoPassed":0},"Opponent":{"turns":0}}}
+[ws seat 1 09:05:11] <- newGame
+[ws seat 1 09:05:11] -> error: No deck or precon called "No Such Deck Anywhere" (see --list-decks)
