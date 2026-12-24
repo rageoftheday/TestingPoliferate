@@ -55,3 +55,15 @@ The two copies of each uploaded file match. The three unique files are `AiContro
 - `AiController.canPlayAndPayForFace` additionally checks affordability, targeting, timing and side effects. Preserve this pipeline.
 
 **Implementation design:** Build a narrow effect-aware classifier for stack threats first, then add response-effect compatibility checks in the relevant API handlers. Only after a passing regression test should the heuristic early counter return be modified. Avoid speculative API enum names or pretending that a generic indestructible response handles -X/-X/exile. The uploaded files alone do not show all specialized `ProtectAi`, `ChangeZoneAi`, `PumpAi`, `CounterAi` and effect implementations; inspect these before behavioral modifications.
+
+## Specialized handler audit — current user uploads
+
+Received `ProtectAi.java`, `ChangeZoneAi.java`, `ChangeZoneAiTest.java`, `PumpAiBase.java`, `PumpAi.java`, `CounterAi.java`, `CounterAiCategory.java`, and a duplicate `CounterAi (1).java` (byte-identical to `CounterAi.java`). The `CounterAiCategory` enum is in `forge.game.card`, not the stack-countering AI.
+
+- `ProtectAi.getProtectCreatures` uses `ComputerUtil.predictThreatenedObjects` and combat forecasts; `protectTgtAI` filters targets. Protection from a color is not equivalent to indestructible, and neither handles generic -X/-X.
+- `ChangeZoneAi.knownOriginCanPlayAI` already implements defensive blink/bounce and integrates `SmartBlink.saves`, `SmartBlink.addThreatened`, `SmartBlink.choose`, and `ComputerUtil.predictThreatenedObjects`. Reuse and refine this rather than adding a competing blink picker.
+- `PumpAi` and `PumpAiBase` have defensive keyword/toughness heuristics and phase gating; need to audit specific indestructible and toughness effects against wipe categories.
+- `CounterAi.checkApiLogic` targets the top stack object and evaluates counterability, costs, targets, and profile thresholds. Its early heuristics can still be bypassed by `AiController` early counter return; retain target legality and unless-cost checks.
+- `ChangeZoneAiTest` has existing test coverage for X-target bounce and graveyard retrieval; extend tests without modifying existing assertions.
+
+**Next coding slice:** instrument threat/effect classification and response compatibility using these existing handlers. First add targeted tests showing (a) immediate blink does not save a creature from a subsequent global -X/-X resolution, (b) delayed blink does, (c) indestructible is not effective against -X/-X or exile, (d) countering targeted ETB theft is legal only for counter-ability effects. Avoid speculative source modifications before building in the matching full Forge tree. No Phase 2D build or gameplay test has passed yet.
