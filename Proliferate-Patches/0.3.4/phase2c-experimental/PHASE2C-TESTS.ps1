@@ -1,7 +1,7 @@
 param([ValidateSet('DRY-RUN','APPLY','VERIFY','TEST','ROLLBACK')][string]$Mode='DRY-RUN',[string]$Workspace='D:\Poliferate-Patches\0.3.4\ai-survival-20261223-132011-f66e4bd5\Proliferate-main')
 $ErrorActionPreference='Stop'
 $target=Join-Path $Workspace 'engine\forge\forge-gui-desktop\src\test\java\forge\ai\blocking\BasicBlockTests.java'
-$backup=Join-Path $Workspace '.spellweaver-backups\phase2c-tests\BasicBlockTests.java'
+$backup=Join-Path $Workspace '.proliferate-backups\phase2c-tests\BasicBlockTests.java'
 $snippet=Get-Content -LiteralPath (Join-Path $PSScriptRoot 'PHASE2C-TESTS.txt') -Raw
 $marker='public void deathtouchTrampleAssignsOneDamageToSingleBlocker()'
 try {
