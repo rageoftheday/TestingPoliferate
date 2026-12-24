@@ -225,3 +225,75 @@ User supplied updated Cockatrice XML v4 `cards(20261224-190617).xml` (~64 MB, 36
 - This verifies compilation and focused regression only; it does **not** yet establish end-to-end gameplay behavior or prove the negative-toughness decision is correct in all board states.
 - **Open test fixture concern:** `Lightning Bolt (2): A spell - [Couldn't add to stack, failed to target][[]]` still appears in console. Ensure targeted spell is legally on stack and correctly linked to target, and add direct behavioral assertions before declaring 2D/2E complete.
 - Java source has not been pushed to GitHub pending review and more specific regression evidence.
+
+### Phase 2D+2E negative-toughness regression (2026-12-24)
+
+- Windows `DRY-RUN`, `APPLY`, `TEST` succeeded for test-only package; previous `ComputerUtil.java` source patch remains in place.
+- Added Dismember scenarios vs indestructible Darksteel Myr and 4-toughness Serra Angel. **16/16 focused tests passed**, 0 failures/errors/skips; **6/6 Maven modules BUILD SUCCESS**; 0 Checkstyle violations; **36.125s**.
+- **Open issue:** console still prints `Lightning Bolt (2): A spell - [Couldn't add to stack, failed to target][[]]`. Investigate test setup and require valid stack state; green suite does not prove every intended interaction is exercised.
+- Next: legal-target fixture correction and targeted defensive AI regression before extending to exile/protection.
+
+### Phase 2E ChangeZoneAll fix — Windows regression PASS (2026-12-24)
+
+- Candidate `Proliferate-Phase2E-ChangeZoneAll-Fix-r2` successfully passed `DRY-RUN`, `APPLY`, and `TEST` in development workspace.
+- Fix expands `ComputerUtil.predictThreatenedObjects()` to account for battlefield-wide `ChangeZoneAll` effects using `ChangeType`, enabling Final Judgment exile threat recognition against ordinary and indestructible creatures.
+- Windows Maven: **19 tests, 0 failures, 0 errors, 0 skipped; 6/6 modules BUILD SUCCESS; 0 Checkstyle violations; 36.556 seconds**.
+- Remaining caveat: `Lightning Bolt (2): A spell - [Couldn't add to stack, failed to target][[]]` still emitted. Fix targeting fixture and verify meaningful threat evaluation before declaring broader counterspell/survival behavior complete.
+- Production source remains development-only; no change to installed `D:\Proliferate`.
+
+### Phase 2F targeting warning isolation — PASS (2026-12-24)
+
+- Read-only Windows isolation runner r2: `Phase2DThreatClassifierTest` **14/14 PASS**, no targeting warnings; `AiIllegalTargetCastTest` **5/5 PASS**, one Lightning Bolt targeting warning; both Maven runs **BUILD SUCCESS**.
+- Warning is isolated to the intentional-illegal-target test class, not the threat classifier. Treat as consistent with expected rejection, pending inspection of the precise assertion/log if needed; do not classify as a production bug without further evidence.
+- Next: promote validated Phase 2E Java change and tests; implement defensive-response choice tests (counterspell/blink/protection/survival) incrementally.
+
+### Phase 2G board-wipe discrimination — Windows regression PASS (2026-12-24)
+
+- `Proliferate-Phase2G-Boardwipe-Discrimination-Tests`: DRY-RUN, APPLY, TEST succeeded in development workspace.
+- Added test-only noncreature safety regressions: Final Judgment and Wrath of God must not classify Sol Ring as threatened.
+- Focused `Phase2DThreatClassifierTest`: **16 tests, 0 failures, 0 errors, 0 skipped**; six Maven modules **BUILD SUCCESS**; **0 Checkstyle violations**; 34.759 seconds.
+- No production code changes in this package; this validates threat discrimination, not yet defensive response selection or full-game behavior.
+- Next: test counterspell/blink/protection response choice against real legal stack scenarios.
+
+### Phase 2H defensive AI baseline — Windows regression PASS (2026-12-24)
+
+- Read-only `Proliferate-Phase2H-Defense-Baseline` DRY-RUN and TEST succeeded on Windows PowerShell 5.1.
+- Five focused suites passed: Phase2DThreatClassifierTest **16**, AiIllegalTargetCastTest **5**, FlatMonteCarloCounterWallTest **5**, CountersProliferateAiTest **4**, CountersPutAiTest **1**; **31/31 total**, all Maven BUILD SUCCESS.
+- Lightning Bolt failed-to-target warning appears only in AiIllegalTargetCastTest, consistent with prior isolation.
+- No production Java or installed game changes; baseline does **not** establish defensive-choice quality.
+- Next: explicit legal-stack response-selection tests covering counter, blink, protection, and survival; verify choices before promoting code.
+
+### Phase 2I counterspell decision probe — in preparation (2026-12-24)
+
+- Baseline source review: `CounterAi.worth()` recognizes targeted lethal player damage, but `checkApiLogic()` also applies CMC/chance gates before SmartAi worth comparisons. We need a direct regression to establish whether low-cost lethal threats are countered reliably.
+- Plan: isolate a legal targeted Lightning Bolt against the AI at lethal versus nonlethal life totals; verify actual `CounterAi` choice before changing production behavior. Do not claim fix until Windows tests pass.
+
+### Phase 2I lethal counter probe — PASS; consolidated Phase 2G (2026-12-24)
+
+- Windows DRY-RUN and APPLY succeeded for test-only probe; TEST: `Phase2ILethalCounterProbeTest` **2 tests, 0 failures/errors/skips**, Maven **BUILD SUCCESS**, exit 0 (7.756s tests).
+- Validates lethal-target threat evaluation probes, **not** actual counterspell casting or overall defensive response choice.
+- Consolidated roadmap: **2F Threat Validation** (former 2F+2G; complete); **2G Intelligent Defense** (former 2H–2K; in progress); **2H Final Integration** (former 2L; pending).
+- Do not promote unverified behavioral claims. Installed game unchanged.
+
+### Phase 2G emergency counter production source patch — focused Windows PASS (2026-12-24)
+
+- `Proliferate-Phase2G-Emergency-Counter-Fix`: DRY-RUN exact baseline match; APPLY completed for `CounterAi.java` and one test in development checkout; installed `D:\Proliferate` unchanged.
+- TEST: **25 tests run, 0 failures, 0 errors, 0 skipped**, Maven **BUILD SUCCESS**, exit 0, test suite 5.324s.
+- Patch aims to bypass ordinary counterspell chance/CMC gates for immediate lethal threats while retaining legality checks.
+- This verifies focused compilation/regressions, **not yet actual live-stack counterspell selection or casting**. Java source is applied locally but has not been independently promoted to GitHub.
+- Next: add a live-stack behavioral test and review exact production source before committing.
+
+### Phase 2 final audit r2 — Windows focused regression PASS (2026-12-24)
+
+- DRY-RUN successful; AUDIT completed and wrote reports under `Proliferate-Phase2-Final-Audit-r2/reports/20261224-150110`.
+- TEST generated fresh audit reports under `reports/20261224-150243` and completed **35 tests, 0 failures, 0 errors, 0 skipped**, Maven **BUILD SUCCESS**, exit 0 (TestSuite 5.591s).
+- Git change report/manifest contents have not yet been supplied for review; cannot assert complete source inventory or GitHub release readiness.
+- Remaining release gates: review GIT-CHANGES and checksums, collect all modified nested Forge files, verify actual defensive-response behavior, publish tested source plus documentation, and reproduce integration checkout for Smiles.
+
+### Phase 2 compact Forge source export — reviewed (2026-12-24)
+
+- User supplied `Phase2-Changed-Source.zip`, `INCLUDED-FILES.csv`, `EXCLUDED-REVIEW.csv`, `SUMMARY.txt`, based on Forge Git HEAD `50b6a8fa93451e515a292cabe90690a4a1dbe299`.
+- Archive contains **185 files** (170 tracked changes, 15 untracked additions); **all 185 SHA-256 checksums match**. Compressed size 921,371 bytes.
+- Exclusions: 15,138 entries under `forge-run` (resource/runtime tree; dependency review needed) and two `GameAction.java.before-*` backups. Do not blindly commit runtime resources or backups.
+- Includes modified `CounterAi.java`, `ComputerUtil.java`, combat controllers, game-rule source and focused Phase 2 tests. Export covers **nested Forge only**; changes in outer `Proliferate-main` remain to be inventoried separately.
+- Not yet an integration-ready release: need upstream-diff attribution, review changes and resource dependencies, verify real defensive decisions, package outer-app changes, build reproducibility and integration docs before tagging/publishing.
