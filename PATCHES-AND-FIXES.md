@@ -125,3 +125,10 @@ User supplied updated Cockatrice XML v4 `cards(20261224-190617).xml` (~64 MB, 36
 - [ ] Review candidates against actual Forge effects and legal stack responses; prioritize targeted theft, delayed vs immediate blink, target invalidation, ward timing, mass removal and multi-target spells.
 - [ ] Cover further edge cases: blink causing lost counters/attachments or new ETBs, token blink ceasing to exist, control ownership, Auras/Equipment attachment changes, multiplayer value, hexproof vs shroud vs ward, uncounterable spells, split-second restrictions, and protection timing.
 - [ ] Convert representative findings into executable regression tests, then verify full Maven build before labeling Phase 2D implemented. Do not treat XML audit as completed AI code.
+
+### Phase 2C regression verification — 2026-12-24
+
+- **User-provided Windows PowerShell/Maven log:** `PHASE2C-TESTS.bat DRY-RUN` passed, `APPLY` inserted two experimental regression tests, and corrected launcher `TEST` passed after changing Maven working directory from `engine` to `engine\\forge`.
+- **Verified test result:** `forge.ai.blocking.BasicBlockTests` **8 tests, 0 failures, 0 errors, 0 skipped**; all six Forge reactor modules **SUCCESS**, `BUILD SUCCESS`, 34.577 seconds; finished 2026-12-24T12:20:35-07:00.
+- Covers the two added deathtouch+trample allocations (one blocker and two blockers) in addition to six prior survival-blocking tests. **Does not verify** full manual human damage-allocation UI, all prevention/indestructible/shield/first-strike edge cases, or release packaging.
+- Phase 2C core regression gate: **PASS (user-run Windows build)**. Remaining coverage tasks stay open; Phase 2D is next.
