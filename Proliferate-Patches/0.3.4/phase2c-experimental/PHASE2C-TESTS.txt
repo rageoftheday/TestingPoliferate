@@ -1,0 +1,46 @@
+
+    @Test
+    public void deathtouchTrampleAssignsOneDamageToSingleBlocker() {
+        Game game = initAndCreateGame();
+        Player attacker = game.getPlayers().get(1);
+        Player defender = game.getPlayers().get(0);
+        Card trampler = addCard("Colossal Dreadmaw", attacker);
+        trampler.addIntrinsicKeyword("Deathtouch");
+        Card blocker = addCard("Craw Wurm", defender);
+        trampler.setSickness(false);
+        game.getPhaseHandler().devModeSet(PhaseType.COMBAT_DECLARE_ATTACKERS, attacker);
+        Combat combat = new Combat(attacker);
+        combat.addAttacker(trampler, defender);
+        combat.addBlocker(trampler, blocker);
+        game.getPhaseHandler().setCombat(combat);
+        java.util.Map<Card, Integer> allocation = forge.ai.ComputerUtilCombat.distributeAIDamage(
+                attacker, trampler, new forge.game.card.CardCollection(blocker), null, 6, defender, false);
+        AssertJUnit.assertEquals("Deathtouch makes one damage lethal for assignment", Integer.valueOf(1), allocation.get(blocker));
+        AssertJUnit.assertEquals("Remaining five damage should trample", Integer.valueOf(5), allocation.get(null));
+    }
+
+    @Test
+    public void deathtouchTrampleAssignsOneDamageToEachOfTwoBlockers() {
+        Game game = initAndCreateGame();
+        Player attacker = game.getPlayers().get(1);
+        Player defender = game.getPlayers().get(0);
+        Card trampler = addCard("Colossal Dreadmaw", attacker);
+        trampler.addIntrinsicKeyword("Deathtouch");
+        Card first = addCard("Grizzly Bears", defender);
+        Card second = addCard("Craw Wurm", defender);
+        trampler.setSickness(false);
+        game.getPhaseHandler().devModeSet(PhaseType.COMBAT_DECLARE_ATTACKERS, attacker);
+        Combat combat = new Combat(attacker);
+        combat.addAttacker(trampler, defender);
+        combat.addBlocker(trampler, first);
+        combat.addBlocker(trampler, second);
+        game.getPhaseHandler().setCombat(combat);
+        forge.game.card.CardCollection blockers = new forge.game.card.CardCollection();
+        blockers.add(first);
+        blockers.add(second);
+        java.util.Map<Card, Integer> allocation = forge.ai.ComputerUtilCombat.distributeAIDamage(
+                attacker, trampler, blockers, null, 6, defender, false);
+        AssertJUnit.assertEquals(Integer.valueOf(1), allocation.get(first));
+        AssertJUnit.assertEquals(Integer.valueOf(1), allocation.get(second));
+        AssertJUnit.assertEquals(Integer.valueOf(4), allocation.get(null));
+    }
