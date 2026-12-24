@@ -156,3 +156,14 @@ User supplied updated Cockatrice XML v4 `cards(20261224-190617).xml` (~64 MB, 36
 - [ ] Add regression tests: two Ghostly Prison effects, copied Propaganda vs removal, copied hexproof anthem, shroud that blocks own targeting, exile vs indestructible, and clone of legendary protected permanent.
 
 **Status:** requested roadmap addition, not a tested implementation.
+
+### Copy priority: protect the protection source (planned)
+
+- [ ] **Privileged Position vs Ghostly Prison:** When both are legal copy targets and the AI has a valuable board, generally favor copying **Privileged Position** before **Ghostly Prison** unless an imminent attack makes the additional attack tax more valuable for survival. This is a *contextual preference*, not a fixed card-name priority.
+- [ ] **Single point of failure:** One Privileged Position gives **other permanents you control** hexproof, but does not protect itself. An opponent can remove it with targeted removal, then target the previously protected board. Value a second copy for eliminating that vulnerability: each Privileged Position grants the other hexproof against opponents' targeting.
+- [ ] **Measure protection-chain value:** Estimate which key permanents become exposed if a protection source is removed, whether multiple sources protect one another, opponents' available targeted answers, and the cost of losing the protected engine/combo. Reassess after one protection piece leaves play.
+- [ ] **Know the limits:** Two Privileged Positions do not prevent untargeted sweepers (e.g., Farewell), sacrifice effects, or effects that do not target. Copying Ghostly Prison generally adds another {2} per creature attacking its controller, but cannot retroactively tax attackers already declared; compare actual mana available and likely attacks. Respect exact card text and attack destinations.
+- [ ] **Legality and timing:** Only consider the enchantments if the copy effect can legally copy them; account for clone duration, layer interactions, targets and stack timing. Do not assume creating protection always answers a spell already on the stack.
+- [ ] **Regression cases:** (1) one Privileged Position vs two with targeted enchantment removal; (2) valuable protected board vs imminent lethal combat; (3) two Ghostly Prisons vs attackers with insufficient/sufficient mana; (4) untargeted Farewell vs doubled Privileged Position; (5) copying after attackers declared; (6) creature-only clone unable to copy either enchantment; (7) removal of one source and dynamic re-evaluation.
+
+**Status:** design notes only; not implemented or tested.
