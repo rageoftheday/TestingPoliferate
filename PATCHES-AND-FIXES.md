@@ -85,3 +85,7 @@ Keep this document updated as patches are verified. **Planned** and **locally te
 ### Phase 2C preview verification — 2026-12-24
 
 User executed `PHASE2C.bat DRY-RUN`, `APPLY`, and `TEST` against the separate 0.3.4 development source. The patch modified `engine/forge/forge-ai/src/main/java/forge/ai/ComputerUtilCombat.java`; backup stored at `phase2c-preview-backup/ComputerUtilCombat.java`. All six Maven reactor modules compiled and `forge.ai.blocking.BasicBlockTests` passed **6/6, 0 failures/errors/skips; BUILD SUCCESS** (11:33:34 -07:00). **Status: compilation and existing regression PASS only; not Phase 2C behavior-verified.** The single-blocker fallback was patched, but the multi-blocker fallback in `distributeAIDamage` still uses `Math.min(b.getLethalDamage(), dmgCanDeal)` and needs targeted rules-aware coverage. No installed-game update or production promotion.
+
+### Phase 2C multi-blocker preview — 2026-12-24
+
+User ran `PHASE2C-MULTI.bat DRY-RUN`, `APPLY`, `TEST`: source guards for both Phase 2C changes verified; `ComputerUtilCombat.java` backed up under `phase2c-multiblocker-backup`; Maven reactor **6/6 modules SUCCESS**; existing `forge.ai.blocking.BasicBlockTests` **6/6 passed**; **BUILD SUCCESS** at 11:46:36 -07:00. **Not yet behavior-verified:** focused deathtouch+trample assignment tests still needed (single/multiple blockers, indestructible, damage prevention, first/double strike). Keep experimental; do not promote to verified working patch or claim installed-game deployment.
