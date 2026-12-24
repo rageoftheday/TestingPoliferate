@@ -1,11 +1,1 @@
-﻿**/maven-repo/
-**/node_modules/
-**/target/
-**/build/
-**/dist/
-**/forge-run/
-**/.git/
-**/Backups/
-*.log
-*.tmp
-*.class
+﻿**/.git/

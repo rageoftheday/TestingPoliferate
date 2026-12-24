@@ -1,0 +1,23 @@
+﻿Phase 2H baseline: test execution, not defensive-choice validation
+Forge: D:\Poliferate-Patches\0.3.4\ai-survival-20261223-132011-f66e4bd5\Proliferate-main\engine\forge
+TEST Phase2DThreatClassifierTest EXIT=0 LOG=D:\Poliferate-Patches\0.3.4\Proliferate-Phase2H-Defense-Baseline\Proliferate-Phase2H-Defense-Baseline\logs\20261224-143808\Phase2DThreatClassifierTest.log
+[INFO] Tests run: 16, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 5.278 s -- in forge.ai.Phase2DThreatClassifierTest
+[INFO] Tests run: 16, Failures: 0, Errors: 0, Skipped: 0
+[INFO] BUILD SUCCESS
+TEST AiIllegalTargetCastTest EXIT=0 LOG=D:\Poliferate-Patches\0.3.4\Proliferate-Phase2H-Defense-Baseline\Proliferate-Phase2H-Defense-Baseline\logs\20261224-143808\AiIllegalTargetCastTest.log
+Lightning Bolt (2): A spell - [Couldn't add to stack, failed to target][[]]
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 5.317 s -- in forge.ai.AiIllegalTargetCastTest
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0
+[INFO] BUILD SUCCESS
+TEST FlatMonteCarloCounterWallTest EXIT=0 LOG=D:\Poliferate-Patches\0.3.4\Proliferate-Phase2H-Defense-Baseline\Proliferate-Phase2H-Defense-Baseline\logs\20261224-143808\FlatMonteCarloCounterWallTest.log
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 5.238 s -- in forge.ai.FlatMonteCarloCounterWallTest
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0
+[INFO] BUILD SUCCESS
+TEST CountersProliferateAiTest EXIT=0 LOG=D:\Poliferate-Patches\0.3.4\Proliferate-Phase2H-Defense-Baseline\Proliferate-Phase2H-Defense-Baseline\logs\20261224-143808\CountersProliferateAiTest.log
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 5.077 s -- in forge.ai.ability.CountersProliferateAiTest
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0
+[INFO] BUILD SUCCESS
+TEST CountersPutAiTest EXIT=0 LOG=D:\Poliferate-Patches\0.3.4\Proliferate-Phase2H-Defense-Baseline\Proliferate-Phase2H-Defense-Baseline\logs\20261224-143808\CountersPutAiTest.log
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 5.194 s -- in forge.ai.ability.CountersPutAiTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0
+[INFO] BUILD SUCCESS

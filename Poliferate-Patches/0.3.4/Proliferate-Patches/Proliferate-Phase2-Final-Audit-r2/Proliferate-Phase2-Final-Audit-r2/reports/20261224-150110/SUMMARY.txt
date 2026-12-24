@@ -1,0 +1,8 @@
+﻿Workspace: D:\Poliferate-Patches\0.3.4\ai-survival-20261223-132011-f66e4bd5
+Files inventoried (excluding generated directories): 82108
+Git repositories detected: 1
+ALL-FILES-SHA256.csv inventories files, not just changes.
+GIT-CHANGES.txt identifies changes only where original Git metadata exists.
+If there is no baseline, DO NOT claim the modified-file inventory is complete.
+Do not upload third-party Forge source wholesale without checking upstream provenance, licensing and repository structure.
+No GitHub upload was performed.

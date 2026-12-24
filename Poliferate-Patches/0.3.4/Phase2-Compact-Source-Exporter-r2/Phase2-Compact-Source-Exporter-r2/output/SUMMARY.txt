@@ -1,0 +1,8 @@
+Source: D:\Poliferate-Patches\0.3.4\ai-survival-20261223-132011-f66e4bd5\Proliferate-main\engine\forge
+Git HEAD: 50b6a8fa93451e515a292cabe90690a4a1dbe299
+Tracked changed: 171
+Untracked: 15156
+Included: 185
+Excluded/review: 15140
+ZIP: D:\Poliferate-Patches\0.3.4\Phase2-Compact-Source-Exporter-r2\Phase2-Compact-Source-Exporter-r2\output\Phase2-Changed-Source.zip
+IMPORTANT: This export only covers the nested Forge Git checkout. Review excluded entries and changes outside Forge separately.

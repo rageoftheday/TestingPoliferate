@@ -1,0 +1,4 @@
+#NOTE: This is a Maven Resolver internal implementation file, its format can be changed without prior notice.
+#Wed Dec 23 13:24:26 MST 2026
+guice-4.0.pom>central=
+guice-4.0-no_aop.jar>central=

@@ -1,0 +1,62 @@
+--- a/bridge/test/mtgar/bridge/LiveTests.java
++++ b/bridge/test/mtgar/bridge/LiveTests.java
+@@ -20,6 +20,13 @@
+ public class LiveTests {
+     static Path bridge;
+     static int failures = 0;
++    static int skips = 0;
++    /** Tests that require the owner's private, unbundled Firesong deck. */
++    static final java.util.Set<String> FIRESONG_FIXTURE_TESTS = java.util.Set.of(
++            "optimizerScores", "optimizerInsights", "optimizerStyles", "optimizerPlan",
++            "insightsConsent", "insightsCache", "optimizerSynergy",
++            "labLadderSwaps", "labDamagedCaches");
++
+     /** The console as it was at the start: a deck test with "quiet" switches System.out off, and results must be seen all the same. */
+     static final java.io.PrintStream OUT = System.out;
+     static final List<String> failed = java.util.Collections.synchronizedList(new ArrayList<>());
+@@ -604,7 +611,11 @@
+         run("boardNames", only, BoardNames::boardNames);   // 0.3.3: a misspelt card in a test board fails the test
+         run("soakFixPreviewRefresh", only, SoakFixTests::previewRefresh);   // 0.3.1: "Auto-pay will tap" re-planned after a free hand tap
+         if (!failed.isEmpty()) OUT.println("FAILED TESTS: " + String.join(" ", failed));   // read by .github/workflows/mac.yml
+-        OUT.println(System.getenv("LIVETESTS_LIST") != null ? "LIST ONLY, NOTHING WAS TESTED" : failures == 0 ? "ALL LIVE TESTS PASSED" : failures + " LIVE TEST(S) FAILED");
++        if (System.getenv("LIVETESTS_LIST") != null) OUT.println("LIST ONLY, NOTHING WAS TESTED");
++        else {
++            OUT.println("SKIPPED TESTS: " + skips + " (missing optional private deck fixture)");
++            OUT.println(failures == 0 ? "ALL EXECUTED LIVE TESTS PASSED" : failures + " LIVE TEST(S) FAILED");
++        }
+         suiteDone = true;
+         System.exit(failures == 0 ? 0 : 1);
+     }
+@@ -640,6 +651,12 @@
+     static void run(String name, List<String> only, Test t) {
+         if (!only.isEmpty() && !only.contains(name)) return;
+         if (System.getenv("LIVETESTS_LIST") != null) { System.out.println("TEST " + name); return; }   // only the names a full run would do (to split one over two places)
++        if (FIRESONG_FIXTURE_TESTS.contains(name) &&
++                !java.nio.file.Files.isRegularFile(bridge.resolve("..").resolve("my-decks").resolve("firesong-v6b.txt"))) {
++            skips++;
++            OUT.println("SKIP " + name + ": optional fixture my-decks/firesong-v6b.txt not found");
++            return;
++        }
+         long start = System.currentTimeMillis();
+         currentTest = name;
+         BoardNames.watch();   // 0.3.3: a board with a card Forge doesn't know fails its test (BoardNames)
+--- a/engine/patches/forge-game/src/main/java/forge/game/GameAction.java
++++ b/engine/patches/forge-game/src/main/java/forge/game/GameAction.java
+@@ -1025,7 +1025,6 @@
+     }
+ 
+     public final void controllerChangeZoneCorrection(final Card c) {
+-        System.out.println("Correcting zone for " + c.toString());
+         final Zone oldBattlefield = game.getZoneOf(c);
+ 
+         if (oldBattlefield == null || oldBattlefield.is(ZoneType.Stack)) {
+@@ -1042,6 +1041,9 @@
+         if (newBattlefield == null || oldBattlefield.equals(newBattlefield)) {
+             return;
+         }
++
++        // Log only when a cross-controller zone move is actually required.
++        System.out.println("Correcting zone for " + c.toString());
+ 
+         // 702.94e A paired creature becomes unpaired if any of the following occur:
+         // another player gains control of it or the creature it’s paired with

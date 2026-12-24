@@ -1,0 +1,8 @@
+﻿TEST: Phase2DThreatClassifierTest | EXIT: 0 | TARGET_WARNINGS: 0 | LOG: D:\Poliferate-Patches\0.3.4\Proliferate-Phase2F-Targeting-Isolation-r2\Proliferate-Phase2F-Targeting-Isolation-r2\logs\20261224-142302\Phase2DThreatClassifierTest.log
+[INFO] Tests run: 14, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 5.543 s -- in forge.ai.Phase2DThreatClassifierTest
+[INFO] Tests run: 14, Failures: 0, Errors: 0, Skipped: 0
+[INFO] BUILD SUCCESS
+TEST: AiIllegalTargetCastTest | EXIT: 0 | TARGET_WARNINGS: 1 | LOG: D:\Poliferate-Patches\0.3.4\Proliferate-Phase2F-Targeting-Isolation-r2\Proliferate-Phase2F-Targeting-Isolation-r2\logs\20261224-142302\AiIllegalTargetCastTest.log
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 5.378 s -- in forge.ai.AiIllegalTargetCastTest
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0
+[INFO] BUILD SUCCESS

@@ -1,0 +1,10 @@
+Source: D:\Poliferate-Patches\0.3.4\ai-survival-20261223-132011-f66e4bd5\Proliferate-main
+Outer Git baseline present: False
+Outer files visited (excluding Forge and generated directories): 2080
+Included: 1032
+Excluded for review: 1048
+Deleted tracked paths: 0
+ZIP: D:\Poliferate-Patches\0.3.4\Phase2-Outer-Source-Auditor\Phase2-Outer-Source-Auditor\output\Phase2-Outer-Source-Review.zip
+IMPORTANT: Without an outer Git baseline, included files are candidates, NOT verified modifications.
+IMPORTANT: Skipped generated folders are not exhaustively inventoried. Review app dependencies before final release.
+IMPORTANT: This tool never modifies the project or installed D:\Proliferate.

@@ -1,0 +1,5 @@
+#NOTE: This is a Maven Resolver internal implementation file, its format can be changed without prior notice.
+#Wed Dec 23 13:24:44 MST 2026
+https\://repo.maven.apache.org/maven2/.lastUpdated=1798057484991
+@default-rso-public-grid-https\://repository.sonatype.org/content/groups/sonatype-public-grid/.lastUpdated=1798057484956
+https\://repository.sonatype.org/content/groups/sonatype-public-grid/.error=Could not transfer artifact org.sonatype.nexus.buildsupport\:nexus-buildsupport-plexus\:pom\:2.15.1-02 from/to rso-public-grid (https\://repository.sonatype.org/content/groups/sonatype-public-grid/)\: repository.sonatype.org

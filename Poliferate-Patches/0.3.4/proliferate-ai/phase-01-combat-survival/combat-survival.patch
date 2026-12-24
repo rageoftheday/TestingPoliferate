@@ -1,0 +1,83 @@
+--- a/engine/patches/forge-ai/src/main/java/forge/ai/AiBlockController.java
++++ b/engine/patches/forge-ai/src/main/java/forge/ai/AiBlockController.java
+@@ -724,6 +724,8 @@
+                                 && !other.hasKeyword(Keyword.TRAMPLE)
+                                 && !StaticAbilityAssignCombatDamageAsUnblocked.assignCombatDamageAsUnblocked(other)
+                                 && !ComputerUtilCombat.attackerHasThreateningAfflict(other, ai)
++                                // A redirect must also satisfy the new attacker's blocker-count restriction.
++                                && CombatUtil.canAttackerBeBlockedWithAmount(other, 1, combat)
+                                 && CombatUtil.canBlock(other, blocker, combat)) {
+                             attacker = other;
+                             break;
+@@ -752,6 +754,8 @@
+             if (!CombatUtil.canAttackerBeBlockedWithAmount(attacker, possibleBlockers.size(), combat)) {
+                 continue;
+             }
++            // Power alone is not a good price for a sacrifice: use the existing creature evaluator.
++            possibleBlockers.sort(Comparator.comparingInt(ComputerUtilCard::evaluateCreature));
+             List<Card> usedBlockers = new ArrayList<>();
+             for (Card blocker : possibleBlockers) {
+                 if (CombatUtil.canBlock(attacker, blocker, combat)) {
+@@ -760,6 +764,12 @@
+                     if (CombatUtil.canAttackerBeBlockedWithAmount(attacker, usedBlockers.size(), combat)) {
+                         attackersLeft.remove(attacker);
+                         usedBlockers.clear();
++                        // A complete legal group changes the projected damage. Do not chump
++                        // another menace attacker if the existing blocks already remove danger.
++                        lifeInDanger = ComputerUtilCombat.lifeInDanger(ai, combat);
++                        if (!lifeInDanger) {
++                            return;
++                        }
+                         break;
+                     }
+                 }
+--- a/bridge/test/mtgar/bridge/AiChoiceTests.java
++++ b/bridge/test/mtgar/bridge/AiChoiceTests.java
+@@ -81,7 +81,7 @@
+     private AiChoiceTests() {}
+ 
+     static final String[][] TESTS = {
+-        { "aiVoteOwn", "always" }, { "aiWipeAnyRival", "always" }, { "aiExileWipeAhead", "always" }, { "aiAttackWhom", "always" }, { "aiSpreadSetting", "always" }, { "aiCounterWhat", "always" }, { "aiPactAndHaste", "always" }, { "aiBlink", "always" }, { "aiOverload", "always" }, { "aiFetchTaxSteal", "always" }, { "aiBlinkMore", "always" }, { "aiRampFirst", "always" }, { "aiTapAttacker", "always" }, { "aiComboFirst", "always" }, { "aiOpeningHands", "always" }, { "aiKeepsAttackTax", "always" }, { "aiReanimatorStart", "named" }, { "aiBlockEverywhere", "always" }, { "aiBlockTogether", "always" }, { "aiBlockTrade40", "always" }, { "aiMustPickRival", "always" }, { "aiKeepOne", "always" },
++        { "aiVoteOwn", "always" }, { "aiWipeAnyRival", "always" }, { "aiExileWipeAhead", "always" }, { "aiAttackWhom", "always" }, { "aiSpreadSetting", "always" }, { "aiCounterWhat", "always" }, { "aiPactAndHaste", "always" }, { "aiBlink", "always" }, { "aiOverload", "always" }, { "aiFetchTaxSteal", "always" }, { "aiBlinkMore", "always" }, { "aiRampFirst", "always" }, { "aiTapAttacker", "always" }, { "aiComboFirst", "always" }, { "aiOpeningHands", "always" }, { "aiKeepsAttackTax", "always" }, { "aiReanimatorStart", "named" }, { "aiBlockEverywhere", "always" }, { "aiBlockTogether", "always" }, { "aiSurvivalChumps", "always" }, { "aiBlockTrade40", "always" }, { "aiMustPickRival", "always" }, { "aiKeepOne", "always" },
+         { "aiKeepOneTeam", "always" },
+         { "aiWipeAtX", "always" },
+         { "aiIndestructible", "always" },
+@@ -120,6 +120,7 @@
+             }
+             case "aiReanimatorStart" -> reanimatorStart();
+             case "aiBlockTogether" -> blockTogether();
++            case "aiSurvivalChumps" -> survivalChumps();
+             case "aiBlockTrade40" -> {   // off in the app too
+                 forge.ai.SmartAi.test = (p, piece) -> true;
+                 try { blockTrade40(); } finally { forge.ai.SmartAi.test = null; }
+@@ -687,6 +688,30 @@
+         // two Bears could kill the Fire Elemental, but both would die: no. Three of them kill the Mastodon and lose one.
+         Seat b = board(2, 2, attackAll(), "p1life=20", "p1battlefield=" + many("Grizzly Bears", 3), "p0battlefield=Fire Elemental;Siege Mastodon");
+         f.check(b.on("You", "Siege Mastodon") == 0 && b.on("Opponent", "Grizzly Bears") >= 2, "three Bears block the Siege Mastodon beside a Fire Elemental not worth blocking");
++        f.done();
++    }
++
++    /** Preserve utility creatures unless the current attack makes a chump necessary. */
++    private static void survivalChumps() throws Exception {
++        Findings f = new Findings();
++        for (String card : List.of("Lotus Cobra", "Solemn Simulacrum")) {
++            String own = "p1battlefield=" + card + (card.equals("Solemn Simulacrum") ? ";Conjurer's Closet" : "");
++            Seat safe = board(2, 2, attackAll(), "p1life=30", own, "p1hand=Forest", "p1library=" + many("Forest", 12), "p0battlefield=Hill Giant");
++            f.check(safe.life("Opponent") == 27 && safe.on("Opponent", card) == 1,
++                    card + ": take nonlethal damage and preserve the engine");
++            Seat lethal = board(2, 2, attackAll(), "p1life=3", "p1battlefield=" + card, "p0battlefield=Hill Giant");
++            f.check(lethal.life("Opponent") == 3 && lethal.on("Opponent", card) == 0,
++                    card + ": chump the otherwise lethal attack");
++        }
++        // Two 7/6 menace attackers; two 1/1s cannot kill either.
++        String attack = "p0battlefield=Morkrut Behemoth;Morkrut Behemoth";
++        String defend = "p1battlefield=" + many("Llanowar Elves", 4);
++        Seat one = board(2, 2, attackAll(), "p1life=13", attack, defend);
++        f.check(one.life("Opponent") == 6 && one.on("Opponent", "Llanowar Elves") == 2,
++                "one legal menace block removes lethal and leaves two mana creatures alive");
++        Seat both = board(2, 2, attackAll(), "p1life=7", attack, defend);
++        f.check(both.life("Opponent") == 7 && both.on("Opponent", "Llanowar Elves") == 0,
++                "both menace attackers must be blocked to survive at seven life");
+         f.done();
+     }
+ 

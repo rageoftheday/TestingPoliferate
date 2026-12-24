@@ -1,0 +1,40 @@
+--- a/engine/forge/forge-gui-desktop/src/test/java/forge/ai/blocking/BasicBlockTests.java
++++ b/engine/forge/forge-gui-desktop/src/test/java/forge/ai/blocking/BasicBlockTests.java
+@@ -16,6 +16,37 @@
+ public class BasicBlockTests extends SimulationTest {
+ 
+     @Test
++    public void lethalMultipleAttackersMustAssignBothBlockers() {
++        // At 5 life, either blocker used alone leaves lethal unblocked damage.
++        // Correct blocks: 6/4 on the 6/6 trampler (2 tramples through),
++        // and 2/2 on the 3/3 (no player damage): defender survives at 3.
++        Game game = initAndCreateGame();
++        Player attacker = game.getPlayers().get(1);
++        Player defender = game.getPlayers().get(0);
++        defender.setLife(5, null);
++
++        Card trampler = addCard("Colossal Dreadmaw", attacker);
++        Card secondAttacker = addCard("Centaur Courser", attacker);
++        trampler.setSickness(false);
++        secondAttacker.setSickness(false);
++        Card bigBlocker = addCard("Craw Wurm", defender);
++        Card smallBlocker = addCard("Grizzly Bears", defender);
++
++        game.getPhaseHandler().devModeSet(PhaseType.COMBAT_DECLARE_ATTACKERS, attacker);
++        game.getAction().checkStateEffects(true);
++        Combat combat = new Combat(attacker);
++        combat.addAttacker(trampler, defender);
++        combat.addAttacker(secondAttacker, defender);
++        game.getPhaseHandler().setCombat(combat);
++
++        ((PlayerControllerAi) attacker.getController()).getAi().declareBlockersFor(defender, combat);
++        AssertJUnit.assertTrue("6/4 must absorb trample damage",
++                combat.getBlockers(trampler).contains(bigBlocker));
++        AssertJUnit.assertTrue("2/2 must stop the unblocked 3/3",
++                combat.getBlockers(secondAttacker).contains(smallBlocker));
++    }
++
++    @Test
+     public void lethalTramplePrefersEnoughToughnessToSurvive() {
+         // Dreadmaw is 6/6 with trample. At 3 life, blocking with Bears (2/2)
+         // leaves 4 damage, which is lethal; Craw Wurm (6/4) leaves only 2.

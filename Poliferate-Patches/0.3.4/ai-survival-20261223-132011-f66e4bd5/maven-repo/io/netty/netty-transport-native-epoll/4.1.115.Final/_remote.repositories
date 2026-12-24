@@ -1,0 +1,6 @@
+#NOTE: This is a Maven Resolver internal implementation file, its format can be changed without prior notice.
+#Wed Dec 23 13:23:27 MST 2026
+netty-transport-native-epoll-4.1.115.Final.pom>central=
+netty-transport-native-epoll-4.1.115.Final-linux-x86_64.jar>central=
+netty-transport-native-epoll-4.1.115.Final-linux-aarch_64.jar>central=
+netty-transport-native-epoll-4.1.115.Final-linux-riscv64.jar>central=
