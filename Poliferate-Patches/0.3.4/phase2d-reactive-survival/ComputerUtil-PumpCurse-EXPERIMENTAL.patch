@@ -1,0 +1,9 @@
+diff --git a/engine/patches/forge-ai/src/main/java/forge/ai/ComputerUtil.java b/engine/patches/forge-ai/src/main/java/forge/ai/ComputerUtil.java
+--- a/engine/patches/forge-ai/src/main/java/forge/ai/ComputerUtil.java
++++ b/engine/patches/forge-ai/src/main/java/forge/ai/ComputerUtil.java
+@@ -1942,4 +1942,4 @@
+-        else if ((threatApi == ApiType.Pump || threatApi == ApiType.PumpAll && topStack.isCurse())
++        else if (((threatApi == ApiType.Pump || threatApi == ApiType.PumpAll) && topStack.isCurse())
+                 && (saviourApi == ApiType.ChangeZone || saviourApi == ApiType.Pump || saviourApi == ApiType.PumpAll
+                 || saviourApi == ApiType.Protection || saviourApi == ApiType.PutCounter || saviourApi == ApiType.PutCounterAll
+                 || saviourApi == null)) {
