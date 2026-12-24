@@ -267,3 +267,10 @@ User supplied updated Cockatrice XML v4 `cards(20261224-190617).xml` (~64 MB, 36
 
 - Baseline source review: `CounterAi.worth()` recognizes targeted lethal player damage, but `checkApiLogic()` also applies CMC/chance gates before SmartAi worth comparisons. We need a direct regression to establish whether low-cost lethal threats are countered reliably.
 - Plan: isolate a legal targeted Lightning Bolt against the AI at lethal versus nonlethal life totals; verify actual `CounterAi` choice before changing production behavior. Do not claim fix until Windows tests pass.
+
+### Phase 2I lethal counter probe — PASS; consolidated Phase 2G (2026-12-24)
+
+- Windows DRY-RUN and APPLY succeeded for test-only probe; TEST: `Phase2ILethalCounterProbeTest` **2 tests, 0 failures/errors/skips**, Maven **BUILD SUCCESS**, exit 0 (7.756s tests).
+- Validates lethal-target threat evaluation probes, **not** actual counterspell casting or overall defensive response choice.
+- Consolidated roadmap: **2F Threat Validation** (former 2F+2G; complete); **2G Intelligent Defense** (former 2H–2K; in progress); **2H Final Integration** (former 2L; pending).
+- Do not promote unverified behavioral claims. Installed game unchanged.
