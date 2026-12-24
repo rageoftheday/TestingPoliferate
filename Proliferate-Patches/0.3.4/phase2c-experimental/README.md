@@ -2,7 +2,7 @@
 
 **Status: UNVERIFIED; do not promote to a working patch.**
 
-The source-only package `Spellweaver-Phase2C-Regression-Tests.zip` was generated in the ChatGPT workspace on 2026-12-24. It has **not** been run against the user's Windows source. The **three executable/source text components** have now been committed in this directory. The original ZIP archive itself is **not** uploaded; reconstructing it from these files and this README is possible.
+The source-only Phase 2C regression-test package was generated in the ChatGPT workspace on 2026-12-24. It has **not** been run against the user's Windows source. The **three executable/source text components** have now been committed in this directory. The original ZIP archive itself is **not** uploaded; reconstructing it from these files and this README is possible.
 
 ## Package contents
 - `PHASE2C-TESTS.bat` — Windows launcher
