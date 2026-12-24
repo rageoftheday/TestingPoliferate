@@ -186,3 +186,13 @@ User supplied updated Cockatrice XML v4 `cards(20261224-190617).xml` (~64 MB, 36
 - [ ] **Regression tests:** Both Sterling Grove and Greater Auramancy on AI board; Replication cannot target protected enchantments but can target unshrouded own artifact/creature; Court can target opponent's unprotected artifact/enchantment but not an opponent's hexproof/shrouded permanent; Court can target AI-owned hexproof permanent; Court monarch/non-monarch outcomes; zero-target choice; nontargeting enter-as-copy bypasses shroud; two Privileged Positions protect each other while still permitting friendly targeted copying.
 
 **Status:** requirements only; no AI implementation or behavioral tests claimed.
+
+### Multiplayer copy targeting: protection on any battlefield (planned)
+
+- [ ] Evaluate **all players'** protection-granting permanents and effects when identifying legal copy targets; do not special-case the AI's own board. Resolve actual controller, affected objects, targeting player, and whether the effect grants shroud, hexproof, ward, or another restriction.
+- [ ] `Sterling Grove` / `Greater Auramancy` on an opponent's battlefield can give that opponent's other enchantments shroud (and protect each other where applicable); Court of Vantress cannot target shrouded enchantments regardless of who controls Court. Opposing `Privileged Position` grants that opponent's other permanents hexproof from the AI's targeting, while that opponent may still target their own hexproof permanents.
+- [ ] Evaluate overlapping protection across multiple players, including controller changes and removal of a protection source; recompute legal targets before choosing and again on resolution. Respect `other` and `you control` restrictions independently of protection.
+- [ ] Distinguish **ward** from outright target prohibition: legal targeting may trigger ward, and the AI should assess the actual ward payment/countering outcome. Nontargeting enter-as-copy effects may choose otherwise eligible shrouded or hexproof permanents.
+- [ ] Add multiplayer regression cases with protective enchantments controlled by AI, opponent A, and opponent B; Court targeting opponent B while A's enchantments are shrouded; opposing hexproof; ward with/without payment; changed control and protection removal.
+
+**Status:** multiplayer generalization noted; implementation/tests pending.
