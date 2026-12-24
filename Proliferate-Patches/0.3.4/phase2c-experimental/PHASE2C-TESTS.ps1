@@ -16,7 +16,7 @@ try {
  if ($Mode -eq 'VERIFY') { if (!$source.Contains($marker)) {throw 'Tests not applied'}; Write-Host 'VERIFY OK';exit 0 }
  if ($Mode -eq 'TEST') {
   if (!$source.Contains($marker)) {throw 'Run APPLY first'}
-  Push-Location (Join-Path $Workspace 'engine')
+  Push-Location (Join-Path $Workspace 'engine\forge')
   try { & mvn -pl forge-gui-desktop -am test '-Dtest=BasicBlockTests' '-Dsurefire.failIfNoSpecifiedTests=false'; if ($LASTEXITCODE -ne 0) {throw "Maven failed: $LASTEXITCODE"} } finally {Pop-Location}
   exit 0
  }
