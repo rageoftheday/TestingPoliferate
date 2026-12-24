@@ -89,3 +89,15 @@ User executed `PHASE2C.bat DRY-RUN`, `APPLY`, and `TEST` against the separate 0.
 ### Phase 2C multi-blocker preview — 2026-12-24
 
 User ran `PHASE2C-MULTI.bat DRY-RUN`, `APPLY`, `TEST`: source guards for both Phase 2C changes verified; `ComputerUtilCombat.java` backed up under `phase2c-multiblocker-backup`; Maven reactor **6/6 modules SUCCESS**; existing `forge.ai.blocking.BasicBlockTests` **6/6 passed**; **BUILD SUCCESS** at 11:46:36 -07:00. **Not yet behavior-verified:** focused deathtouch+trample assignment tests still needed (single/multiple blockers, indestructible, damage prevention, first/double strike). Keep experimental; do not promote to verified working patch or claim installed-game deployment.
+
+## Phase 2D — reactive survival, board-wipe protection and counterspell timing (PLANNED)
+
+- [ ] Detect opposing board wipes and other mass removal **on the stack**, assess affected permanents, mana availability, alternative costs, convoke, and priority windows before responding.
+- [ ] Evaluate **Teferi's Protection** (phasing), **Clever Concealment** (selective phasing, convoke), **Eerie Interlude/Ghostway** (delayed-return blink), instant-speed bounce, and suitable counterspells as answers to **Toxic Deluge** (-X/-X until end of turn). Do **not** count indestructible as protection from toughness reduction.
+- [ ] Distinguish delayed-return blink from immediate-return blink (e.g., **Momentary Blink**): creatures returned before Toxic Deluge resolves remain vulnerable.
+- [ ] Match each defensive answer to the removal mechanism: destroy, exile, bounce, sacrifice, -X/-X, and damage; do not assume indestructible saves against exile, bounce, sacrifice or zero toughness.
+- [ ] Assess legal targets and limitations, including Clever Concealment's **nonland** targets, number of permanents protected, timing and convoke costs; avoid tapping resources needed for other responses without evaluating tradeoffs.
+- [ ] Decide when **not** to protect: compare own losses, opposing losses, threat level, saved card value, available follow-up, and multiplayer consequences. Avoid wasting premium protection on expendable boards.
+- [ ] Add focused regression tests for Toxic Deluge with phasing, delayed blink, bounce, indestructible and counterspells; also Wrath of God, Farewell, overloaded Cyclonic Rift and Merciless Eviction. Test stack priority and responses with open mana and convoke.
+
+**Status:** notes/requirements only; no implementation or test pass claimed. Counterspell prioritization should also be expanded in Phase 5.
