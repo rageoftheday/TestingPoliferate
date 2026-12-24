@@ -2,7 +2,7 @@
 
 **Status: UNVERIFIED; do not promote to a working patch.**
 
-The source-only package `Spellweaver-Phase2C-Regression-Tests.zip` was generated in the ChatGPT workspace on 2026-12-24. It has **not** been run against the user's Windows source. The ZIP is not included in this GitHub commit; this document records the outstanding artifact rather than claiming it was pushed.
+The source-only package `Spellweaver-Phase2C-Regression-Tests.zip` was generated in the ChatGPT workspace on 2026-12-24. It has **not** been run against the user's Windows source. The **three executable/source text components** have now been committed in this directory. The original ZIP archive itself is **not** uploaded; reconstructing it from these files and this README is possible.
 
 ## Package contents
 - `PHASE2C-TESTS.bat` — Windows launcher
@@ -17,7 +17,7 @@ The source-only package `Spellweaver-Phase2C-Regression-Tests.zip` was generated
 Both test cases call `ComputerUtilCombat.distributeAIDamage`; their source and Forge API compatibility are **not yet verified**. The earlier two Phase 2C AI preview patches were user-reported as Maven build successful with existing 6/6 BasicBlockTests, **not** with these new tests.
 
 ## Next steps
-- [ ] Commit the exact ZIP contents or source scripts once accessible to GitHub upload; do not represent this README as the ZIP.
+- [x] Commit BAT, PS1, and test snippet as experimental text files; original ZIP itself is not committed.
 - [ ] Run DRY-RUN, APPLY, VERIFY and TEST on the 0.3.4 Windows development source.
 - [ ] Fix compile or behavior failures and add first/double strike, indestructible, shields, prevention, and multi-blocker tests.
 - [ ] Promote only after test logs establish behavior.
