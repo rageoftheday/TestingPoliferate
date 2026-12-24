@@ -43,3 +43,15 @@ These are behavioral requirements, **not** evidence that cards are implemented o
 ## Development safeguards
 
 Keep `D:\Proliferate` untouched. Source workspace is `D:\Poliferate-Patches\0.3.4`. Before source edits, capture exact current `AiController.java` and response handlers from the locally modified Forge tree; the archived source may predate Phase 2C overlays. Any patch package must include a Windows BAT launcher, DRY-RUN/APPLY/TEST/ROLLBACK, backup verification and README. Do not promote untested source.
+
+## Verified source inspection — user-uploaded current Java (2026-12-24)
+
+The two copies of each uploaded file match. The three unique files are `AiController.java`, `ComputerUtilAbility.java`, and `SpellAbilityAi.java`.
+
+- `AiController.getSpellAbilityToPlay()`: stack top is read, own-combo reactions are handled, and `reactiveMonteCarloMode(mustRespond)` is evaluated. When the stack is nonempty, `chooseCounterSpell(getPlayableCounters(cards))` is immediately returned if nonnull and reactive mode is null. When reactive mode is available, the counter is passed as one candidate to `chooseReactively`.
+- `reactiveMonteCarloMode` refuses stack-ability cases (requires all objects on the stack to be spells). Thus targeted triggered theft such as Agent of Treachery's ETB cannot rely on this rollout pathway.
+- `ComputerUtilAbility.getAvailableCards` includes hand, graveyard, top library cards, command, exile and battlefield; `getSpellAbilities` delegates to each card's `getAllPossibleAbilities`; `getOriginalAndAltCostAbilities` expands alternative/optional costs.
+- `SpellAbilityAi.canPlayWithSubs` and `canPlayWithoutRestrict` perform API-specific willingness, phase, costs, conditions and sub-ability checks. Generic prioritization must not override these legality checks.
+- `AiController.canPlayAndPayForFace` additionally checks affordability, targeting, timing and side effects. Preserve this pipeline.
+
+**Implementation design:** Build a narrow effect-aware classifier for stack threats first, then add response-effect compatibility checks in the relevant API handlers. Only after a passing regression test should the heuristic early counter return be modified. Avoid speculative API enum names or pretending that a generic indestructible response handles -X/-X/exile. The uploaded files alone do not show all specialized `ProtectAi`, `ChangeZoneAi`, `PumpAi`, `CounterAi` and effect implementations; inspect these before behavioral modifications.
