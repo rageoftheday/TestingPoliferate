@@ -132,3 +132,16 @@ User supplied updated Cockatrice XML v4 `cards(20261224-190617).xml` (~64 MB, 36
 - **Verified test result:** `forge.ai.blocking.BasicBlockTests` **8 tests, 0 failures, 0 errors, 0 skipped**; all six Forge reactor modules **SUCCESS**, `BUILD SUCCESS`, 34.577 seconds; finished 2026-12-24T12:20:35-07:00.
 - Covers the two added deathtouch+trample allocations (one blocker and two blockers) in addition to six prior survival-blocking tests. **Does not verify** full manual human damage-allocation UI, all prevention/indestructible/shield/first-strike edge cases, or release packaging.
 - Phase 2C core regression gate: **PASS (user-run Windows build)**. Remaining coverage tasks stay open; Phase 2D is next.
+
+## AI decision intelligence — curses and copy effects (planned)
+
+**Scope:** Upstream Proliferate AI; no gameplay implementation or passing tests claimed. Build on Phase 2D threat-aware evaluation without conflating curse targeting with negative-toughness effect classification.
+
+- [ ] **Curse target selection:** evaluate legal opponent targets, actual per-player effect, relative threat, likely future attacks, multiplayer politics, upkeep/trigger timing, and whether the effect harms or benefits its controller. Do not automatically choose the player with most life or the weakest opponent.
+- [ ] **Curse opportunity cost:** compare playing now vs holding for better timing; avoid cursing a player about to lose unless an immediate payoff justifies it; account for opponent elimination and existing curses.
+- [ ] **Copy permanents:** evaluate ETB, static/activated/death abilities, mana/draw/combo/protection value, clone restrictions, legend rule, controller/owner, and temporary duration; avoid copying merely the largest creature.
+- [ ] **Copy spells/abilities:** respect legal targets and modes, target-retargeting permissions, X/cost-copy rules, stack timing, counterspell interactions, and whether the copied effect benefits the AI.
+- [ ] **Why explanations:** log decision inputs, selected target, alternatives, and concise reason for testing/debugging; do not expose hidden information to opponents.
+- [ ] **Regression scenarios:** Curse of Opulence with differing attack incentives; Curse of Misfortunes with/without library curses; copying a creature with ETB vs larger vanilla creature; legend-rule clone; temporary copy; copy spell with no legal useful targets; multiplayer curse target changes after elimination.
+
+**Status:** roadmap only; requires handler-level source and tests before promotion.
