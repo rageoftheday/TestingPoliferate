@@ -145,3 +145,14 @@ User supplied updated Cockatrice XML v4 `cards(20261224-190617).xml` (~64 MB, 36
 - [ ] **Regression scenarios:** Curse of Opulence with differing attack incentives; Curse of Misfortunes with/without library curses; copying a creature with ETB vs larger vanilla creature; legend-rule clone; temporary copy; copy spell with no legal useful targets; multiplayer curse target changes after elimination.
 
 **Status:** roadmap only; requires handler-level source and tests before promotion.
+
+### Copy-target defensive valuation (planned)
+
+- [ ] Score copied **attack taxes** (Ghostly Prison, Propaganda, Windborn Muse, Collective Restraint) by effective per-attacker costs, opponent mana, number of threatening opponents, and whether the copy's effect is cumulative. Avoid assuming all taxes stack identically or affect all attackers.
+- [ ] Score copied **shroud/hexproof/ward** effects by exactly which objects and players they cover; distinguish global vs individual protection, and shroud's restriction on friendly targeting.
+- [ ] Score **indestructible, damage prevention, protection, regeneration, phasing** and other defensive effects by the specific incoming threat; don't treat them as interchangeable.
+- [ ] Account for **copy-layer and attachment rules**: copies normally acquire copiable values, not counters, attached Auras, or temporary continuous buffs; check legality, legend rule, and what remains after the copy effect ends.
+- [ ] Model **multiplayer attack deterrence** as opportunity-cost and survival value, without assuming every opponent will attack the AI.
+- [ ] Add regression tests: two Ghostly Prison effects, copied Propaganda vs removal, copied hexproof anthem, shroud that blocks own targeting, exile vs indestructible, and clone of legendary protected permanent.
+
+**Status:** requested roadmap addition, not a tested implementation.
