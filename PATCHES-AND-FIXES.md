@@ -262,3 +262,8 @@ User supplied updated Cockatrice XML v4 `cards(20261224-190617).xml` (~64 MB, 36
 - Lightning Bolt failed-to-target warning appears only in AiIllegalTargetCastTest, consistent with prior isolation.
 - No production Java or installed game changes; baseline does **not** establish defensive-choice quality.
 - Next: explicit legal-stack response-selection tests covering counter, blink, protection, and survival; verify choices before promoting code.
+
+### Phase 2I counterspell decision probe — in preparation (2026-12-24)
+
+- Baseline source review: `CounterAi.worth()` recognizes targeted lethal player damage, but `checkApiLogic()` also applies CMC/chance gates before SmartAi worth comparisons. We need a direct regression to establish whether low-cost lethal threats are countered reliably.
+- Plan: isolate a legal targeted Lightning Bolt against the AI at lethal versus nonlethal life totals; verify actual `CounterAi` choice before changing production behavior. Do not claim fix until Windows tests pass.
