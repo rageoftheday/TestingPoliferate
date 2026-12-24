@@ -114,3 +114,7 @@ User ran `PHASE2C-MULTI.bat DRY-RUN`, `APPLY`, `TEST`: source guards for both Ph
 - [ ] Test Agent of Treachery targeted ETB vs instant blink, hexproof and phasing; test illegal targets/fizzle, noncreature targets, multiple targets, and untargeted theft; verify stack-priority windows and post-blink ETB triggers.
 
 **Status:** requirements only; no implementation or test pass claimed.
+
+### Phase 2D card-data reference — 2026-12-24
+
+User supplied updated Cockatrice XML v4 `cards(20261224-190617).xml` (~64 MB, 36,185 card entries / distinct names in local parse). XML header identifies Cockatrice 3.2.0-beta.8, generated 2026-12-23T20:29:39Z from MTGJSON AllPrintings 5.3.0+20261223. Confirmed examples: Agent of Treachery, Momentary Blink, Toxic Deluge, Clever Concealment, Teferi's Protection. Use as **broad card text reference and scenario-discovery input**, not as proof the Forge engine supports every card or as a substitute for stack/game-state rules. Plan import/audit to identify reactive responses and generate representative tests by effect categories; compare against Forge's implemented ability definitions, targeting legality, mana and timing. Do not commit the 64 MB XML or claim AI implementation without explicit review and testing.
