@@ -289,3 +289,11 @@ User supplied updated Cockatrice XML v4 `cards(20261224-190617).xml` (~64 MB, 36
 - TEST generated fresh audit reports under `reports/20261224-150243` and completed **35 tests, 0 failures, 0 errors, 0 skipped**, Maven **BUILD SUCCESS**, exit 0 (TestSuite 5.591s).
 - Git change report/manifest contents have not yet been supplied for review; cannot assert complete source inventory or GitHub release readiness.
 - Remaining release gates: review GIT-CHANGES and checksums, collect all modified nested Forge files, verify actual defensive-response behavior, publish tested source plus documentation, and reproduce integration checkout for Smiles.
+
+### Phase 2 compact Forge source export — reviewed (2026-12-24)
+
+- User supplied `Phase2-Changed-Source.zip`, `INCLUDED-FILES.csv`, `EXCLUDED-REVIEW.csv`, `SUMMARY.txt`, based on Forge Git HEAD `50b6a8fa93451e515a292cabe90690a4a1dbe299`.
+- Archive contains **185 files** (170 tracked changes, 15 untracked additions); **all 185 SHA-256 checksums match**. Compressed size 921,371 bytes.
+- Exclusions: 15,138 entries under `forge-run` (resource/runtime tree; dependency review needed) and two `GameAction.java.before-*` backups. Do not blindly commit runtime resources or backups.
+- Includes modified `CounterAi.java`, `ComputerUtil.java`, combat controllers, game-rule source and focused Phase 2 tests. Export covers **nested Forge only**; changes in outer `Proliferate-main` remain to be inventoried separately.
+- Not yet an integration-ready release: need upstream-diff attribution, review changes and resource dependencies, verify real defensive decisions, package outer-app changes, build reproducibility and integration docs before tagging/publishing.
