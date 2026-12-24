@@ -274,3 +274,11 @@ User supplied updated Cockatrice XML v4 `cards(20261224-190617).xml` (~64 MB, 36
 - Validates lethal-target threat evaluation probes, **not** actual counterspell casting or overall defensive response choice.
 - Consolidated roadmap: **2F Threat Validation** (former 2F+2G; complete); **2G Intelligent Defense** (former 2H–2K; in progress); **2H Final Integration** (former 2L; pending).
 - Do not promote unverified behavioral claims. Installed game unchanged.
+
+### Phase 2G emergency counter production source patch — focused Windows PASS (2026-12-24)
+
+- `Proliferate-Phase2G-Emergency-Counter-Fix`: DRY-RUN exact baseline match; APPLY completed for `CounterAi.java` and one test in development checkout; installed `D:\Proliferate` unchanged.
+- TEST: **25 tests run, 0 failures, 0 errors, 0 skipped**, Maven **BUILD SUCCESS**, exit 0, test suite 5.324s.
+- Patch aims to bypass ordinary counterspell chance/CMC gates for immediate lethal threats while retaining legality checks.
+- This verifies focused compilation/regressions, **not yet actual live-stack counterspell selection or casting**. Java source is applied locally but has not been independently promoted to GitHub.
+- Next: add a live-stack behavioral test and review exact production source before committing.
