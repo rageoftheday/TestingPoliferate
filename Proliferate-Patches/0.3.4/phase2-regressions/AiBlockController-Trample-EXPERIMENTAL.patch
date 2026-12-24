@@ -1,0 +1,24 @@
+--- a/engine/patches/forge-ai/src/main/java/forge/ai/AiBlockController.java
++++ b/engine/patches/forge-ai/src/main/java/forge/ai/AiBlockController.java
+@@ -710,7 +710,20 @@
+             chumpBlockers.removeIf(c -> ComputerUtilCombat.shieldDamage(attackers.get(0), c) == 0);
+         }
+         if (!chumpBlockers.isEmpty()) {
+-            final Card blocker = ComputerUtilCard.getWorstCreatureAI(chumpBlockers);
++            // When a trampler threatens lethal damage, first choose the blocker that
++            // actually absorbs the most damage. Preserving a valuable creature is
++            // secondary to surviving this combat. For non-tramplers retain the
++            // existing low-value chump-block preference.
++            final Card initialAttacker = attacker;
++            final Card blocker;
++            if (attacker.hasKeyword(Keyword.TRAMPLE)) {
++                chumpBlockers.sort(Comparator
++                        .comparingInt((Card c) -> ComputerUtilCombat.shieldDamage(initialAttacker, c)).reversed()
++                        .thenComparingInt(ComputerUtilCard::evaluateCreature));
++                blocker = chumpBlockers.get(0);
++            } else {
++                blocker = ComputerUtilCard.getWorstCreatureAI(chumpBlockers);
++            }
+ 
+             // check if it's better to block a creature with lower power and without trample
+             if (attacker.hasKeyword(Keyword.TRAMPLE)) {

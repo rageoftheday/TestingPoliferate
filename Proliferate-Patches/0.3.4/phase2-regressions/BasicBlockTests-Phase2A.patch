@@ -1,0 +1,40 @@
+--- a/engine/forge/forge-gui-desktop/src/test/java/forge/ai/blocking/BasicBlockTests.java
++++ b/engine/forge/forge-gui-desktop/src/test/java/forge/ai/blocking/BasicBlockTests.java
+@@ -14,6 +14,37 @@
+ import org.testng.annotations.Test;
+ 
+ public class BasicBlockTests extends SimulationTest {
++
++    @Test
++    public void lethalTramplePrefersEnoughToughnessToSurvive() {
++        // Dreadmaw is 6/6 with trample. At 3 life, blocking with Bears (2/2)
++        // leaves 4 damage, which is lethal; Craw Wurm (6/4) leaves only 2.
++        // The AI must sacrifice the more valuable creature to stay alive.
++        Game game = initAndCreateGame();
++        Player attacker = game.getPlayers().get(1);
++        Player defender = game.getPlayers().get(0);
++        defender.setLife(3, null);
++
++        Card dreadmaw = addCard("Colossal Dreadmaw", attacker);
++        dreadmaw.setSickness(false);
++        Card bears = addCard("Grizzly Bears", defender);
++        Card wurm = addCard("Craw Wurm", defender);
++
++        game.getPhaseHandler().devModeSet(PhaseType.COMBAT_DECLARE_ATTACKERS, attacker);
++        game.getAction().checkStateEffects(true);
++        Combat combat = new Combat(attacker);
++        combat.addAttacker(dreadmaw, defender);
++        game.getPhaseHandler().setCombat(combat);
++
++        ((PlayerControllerAi) attacker.getController()).getAi().declareBlockersFor(defender, combat);
++        AssertJUnit.assertTrue("AI must block a lethal trampling attacker",
++                !combat.getBlockers(dreadmaw).isEmpty());
++        AssertJUnit.assertTrue("AI must use the 4-toughness blocker to survive trample",
++                combat.getBlockers(dreadmaw).contains(wurm));
++        AssertJUnit.assertFalse("AI must not waste the 2/2 as the only blocker",
++                combat.getBlockers(dreadmaw).size() == 1
++                        && combat.getBlockers(dreadmaw).contains(bears));
++    }
+ 
+     @Test
+     public void noBlockingVsDeathtouch() {
