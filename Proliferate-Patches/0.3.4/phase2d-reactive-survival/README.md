@@ -67,3 +67,25 @@ Received `ProtectAi.java`, `ChangeZoneAi.java`, `ChangeZoneAiTest.java`, `PumpAi
 - `ChangeZoneAiTest` has existing test coverage for X-target bounce and graveyard retrieval; extend tests without modifying existing assertions.
 
 **Next coding slice:** instrument threat/effect classification and response compatibility using these existing handlers. First add targeted tests showing (a) immediate blink does not save a creature from a subsequent global -X/-X resolution, (b) delayed blink does, (c) indestructible is not effective against -X/-X or exile, (d) countering targeted ETB theft is legal only for counter-ability effects. Avoid speculative source modifications before building in the matching full Forge tree. No Phase 2D build or gameplay test has passed yet.
+
+## AI source collection audit — ai.zip (2026-12-24)
+
+The user supplied a 48-entry selected `ai/` source archive (not the full Forge build). It includes `ComputerUtil.java`, `SmartBlink.java`, `SmartAi.java`, `SmartTiming.java`, `AiController.java`, combat controllers, and 25 ability-handler files. The archive has no Maven POM or full engine.
+
+**Concrete implementation issue found:** In `ComputerUtil.predictThreatenedObjects(...)`, the -toughness threat branch is guarded by
+
+```java
+(threatApi == ApiType.Pump || threatApi == ApiType.PumpAll && topStack.isCurse())
+```
+
+Because `&&` binds tighter than `||`, any `ApiType.Pump` ability enters the branch even when it is not a curse. The first corrective candidate is:
+
+```java
+((threatApi == ApiType.Pump || threatApi == ApiType.PumpAll) && topStack.isCurse())
+```
+
+This is a narrow classification fix, not a complete -X/-X solution. Add a regression proving friendly positive-toughness pumps are not classified as threats and a negative-toughness curse still is; compile and run tests before promoting. Note the existing threat-prediction branch has other mechanics-specific assumptions that require tests.
+
+**Existing functionality:** `SmartBlink.saves` rejects immediate blink for untargeted stack threats but permits delayed return or invalidating a target; `SmartBlink.addThreatened` uses `ComputerUtil.predictThreatenedObjects`. The core classifier therefore directly affects defensive blink decisions. `AiController` still has an early counterspell return when reactive simulation is unavailable.
+
+**Status:** code audit only. No gameplay source edits applied or tested in this commit.
