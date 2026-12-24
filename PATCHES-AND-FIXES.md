@@ -225,3 +225,10 @@ User supplied updated Cockatrice XML v4 `cards(20261224-190617).xml` (~64 MB, 36
 - This verifies compilation and focused regression only; it does **not** yet establish end-to-end gameplay behavior or prove the negative-toughness decision is correct in all board states.
 - **Open test fixture concern:** `Lightning Bolt (2): A spell - [Couldn't add to stack, failed to target][[]]` still appears in console. Ensure targeted spell is legally on stack and correctly linked to target, and add direct behavioral assertions before declaring 2D/2E complete.
 - Java source has not been pushed to GitHub pending review and more specific regression evidence.
+
+### Phase 2D+2E negative-toughness regression (2026-12-24)
+
+- Windows `DRY-RUN`, `APPLY`, `TEST` succeeded for test-only package; previous `ComputerUtil.java` source patch remains in place.
+- Added Dismember scenarios vs indestructible Darksteel Myr and 4-toughness Serra Angel. **16/16 focused tests passed**, 0 failures/errors/skips; **6/6 Maven modules BUILD SUCCESS**; 0 Checkstyle violations; **36.125s**.
+- **Open issue:** console still prints `Lightning Bolt (2): A spell - [Couldn't add to stack, failed to target][[]]`. Investigate test setup and require valid stack state; green suite does not prove every intended interaction is exercised.
+- Next: legal-target fixture correction and targeted defensive AI regression before extending to exile/protection.
