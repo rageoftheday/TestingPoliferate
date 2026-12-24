@@ -1,8 +1,8 @@
-# Proliferate 0.3.4 / Spellweaver — Patches, Fixes & AI Roadmap
+# Proliferate 0.3.4 / Proliferate — Patches, Fixes & AI Roadmap
 
 _Last updated: 2026-12-24. Working development tracker; status is based on reported Windows test output, not independent CI verification._
 
-> **Project rules:** Proliferate remains credited to its upstream authors. Spellweaver is the proposed future app name. Keep the installed game at `D:\Proliferate` separate from development work. Only push gameplay/source changes after a successful build and relevant regression tests.
+> **Project rules:** Proliferate remains credited to its upstream authors. Keep the installed game at `D:\Proliferate` separate from development work. Only push gameplay/source changes after a successful build and relevant regression tests.
 
 ## Current test status
 
