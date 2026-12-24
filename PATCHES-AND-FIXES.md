@@ -246,3 +246,11 @@ User supplied updated Cockatrice XML v4 `cards(20261224-190617).xml` (~64 MB, 36
 - Read-only Windows isolation runner r2: `Phase2DThreatClassifierTest` **14/14 PASS**, no targeting warnings; `AiIllegalTargetCastTest` **5/5 PASS**, one Lightning Bolt targeting warning; both Maven runs **BUILD SUCCESS**.
 - Warning is isolated to the intentional-illegal-target test class, not the threat classifier. Treat as consistent with expected rejection, pending inspection of the precise assertion/log if needed; do not classify as a production bug without further evidence.
 - Next: promote validated Phase 2E Java change and tests; implement defensive-response choice tests (counterspell/blink/protection/survival) incrementally.
+
+### Phase 2G board-wipe discrimination — Windows regression PASS (2026-12-24)
+
+- `Proliferate-Phase2G-Boardwipe-Discrimination-Tests`: DRY-RUN, APPLY, TEST succeeded in development workspace.
+- Added test-only noncreature safety regressions: Final Judgment and Wrath of God must not classify Sol Ring as threatened.
+- Focused `Phase2DThreatClassifierTest`: **16 tests, 0 failures, 0 errors, 0 skipped**; six Maven modules **BUILD SUCCESS**; **0 Checkstyle violations**; 34.759 seconds.
+- No production code changes in this package; this validates threat discrimination, not yet defensive response selection or full-game behavior.
+- Next: test counterspell/blink/protection response choice against real legal stack scenarios.
