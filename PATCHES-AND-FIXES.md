@@ -196,3 +196,10 @@ User supplied updated Cockatrice XML v4 `cards(20261224-190617).xml` (~64 MB, 36
 - [ ] Add multiplayer regression cases with protective enchantments controlled by AI, opponent A, and opponent B; Court targeting opponent B while A's enchantments are shrouded; opposing hexproof; ward with/without payment; changed control and protection removal.
 
 **Status:** multiplayer generalization noted; implementation/tests pending.
+
+## Phase 2D — expanded threat-classifier regression (Windows verified 2026-12-24)
+
+- **PASS:** User ran `INSTALL-TEST.bat DRY-RUN`, `APPLY`, and `TEST` from `Proliferate-Phase2D-Expanded-Tests`. Maven/TestNG reported **9 tests, 0 failures, 0 errors, 0 skipped** (4 classifier scenarios + 5 existing illegal-target tests), **6/6 reactor modules BUILD SUCCESS**, 0 Checkstyle violations, total 36.383 seconds.
+- Tested source workspace: `D:\Poliferate-Patches\0.3.4\ai-survival-20261223-132011-f66e4bd5\Proliferate-main\engine\forge`. Installed `D:\Proliferate` unchanged. Source test file `forge-gui-desktop/src/test/java/forge/ai/Phase2DThreatClassifierTest.java`; backup in expanded-test package folder.
+- Coverage reported: own/opponent harmless Giant Growth, lethal Lightning Bolt and Dismember; plus existing illegal-target casting tests. **This is focused test coverage, not proof of all defensive decisions or production readiness.** Further verify stack-response choices, mass -X/-X, destroy vs exile, indestructible, hexproof/shroud and blink/counterspell decisions.
+- Expanded Java test source and installer are currently in the user's local Windows workspace; **not asserted committed to GitHub**. Next step: review exact test implementation and relevant AI diff before promoting code. 
