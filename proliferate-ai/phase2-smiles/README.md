@@ -23,7 +23,7 @@
 
 ## Verified source files published in this branch
 
-The following three test files have been copied from the archived working tree into [`forge-overlay/forge-gui-desktop/src/test/java/forge/ai/`](forge-overlay/forge-gui-desktop/src/test/java/forge/ai/). Each was re-fetched from the destination branch and compared byte-for-byte as UTF-8 text with the backup source; all three matched:
+All **15 untracked files** in the Forge compact export have now been copied into the `forge-overlay/` directory, including seven smart-AI helper classes, three test classes, game/core helper classes, and one card-data text file. The three tests were explicitly read-back compared with their archive originals; the other 12 require checksum verification by the automated archive verifier. This overlay still does **not** include the 170 tracked modified files.\n\nThe following three test files have been copied from the archived working tree into [`forge-overlay/forge-gui-desktop/src/test/java/forge/ai/`](forge-overlay/forge-gui-desktop/src/test/java/forge/ai/). Each was re-fetched from the destination branch and compared byte-for-byte as UTF-8 text with the backup source; all three matched:
 
 - `Phase2DThreatClassifierTest.java`
 - `Phase2GEmergencyCounterTest.java`
@@ -50,7 +50,7 @@ The outer manifest lists **1,032 candidate files**. Because the outer Proliferat
 7. Publish the resulting integration commit and a **verified** per-file additions/modifications/deletions report, including conflict resolutions, dependencies, checksums and test results.
 8. For any Windows patch package, provide BAT commands for `DRY-RUN`, `APPLY`, and `ROLLBACK`, with backups and safety checks. Do **not** write into `D:\Proliferate` during source review.
 
-## Automated source integrity check
+## Windows verification\n\nRun [`VERIFY-PHASE2.bat`](VERIFY-PHASE2.bat) from its own folder on a machine with Python 3.10+ and internet access. This only checks archived source ZIP integrity and writes `phase2-integrity-results.json`; it does not install anything.\n\n## Automated source integrity check
 
 - [Read-only ZIP/manifest verifier](verify_archives.py) downloads the two archived source ZIPs, validates every listed member's SHA-256 and byte count, and writes a JSON report. It does **not** execute or install archive contents.
 - [GitHub Actions workflow](../../.github/workflows/phase2-source-integrity.yml) is committed to run this verifier on changes to the handoff and on manual dispatch, subject to GitHub Actions availability and repository settings.
