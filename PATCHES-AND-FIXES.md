@@ -209,3 +209,11 @@ User supplied updated Cockatrice XML v4 `cards(20261224-190617).xml` (~64 MB, 36
 - **PASS:** `Proliferate-Phase2D-Boundary-Tests` DRY-RUN / APPLY / TEST. TestNG **12 tests, 0 failures, 0 errors, 0 skipped**, 6/6 Maven modules **BUILD SUCCESS**, zero Checkstyle violations, total 40.935s. Adds 3 boundary tests to prior 9-test baseline.
 - **Caveat / action:** Test console emitted `Lightning Bolt (2): A spell - [Couldn't add to stack, failed to target][[]]`. Review test setup and assert the intended spell is legally on the stack before claiming lethal-damage prediction is fully validated. Current test helper directly calls `ability.getTargets().add(target); game.getStack().add(ability)`; strengthen setup/assertions before promoting source changes.
 - **Next batch:** Combine 2D/2E (threat detection and board wipes) with valid-stack assertions; then 2F (counter/protection/blink) and 2G (multiplayer), keeping Windows BAT backup/rollback and installed game separate.
+
+### Phase 2D+2E combined batch 1 — Hotfix 1 (2026-12-24)
+
+- Windows `DRY-RUN`, `APPLY`, `TEST`: **14/14 focused tests passed**, 0 failures/errors/skips; **6/6 Forge modules BUILD SUCCESS**, 0 Checkstyle violations; **34.215 seconds** total.
+- Original batch failed test compilation because `Iterable<GameEntity>` has no `.contains(Card)`; Hotfix 1 corrected it and compiled.
+- `ROLLBACK` attempted from the new Hotfix 1 folder before applying it reported `No saved rollback state`; no production rollback was performed. Hotfix 1 APPLY subsequently created its own backup.
+- **Unresolved:** console still says `Lightning Bolt (2): A spell - [Couldn't add to stack, failed to target][[]]` despite green tests. Review validity of targeted spell fixture and stack state; passing test suite alone does not establish all in-game defensive behavior. The package changes test source, not production AI logic.
+- **Next:** actual source-level 2D/2E fixes with focused legal-target/board-wipe regression and backup/rollback; avoid pushing unverified Java.
