@@ -254,3 +254,11 @@ User supplied updated Cockatrice XML v4 `cards(20261224-190617).xml` (~64 MB, 36
 - Focused `Phase2DThreatClassifierTest`: **16 tests, 0 failures, 0 errors, 0 skipped**; six Maven modules **BUILD SUCCESS**; **0 Checkstyle violations**; 34.759 seconds.
 - No production code changes in this package; this validates threat discrimination, not yet defensive response selection or full-game behavior.
 - Next: test counterspell/blink/protection response choice against real legal stack scenarios.
+
+### Phase 2H defensive AI baseline — Windows regression PASS (2026-12-24)
+
+- Read-only `Proliferate-Phase2H-Defense-Baseline` DRY-RUN and TEST succeeded on Windows PowerShell 5.1.
+- Five focused suites passed: Phase2DThreatClassifierTest **16**, AiIllegalTargetCastTest **5**, FlatMonteCarloCounterWallTest **5**, CountersProliferateAiTest **4**, CountersPutAiTest **1**; **31/31 total**, all Maven BUILD SUCCESS.
+- Lightning Bolt failed-to-target warning appears only in AiIllegalTargetCastTest, consistent with prior isolation.
+- No production Java or installed game changes; baseline does **not** establish defensive-choice quality.
+- Next: explicit legal-stack response-selection tests covering counter, blink, protection, and survival; verify choices before promoting code.
