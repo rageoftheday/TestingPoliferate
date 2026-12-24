@@ -240,3 +240,9 @@ User supplied updated Cockatrice XML v4 `cards(20261224-190617).xml` (~64 MB, 36
 - Windows Maven: **19 tests, 0 failures, 0 errors, 0 skipped; 6/6 modules BUILD SUCCESS; 0 Checkstyle violations; 36.556 seconds**.
 - Remaining caveat: `Lightning Bolt (2): A spell - [Couldn't add to stack, failed to target][[]]` still emitted. Fix targeting fixture and verify meaningful threat evaluation before declaring broader counterspell/survival behavior complete.
 - Production source remains development-only; no change to installed `D:\Proliferate`.
+
+### Phase 2F targeting warning isolation — PASS (2026-12-24)
+
+- Read-only Windows isolation runner r2: `Phase2DThreatClassifierTest` **14/14 PASS**, no targeting warnings; `AiIllegalTargetCastTest` **5/5 PASS**, one Lightning Bolt targeting warning; both Maven runs **BUILD SUCCESS**.
+- Warning is isolated to the intentional-illegal-target test class, not the threat classifier. Treat as consistent with expected rejection, pending inspection of the precise assertion/log if needed; do not classify as a production bug without further evidence.
+- Next: promote validated Phase 2E Java change and tests; implement defensive-response choice tests (counterspell/blink/protection/survival) incrementally.
