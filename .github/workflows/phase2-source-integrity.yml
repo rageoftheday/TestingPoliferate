@@ -1,0 +1,36 @@
+name: Phase 2 source archive integrity
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - development/proliferate-ai-0.3.4
+    paths:
+      - 'proliferate-ai/phase2-smiles/**'
+      - '.github/workflows/phase2-source-integrity.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  verify-source-archives:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            proliferate-ai/phase2-smiles/verify_archives.py
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Verify archived Forge and outer source files against SHA-256 manifests
+        run: python proliferate-ai/phase2-smiles/verify_archives.py --source both
+      - name: Upload integrity report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: phase2-integrity-report
+          path: phase2-integrity-results.json
+          if-no-files-found: warn
