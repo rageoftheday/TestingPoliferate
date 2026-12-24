@@ -232,3 +232,11 @@ User supplied updated Cockatrice XML v4 `cards(20261224-190617).xml` (~64 MB, 36
 - Added Dismember scenarios vs indestructible Darksteel Myr and 4-toughness Serra Angel. **16/16 focused tests passed**, 0 failures/errors/skips; **6/6 Maven modules BUILD SUCCESS**; 0 Checkstyle violations; **36.125s**.
 - **Open issue:** console still prints `Lightning Bolt (2): A spell - [Couldn't add to stack, failed to target][[]]`. Investigate test setup and require valid stack state; green suite does not prove every intended interaction is exercised.
 - Next: legal-target fixture correction and targeted defensive AI regression before extending to exile/protection.
+
+### Phase 2E ChangeZoneAll fix — Windows regression PASS (2026-12-24)
+
+- Candidate `Proliferate-Phase2E-ChangeZoneAll-Fix-r2` successfully passed `DRY-RUN`, `APPLY`, and `TEST` in development workspace.
+- Fix expands `ComputerUtil.predictThreatenedObjects()` to account for battlefield-wide `ChangeZoneAll` effects using `ChangeType`, enabling Final Judgment exile threat recognition against ordinary and indestructible creatures.
+- Windows Maven: **19 tests, 0 failures, 0 errors, 0 skipped; 6/6 modules BUILD SUCCESS; 0 Checkstyle violations; 36.556 seconds**.
+- Remaining caveat: `Lightning Bolt (2): A spell - [Couldn't add to stack, failed to target][[]]` still emitted. Fix targeting fixture and verify meaningful threat evaluation before declaring broader counterspell/survival behavior complete.
+- Production source remains development-only; no change to installed `D:\Proliferate`.
