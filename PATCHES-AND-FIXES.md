@@ -13,7 +13,7 @@ _Last updated: 2026-12-24. Working development tracker; status is based on repor
 | Missing `my-decks/firesong-v6b.txt` | **Local test-runner fix applied and verified** | Nine optional-private-fixture tests now report **SKIP**, rather than FAIL. Tests/assertions remain available when fixture is restored. |
 | `lethalDoubtCost` | **OPEN** | One remaining reported failure; investigate flaky/strict timing threshold, not just increase limit without evidence. |
 | Full regression after Firesong patch | **1 FAIL, 9 SKIP** | User's Windows console log ends: `FAILED TESTS: lethalDoubtCost`; `SKIPPED TESTS: 9 (missing optional private deck fixture)`; `1 LIVE TEST(S) FAILED`. Full PASS count was not shown in the provided excerpt. |
-| Survival-first combat AI | **IN PROGRESS / local regression passes** | User reported `BasicBlockTests` 5/5 (Phase 2A) and 6/6 (Phase 2B), zero failures; trample and multi-attacker tests passed locally. Not yet verified as production-ready. See [issue #9](../../issues/9). |
+| Phase 2A + 2B — survival-first combat regression milestone | **COMPLETE — local focused tests / source archived** | User reported `BasicBlockTests` 5/5 (2A) and 6/6 (2B), zero failures. Source-only experimental AI diff, regression test diffs, and README committed under [phase2-regressions](Proliferate-Patches/0.3.4/phase2-regressions/). Not a production release or full-combat validation. |
 
 ### Firesong missing-fixture patch
 
@@ -31,7 +31,7 @@ _Last updated: 2026-12-24. Working development tracker; status is based on repor
 - [x] Apply local, backup-safe skip handling; verify nine SKIPs in user regression output.
 - [ ] Investigate and fix `lethalDoubtCost` performance/timing test; establish reproducible timings and avoid masking actual regressions.
 - [ ] Review the exact applied Firesong `LiveTests.java` diff, then commit verified patch/source to this development branch.
-- [ ] Implement survival-first legal combat blocks, with focused failing-before/passing-after tests ([#9](../../issues/9)).
+- [x] Complete and archive Phase 2A / 2B focused survival-first blocking regression milestone (5/5 and 6/6 local tests); production hardening remains open ([#9](../../issues/9)).
 - [ ] Evaluate first/double strike, trample, menace, deathtouch, lifelink, protection, indestructible, multiple attackers and multiplayer targeting.
 - [ ] Score Solemn Simulacrum death-draw, recursion, blink/ETB and future value **after** checking survival.
 - [ ] Improve context-aware tutors, land recovery, Land Tax and combo feasibility ([#6](../../issues/6)).
