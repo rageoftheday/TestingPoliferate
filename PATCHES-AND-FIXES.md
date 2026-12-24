@@ -81,3 +81,7 @@ java bridge\Launcher.java test
 ```
 
 Keep this document updated as patches are verified. **Planned** and **locally tested** are not the same as **committed**, **released**, or **production-ready**.
+
+### Phase 2C preview verification — 2026-12-24
+
+User executed `PHASE2C.bat DRY-RUN`, `APPLY`, and `TEST` against the separate 0.3.4 development source. The patch modified `engine/forge/forge-ai/src/main/java/forge/ai/ComputerUtilCombat.java`; backup stored at `phase2c-preview-backup/ComputerUtilCombat.java`. All six Maven reactor modules compiled and `forge.ai.blocking.BasicBlockTests` passed **6/6, 0 failures/errors/skips; BUILD SUCCESS** (11:33:34 -07:00). **Status: compilation and existing regression PASS only; not Phase 2C behavior-verified.** The single-blocker fallback was patched, but the multi-blocker fallback in `distributeAIDamage` still uses `Math.min(b.getLethalDamage(), dmgCanDeal)` and needs targeted rules-aware coverage. No installed-game update or production promotion.
