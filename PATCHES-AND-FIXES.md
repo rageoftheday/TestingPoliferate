@@ -41,16 +41,16 @@ _Last updated: 2026-12-24. Working development tracker; status is based on repor
 - [ ] Design opt-in human-game observation, deck-specific learning and deterministic record/replay.
 - [ ] Validate against multiple MTG formats, especially multiplayer Commander.
 
-## Phase 2C — trample damage assignment is a player choice (DESIGN / NOT IMPLEMENTED)
+## Phase 2C — deathtouch + trample manual damage assignment (DESIGN / NOT IMPLEMENTED)
 
-**Requirement:** Trample permits, but does not force, assignment of excess combat damage to the defending player, planeswalker, or battle. The attacking player may assign more than lethal damage to blockers, including all available damage. This applies to **ordinary trample and deathtouch + trample**.
+**Primary feature scope:** When an attacker has **both deathtouch and trample**, offer its human controller a choice of legal damage assignments rather than forcing the usual 1-to-blocker / remainder-to-defender distribution. The attacker may assign more than lethal damage to blockers, including all available damage. Ordinary trample follows the same underlying rules, but a general-purpose popup for ordinary trample is **not a requirement of this phase**.
 
 - **Rules example:** An 8/8 with deathtouch + trample blocked by one 7/7 may assign 1 through 8 damage to the blocker and the remainder (7 through 0) to the defender. Deathtouch makes 1 damage lethal for trample-assignment purposes, but does not force minimum assignment. Assigning more than the blocker's toughness is also permitted. Total damage assigned cannot exceed available power (subject to applicable rules/effects).
-- **Human UI:** Offer a combat-damage assignment popup with `Minimum lethal / Maximum trample`, `Custom amount`, and `All to blockers` choices. Preview the allocation and enforce legal assignments. An opt-in `Auto-assign` preference may bypass the popup; do not silently override an explicit legal choice.
-- **Multiple blockers:** Allow legal per-blocker allocation plus defender allocation, respecting lethal assignment constraints, applicable combat rules and damage-modifying effects.
-- **AI:** Score all meaningful legal allocations rather than automatically maximizing player damage. Consider lethal on defender, creature death, excess-damage payoffs, player-damage triggers, avoiding detrimental damage triggers, politics and multiplayer threat assessment. Defending AI must not assume maximum trample is the only legal assignment.
+- **Human UI (deathtouch + trample):** Offer a combat-damage assignment popup with `Minimum lethal / Maximum trample`, `Custom amount`, and `All to blockers` choices. Preview the allocation and enforce legal assignments. An opt-in `Auto-assign` preference may bypass the popup; do not silently override an explicit legal choice.
+- **Multiple blockers (deathtouch + trample):** Allow legal per-blocker allocation plus defender allocation, respecting lethal assignment constraints, applicable combat rules and damage-modifying effects.
+- **AI (deathtouch + trample):** Score all meaningful legal allocations rather than automatically maximizing player damage. Consider lethal on defender, creature death, excess-damage payoffs, player-damage triggers, avoiding detrimental damage triggers, politics and multiplayer threat assessment. Defending AI must not assume maximum trample is the only legal assignment.
 - **Timing:** Handle first/double strike with distinct damage steps and recalculate legal assignments based on the actual board state. Damage assigned within one damage step is dealt simultaneously; trample damage does not reset or multiply.
-- **Test matrix:** (1) 8/8 deathtouch+trample vs 7/7: 1/7, 7/1, 8/0 all legal; (2) ordinary trample minimum lethal differs; (3) two blockers; (4) custom allocation preserved through combat; (5) auto-assign optional; (6) AI chooses non-maximal trample when justified; (7) double strike and damage prevention interactions.
+- **Test matrix:** (1) 8/8 deathtouch+trample vs 7/7: 1/7, 7/1, 8/0 all legal; (2) contrast ordinary trample's different minimum lethal requirement without mandating a new ordinary-trample popup; (3) two blockers; (4) custom allocation preserved through combat; (5) auto-assign optional; (6) AI chooses non-maximal trample when justified; (7) double strike and damage prevention interactions.
 - **Status:** Notes only; no popup, combat-engine implementation, AI change, or regression for this requirement is claimed.
 
 ## Patch release checklist
