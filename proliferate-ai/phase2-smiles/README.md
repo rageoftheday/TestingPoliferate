@@ -50,6 +50,13 @@ The outer manifest lists **1,032 candidate files**. Because the outer Proliferat
 7. Publish the resulting integration commit and a **verified** per-file additions/modifications/deletions report, including conflict resolutions, dependencies, checksums and test results.
 8. For any Windows patch package, provide BAT commands for `DRY-RUN`, `APPLY`, and `ROLLBACK`, with backups and safety checks. Do **not** write into `D:\Proliferate` during source review.
 
+## Automated source integrity check
+
+- [Read-only ZIP/manifest verifier](verify_archives.py) downloads the two archived source ZIPs, validates every listed member's SHA-256 and byte count, and writes a JSON report. It does **not** execute or install archive contents.
+- [GitHub Actions workflow](../../.github/workflows/phase2-source-integrity.yml) is committed to run this verifier on changes to the handoff and on manual dispatch, subject to GitHub Actions availability and repository settings.
+- **Verification execution status:** the workflow files have been pushed and fetched back, but no workflow run is currently reported by the repository Actions API. The archive checks therefore remain **unexecuted/unverified**, not passed.
+- This check covers only source archive integrity; it is not a Maven build or gameplay regression run.
+
 ## Known gaps that prevent a fully certified Phase 2 release
 
 - The Forge exporter reports **171 tracked changed**, but only **170 tracked changed** were included. One needs reconciliation.
