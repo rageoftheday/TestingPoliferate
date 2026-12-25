@@ -20,6 +20,26 @@ public final class CommanderThreatModelTest {
                     List.of(new CommanderThreatModel.Commander("a","opponent",0))));
             throw new AssertionError("Negative damage accepted");
         } catch (IllegalArgumentException expected) {}
-        System.out.println("Phase 3 commander model: 4 assertions passed");
+        // Partners must retain independent commander-damage ledgers even
+        // when controlled by the same player.
+        var partners = new CommanderThreatModel.State(40, Map.of("partner-a", 12, "partner-b", 9),
+                List.of(new CommanderThreatModel.Commander("partner-a","opponent-1",8),
+                        new CommanderThreatModel.Commander("partner-b","opponent-1",9)));
+        assert !CommanderThreatModel.mostDangerous(partners).lethal()
+                : "Partner commanders must not pool combat damage";
+        try {
+            CommanderThreatModel.mostDangerous(new CommanderThreatModel.State(40, Map.of(),
+                    List.of(new CommanderThreatModel.Commander("duplicate","opponent-1",3),
+                            new CommanderThreatModel.Commander("duplicate","opponent-1",5))));
+            throw new AssertionError("Duplicate commander source accepted");
+        } catch (IllegalArgumentException expected) {}
+        try {
+            CommanderThreatModel.mostDangerous(new CommanderThreatModel.State(40, Map.of(),
+                    List.of(new CommanderThreatModel.Commander("huge","opponent-1",Double.MAX_VALUE))));
+            // A single finite maximum damage estimate is representable.
+        } catch (IllegalArgumentException unexpected) {
+            throw new AssertionError("Finite commander damage incorrectly rejected", unexpected);
+        }
+        System.out.println("Phase 3 commander model: 7 assertions passed");
     }
 }
