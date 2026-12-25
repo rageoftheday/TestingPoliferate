@@ -406,4 +406,23 @@ public class Phase3LiveGameFixtureTest extends SimulationTest {
         AssertJUnit.assertFalse("High Alert permits defender attacks using toughness",
                 Phase3Planner.rampSafe(ai));
     }
+    @Test
+    public void removingHighAlertRestoresDefenderAttackRestriction() {
+        Game game = initAndCreateGame();
+        Player ai = game.getPlayers().get(1);
+        Player rival = game.getPlayers().get(0);
+        game.getPhaseHandler().devModeSet(PhaseType.MAIN1, ai);
+        for (int i = 0; i < 3; i++) {
+            Card wall = addCard("Wall of Omens", rival);
+            wall.setSickness(false);
+        }
+        Card highAlert = addCard("High Alert", rival);
+        game.getAction().checkStateEffects(true);
+        AssertJUnit.assertFalse("High Alert makes defenders a threat",
+                Phase3Planner.rampSafe(ai));
+        rival.getZone(forge.game.zone.ZoneType.Battlefield).remove(highAlert);
+        game.getAction().checkStateEffects(true);
+        AssertJUnit.assertTrue("Defenders should stop threatening when High Alert leaves",
+                Phase3Planner.rampSafe(ai));
+    }
 }
