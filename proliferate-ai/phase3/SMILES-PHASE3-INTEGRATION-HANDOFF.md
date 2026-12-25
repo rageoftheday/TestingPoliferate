@@ -73,11 +73,20 @@ User explicitly requested Phase 3 enabled by default for Smiles's integration. `
 - **Unresolved:** legal action candidate evaluation, state-copy horizon integration, per-source Commander damage, MDFC choice, paired seeded match results, Smiles target-app verification, and full suite without known exclusions. Do not tag this Phase 3 100%.
 
 
-## Pending verification — seat-local comparison and Commander warning
+## Verified seat-local comparison and Commander warning
 
-The earlier verified commit remains the release baseline until the new runs pass. The current candidate adds:
+Verified source commit `82fb5c70211114ae6d609d4ae41ff03261930ff6` passed [production compile 51864526749](https://github.com/rageoftheday/TestingPoliferate/actions/runs/51864526749), [Forge regression 51864526684](https://github.com/rageoftheday/TestingPoliferate/actions/runs/51864526684), standalone model tests and Phase 2 archive integrity. The Maven final module summary was 2,653 tests, 0 failures, 0 errors, 11 skipped; TestSuite reported 2,654 / 12 skipped; three known Untap cases are separately excluded. It adds:
 
 - `SmartAi.setPhase3Enabled(Player, boolean)` and `clearPhase3Override(Player)`: explicitly configure every comparison seat. The assignment uses distinct match rules objects and stable seat IDs, including ordinary simulation copies. Legacy `SmartAi.test` remains for earlier Phase 2 tests but Phase 3 fixtures no longer mutate it. No paired win-rate results yet.
 - Live `Phase3Planner.commanderLethalThreat`: in the Commander variant, examine actual individual commander damage already taken and projected eligible unblocked combat damage (including inherent double strike). Never pool partners or different opponents. In Phase 3 this can veto ramp and raise the existing attack-tax urgency even at 40 life. Non-Commander variants retain their existing behavior.
 - Both Forge workflows install the same `CommanderThreatModel.java` source, not a second copy that can drift. It is now a required production dependency.
-- New real Forge fixtures exercise seat isolation, simulation copies and swapping policies, multiplayer partner/opponent damage isolation, and a lethal commander threshold. **Pending CI; not verified yet.** This is a conservative warning, not a full combat/probability simulation or complete Commander strategy.
+- New real Forge fixtures exercise seat isolation, simulation copies and swapping policies, multiplayer partner/opponent damage isolation, and a lethal commander threshold. **Verified with the documented exclusions.** This is a conservative warning, not a full combat/probability simulation or complete Commander strategy.
+
+
+## Pending verification — live sampled next-turn rollout
+
+The next candidate includes **two additional required production sources**: `forge-overlay/forge-ai/src/main/java/forge/ai/simulation/FlatMonteCarloPicker.java` (under `proliferate-ai/phase2-smiles/`) and the shared `proliferate-ai/phase3/TurnHorizonScorer.java` (copy into `forge-ai/src/main/java/phase3/`). Both Forge workflows explicitly install these after verifying/reconstructing Phase 2. The archived original FlatMonteCarloPicker is unchanged; its SHA-256 was verified against the Phase 2 manifest before editing.
+
+- The existing Phase 3 flag selects the actual next opponent instead of assuming the weakest opponent is active. Phase 2 retains its existing path. The existing one-opponent-turn and rollout time budget is preserved; extra turns for us and ally turns do not extend the opponent horizon.
+- Forge still generates legal candidates and plays them on state copies through its existing rollout engine. For a successfully simulated candidate, the shared scorer now blends actual current and next-turn board evaluations and uses a bounded win/loss/draw value for sampled terminal outcomes rather than a small arbitrary deduction for losing. Actual immediate terminals keep their original sentinel.
+- The generic standalone `Position` / `Candidate` ranking API is not independently used to replace Forge's spell legality or ranking. Multi-opponent full-cycle rollouts, actual paired match performance and MDFC/threat-targeting work remain open. Java standalone sampled-score tests passed locally; production compile and real-game regression pending.

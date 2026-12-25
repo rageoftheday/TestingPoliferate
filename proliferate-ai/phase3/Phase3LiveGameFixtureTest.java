@@ -160,6 +160,50 @@ public class Phase3LiveGameFixtureTest extends SimulationTest {
     }
 
     @Test
+    public void livePhase3LookaheadSimulatesActualNextOpponentNotWeakest() throws Exception {
+        final Game original = initMultiplayerGame(3);
+        final Player ai = original.getPlayers().get(0);
+        final Player next = original.getPlayers().get(1);
+        final Player weakest = original.getPlayers().get(2);
+        ai.setLife(40, null);
+        next.setLife(40, null);
+        weakest.setLife(1, null);
+        original.setStartingPlayer(ai);
+        original.getPhaseHandler().devModeSet(PhaseType.MAIN2, ai);
+        for (Player seat : original.getPlayers()) {
+            fillLibrary(seat, 10);
+        }
+        AssertJUnit.assertSame(weakest, ai.getWeakestOpponent());
+        AssertJUnit.assertSame(next, original.getPhaseHandler().getNextTurn());
+        final FlatMonteCarloPicker.Config config = new FlatMonteCarloPicker.Config();
+        config.opponentLookaheadPercent = 50;
+        final java.lang.reflect.Method lookahead = java.util.Arrays.stream(
+                FlatMonteCarloPicker.class.getDeclaredMethods())
+                .filter(m -> m.getName().equals("withOpponentTurn"))
+                .findFirst().orElseThrow();
+        lookahead.setAccessible(true);
+
+        SmartAi.setPhase3Enabled(ai, false);
+        final Game baseline = new GameCopier(original).makeCopy();
+        final Player baselineAi = baseline.getPlayer(ai.getId());
+        AssertJUnit.assertNotNull(lookahead.invoke(null, baseline, baselineAi, null, config, 0, 100L));
+        AssertJUnit.assertEquals("Legacy rollout stops at MAIN1 when the weakest opponent is not active",
+                PhaseType.MAIN1, baseline.getPhaseHandler().getPhase());
+
+        SmartAi.setPhase3Enabled(ai, true);
+        final Game candidate = new GameCopier(original).makeCopy();
+        final Player candidateAi = candidate.getPlayer(ai.getId());
+        AssertJUnit.assertNotNull(lookahead.invoke(null, candidate, candidateAi, null, config, 0, 100L));
+        AssertJUnit.assertEquals("Phase 3 must play the actual next opponent's combat",
+                PhaseType.MAIN2, candidate.getPhaseHandler().getPhase());
+        AssertJUnit.assertEquals(next.getId(), candidate.getPhaseHandler().getPlayerTurn().getId());
+        AssertJUnit.assertSame("State-copy lookahead must not advance the real game",
+                ai, original.getPhaseHandler().getPlayerTurn());
+        AssertJUnit.assertEquals(PhaseType.MAIN2, original.getPhaseHandler().getPhase());
+        SmartAi.clearPhase3Override(ai);
+    }
+
+    @Test
     public void noOpposingAttackersPermitRamp() {
         Game game = initAndCreateGame();
         Player ai = game.getPlayers().get(1);

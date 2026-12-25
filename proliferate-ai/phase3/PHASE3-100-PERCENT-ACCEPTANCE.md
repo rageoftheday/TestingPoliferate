@@ -1,6 +1,6 @@
 # Phase 3 — 100% completion acceptance gate
 
-Target: integration for Smiles, Proliferate AI 0.3.4. This is a **checklist**, not a claim of completion. Phase 3 is enabled by default as of commit `2b1837d`, but that only activates the current survival-aware ramp adapter.
+Target: integration for Smiles, Proliferate AI 0.3.4. This is a **checklist**, not a claim of completion. Phase 3 is enabled by default as of commit `2b1837d`, and the currently integrated survival policies remain enabled by default; this is not completion certification.
 
 ## Integration and baseline
 - [x] Real Forge `SmartAi.PHASE3` feature gate and `Phase3Planner` ramp screen implemented.
@@ -11,9 +11,9 @@ Target: integration for Smiles, Proliferate AI 0.3.4. This is a **checklist**, n
 - [ ] No new failures relative to the pinned Phase 2 baseline; disclose three excluded UntapStepCastTest cases.
 
 ## Live gameplay strategy
-- [ ] Connect `TurnHorizonScorer` to legal Forge spell/action candidates with state-copy evaluation; do not score illegal choices.
+- [ ] Connect `TurnHorizonScorer` to legal Forge spell/action candidates with state-copy evaluation; do not score illegal choices. Candidate change now wires the sampled-rollout blend into `FlatMonteCarloPicker` after Forge has successfully played a legal candidate on its existing copy and advances the actual next opposing seat. Await production compile/regression; generic Position/Candidate ranking and broader format validation remain separate.
 - [ ] Connect `MultiplayerThreatModel` to real multiplayer opponent targeting, threat, and response decisions.
-- [ ] Connect `CommanderThreatModel` to **per-source** commander damage and multiplayer Commander decisions.
+- [x] Connect `CommanderThreatModel` to **per-source** commander damage and multiplayer Commander ramp/tax urgency. Commit `82fb5c70` passed [Forge regression 51864526684](https://github.com/rageoftheday/TestingPoliferate/actions/runs/51864526684): 2,653 tests, 0 failures, 0 errors, 11 skipped (TestSuite: 2,654 / 12 skipped; three known separate Untap exclusions). This is a conservative eligible unblocked-attack warning, not full Commander target selection or win-rate evidence.
 - [ ] Verify double-faced/MDFC face selection (including Esika // The Prismatic Bridge), land/spell modes, and transform permissions.
 - [ ] Verify proactive survival blocking, attack taxes, counterspells, blink/ETB, tutoring, ramp and combo choices without rules regressions.
 - [ ] Preserve legal attack permission and toughness-based combat damage from Arcades, High Alert and other card effects.

@@ -2,8 +2,10 @@ package phase3;
 
 /**
  * Experimental deterministic multi-turn scoring kernel for Proliferate AI.
- * This class has no Forge dependencies: it can be benchmarked before integration.
- * Inputs are estimated deltas for a candidate legal action, not rules decisions.
+ * This class has no Forge dependencies: it can be benchmarked independently.
+ * Forge's live FlatMonteCarloPicker uses the sampled-rollout blend after a
+ * legal candidate is played on a copy. The generic Position/Candidate scoring
+ * API remains available for experiments; inputs are not rules decisions.
  */
 public final class TurnHorizonScorer {
     private TurnHorizonScorer() {}
@@ -13,6 +15,37 @@ public final class TurnHorizonScorer {
     public record Candidate(String name, Position immediate, Position nextTurn,
                             double probabilityNextTurn) {}
     public record Evaluation(String action, double immediateScore, double horizonScore) {}
+
+    /** Outcomes reached in one sampled Forge copy, not predictions of certain future results. */
+    public enum RolloutOutcome { CONTINUES, WON, LOST, DRAW }
+
+    /**
+     * Blend Forge's existing board evaluations from a successfully simulated
+     * legal candidate. A sampled next-turn loss must carry real survival cost,
+     * not merely a small deduction from an otherwise attractive board score.
+     * An actual immediate terminal result is handled by Forge before this seam;
+     * sampled future terminals are strictly inside its terminal sentinels.
+     */
+    public static long blendSimulatedRollout(final long immediateValue, final long nextValue,
+                                             final int nextWeightPercent, final long lossSentinel,
+                                             final long winSentinel, final RolloutOutcome outcome) {
+        final long safeBound = Long.MAX_VALUE / 200;
+        if (outcome == null || nextWeightPercent < 0 || nextWeightPercent > 100
+                || lossSentinel >= -1 || winSentinel <= 1
+                || lossSentinel < -safeBound || winSentinel > safeBound
+                || immediateValue <= lossSentinel || immediateValue >= winSentinel
+                || (outcome == RolloutOutcome.CONTINUES
+                    && (nextValue <= lossSentinel || nextValue >= winSentinel))) {
+            throw new IllegalArgumentException("Invalid sampled rollout");
+        }
+        final long future = switch (outcome) {
+            case WON -> winSentinel - 1;
+            case LOST -> lossSentinel + 1;
+            case DRAW -> 0;
+            case CONTINUES -> nextValue;
+        };
+        return immediateValue + (future - immediateValue) * nextWeightPercent / 100;
+    }
 
     public static double score(final Position p) {
         if (p == null) throw new IllegalArgumentException("Position required");
