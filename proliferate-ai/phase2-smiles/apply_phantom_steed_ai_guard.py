@@ -23,7 +23,7 @@ replacement = """    // TEMPORARY Phase 2 AI-only policy. Remove when animated-l
     }
 
     public AiPlayDecision canPlaySa(SpellAbility sa) {
-        if (!phantomSteedHasSafeEtbTarget(sa)) {
+        // TEMPORARY: AI must not cast Nature\'s Revolt while animated-land interactions are under repair.\n        if (sa.isSpell() && "Nature\'s Revolt".equals(sa.getHostCard().getName())) {\n            return AiPlayDecision.NeedsToPlayCriteriaNotMet;\n        }\n        if (!phantomSteedHasSafeEtbTarget(sa)) {
             return AiPlayDecision.NeedsToPlayCriteriaNotMet;
         }
         if (hasFailedToCast(sa)) {"""
@@ -32,4 +32,4 @@ if source.count(anchor) != 1:
 if "phantomSteedHasSafeEtbTarget" in source:
     raise SystemExit("Policy already installed")
 path.write_text(source.replace(anchor, replacement, 1), encoding="utf-8")
-print("Installed temporary AI-only Phantom Steed casting restriction:", path)
+print("Installed temporary AI-only Phantom Steed and Nature\'s Revolt casting restrictions:", path)
