@@ -14,7 +14,7 @@ public final class Phase3Planner {
     private Phase3Planner() {}
 
     /**
-     * Avoid investing in mana acceleration if an opponent could deal lethal
+     * Avoid investing in mana acceleration if opponents collectively threaten a third of life or one can deal lethal
      * damage with creatures next turn. Conservatively ignores blocking,
      * summoning sickness, tricks and noncombat damage: the existing Forge AI
      * remains responsible for legal decisions and combat.
@@ -23,6 +23,7 @@ public final class Phase3Planner {
         if (ai == null || ai.getLife() <= 0) {
             return false;
         }
+        long combinedDamage = 0;
         for (final Player opponent : ai.getOpponents()) {
             long potentialDamage = 0;
             for (final Card creature : opponent.getCreaturesInPlay()) {
@@ -34,7 +35,10 @@ public final class Phase3Planner {
                     }
                 }
             }
+            combinedDamage += potentialDamage;
         }
-        return true;
+        // Multiplayer: several individually nonlethal attacks can collectively
+        // threaten survival. Reserve ramp for boards with a safer damage budget.
+        return combinedDamage < Math.max(1, (long) ai.getLife() / 3);
     }
 }
