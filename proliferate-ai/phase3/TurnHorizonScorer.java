@@ -54,6 +54,31 @@ public final class TurnHorizonScorer {
         return new Evaluation(c.name(), now, horizon);
     }
 
+    /**
+     * Rank only actions the calling rules engine has already confirmed legal.
+     * This kernel does not determine Magic legality: callers must pass the
+     * current legal candidate set, not hypothetical or forbidden actions.
+     */
+    public static Evaluation chooseLegal(final java.util.List<Candidate> candidates,
+                                         final java.util.Set<String> legalActionNames) {
+        if (candidates == null || legalActionNames == null || legalActionNames.isEmpty()) {
+            throw new IllegalArgumentException("Legal action candidates required");
+        }
+        final java.util.List<Candidate> legal = new java.util.ArrayList<>();
+        for (final Candidate candidate : candidates) {
+            if (candidate == null || candidate.name() == null || candidate.name().isBlank()) {
+                throw new IllegalArgumentException("Invalid action candidate");
+            }
+            if (legalActionNames.contains(candidate.name())) {
+                legal.add(candidate);
+            }
+        }
+        if (legal.isEmpty()) {
+            throw new IllegalArgumentException("No eligible legal actions");
+        }
+        return choose(legal);
+    }
+
     public static Evaluation choose(final java.util.List<Candidate> candidates) {
         if (candidates == null || candidates.isEmpty()) throw new IllegalArgumentException("No candidates");
         Evaluation best = null;
