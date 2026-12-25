@@ -73,4 +73,5 @@ jobs:
           path: |
             forge-source/**/target/surefire-reports/
             phase2-overlay/PHASE2-VERIFICATION.json
+            phase3-policy-scenarios.csv
           if-no-files-found: ignore
