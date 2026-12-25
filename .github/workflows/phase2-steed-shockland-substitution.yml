@@ -1,4 +1,4 @@
-name: Phase 2 Phantom Steed alternate shock-land diagnostic
+name: Phase 2 Phantom Steed basic Island diagnostic
 on:
   workflow_dispatch:
   push:
@@ -7,7 +7,7 @@ on:
 permissions:
   contents: read
 jobs:
-  alternate-shock-land:
+  basic-island:
     runs-on: ubuntu-latest
     timeout-minutes: 90
     steps:
@@ -18,6 +18,7 @@ jobs:
             proliferate-ai/phase2-smiles/reconstruct_forge_overlay.py
             proliferate-ai/phase2-smiles/apply_phantom_steed_ai_guard.py
             proliferate-ai/phase2-smiles/exclude_steed_revolt_combo.py
+            proliferate-ai/phase2-smiles/use_hallowed_fountain_in_untap_test.py
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
@@ -34,18 +35,8 @@ jobs:
           cp -a phase2-overlay/. forge-source/
           python proliferate-ai/phase2-smiles/apply_phantom_steed_ai_guard.py forge-source
           python proliferate-ai/phase2-smiles/exclude_steed_revolt_combo.py forge-source
-      - name: Substitute Hallowed Fountain in isolated test only
-        run: |
-          python - <<'PY'
-          from pathlib import Path
-          p = Path('forge-source/forge-gui-desktop/src/test/java/forge/gamesimulationtests/priority/UntapStepCastTest.java')
-          s = p.read_text()
-          assert s.count('Steam Vents') >= 5
-          assert 'caster.setLife(2, null)' in s
-          assert 'Enduring Angel' in s
-          p.write_text(s.replace('Steam Vents', 'Hallowed Fountain'))
-          print('TEST-ONLY substitution: Steam Vents -> Hallowed Fountain (also has pay-2-life ETB). Original regression unchanged.')
-          PY
+      - name: Substitute basic Island in isolated test only
+        run: python proliferate-ai/phase2-smiles/use_hallowed_fountain_in_untap_test.py forge-source
       - name: Run all three untap tests with alternate shock land
         working-directory: forge-source
         run: xvfb-run -a mvn -B -ntp -pl forge-gui-desktop -am test -DfailIfNoTests=false -Dsurefire.failIfNoSpecifiedTests=false -Dtest=UntapStepCastTest
