@@ -339,6 +339,35 @@ public class Phase3LiveGameFixtureTest extends SimulationTest {
     }
 
     @Test
+    public void distributedAttackersTriggerUrgencyBelowDamageThreshold() throws Exception {
+        Game game = initMultiplayerGame(3);
+        Player ai = game.getPlayers().get(0);
+        game.getPhaseHandler().devModeSet(PhaseType.MAIN1, ai);
+        for (int seat = 1; seat < 3; seat++) {
+            Player rival = game.getPlayers().get(seat);
+            for (int i = 0; i < 2; i++) {
+                Card bear = addCard("Runeclaw Bear", rival);
+                bear.setSickness(false);
+            }
+        }
+        java.lang.reflect.Method threat = SmartAi.class.getDeclaredMethod(
+                "bigAttackThreatens", Player.class);
+        threat.setAccessible(true);
+        // Eight combined power is below the ten-damage threshold at 20 life,
+        // but four attackers spread over two opponents should trigger urgency.
+        AssertJUnit.assertTrue("Phase 3 counts attackers across opponents",
+                ((Boolean) threat.invoke(null, ai)).booleanValue());
+        java.util.function.BiPredicate<Player, String> prior = SmartAi.test;
+        try {
+            SmartAi.test = (seat, feature) -> !SmartAi.PHASE3.equals(feature);
+            AssertJUnit.assertFalse("Legacy single-opponent attacker threshold remains unchanged",
+                    ((Boolean) threat.invoke(null, ai)).booleanValue());
+        } finally {
+            SmartAi.test = prior;
+        }
+    }
+
+    @Test
     public void liveAttackTaxUrgencyAggregatesMultiplayerPressureOnlyInPhase3() throws Exception {
         Game game = initMultiplayerGame(4);
         Player ai = game.getPlayers().get(0);
