@@ -118,7 +118,7 @@ public class Phase3LiveGameFixtureTest extends SimulationTest {
         AssertJUnit.assertFalse("Phase 3 must be off before opt-in",
                 SmartAi.on(ai, SmartAi.PHASE3));
         AssertJUnit.assertTrue("Phase 2 should allow mana rock development",
-                (Boolean) ramp.invoke(null, ai, rock));
+                ((Boolean) ramp.invoke(null, ai, rock)).booleanValue());
         SmartAi.turnOn(game, SmartAi.PHASE3);
         AssertJUnit.assertTrue("Phase 3 must be enabled after opt-in",
                 SmartAi.on(ai, SmartAi.PHASE3));
