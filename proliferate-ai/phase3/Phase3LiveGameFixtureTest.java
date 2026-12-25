@@ -271,4 +271,25 @@ public class Phase3LiveGameFixtureTest extends SimulationTest {
         AssertJUnit.assertTrue("Removing the extra attackers should restore ramp",
                 ((Boolean) ramp.invoke(null, ai, rock)).booleanValue());
     }
+    @Test
+    public void defenderCreaturesDoNotCountAsIncomingCombatPressure() throws Exception {
+        Game game = initAndCreateGame();
+        Player ai = game.getPlayers().get(1);
+        Player rival = game.getPlayers().get(0);
+        game.getPhaseHandler().devModeSet(PhaseType.MAIN1, ai);
+        Card rock = addCard("Sol Ring", ai);
+        addCardToZone("Colossal Dreadmaw", ai, forge.game.zone.ZoneType.Hand);
+        for (int i = 0; i < 4; i++) {
+            Card wall = addCard("Wall of Omens", rival);
+            wall.setSickness(false);
+        }
+        AssertJUnit.assertTrue("Defenders without attack permission should not veto ramp",
+                Phase3Planner.rampSafe(ai));
+        java.lang.reflect.Method ramp = SmartAi.class.getDeclaredMethod("rampsNow",
+                Player.class, Card.class);
+        ramp.setAccessible(true);
+        SmartAi.turnOn(game, SmartAi.PHASE3);
+        AssertJUnit.assertTrue("Live ramp choice should ignore nonattacking defenders",
+                ((Boolean) ramp.invoke(null, ai, rock)).booleanValue());
+    }
 }
