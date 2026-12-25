@@ -54,7 +54,15 @@ jobs:
           test "$(git -C forge-source rev-parse HEAD)" = "50b6a8fa93451e515a292cabe90690a4a1dbe299"
       - name: Reconstruct Phase 2 and apply Phase 3 Forge source
         run: |
-          python proliferate-ai/phase2-smiles/reconstruct_forge_overlay.py --output phase2-overlay
+          for attempt in 1 2 3 4; do
+            rm -rf phase2-overlay
+            if python proliferate-ai/phase2-smiles/reconstruct_forge_overlay.py --output phase2-overlay; then
+              break
+            fi
+            if [ "$attempt" -eq 4 ]; then echo 'Phase 2 reconstruction failed after 4 attempts' >&2; exit 1; fi
+            echo "Phase 2 reconstruction attempt $attempt failed (possible transient upstream 503); retrying..."
+            sleep $((attempt * 20))
+          done
           cp -a phase2-overlay/. forge-source/
           rm forge-source/PHASE2-VERIFICATION.json
           python proliferate-ai/phase2-smiles/apply_phantom_steed_ai_guard.py forge-source
