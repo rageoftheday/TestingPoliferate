@@ -58,11 +58,11 @@ public final class SmartAi {
     /** A chosen group of the cards marked "not for the AI": searches, mana for a spell of this turn, and cards put into play. */
     public static final String PLAN = "plan";
 
-    /** Phase 3 experimental survival-aware ramp selection; disabled until Forge gameplay certification. */
+    /** Phase 3 survival-aware ramp selection; enabled by default for integration testing, not gameplay-certified. */
     public static final String PHASE3 = "phase3";
 
     /** Built and tested, but not better in games of the new AI against the old one: off in the app. */
-    private static final java.util.Set<String> OFF = java.util.Set.of(TARGET, BLOCK_TRADE, PHASE3);
+    private static final java.util.Set<String> OFF = java.util.Set.of(TARGET, BLOCK_TRADE);
 
     /**
      * Pieces of OFF that are on in one game, by its rules object: each match has its own, and the AI's look-ahead copies and
