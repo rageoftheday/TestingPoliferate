@@ -30,6 +30,21 @@ public final class Phase3PlannerBudgetTest {
         } finally {
             SmartAi.test = prior;
         }
-        System.out.println("Phase 3 budget and feature gate: 10 deterministic checks passed");
+        if (Phase3Planner.saturatedAdd(Long.MAX_VALUE - 1, 10) != Long.MAX_VALUE) {
+            throw new AssertionError("Overflow must saturate rather than wrap to negative");
+        }
+        if (Phase3Planner.saturatedAdd(7, 8) != 15) {
+            throw new AssertionError("Normal damage aggregation must remain exact");
+        }
+        boolean rejectedNegative = false;
+        try {
+            Phase3Planner.saturatedAdd(1, -1);
+        } catch (IllegalArgumentException expected) {
+            rejectedNegative = true;
+        }
+        if (!rejectedNegative) {
+            throw new AssertionError("Negative damage must be rejected");
+        }
+        System.out.println("Phase 3 budget, feature gate and overflow: 13 deterministic checks passed");
     }
 }
