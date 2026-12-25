@@ -17,6 +17,79 @@ import org.testng.annotations.Test;
  */
 public class Phase3LiveGameFixtureTest extends SimulationTest {
     @Test
+    public void phase3SeatAssignmentsAreIsolatedAcrossMatchesAndCopies() throws Exception {
+        Game first = initAndCreateGame();
+        Game second = initAndCreateGame();
+        Player firstA = first.getPlayers().get(0);
+        Player firstB = first.getPlayers().get(1);
+        Player secondA = second.getPlayers().get(0);
+        Player secondB = second.getPlayers().get(1);
+        first.getPhaseHandler().devModeSet(PhaseType.MAIN1, firstA);
+        AssertJUnit.assertEquals(firstA.getId(), secondA.getId());
+        AssertJUnit.assertEquals(firstB.getId(), secondB.getId());
+        SmartAi.setPhase3Enabled(firstA, false);
+        SmartAi.setPhase3Enabled(firstB, true);
+        SmartAi.setPhase3Enabled(secondA, true);
+        SmartAi.setPhase3Enabled(secondB, false);
+        java.util.concurrent.CompletableFuture<Void> one =
+                java.util.concurrent.CompletableFuture.runAsync(() -> {
+                    for (int i = 0; i < 100; i++) {
+                        AssertJUnit.assertFalse(SmartAi.on(firstA, SmartAi.PHASE3));
+                        AssertJUnit.assertTrue(SmartAi.on(firstB, SmartAi.PHASE3));
+                    }
+                });
+        java.util.concurrent.CompletableFuture<Void> two =
+                java.util.concurrent.CompletableFuture.runAsync(() -> {
+                    for (int i = 0; i < 100; i++) {
+                        AssertJUnit.assertTrue(SmartAi.on(secondA, SmartAi.PHASE3));
+                        AssertJUnit.assertFalse(SmartAi.on(secondB, SmartAi.PHASE3));
+                    }
+                });
+        java.util.concurrent.CompletableFuture.allOf(one, two).get();
+        Game copy = new GameCopier(first).makeCopy();
+        AssertJUnit.assertFalse("Simulation copy retains Phase 2 seat assignment",
+                SmartAi.on(copy.getPlayer(firstA.getId()), SmartAi.PHASE3));
+        AssertJUnit.assertTrue("Simulation copy retains Phase 3 seat assignment",
+                SmartAi.on(copy.getPlayer(firstB.getId()), SmartAi.PHASE3));
+        SmartAi.clearPhase3Override(firstA);
+        AssertJUnit.assertTrue("Clearing one seat restores its default-on policy",
+                SmartAi.on(firstA, SmartAi.PHASE3));
+        AssertJUnit.assertFalse("Independent match retains its own Phase 2 seat",
+                SmartAi.on(secondB, SmartAi.PHASE3));
+    }
+
+    @Test
+    public void phase2AndPhase3MakeDifferentLiveDecisionsAtSameTable() throws Exception {
+        Game game = initAndCreateGame();
+        Player a = game.getPlayers().get(0);
+        Player b = game.getPlayers().get(1);
+        game.getPhaseHandler().devModeSet(PhaseType.MAIN1, a);
+        Card rockA = addCard("Sol Ring", a);
+        Card rockB = addCard("Sol Ring", b);
+        for (Player seat : new Player[]{a, b}) {
+            addCardToZone("Colossal Dreadmaw", seat, forge.game.zone.ZoneType.Hand);
+            for (int i = 0; i < 3; i++) {
+                addCard("Runeclaw Bear", seat).setSickness(false);
+            }
+        }
+        java.lang.reflect.Method ramp = SmartAi.class.getDeclaredMethod("rampsNow",
+                Player.class, Card.class);
+        ramp.setAccessible(true);
+        SmartAi.setPhase3Enabled(a, false);
+        SmartAi.setPhase3Enabled(b, true);
+        AssertJUnit.assertTrue("Phase 2 seat accepts ramp under six damage",
+                ((Boolean) ramp.invoke(null, a, rockA)).booleanValue());
+        AssertJUnit.assertFalse("Phase 3 seat rejects ramp under equal pressure",
+                ((Boolean) ramp.invoke(null, b, rockB)).booleanValue());
+        SmartAi.setPhase3Enabled(a, true);
+        SmartAi.setPhase3Enabled(b, false);
+        AssertJUnit.assertFalse("Switching seats switches the Phase 3 choice",
+                ((Boolean) ramp.invoke(null, a, rockA)).booleanValue());
+        AssertJUnit.assertTrue("Switching seats switches the Phase 2 choice",
+                ((Boolean) ramp.invoke(null, b, rockB)).booleanValue());
+    }
+
+    @Test
     public void noOpposingAttackersPermitRamp() {
         Game game = initAndCreateGame();
         Player ai = game.getPlayers().get(1);
@@ -119,13 +192,12 @@ public class Phase3LiveGameFixtureTest extends SimulationTest {
                 SmartAi.on(ai, SmartAi.PHASE3));
         AssertJUnit.assertFalse("Default Phase 3 rejects ramp at six incoming damage",
                 ((Boolean) ramp.invoke(null, ai, rock)).booleanValue());
-        java.util.function.BiPredicate<Player, String> prior = SmartAi.test;
+        SmartAi.setPhase3Enabled(ai, false);
         try {
-            SmartAi.test = (seat, piece) -> !SmartAi.PHASE3.equals(piece);
             AssertJUnit.assertTrue("Phase 2 comparison allows mana rock development",
                     ((Boolean) ramp.invoke(null, ai, rock)).booleanValue());
         } finally {
-            SmartAi.test = prior;
+            SmartAi.clearPhase3Override(ai);
         }
     }
     @Test
@@ -223,17 +295,13 @@ public class Phase3LiveGameFixtureTest extends SimulationTest {
         }
         AssertJUnit.assertFalse("Default-on Phase 3 rejects combined multiplayer pressure",
                 ((Boolean) ramp.invoke(null, ai, rock)).booleanValue());
-        // Temporarily disable Phase 3 for a Phase 2 baseline comparison, then
-        // restore the shared test hook even when an assertion fails.
-        java.util.function.BiPredicate<Player, String> prior = SmartAi.test;
+        // Compare the Phase 2 policy for this seat without changing other seats.
+        SmartAi.setPhase3Enabled(ai, false);
         try {
-            SmartAi.test = (seat, piece) -> !SmartAi.PHASE3.equals(piece);
             AssertJUnit.assertTrue("Phase 2 baseline allows ramp despite distributed pressure",
                     ((Boolean) ramp.invoke(null, ai, rock)).booleanValue());
         } finally {
-            // Preserve the caller's existing test configuration, rather than
-            // silently clearing a hook installed by another fixture.
-            SmartAi.test = prior;
+            SmartAi.clearPhase3Override(ai);
         }
         AssertJUnit.assertFalse("Restored default-on Phase 3 rejects ramp across three opponents",
                 ((Boolean) ramp.invoke(null, ai, rock)).booleanValue());
@@ -357,13 +425,12 @@ public class Phase3LiveGameFixtureTest extends SimulationTest {
         // but four attackers spread over two opponents should trigger urgency.
         AssertJUnit.assertTrue("Phase 3 counts attackers across opponents",
                 ((Boolean) threat.invoke(null, ai)).booleanValue());
-        java.util.function.BiPredicate<Player, String> prior = SmartAi.test;
+        SmartAi.setPhase3Enabled(ai, false);
         try {
-            SmartAi.test = (seat, feature) -> !SmartAi.PHASE3.equals(feature);
             AssertJUnit.assertFalse("Legacy single-opponent attacker threshold remains unchanged",
                     ((Boolean) threat.invoke(null, ai)).booleanValue());
         } finally {
-            SmartAi.test = prior;
+            SmartAi.clearPhase3Override(ai);
         }
     }
 
@@ -385,13 +452,12 @@ public class Phase3LiveGameFixtureTest extends SimulationTest {
         // Each opponent has only four damage, but combined damage is twelve.
         AssertJUnit.assertTrue("Phase 3 sees combined multiplayer attack pressure",
                 ((Boolean) attackThreat.invoke(null, ai)).booleanValue());
-        java.util.function.BiPredicate<Player, String> prior = SmartAi.test;
+        SmartAi.setPhase3Enabled(ai, false);
         try {
-            SmartAi.test = (player, piece) -> !SmartAi.PHASE3.equals(piece);
             AssertJUnit.assertFalse("Phase 2 retains its single-opponent threshold",
                     ((Boolean) attackThreat.invoke(null, ai)).booleanValue());
         } finally {
-            SmartAi.test = prior;
+            SmartAi.clearPhase3Override(ai);
         }
     }
 

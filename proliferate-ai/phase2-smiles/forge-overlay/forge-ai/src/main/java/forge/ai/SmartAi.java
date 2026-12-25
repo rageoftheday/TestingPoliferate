@@ -10,6 +10,8 @@ import forge.game.player.Player;
  * {@link #test}, so both can sit at one table; so do AiPlanTests (each board with the old and the new AI)
  * and the check of a piece that is off. Nothing else may set it. One game can have a piece of OFF turned on for its AI seats
  * ({@link #turnOn}): Play setup's "AI attacks: Spread around" does that with {@link #TARGET}.
+ * Phase 3 comparisons should use {@link #setPhase3Enabled(Player, boolean)} instead of the
+ * process-wide test hook, and explicitly configure every participating seat.
  */
 public final class SmartAi {
     /** (seat, piece) -> on? null = every piece is on but those in OFF, for everybody. */
@@ -70,7 +72,32 @@ public final class SmartAi {
      */
     private static final java.util.Map<forge.game.GameRules, java.util.Set<String>> ON_IN_GAME = java.util.Collections.synchronizedMap(new java.util.WeakHashMap<>());
 
+    /**
+     * Explicit Phase 3 assignments by match rules and stable player id. Forge's
+     * look-ahead copies share the rules object and preserve ordinary seat ids.
+     * Weak keys release the configuration when the match and its copies expire.
+     * Independent matches must have distinct GameRules (as in Forge's normal
+     * match setup); the assignment deliberately survives games in one match.
+     */
+    private static final java.util.Map<forge.game.GameRules, java.util.concurrent.ConcurrentMap<Integer, Boolean>>
+            PHASE3_BY_SEAT = java.util.Collections.synchronizedMap(new java.util.WeakHashMap<>());
+
     private SmartAi() { }
+
+    /** Assign Phase 2 or Phase 3 for this seat, before starting a comparison. */
+    public static void setPhase3Enabled(final Player seat, final boolean enabled) {
+        PHASE3_BY_SEAT.computeIfAbsent(seat.getGame().getRules(),
+                rules -> new java.util.concurrent.ConcurrentHashMap<>()).put(seat.getId(), enabled);
+    }
+
+    /** Return this seat to default feature selection. No other seat is changed. */
+    public static void clearPhase3Override(final Player seat) {
+        final java.util.concurrent.ConcurrentMap<Integer, Boolean> seats =
+                PHASE3_BY_SEAT.get(seat.getGame().getRules());
+        if (seats != null) {
+            seats.remove(seat.getId());
+        }
+    }
 
     /** Turns a piece on for the AI seats of this game only (before it starts). */
     public static void turnOn(final forge.game.Game game, final String piece) {
@@ -168,6 +195,13 @@ public final class SmartAi {
     }
 
     public static boolean on(final Player ai, final String piece) {
+        if (PHASE3.equals(piece) && ai != null) {
+            final java.util.Map<Integer, Boolean> seats = PHASE3_BY_SEAT.get(ai.getGame().getRules());
+            final Boolean assigned = seats == null ? null : seats.get(ai.getId());
+            if (assigned != null) {
+                return assigned;
+            }
+        }
         final BiPredicate<Player, String> t = test;
         if (t != null) {
             return t.test(ai, piece);
