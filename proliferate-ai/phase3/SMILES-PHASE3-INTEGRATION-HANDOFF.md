@@ -1,6 +1,6 @@
 # Phase 3 — Smiles integration handoff (December 25, 2026)
 
-**Target:** Proliferate AI 0.3.4. **Deadline:** December 26, 2026. **Status:** limited, opt-in Forge integration is ready for source review; full Phase 3 strategy is **not** complete or gameplay-certified.
+**Target:** Proliferate AI 0.3.4. **Deadline:** December 26, 2026. **Status:** limited, default-enabled Forge integration is ready for source review; full Phase 3 strategy is **not** complete or gameplay-certified.
 
 ## Integrate together as one reviewed source change
 
@@ -59,3 +59,14 @@ The following files are **test/experimental code, not additional production hook
 ## December 25 activation update
 
 User explicitly requested Phase 3 enabled by default for Smiles's integration. `SmartAi.PHASE3` was removed from `OFF` in commit `2b1837d`; real Forge fixture default/Phase 2 comparison assertions updated in commit `3d5acc3`. **The documented Forge regression subsequently passed on commit `dc5c03d` (run 51834078598), with the stated exclusions.** This enables the implemented ramp gate only; standalone multi-turn and Commander models remain unwired. This is an intentional behavioral change from the earlier default-OFF integration recommendation.
+
+## December 25 — Latest verified multiplayer safety handoff
+
+- **Current verified source commit:** `da2b1f51a6c87b8305d5a5cc7c94a0dd8514ae94` on `development/proliferate-ai-0.3.4`.
+- [Forge regression run 51848869677](https://github.com/rageoftheday/TestingPoliferate/actions/runs/51848869677): **success** on `da2b1f51`, with the workflow's documented three UntapStepCastTest exclusions. This is **not** an unmodified full-suite certification.
+- [Horizon scorer tests run 51848869696](https://github.com/rageoftheday/TestingPoliferate/actions/runs/51848869696): **success** on `da2b1f51`; standalone scorer remains unwired into production decisions.
+- [Forge integration compile run 51848851723](https://github.com/rageoftheday/TestingPoliferate/actions/runs/51848851723): **success** on production change `8bd26f3f`; [Forge regression 51848851789](https://github.com/rageoftheday/TestingPoliferate/actions/runs/51848851789) also passed.
+- Live `SmartAi.bigAttackThreatens` now considers **combined attacker count and combined eligible combat damage across opponents** when `PHASE3` is enabled. Phase 2-off comparison retains its single-opponent urgency rule. A real Forge fixture covers distributed attackers whose combined damage is below the damage threshold, as well as the previously tested combined-damage case.
+- The safety guard rejects a null or zero-life AI seat for threat assessment; the real Forge fixture verifies zero-life behavior.
+- **Integration file scope remains unchanged:** only the two production overlay files above are live; `Phase3LiveGameFixtureTest.java` is the integration test fixture. Pull the **current branch versions** rather than older archived copies.
+- **Unresolved:** legal action candidate evaluation, state-copy horizon integration, per-source Commander damage, MDFC choice, paired seeded match results, Smiles target-app verification, and full suite without known exclusions. Do not tag this Phase 3 100%.
