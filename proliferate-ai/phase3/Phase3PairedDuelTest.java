@@ -1,0 +1,258 @@
+package forge.ai.simulation;
+
+import com.google.common.eventbus.Subscribe;
+import forge.ai.AITest;
+import forge.ai.LobbyPlayerAi;
+import forge.ai.SmartAi;
+import forge.deck.Deck;
+import forge.deck.io.DeckSerializer;
+import forge.game.Game;
+import forge.game.GameEndReason;
+import forge.game.GameRules;
+import forge.game.GameType;
+import forge.game.Match;
+import forge.game.event.GameEvent;
+import forge.game.event.GameEventPlayerDamaged;
+import forge.game.event.GameEventSpellAbilityCast;
+import forge.game.event.GameEventTurnBegan;
+import forge.game.player.Player;
+import forge.game.player.RegisteredPlayer;
+import forge.game.zone.ZoneType;
+import forge.util.MyRandom;
+import org.testng.Assert;
+import org.testng.annotations.Test;
+
+import java.io.PrintWriter;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.security.MessageDigest;
+import java.util.ArrayList;
+import java.util.EnumSet;
+import java.util.HexFormat;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.Random;
+import java.util.concurrent.CompletableFuture;
+import java.util.concurrent.TimeUnit;
+import java.util.concurrent.TimeoutException;
+
+/**
+ * Dedicated paired AI match runner, not part of the ordinary regression suite.
+ * Each pair reuses the same deck files, seat order and seed; only the Phase 3
+ * assignment is swapped. Neither game mutates SmartAi.test.
+ * Capped/time-limited results are never represented as natural draws or wins.
+ */
+public class Phase3PairedDuelTest extends AITest {
+    private static final String[] COMMANDER = {
+        "Draconic Destruction [SCD] [2022].dck", "First Flight [SCD] [2022].dck",
+        "Grave Danger [SCD] [2022].dck", "Chaos Incarnate [SCD] [2022].dck"
+    };
+    private static final String[] CONSTRUCTED = {"Abzan Siege.dck", "Arcane Tempo.dck"};
+
+    @Test
+    public void seededSeatSwappedMatches() throws Exception {
+        final Path quest = Path.of(System.getProperty("phase3.quest", "../forge-gui/res/quest"));
+        final Path results = Path.of(System.getProperty("phase3.results", "phase3-paired-results.csv"));
+        final Path events = Path.of(System.getProperty("phase3.events", "phase3-paired-events.csv"));
+        final int pairs = Integer.getInteger("phase3.pairs", 1);
+        final int timeoutSeconds = Integer.getInteger("phase3.gameTimeout", 300);
+        final int commanderCap = Integer.getInteger("phase3.commanderTurnCap", 60);
+        final int constructedCap = Integer.getInteger("phase3.constructedTurnCap", 40);
+        final int aiTimeout = Integer.getInteger("phase3.aiTimeout", 2);
+        Assert.assertTrue(pairs > 0 && pairs <= 4 && timeoutSeconds > 0
+                && commanderCap > 0 && constructedCap > 0 && aiTimeout > 0, "Invalid benchmark limits");
+        Assert.assertNull(SmartAi.test, "A paired run must not inherit a global feature override");
+        int timeouts = 0;
+        try (PrintWriter out = new PrintWriter(Files.newBufferedWriter(results));
+             PrintWriter trace = new PrintWriter(Files.newBufferedWriter(events))) {
+            out.println("format,pair,game,seed,seat,phase3,deck,deck_sha256,termination,result,game_turns,own_turns,last_surviving_turn,final_life,max_mana_sources,combat_damage_taken,spells_cast,elapsed_ms");
+            trace.println("format,pair,game,seed,turn,seat,event,detail");
+            for (GameType format : new GameType[]{GameType.Commander, GameType.Constructed}) {
+                final boolean commander = format == GameType.Commander;
+                final String[] names = commander ? COMMANDER : CONSTRUCTED;
+                final Path folder = quest.resolve(commander ? "commanderprecons" : "precons");
+                for (int pair = 0; pair < pairs; pair++) {
+                    final long seed = 50_000L + pair;
+                    for (int game = 0; game < 2; game++) {
+                        if (runOne(format, folder, names, pair, game, seed, timeoutSeconds,
+                                commander ? commanderCap : constructedCap, aiTimeout, out, trace)) {
+                            timeouts++;
+                        }
+                    }
+                }
+            }
+        }
+        Assert.assertEquals(timeouts, 0, "Wall-clock timeouts are failures, not gameplay draws");
+    }
+
+    private static boolean runOne(final GameType format, final Path folder, final String[] names,
+                                  final int pair, final int gameIndex, final long seed, final int seconds,
+                                  final int turnCap, final int aiTimeout, final PrintWriter out,
+                                  final PrintWriter trace) throws Exception {
+        final boolean commander = format == GameType.Commander;
+        final Random prior = MyRandom.getRandom();
+        MyRandom.setRandom(new Random(seed));
+        try {
+            final List<RegisteredPlayer> seats = new ArrayList<>();
+            final List<String> hashes = new ArrayList<>();
+            for (int i = 0; i < names.length; i++) {
+                final Path path = folder.resolve(names[i]);
+                Assert.assertTrue(Files.isRegularFile(path), "Missing pinned precon: " + path);
+                final Deck deck = DeckSerializer.fromFile(path.toFile());
+                Assert.assertNotNull(deck, "Deck could not be parsed: " + path);
+                Assert.assertTrue(deck.getMain().countAll() >= (commander ? 98 : 60),
+                        "Incomplete precon: " + path);
+                if (commander) {
+                    Assert.assertFalse(deck.getCommanders().isEmpty(), "Missing commander: " + path);
+                }
+                hashes.add(HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(Files.readAllBytes(path))));
+                final RegisteredPlayer rp = commander ? RegisteredPlayer.forCommander(deck) : new RegisteredPlayer(deck);
+                seats.add(rp.setPlayer(new LobbyPlayerAi("P" + i, null)));
+            }
+            final GameRules rules = new GameRules(format);
+            rules.setAppliedVariants(EnumSet.of(format));
+            rules.setGamesPerMatch(1);
+            final Match match = new Match(rules, seats, "Phase 3 paired " + format + " " + pair + "-" + gameIndex);
+            final Game game = match.createGame();
+            game.setNoGUIUser();
+            game.EXPERIMENTAL_RESTORE_SNAPSHOT = false;
+            game.AI_FLAT_MONTE_CARLO = true;
+            game.AI_FLAT_MONTE_CARLO_MAX = true;
+            game.AI_TIMEOUT = aiTimeout;
+            for (int i = 0; i < names.length; i++) {
+                final boolean phase3 = ((i + pair) % 2 == gameIndex);
+                final Player player = game.getPlayers().get(i);
+                SmartAi.setPhase3Enabled(player, phase3);
+                Assert.assertEquals(SmartAi.on(player, SmartAi.PHASE3), phase3);
+            }
+            final Recorder recorder = new Recorder(game, format, pair, gameIndex, seed, turnCap, trace);
+            game.subscribeToEvents(recorder);
+
+            final long start = System.nanoTime();
+            final CompletableFuture<Void> done = new CompletableFuture<>();
+            final Thread worker = new Thread(null, () -> {
+                try {
+                    MyRandom.setRandom(new Random(seed));
+                    match.startGame(game);
+                    done.complete(null);
+                } catch (Throwable problem) {
+                    done.completeExceptionally(problem);
+                }
+            }, "Game-phase3-paired-" + format + "-" + pair + "-" + gameIndex, 32L << 20);
+            worker.setDaemon(true);
+            worker.start();
+
+            boolean timedOut = false;
+            try {
+                done.get(seconds, TimeUnit.SECONDS);
+            } catch (TimeoutException limit) {
+                timedOut = true;
+                game.setGameOver(GameEndReason.Draw);
+                // Do not continue with a stuck game thread: its output is not trustworthy.
+                done.get(30, TimeUnit.SECONDS);
+            }
+            final long elapsed = TimeUnit.NANOSECONDS.toMillis(System.nanoTime() - start);
+            Assert.assertTrue(game.isGameOver(), "Game thread ended without an engine outcome");
+            Assert.assertNotNull(game.getOutcome());
+            final String termination = timedOut ? "TIMEOUT" : recorder.capped ? "TURN_CAP" : "NATURAL";
+            final boolean naturalDraw = !timedOut && !recorder.capped && game.getOutcome().isDraw();
+            final String winner = game.getOutcome().getWinningLobbyPlayer() == null ? ""
+                    : game.getOutcome().getWinningLobbyPlayer().getName();
+            if ("NATURAL".equals(termination)) {
+                Assert.assertTrue(naturalDraw || !winner.isEmpty(), "Natural result lacks winner or draw");
+            }
+            for (int i = 0; i < names.length; i++) {
+                final Player player = game.getRegisteredPlayers().get(i);
+                final Metrics m = recorder.metrics.get(player.getId());
+                final String result = !"NATURAL".equals(termination) ? "CENSORED"
+                        : naturalDraw ? "DRAW" : winner.equals(player.getName()) ? "WIN" : "LOSS";
+                row(out, format, pair, gameIndex, seed, i, ((i + pair) % 2 == gameIndex),
+                        names[i], hashes.get(i), termination, result, game.getPhaseHandler().getTurn(),
+                        m.ownTurns, m.lastSurvivingTurn, player.getLife(), m.maxManaSources,
+                        m.combatDamageTaken, m.spellsCast, elapsed);
+            }
+            System.out.println("PHASE3_PAIRED " + format + " pair=" + pair + " game=" + gameIndex
+                    + " seed=" + seed + " termination=" + termination + " winner=" + winner
+                    + " turns=" + game.getPhaseHandler().getTurn());
+            return timedOut;
+        } finally {
+            MyRandom.setRandom(prior);
+        }
+    }
+
+    private static final class Metrics {
+        int ownTurns, lastSurvivingTurn, maxManaSources, combatDamageTaken, spellsCast;
+    }
+
+    public static final class Recorder {
+        private final Game game;
+        private final GameType format;
+        private final int pair, gameIndex, cap;
+        private final long seed;
+        private final PrintWriter trace;
+        private final Map<Integer, Metrics> metrics = new LinkedHashMap<>();
+        private boolean capped;
+
+        Recorder(Game game, GameType format, int pair, int gameIndex, long seed, int cap, PrintWriter trace) {
+            this.game = game;
+            this.format = format;
+            this.pair = pair;
+            this.gameIndex = gameIndex;
+            this.seed = seed;
+            this.cap = cap;
+            this.trace = trace;
+            for (Player player : game.getRegisteredPlayers()) {
+                metrics.put(player.getId(), new Metrics());
+            }
+        }
+
+        @Subscribe
+        public void event(final GameEvent event) {
+            if (event instanceof GameEventTurnBegan turn) {
+                if (turn.turnNumber() > cap && !game.isGameOver()) {
+                    capped = true;
+                    game.setGameOver(GameEndReason.Draw);
+                    return;
+                }
+                for (Player player : game.getPlayers()) {
+                    final Metrics m = metrics.get(player.getId());
+                    m.lastSurvivingTurn = turn.turnNumber();
+                    final int count = (int) player.getCardsIn(ZoneType.Battlefield).stream()
+                            .filter(c -> !c.getManaAbilities().isEmpty()).count();
+                    m.maxManaSources = Math.max(m.maxManaSources, count);
+                }
+                final int id = turn.turnOwner().getId();
+                metrics.get(id).ownTurns++;
+                row(trace, format, pair, gameIndex, seed, turn.turnNumber(), id, "TURN", "");
+            } else if (event instanceof GameEventSpellAbilityCast cast && cast.sa().isSpell()
+                    && cast.si() != null && cast.si().getActivatingPlayer() != null
+                    && cast.sa().getHostCard() != null) {
+                final int id = cast.si().getActivatingPlayer().getId();
+                if (metrics.containsKey(id)) {
+                    metrics.get(id).spellsCast++;
+                    row(trace, format, pair, gameIndex, seed, game.getPhaseHandler().getTurn(),
+                            id, "SPELL", cast.sa().getHostCard().getName());
+                }
+            } else if (event instanceof GameEventPlayerDamaged damage && damage.combat()
+                    && damage.target() != null && metrics.containsKey(damage.target().getId())) {
+                final int id = damage.target().getId();
+                metrics.get(id).combatDamageTaken += damage.amount();
+                row(trace, format, pair, gameIndex, seed, game.getPhaseHandler().getTurn(),
+                        id, "COMBAT_DAMAGE_TAKEN", damage.amount());
+            }
+        }
+    }
+
+    private static void row(final PrintWriter out, final Object... values) {
+        for (int i = 0; i < values.length; i++) {
+            if (i > 0) out.print(',');
+            final String value = String.valueOf(values[i]);
+            out.print('"');
+            out.print(value.replace("\"", "\"\""));
+            out.print('"');
+        }
+        out.println();
+        out.flush();
+    }
+}

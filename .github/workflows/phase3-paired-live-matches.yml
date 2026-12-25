@@ -1,0 +1,143 @@
+name: Phase 3 paired live AI matches
+
+on:
+  workflow_dispatch:
+    inputs:
+      pairs:
+        description: "Paired matches per format (1-4; a smoke run is not statistical certification)"
+        required: true
+        type: number
+        default: 1
+  push:
+    branches:
+      - development/proliferate-ai-0.3.4
+    paths:
+      - 'proliferate-ai/phase3/Phase3PairedDuelTest.java'
+      - '.github/workflows/phase3-paired-live-matches.yml'
+      - 'proliferate-ai/phase2-smiles/forge-overlay/forge-ai/src/main/java/forge/ai/SmartAi.java'
+      - 'proliferate-ai/phase2-smiles/forge-overlay/forge-ai/src/main/java/forge/ai/Phase3Planner.java'
+      - 'proliferate-ai/phase2-smiles/forge-overlay/forge-ai/src/main/java/forge/ai/simulation/FlatMonteCarloPicker.java'
+      - 'proliferate-ai/phase3/CommanderThreatModel.java'
+      - 'proliferate-ai/phase3/TurnHorizonScorer.java'
+
+permissions:
+  contents: read
+
+jobs:
+  paired-matches:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    env:
+      PHASE3_PAIRS: ${{ inputs.pairs || 1 }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            proliferate-ai/phase2-smiles/reconstruct_forge_overlay.py
+            proliferate-ai/phase2-smiles/apply_phantom_steed_ai_guard.py
+            proliferate-ai/phase2-smiles/exclude_steed_revolt_combo.py
+            proliferate-ai/phase2-smiles/forge-overlay/forge-ai/src/main/java/forge/ai/SmartAi.java
+            proliferate-ai/phase2-smiles/forge-overlay/forge-ai/src/main/java/forge/ai/Phase3Planner.java
+            proliferate-ai/phase2-smiles/forge-overlay/forge-ai/src/main/java/forge/ai/simulation/FlatMonteCarloPicker.java
+            proliferate-ai/phase3/TurnHorizonScorer.java
+            proliferate-ai/phase3/CommanderThreatModel.java
+            proliferate-ai/phase3/Phase3PlannerBudgetTest.java
+            proliferate-ai/phase3/Phase3RampPolicyBenchmark.java
+            proliferate-ai/phase3/Phase3PairedDuelTest.java
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Clone pinned Forge
+        run: |
+          for attempt in 1 2 3 4; do
+            rm -rf forge-source
+            if git -c http.version=HTTP/1.1 clone --filter=blob:none --no-checkout https://github.com/Card-Forge/forge.git forge-source && git -C forge-source checkout 50b6a8fa93451e515a292cabe90690a4a1dbe299; then
+              break
+            fi
+            if [ "$attempt" -eq 4 ]; then echo 'Upstream Forge unavailable after 4 attempts' >&2; exit 1; fi
+            sleep $((attempt * 15))
+          done
+          test "$(git -C forge-source rev-parse HEAD)" = "50b6a8fa93451e515a292cabe90690a4a1dbe299"
+      - name: Reconstruct Phase 2 and apply Phase 3 Forge source
+        run: |
+          for attempt in 1 2 3 4; do
+            rm -rf phase2-overlay
+            if python proliferate-ai/phase2-smiles/reconstruct_forge_overlay.py --output phase2-overlay; then
+              break
+            fi
+            if [ "$attempt" -eq 4 ]; then echo 'Phase 2 reconstruction failed after 4 attempts' >&2; exit 1; fi
+            echo "Phase 2 reconstruction attempt $attempt failed (possible transient upstream 503); retrying..."
+            sleep $((attempt * 20))
+          done
+          cp -a phase2-overlay/. forge-source/
+          rm forge-source/PHASE2-VERIFICATION.json
+          python proliferate-ai/phase2-smiles/apply_phantom_steed_ai_guard.py forge-source
+          python proliferate-ai/phase2-smiles/exclude_steed_revolt_combo.py forge-source
+          cp proliferate-ai/phase2-smiles/forge-overlay/forge-ai/src/main/java/forge/ai/SmartAi.java forge-source/forge-ai/src/main/java/forge/ai/SmartAi.java
+          cp proliferate-ai/phase2-smiles/forge-overlay/forge-ai/src/main/java/forge/ai/Phase3Planner.java forge-source/forge-ai/src/main/java/forge/ai/Phase3Planner.java
+          mkdir -p forge-source/forge-ai/src/main/java/phase3
+          cp proliferate-ai/phase3/CommanderThreatModel.java forge-source/forge-ai/src/main/java/phase3/CommanderThreatModel.java
+          cp proliferate-ai/phase3/TurnHorizonScorer.java forge-source/forge-ai/src/main/java/phase3/TurnHorizonScorer.java
+          cp proliferate-ai/phase2-smiles/forge-overlay/forge-ai/src/main/java/forge/ai/simulation/FlatMonteCarloPicker.java forge-source/forge-ai/src/main/java/forge/ai/simulation/FlatMonteCarloPicker.java
+      - name: Install dedicated match fixture
+        run: cp proliferate-ai/phase3/Phase3PairedDuelTest.java forge-source/forge-gui-desktop/src/test/java/forge/ai/simulation/Phase3PairedDuelTest.java
+      - name: Install Xvfb
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y xvfb libgtk-3-0 libasound2t64
+      - name: Run paired live Forge AI matches
+        working-directory: forge-source
+        run: |
+          mkdir -p "$GITHUB_WORKSPACE/phase3-paired-output"
+          xvfb-run -a -s '-screen 0 1920x1080x24' mvn -B -ntp -pl forge-gui-desktop -am \
+            -Dtest=Phase3PairedDuelTest -Dsurefire.failIfNoSpecifiedTests=false -DfailIfNoTests=false \
+            "-Dphase3.pairs=$PHASE3_PAIRS" "-Dphase3.quest=$PWD/forge-gui/res/quest" \
+            "-Dphase3.results=$GITHUB_WORKSPACE/phase3-paired-output/results.csv" \
+            "-Dphase3.events=$GITHUB_WORKSPACE/phase3-paired-output/events.csv" test
+      - name: Verify matched seeds and complete raw rows
+        run: |
+          python - <<'PY'
+          import csv, os
+          from collections import defaultdict
+          with open('phase3-paired-output/results.csv', newline='') as f:
+              rows = list(csv.DictReader(f))
+          pairs = int(os.environ['PHASE3_PAIRS'])
+          assert len(rows) == 12 * pairs, f'Expected {12*pairs} seat rows; got {len(rows)}'
+          grouped = defaultdict(list)
+          for row in rows:
+              grouped[(row['format'], row['pair'], row['seat'])].append(row)
+              assert row['termination'] in ('NATURAL', 'TURN_CAP'), row
+              if row['termination'] == 'TURN_CAP':
+                  assert row['result'] == 'CENSORED', row
+          assert len(grouped) == 6 * pairs
+          for key, games in grouped.items():
+              assert len(games) == 2, (key, games)
+              assert {r['game'] for r in games} == {'0', '1'}
+              assert {r['phase3'] for r in games} == {'true', 'false'}
+              for field in ('seed', 'deck', 'deck_sha256'):
+                  assert games[0][field] == games[1][field], (key, field)
+          with open('phase3-paired-output/events.csv', newline='') as f:
+              events = list(csv.DictReader(f))
+          assert events, 'No gameplay events recorded'
+          print(f'Paired input integrity verified: {len(rows)} seat rows, {len(events)} gameplay events')
+          for format in sorted({r['format'] for r in rows}):
+              for policy in ('false', 'true'):
+                  selected = [r for r in rows if r['format'] == format and r['phase3'] == policy]
+                  totals = {k: sum(r['result'] == k for r in selected) for k in ('WIN','LOSS','DRAW','CENSORED')}
+                  print(format, 'Phase3=' + policy, totals)
+          PY
+      - name: Upload raw matches and reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: phase3-paired-live-matches
+          path: |
+            phase3-paired-output/
+            forge-source/**/target/surefire-reports/
+            phase2-overlay/PHASE2-VERIFICATION.json
+          if-no-files-found: warn
