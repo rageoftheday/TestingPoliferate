@@ -44,6 +44,8 @@ public final class Phase3Planner {
 
     /** Package-visible pure decision seam for deterministic regression tests. */
     static boolean damageBudgetSafe(final int life, final long projectedDamage) {
+        // Preserve the AI's normal ramp opportunities when pressure is light.
+        // The threshold is a screening heuristic, not an assertion of lethal.
         return life > 0 && projectedDamage >= 0
                 && projectedDamage < Math.max(1L, (long) life / 3);
     }
