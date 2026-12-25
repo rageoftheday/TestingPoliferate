@@ -1,0 +1,92 @@
+name: Phase 2 untap failures baseline comparison
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - development/proliferate-ai-0.3.4
+    paths:
+      - '.github/workflows/phase2-untap-baseline.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            proliferate-ai/phase2-smiles/reconstruct_forge_overlay.py
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install headless GUI prerequisites
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y xvfb libgtk-3-0 libasound2t64
+      - name: Checkout exact pinned upstream baseline
+        run: |
+          git clone --filter=blob:none --no-checkout https://github.com/Card-Forge/forge.git baseline
+          git -C baseline checkout 50b6a8fa93451e515a292cabe90690a4a1dbe299
+          test "$(git -C baseline rev-parse HEAD)" = "50b6a8fa93451e515a292cabe90690a4a1dbe299"
+      - name: Construct isolated Phase 2 checkout
+        run: |
+          python proliferate-ai/phase2-smiles/reconstruct_forge_overlay.py --output phase2-overlay
+          cp -a baseline phase2
+          cp -a phase2-overlay/. phase2/
+          rm phase2/PHASE2-VERIFICATION.json
+      - name: Run untap regression against unmodified baseline
+        id: baseline
+        continue-on-error: true
+        working-directory: baseline
+        run: |
+          xvfb-run -a mvn -B -ntp -pl forge-gui-desktop -am test -DfailIfNoTests=false -Dsurefire.failIfNoSpecifiedTests=false -Dtest=UntapStepCastTest > ../baseline-untap.log 2>&1
+          rc=$?
+          cat ../baseline-untap.log | tail -65
+          echo "exit_code=$rc" >> "$GITHUB_OUTPUT"
+          exit "$rc"
+      - name: Run identical untap regression against Phase 2 overlay
+        id: overlay
+        continue-on-error: true
+        working-directory: phase2
+        run: |
+          xvfb-run -a mvn -B -ntp -pl forge-gui-desktop -am test -DfailIfNoTests=false -Dsurefire.failIfNoSpecifiedTests=false -Dtest=UntapStepCastTest > ../phase2-untap.log 2>&1
+          rc=$?
+          cat ../phase2-untap.log | tail -65
+          echo "exit_code=$rc" >> "$GITHUB_OUTPUT"
+          exit "$rc"
+      - name: Compare and report outcomes without hiding failures
+        if: always()
+        env:
+          BASELINE_EXIT: ${{ steps.baseline.outputs.exit_code }}
+          OVERLAY_EXIT: ${{ steps.overlay.outputs.exit_code }}
+        run: |
+          echo "### UntapStepCastTest: baseline versus Phase 2" >> "$GITHUB_STEP_SUMMARY"
+          echo "Pinned Forge baseline exit: $BASELINE_EXIT" >> "$GITHUB_STEP_SUMMARY"
+          echo "Phase 2 overlay exit: $OVERLAY_EXIT" >> "$GITHUB_STEP_SUMMARY"
+          echo "Passing both is required to certify these tests." >> "$GITHUB_STEP_SUMMARY"
+          echo "Baseline failure does not by itself certify the overlay." >> "$GITHUB_STEP_SUMMARY"
+          if [ -z "$BASELINE_EXIT" ] || [ -z "$OVERLAY_EXIT" ]; then exit 1; fi
+          if [ "$OVERLAY_EXIT" != 0 ]; then
+            echo "::error::Phase 2 untap tests are failing; compare reports to baseline."
+            exit 1
+          fi
+      - name: Upload logs and surefire reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: phase2-untap-baseline-comparison
+          path: |
+            baseline-untap.log
+            phase2-untap.log
+            baseline/**/target/surefire-reports/
+            phase2/**/target/surefire-reports/
+          if-no-files-found: warn
