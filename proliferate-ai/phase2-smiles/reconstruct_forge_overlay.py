@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """Reconstruct and verify Phase 2 Forge overlay from the GitHub desktop-backup.
 
-Read-only network source. Writes only to --output, never to a game install.
-Every file is checked against the 185-row manifest before being accepted.
+Read-only source (local pinned archive or legacy network mode). Writes only
+to --output, never to a game install. Every file is checked against the
+185-row manifest before being accepted.
 """
 import argparse
 import csv
@@ -33,20 +34,41 @@ def get(url):
                  timeout=90) as response:
         return response.read()
 
+def is_remote(location):
+    return location.startswith(("https://", "http://"))
+
+
+def read_source(location):
+    return get(location) if is_remote(location) else Path(location).read_bytes()
+
+
+def verified(content, row):
+    return (hashlib.sha256(content).hexdigest().upper() == row["SHA256"].upper()
+            and len(content) == int(row["Bytes"]))
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--output", default="phase2-verified-forge-overlay")
-    parser.add_argument("--manifest", default=MANIFEST)
+    parser.add_argument("--manifest", default=MANIFEST,
+                        help="Local pinned manifest CSV or legacy URL")
+    parser.add_argument("--archive", default=ARCHIVE,
+                        help="Local pinned compact source ZIP or legacy URL")
     parser.add_argument("--dry-run", action="store_true")
     args = parser.parse_args()
     output = Path(args.output).resolve()
-    rows = list(csv.DictReader(io.StringIO(get(args.manifest).decode("utf-8-sig"))))
+    rows = list(csv.DictReader(io.StringIO(read_source(args.manifest).decode("utf-8-sig"))))
     if len(rows) != 185:
         print(f"ERROR: Expected 185 manifest rows; found {len(rows)}", file=sys.stderr)
         return 2
     if not args.dry_run:
         output.mkdir(parents=True, exist_ok=True)
-    archive = zipfile.ZipFile(io.BytesIO(get(ARCHIVE)))
+    normalized_paths = [row["Path"].replace("\\", "/") for row in rows]
+    if len(set(normalized_paths)) != len(normalized_paths):
+        print("ERROR: Duplicate manifest path", file=sys.stderr)
+        return 2
+    archive = zipfile.ZipFile(io.BytesIO(read_source(args.archive)))
+    local_archive = not is_remote(args.archive)
     results = []
     for index, row in enumerate(rows, 1):
         relative = row["Path"].replace("\\", "/")
@@ -57,22 +79,24 @@ def main():
                quote(ROOT + relative, safe="/"))
         try:
             archived_path = "Proliferate-main/engine/forge/" + relative
-            # Individual raw GitHub downloads can fail intermittently. The
-            # compact source archive is already loaded and every candidate
-            # must pass the same manifest checksum before being written.
+            # The compact ZIP is the verified source. Avoid a separate
+            # remote request for each of the 185 files when the archive
+            # already has the exact bytes. Local mode never falls back to
+            # the network, so a corrupt or stale pinned archive fails closed.
             try:
+                content = archive.read(archived_path)
+                origin = "local-archived-zip" if local_archive else "archived-zip"
+            except KeyError:
+                if local_archive:
+                    raise
                 content = get(url)
-                origin = "backup-tree"
-            except (HTTPError, OSError) as network_error:
-                content = archive.read(archived_path)
-                origin = "archived-zip-network-fallback"
+                origin = "backup-tree-missing-archive-entry"
+            valid = verified(content, row)
+            if not valid and not local_archive and origin == "archived-zip":
+                content = get(url)
+                origin = "backup-tree-archive-mismatch"
+                valid = verified(content, row)
             digest = hashlib.sha256(content).hexdigest().upper()
-            valid = digest == row["SHA256"].upper() and len(content) == int(row["Bytes"])
-            if not valid and origin == "backup-tree":
-                content = archive.read(archived_path)
-                digest = hashlib.sha256(content).hexdigest().upper()
-                valid = digest == row["SHA256"].upper() and len(content) == int(row["Bytes"])
-                origin = "archived-zip"
             if valid and not args.dry_run:
                 target = output / rel
                 target.parent.mkdir(parents=True, exist_ok=True)

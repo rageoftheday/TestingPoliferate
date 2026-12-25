@@ -12,6 +12,8 @@ on:
     branches:
       - development/proliferate-ai-0.3.4
     paths:
+      - 'proliferate-ai/phase2-smiles/reconstruct_forge_overlay.py'
+      - 'proliferate-ai/phase2-smiles/FORGE-INCLUDED-FILES-SHA256.csv'
       - 'proliferate-ai/phase3/Phase3PairedDuelTest.java'
       - '.github/workflows/phase3-paired-live-matches.yml'
       - 'proliferate-ai/phase2-smiles/forge-overlay/forge-ai/src/main/java/forge/ai/SmartAi.java'
@@ -35,6 +37,7 @@ jobs:
           persist-credentials: false
           sparse-checkout: |
             proliferate-ai/phase2-smiles/reconstruct_forge_overlay.py
+            proliferate-ai/phase2-smiles/FORGE-INCLUDED-FILES-SHA256.csv
             proliferate-ai/phase2-smiles/apply_phantom_steed_ai_guard.py
             proliferate-ai/phase2-smiles/exclude_steed_revolt_combo.py
             proliferate-ai/phase2-smiles/forge-overlay/forge-ai/src/main/java/forge/ai/SmartAi.java
@@ -45,6 +48,15 @@ jobs:
             proliferate-ai/phase3/Phase3PlannerBudgetTest.java
             proliferate-ai/phase3/Phase3RampPolicyBenchmark.java
             proliferate-ai/phase3/Phase3PairedDuelTest.java
+      - name: Check out pinned verified Phase 2 archive
+        uses: actions/checkout@v4
+        with:
+          ref: f0a17b17e636f29c034947b3b3be4730ab8ce2e8
+          path: phase2-backup
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            Poliferate-Patches/0.3.4/Phase2-Compact-Source-Exporter-r2/Phase2-Compact-Source-Exporter-r2/output/Phase2-Changed-Source.zip
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
@@ -65,15 +77,9 @@ jobs:
           test "$(git -C forge-source rev-parse HEAD)" = "50b6a8fa93451e515a292cabe90690a4a1dbe299"
       - name: Reconstruct Phase 2 and apply Phase 3 Forge source
         run: |
-          for attempt in 1 2 3 4; do
-            rm -rf phase2-overlay
-            if python proliferate-ai/phase2-smiles/reconstruct_forge_overlay.py --output phase2-overlay; then
-              break
-            fi
-            if [ "$attempt" -eq 4 ]; then echo 'Phase 2 reconstruction failed after 4 attempts' >&2; exit 1; fi
-            echo "Phase 2 reconstruction attempt $attempt failed (possible transient upstream 503); retrying..."
-            sleep $((attempt * 20))
-          done
+          archive="phase2-backup/Poliferate-Patches/0.3.4/Phase2-Compact-Source-Exporter-r2/Phase2-Compact-Source-Exporter-r2/output/Phase2-Changed-Source.zip"
+          printf '%s  %s\n' 31b4515c4d05f89278ddeb40d384d95d1e627aad174d92e82269b482c2adec2f "$archive" | sha256sum -c -
+          python proliferate-ai/phase2-smiles/reconstruct_forge_overlay.py --manifest proliferate-ai/phase2-smiles/FORGE-INCLUDED-FILES-SHA256.csv --archive "$archive" --output phase2-overlay
           cp -a phase2-overlay/. forge-source/
           rm forge-source/PHASE2-VERIFICATION.json
           python proliferate-ai/phase2-smiles/apply_phantom_steed_ai_guard.py forge-source

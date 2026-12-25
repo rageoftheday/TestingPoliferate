@@ -21,4 +21,8 @@ The artifact `phase3-paired-live-matches` contains `results.csv` (raw per-seat r
 
 The workflow validates complementary assignments and identical seeds/decks/checksums for every seat, expected row counts and recorded events. It prints observed natural wins/losses/draws and censored results separately. The recorded events are gameplay traces, not exhaustive AI decision explanations; missed-lethal instrumentation and stronger statistical evaluation remain open.
 
-**Current status:** candidate smoke harness awaiting CI. No match outcomes or win-rate claims until results have been collected and inspected.
+**Current status:** first run [51866192505](https://github.com/rageoftheday/TestingPoliferate/actions/runs/51866192505) failed before gameplay: raw.githubusercontent.com returned HTTP 503 while fetching the manifest on all four attempts. The next candidate obtains the archive and manifest from pinned Git checkout, checks the archive SHA-256 and each of the 185 source entries locally, then runs the same fixture. Local archive dry-run verified 185/185; an altered archive was rejected at 184/185. No match outcomes or win-rate claims until results have been collected and inspected.
+
+## Reconstruction inputs
+
+The backup archive is pinned to commit `f0a17b17e636f29c034947b3b3be4730ab8ce2e8`, Git blob `ed8d99d14688c786440d3bd35b8479796c794097`, archive SHA-256 `31b4515c4d05f89278ddeb40d384d95d1e627aad174d92e82269b482c2adec2f`. The manifest is checked out with the candidate branch. Explicit local `--archive` mode fails closed on an invalid entry and makes no raw HTTP requests. All source guards, production overlays and test criteria are unchanged.
