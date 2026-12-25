@@ -44,7 +44,7 @@ jobs:
       - name: Compile and run seven Phase 2 targeted test classes
         working-directory: forge-source
         run: |
-          mvn -B -ntp -pl forge-gui-desktop -am test -DfailIfNoTests=false -Dtest=Phase2DThreatClassifierTest,AiIllegalTargetCastTest,Phase2ILethalCounterProbeTest,Phase2GEmergencyCounterTest,FlatMonteCarloCounterWallTest,CountersProliferateAiTest,CountersPutAiTest
+          mvn -B -ntp -pl forge-gui-desktop -am test -DfailIfNoTests=false -Dsurefire.failIfNoSpecifiedTests=false -Dtest=Phase2DThreatClassifierTest,AiIllegalTargetCastTest,Phase2ILethalCounterProbeTest,Phase2GEmergencyCounterTest,FlatMonteCarloCounterWallTest,CountersProliferateAiTest,CountersPutAiTest
       - name: Upload test reports
         if: always()
         uses: actions/upload-artifact@v4
