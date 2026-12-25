@@ -29,3 +29,7 @@ Phase 2 source was inspected in `desktop-backup`:
 ## Known limitations
 
 The standalone threat model accepts aggregate commander damage already taken; real Commander needs **per-opponent commander damage tracking**. The horizon scorer uses supplied future estimates, not actual game rollouts. These models require refinement before production wiring.
+
+## First live Forge hook (commits c109624, d72e97f)
+
+The Phase 2 overlay now adds `SmartAi.PHASE3`, **OFF by default**, and calls `Phase3Planner.rampSafe(ai)` from `SmartAi.rampsNow` only when the flag is enabled. The adapter checks each opponent's potentially attacking creatures for estimated next-turn lethal damage and vetoes ramp when lethal is plausible. It does **not** override legality, simulate blockers, predict spells, implement the standalone two-turn scorer, or apply to all action selection. It has not yet been compiled or gameplay-certified against reconstructed Forge; treat it as an integration candidate.
