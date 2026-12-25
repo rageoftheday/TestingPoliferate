@@ -1,0 +1,57 @@
+name: Phase 2 untap method-level diagnostics
+on:
+  workflow_dispatch:
+  push:
+    branches: [development/proliferate-ai-0.3.4]
+    paths: ['.github/workflows/phase2-untap-method-diagnostics.yml']
+permissions:
+  contents: read
+jobs:
+  diagnose:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: proliferate-ai/phase2-smiles/reconstruct_forge_overlay.py
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install test dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y xvfb libgtk-3-0 libasound2t64
+      - name: Checkout pinned baseline and reconstruct overlay
+        run: |
+          git clone --filter=blob:none --no-checkout https://github.com/Card-Forge/forge.git forge-source
+          git -C forge-source checkout 50b6a8fa93451e515a292cabe90690a4a1dbe299
+          python proliferate-ai/phase2-smiles/reconstruct_forge_overlay.py --output phase2-overlay
+          cp -a phase2-overlay/. forge-source/
+          rm -f forge-source/PHASE2-VERIFICATION.json
+      - name: Extract exact changes affecting priority and untap behavior
+        run: |
+          mkdir -p diagnostics
+          git -C forge-source diff --unified=15 -- forge-game/src/main/java/forge/game/phase/PhaseHandler.java forge-game/src/main/java/forge/game/GameAction.java forge-game/src/main/java/forge/game/Game.java forge-game/src/main/java/forge/game/zone/MagicStack.java forge-game/src/main/java/forge/game/player/Player.java forge-ai/src/main/java/forge/ai/AiController.java forge-ai/src/main/java/forge/ai/PlayerControllerAi.java forge-ai/src/main/java/forge/ai/ability/TapOrUntapAi.java > diagnostics/priority-methods.patch
+          git -C forge-source diff --numstat > diagnostics/all-changed-files.txt
+          grep -R -n -E 'wurmCastByActivePlayerInUntap|wurmCastWithPendingTriggerInUntapDoesNotHang|Phantom Steed|Steam Vents' forge-source/forge-gui-desktop/src/test/java/forge/gamesimulationtests/priority/UntapStepCastTest.java > diagnostics/test-anchors.txt || true
+          git -C forge-source diff --unified=3 | grep -E '^diff --git|^@@|^\+.*(priority|Priority|untap|Untap|phase|Phase|trigger|Trigger|stack|Stack|resolve|Resolve)' > diagnostics/priority-hunks-index.txt || true
+      - name: Run failing tests with complete debug output
+        working-directory: forge-source
+        continue-on-error: true
+        run: |
+          set -o pipefail
+          xvfb-run -a mvn -B -ntp -pl forge-gui-desktop -am test -DfailIfNoTests=false -Dsurefire.failIfNoSpecifiedTests=false -Dtest=UntapStepCastTest -DtrimStackTrace=false 2>&1 | tee ../diagnostics/untap-test.log
+      - name: Archive method-level evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: phase2-untap-method-diagnostics
+          path: |
+            diagnostics/
+            forge-source/**/target/surefire-reports/
+          if-no-files-found: warn
