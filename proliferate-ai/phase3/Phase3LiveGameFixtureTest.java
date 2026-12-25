@@ -1,0 +1,47 @@
+package forge.ai.simulation;
+
+import forge.ai.Phase3Planner;
+import forge.ai.SmartAi;
+import forge.game.Game;
+import forge.game.card.Card;
+import forge.game.player.Player;
+import forge.game.phase.PhaseType;
+import org.testng.AssertJUnit;
+import org.testng.annotations.Test;
+
+/**
+ * Real Forge Game/Player/Card integration fixture, using Forge's existing
+ * SimulationTest initialization and actual card database. No mock players.
+ * This verifies a safe no-threat decision and the Phase 3 game-local flag.
+ * Further combat-pressure scenarios must be added before gameplay certification.
+ */
+public class Phase3LiveGameFixtureTest extends SimulationTest {
+    @Test
+    public void noOpposingAttackersPermitRamp() {
+        Game game = initAndCreateGame();
+        Player ai = game.getPlayers().get(1);
+        Player rival = game.getPlayers().get(0);
+        game.getPhaseHandler().devModeSet(PhaseType.MAIN1, ai);
+        Card rock = addCard("Sol Ring", ai);
+        AssertJUnit.assertNotNull(rock);
+        AssertJUnit.assertTrue("No opposing creatures should permit ramp",
+                Phase3Planner.rampSafe(ai));
+        SmartAi.turnOn(game, SmartAi.PHASE3);
+        AssertJUnit.assertTrue("Phase 3 remains safe on empty opponent battlefield",
+                Phase3Planner.rampSafe(ai));
+        AssertJUnit.assertEquals(0, rival.getCreaturesInPlay().size());
+    }
+
+    @Test
+    public void lowPressureCreatureStillPermitsRamp() {
+        Game game = initAndCreateGame();
+        Player ai = game.getPlayers().get(1);
+        Player rival = game.getPlayers().get(0);
+        game.getPhaseHandler().devModeSet(PhaseType.MAIN1, ai);
+        Card bear = addCard("Runeclaw Bear", rival);
+        bear.setSickness(false);
+        AssertJUnit.assertNotNull(bear);
+        AssertJUnit.assertTrue("One small attacker at 20 life should not veto ramp",
+                Phase3Planner.rampSafe(ai));
+    }
+}
