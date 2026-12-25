@@ -1,0 +1,34 @@
+# Phase 3 — 100% completion acceptance gate
+
+Target: integration for Smiles, Proliferate AI 0.3.4. This is a **checklist**, not a claim of completion. Phase 3 is enabled by default as of commit `2b1837d`, but that only activates the current survival-aware ramp adapter.
+
+## Integration and baseline
+- [x] Real Forge `SmartAi.PHASE3` feature gate and `Phase3Planner` ramp screen implemented.
+- [x] Phase 3 default-enabled source change committed.
+- [x] Phase 2 verified 185-file source reconstruction workflow available.
+- [ ] Default-enabled change compiles and passes targeted/full documented regression on the same commit; record run ID.
+- [ ] Phase 2 vs Phase 3 seat-level baseline comparison with no global `SmartAi.test` leakage across concurrent games.
+- [ ] No new failures relative to the pinned Phase 2 baseline; disclose three excluded UntapStepCastTest cases.
+
+## Live gameplay strategy
+- [ ] Connect `TurnHorizonScorer` to legal Forge spell/action candidates with state-copy evaluation; do not score illegal choices.
+- [ ] Connect `MultiplayerThreatModel` to real multiplayer opponent targeting, threat, and response decisions.
+- [ ] Connect `CommanderThreatModel` to **per-source** commander damage and multiplayer Commander decisions.
+- [ ] Verify double-faced/MDFC face selection (including Esika // The Prismatic Bridge), land/spell modes, and transform permissions.
+- [ ] Verify proactive survival blocking, attack taxes, counterspells, blink/ETB, tutoring, ramp and combo choices without rules regressions.
+- [ ] Preserve legal attack permission and toughness-based combat damage from Arcades, High Alert and other card effects.
+- [ ] Confirm no detrimental changes to Phase 2 features or existing formats.
+
+## Match-level evidence
+- [ ] Paired, seeded, seat-swapped Phase 2 vs Phase 3 AI-versus-AI matches with reproducible decks and seeds.
+- [ ] Record raw results: win/loss/draw, turns survived, mana development, missed lethal, decision traces and sample size.
+- [ ] Run multiplayer Commander and representative other formats; quantify both improvement and regressions.
+- [ ] Investigate all failed or flaky tests; no unexplained failures hidden behind a green summary.
+
+## Smiles delivery
+- [x] Early integration handoff: `SMILES-PHASE3-INTEGRATION-HANDOFF.md`.
+- [ ] Publish all production changed files, manifest with SHA-256, dependencies, integration diff, complete test evidence and known limitations.
+- [ ] Provide a Windows BAT DRY-RUN/APPLY/ROLLBACK package with backups if delivering a patch ZIP.
+- [ ] Smiles integration commit built and tested in the target application.
+
+**Completion rule:** Mark Phase 3 100% only when all applicable boxes above are checked with verifiable run IDs, commits and raw results. Default-enabled is **not** the same as fully implemented or proven superior.
