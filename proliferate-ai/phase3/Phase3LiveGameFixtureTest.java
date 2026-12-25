@@ -224,4 +224,21 @@ public class Phase3LiveGameFixtureTest extends SimulationTest {
         AssertJUnit.assertFalse("Phase 3 must reject ramp across three opponents",
                 ((Boolean) ramp.invoke(null, ai, rock)).booleanValue());
     }
+    @Test
+    public void fourPlayerSingleSmallRivalStillAllowsDevelopment() throws Exception {
+        Game game = initMultiplayerGame(4);
+        Player ai = game.getPlayers().get(0);
+        game.getPhaseHandler().devModeSet(PhaseType.MAIN1, ai);
+        Card rock = addCard("Sol Ring", ai);
+        addCardToZone("Colossal Dreadmaw", ai, forge.game.zone.ZoneType.Hand);
+        Player rival = game.getPlayers().get(1);
+        Card bear = addCard("Runeclaw Bear", rival);
+        bear.setSickness(false);
+        java.lang.reflect.Method ramp = SmartAi.class.getDeclaredMethod("rampsNow",
+                Player.class, Card.class);
+        ramp.setAccessible(true);
+        SmartAi.turnOn(game, SmartAi.PHASE3);
+        AssertJUnit.assertTrue("One small attacker among three rivals should not freeze ramp",
+                ((Boolean) ramp.invoke(null, ai, rock)).booleanValue());
+    }
 }
