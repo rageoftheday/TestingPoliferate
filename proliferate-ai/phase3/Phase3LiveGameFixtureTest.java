@@ -294,6 +294,34 @@ public class Phase3LiveGameFixtureTest extends SimulationTest {
     }
 
     @Test
+    public void rampDecisionTracksNewAttackerAndRemovalAtSameLife() throws Exception {
+        Game game = initAndCreateGame();
+        Player ai = game.getPlayers().get(1);
+        Player rival = game.getPlayers().get(0);
+        game.getPhaseHandler().devModeSet(PhaseType.MAIN1, ai);
+        Card rock = addCard("Sol Ring", ai);
+        addCardToZone("Colossal Dreadmaw", ai, forge.game.zone.ZoneType.Hand);
+        java.lang.reflect.Method ramp = SmartAi.class.getDeclaredMethod("rampsNow",
+                Player.class, Card.class);
+        ramp.setAccessible(true);
+        AssertJUnit.assertTrue("No attackers: live AI should develop mana",
+                ((Boolean) ramp.invoke(null, ai, rock)).booleanValue());
+        java.util.List<Card> attackers = new java.util.ArrayList<>();
+        for (int i = 0; i < 3; i++) {
+            Card bear = addCard("Runeclaw Bear", rival);
+            bear.setSickness(false);
+            attackers.add(bear);
+        }
+        AssertJUnit.assertFalse("Three attackers: live AI must reconsider ramp",
+                ((Boolean) ramp.invoke(null, ai, rock)).booleanValue());
+        for (Card bear : attackers) {
+            rival.getZone(forge.game.zone.ZoneType.Battlefield).remove(bear);
+        }
+        AssertJUnit.assertTrue("After removal, the same live mana option should be reconsidered",
+                ((Boolean) ramp.invoke(null, ai, rock)).booleanValue());
+    }
+
+    @Test
     public void fourPlayerSingleSmallRivalStillAllowsDevelopment() throws Exception {
         Game game = initMultiplayerGame(4);
         Player ai = game.getPlayers().get(0);
