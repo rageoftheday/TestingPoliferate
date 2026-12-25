@@ -310,4 +310,31 @@ public class Phase3LiveGameFixtureTest extends SimulationTest {
         AssertJUnit.assertFalse("Arcades grants defenders attack permission and toughness damage",
                 Phase3Planner.rampSafe(ai));
     }
+    @Test
+    public void multiplayerDefendersDoNotInflateOtherRivalsThreat() {
+        Game game = initMultiplayerGame(4);
+        Player ai = game.getPlayers().get(0);
+        game.getPhaseHandler().devModeSet(PhaseType.MAIN1, ai);
+        Player attacker = game.getPlayers().get(1);
+        Player wallPlayer = game.getPlayers().get(2);
+        for (int i = 0; i < 2; i++) {
+            Card bear = addCard("Runeclaw Bear", attacker);
+            bear.setSickness(false);
+        }
+        AssertJUnit.assertTrue("Four incoming damage is within the ramp budget",
+                Phase3Planner.rampSafe(ai));
+        for (int i = 0; i < 4; i++) {
+            Card wall = addCard("Wall of Omens", wallPlayer);
+            wall.setSickness(false);
+        }
+        AssertJUnit.assertTrue("A second rival's defenders must not inflate attack pressure",
+                Phase3Planner.rampSafe(ai));
+        Player secondAttacker = game.getPlayers().get(3);
+        for (int i = 0; i < 2; i++) {
+            Card bear = addCard("Runeclaw Bear", secondAttacker);
+            bear.setSickness(false);
+        }
+        AssertJUnit.assertFalse("Additional eligible attackers must push combined damage over budget",
+                Phase3Planner.rampSafe(ai));
+    }
 }
