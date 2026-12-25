@@ -1,6 +1,7 @@
 package phase3;
 
 import java.util.List;
+import java.util.Map;
 
 /**
  * Pure-data multiplayer threat ranking. Estimates are supplied by Forge adapter;
@@ -13,10 +14,36 @@ public final class MultiplayerThreatModel {
                            double vulnerability) {}
     public record Threat(String id, double score) {}
 
+    /**
+     * Legacy single-commander-damage context. Prefer the per-opponent overload
+     * for multiplayer games; a pooled damage number can produce false lethals.
+     */
+    @Deprecated
     public static Threat highestThreat(final List<Opponent> opponents, final double ourLife,
                                        final double commanderDamageAlreadyTaken) {
+        if (opponents == null || !Double.isFinite(commanderDamageAlreadyTaken)
+                || commanderDamageAlreadyTaken < 0) {
+            throw new IllegalArgumentException("Invalid threat context");
+        }
+        final java.util.Map<String, Double> perOpponent = new java.util.HashMap<>();
+        for (Opponent opponent : opponents) {
+            if (opponent == null || opponent.id() == null) {
+                throw new IllegalArgumentException("Invalid opponent");
+            }
+            perOpponent.put(opponent.id(), commanderDamageAlreadyTaken);
+        }
+        return highestThreat(opponents, ourLife, perOpponent);
+    }
+
+    /**
+     * Commander damage is tracked independently by opposing controller here.
+     * For partners or multiple commanders under one controller, callers must
+     * use CommanderThreatModel's per-commander-source accounting instead.
+     */
+    public static Threat highestThreat(final List<Opponent> opponents, final double ourLife,
+                                       final Map<String, Double> commanderDamageByOpponent) {
         if (opponents == null || opponents.isEmpty() || !Double.isFinite(ourLife) || ourLife <= 0
-                || !Double.isFinite(commanderDamageAlreadyTaken) || commanderDamageAlreadyTaken < 0) {
+                || commanderDamageByOpponent == null) {
             throw new IllegalArgumentException("Invalid threat context");
         }
         Threat highest = null;
@@ -27,13 +54,17 @@ public final class MultiplayerThreatModel {
                     || !Double.isFinite(o.cardsInHand()) || !Double.isFinite(o.vulnerability())) {
                 throw new IllegalArgumentException("Invalid opponent");
             }
+            final double already = commanderDamageByOpponent.getOrDefault(o.id(), 0.0);
+            if (!Double.isFinite(already) || already < 0) {
+                throw new IllegalArgumentException("Invalid commander damage for " + o.id());
+            }
             final double damage = Math.max(0, o.incomingDamage());
             final double commander = Math.max(0, o.commanderDamage());
-            final boolean lethal = damage >= ourLife || commanderDamageAlreadyTaken + commander >= 21;
+            final boolean lethal = damage >= ourLife || already + commander >= 21;
             final double score = (lethal ? 10000 : 0)
                     + 90 * Math.max(0, Math.min(1, o.comboUrgency()))
                     + 7 * damage / ourLife
-                    + 5 * Math.min(1, (commanderDamageAlreadyTaken + commander) / 21)
+                    + 5 * Math.min(1, (already + commander) / 21)
                     + 0.7 * Math.max(0, o.availableMana())
                     + 0.5 * Math.max(0, o.cardsInHand())
                     - 0.25 * Math.max(0, o.vulnerability());
