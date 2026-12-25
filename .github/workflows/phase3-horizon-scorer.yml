@@ -1,0 +1,23 @@
+name: Phase 3 horizon scorer tests
+on:
+  workflow_dispatch:
+  push:
+    branches: [development/proliferate-ai-0.3.4]
+    paths:
+      - 'proliferate-ai/phase3/**'
+      - '.github/workflows/phase3-horizon-scorer.yml'
+permissions:
+  contents: read
+jobs:
+  test-scorer:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Compile isolated planning kernel
+        run: javac -d /tmp/phase3-classes proliferate-ai/phase3/TurnHorizonScorer.java proliferate-ai/phase3/TurnHorizonScorerTest.java
+      - name: Run deterministic assertions
+        run: java -ea -cp /tmp/phase3-classes phase3.TurnHorizonScorerTest
