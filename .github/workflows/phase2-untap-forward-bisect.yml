@@ -1,0 +1,80 @@
+name: Phase 2 forward additive untap isolation
+on:
+  workflow_dispatch:
+  push:
+    branches: [development/proliferate-ai-0.3.4]
+    paths: ['.github/workflows/phase2-untap-forward-bisect.yml']
+permissions:
+  contents: read
+jobs:
+  forward:
+    strategy:
+      fail-fast: false
+      matrix:
+        group: [baseline, core, ability, card-combat, trigger-stack, game-other, ai, core-ability, core-card-combat, core-trigger-stack, core-game-other]
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: proliferate-ai/phase2-smiles/reconstruct_forge_overlay.py
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Desktop test dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y xvfb libgtk-3-0 libasound2t64
+      - name: Known-good baseline and overlay reconstruction
+        run: |
+          git clone --filter=blob:none --no-checkout https://github.com/Card-Forge/forge.git forge-source
+          git -C forge-source checkout 50b6a8fa93451e515a292cabe90690a4a1dbe299
+          python proliferate-ai/phase2-smiles/reconstruct_forge_overlay.py --output phase2-overlay
+      - name: Apply selected source additions, preserving baseline elsewhere
+        env:
+          GROUP: ${{ matrix.group }}
+        run: |
+          python - <<'PY'
+          import os,pathlib,shutil
+          group=os.environ["GROUP"]
+          groups=set(group.split("-"))
+          def category(p):
+              if p.startswith("forge-core/"):return "core"
+              if p.startswith("forge-ai/"):return "ai"
+              if not p.startswith("forge-game/"):return "other"
+              if "/ability/" in p or "/spellability/" in p:return "ability"
+              if "/card/" in p or "/combat/" in p:return "card-combat"
+              if "/trigger/" in p or "/replacement/" in p or "/zone/" in p:return "trigger-stack"
+              return "game-other"
+          # Matrix groups use hyphenated names, so use prefix matching rather than splitting.
+          chosen={"baseline":[],"core":["core"],"ability":["ability"],"card-combat":["card-combat"],"trigger-stack":["trigger-stack"],"game-other":["game-other"],"ai":["ai"],"core-ability":["core","ability"],"core-card-combat":["core","card-combat"],"core-trigger-stack":["core","trigger-stack"],"core-game-other":["core","game-other"]}[group]
+          applied=[]
+          root=pathlib.Path("phase2-overlay")
+          for p in root.rglob("*"):
+              if not p.is_file() or p.name=="PHASE2-VERIFICATION.json":continue
+              rel=p.relative_to(root)
+              if category(rel.as_posix()) not in chosen:continue
+              dest=pathlib.Path("forge-source")/rel
+              dest.parent.mkdir(parents=True,exist_ok=True)
+              shutil.copy2(p,dest)
+              applied.append(str(rel))
+          pathlib.Path("applied-files.txt").write_text("\n".join(sorted(applied))+"\n")
+          print(f"Forward group {group}: {len(applied)} overlay files")
+          PY
+      - name: Compile and test untap behavior
+        working-directory: forge-source
+        run: xvfb-run -a mvn -B -ntp -pl forge-gui-desktop -am test -DfailIfNoTests=false -Dsurefire.failIfNoSpecifiedTests=false -Dtest=UntapStepCastTest
+      - name: Archive evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: forward-${{ matrix.group }}
+          path: |
+            applied-files.txt
+            forge-source/**/target/surefire-reports/
+          if-no-files-found: warn
