@@ -37,8 +37,13 @@ def verify(label, prefix, manifest_name, archive_name):
     matched = 0
     for record in records:
         rel = record["Path"].replace("\\", "/").lstrip("/")
-        # Archives may contain a fixed enclosing folder; never accept a fuzzy basename match.
-        candidates = [name for name in names if name == rel or name.endswith("/" + rel)]
+        # Both exporter scripts use deterministic archive roots. Require exact
+        # paths so README.md, LICENSE and .gitignore in nested modules do not
+        # create false ambiguities for the project-root entries.
+        archive_root = ("Proliferate-main/engine/forge/" if label == "forge"
+                        else "Proliferate-main/")
+        expected = archive_root + rel
+        candidates = [name for name in names if name == expected]
         if len(candidates) != 1:
             failures.append({"path": rel, "error": "missing or ambiguous archive entry",
                              "matches": len(candidates)})
