@@ -44,7 +44,9 @@ jobs:
           s=p.read_text()
           anchor='assertTrue(vents.isInZone(ZoneType.Exile), "Phantom Steed exiled Steam Vents\\n" + log);'
           assert s.count(anchor)==1, 'Expected exactly one original exile assertion; refusing silent edit'
-          diag='''System.out.println("STEED-DIAG vents zone exile=" + vents.isInZone(ZoneType.Exile)
+          diag='''System.out.println("STEED-DIAG player actions=" + ctrl(a).actions.size()
+                  + " preferred=" + ctrl(a).prefer);
+          System.out.println("STEED-DIAG vents zone exile=" + vents.isInZone(ZoneType.Exile)
                   + " controller=" + vents.getController()
                   + " name=" + vents.getName()
                   + " isCreature=" + vents.isCreature()
@@ -52,6 +54,7 @@ jobs:
           System.out.println("STEED-DIAG steed zone battlefield=" + steed.isInZone(ZoneType.Battlefield)
                   + " controller=" + steed.getController()
                   + " isCreature=" + steed.isCreature());
+          System.out.println("STEED-DIAG game stack=" + game.getStack().size());
           for (Card c : a.getCardsIn(ZoneType.Battlefield)) {
               System.out.println("STEED-DIAG battlefield name=" + c.getName()
                       + " creature=" + c.isCreature()
