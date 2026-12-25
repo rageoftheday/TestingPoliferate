@@ -1,0 +1,82 @@
+name: Phase 2 Phantom Steed animated-land diagnostics
+on:
+  workflow_dispatch:
+  push:
+    branches: [development/proliferate-ai-0.3.4]
+    paths: ['.github/workflows/phase2-phantom-steed-diagnostics.yml']
+permissions:
+  contents: read
+jobs:
+  compare:
+    strategy:
+      fail-fast: false
+      matrix:
+        variant: [baseline, phase2]
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Install GUI test dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y xvfb libgtk-3-0 libasound2t64
+      - name: Prepare pinned Forge and optional Phase 2 overlay
+        env:
+          VARIANT: ${{ matrix.variant }}
+        run: |
+          git clone --filter=blob:none --no-checkout https://github.com/Card-Forge/forge.git forge-source
+          git -C forge-source checkout 50b6a8fa93451e515a292cabe90690a4a1dbe299
+          if [ "$VARIANT" = phase2 ]; then
+            python proliferate-ai/phase2-smiles/reconstruct_forge_overlay.py --output phase2-overlay
+            cp -a phase2-overlay/. forge-source/
+          fi
+      - name: Instrument setup immediately before exile assertion
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          p=Path('forge-source/forge-gui-desktop/src/test/java/forge/gamesimulationtests/priority/UntapStepCastTest.java')
+          s=p.read_text()
+          anchor='assertTrue(vents.isInZone(ZoneType.Exile), "Phantom Steed exiled Steam Vents\\n" + log);'
+          assert s.count(anchor)==1, 'Expected exactly one original exile assertion; refusing silent edit'
+          diag='''System.out.println("STEED-DIAG vents zone exile=" + vents.isInZone(ZoneType.Exile)
+                  + " controller=" + vents.getController()
+                  + " name=" + vents.getName()
+                  + " isCreature=" + vents.isCreature()
+                  + " isLand=" + vents.isLand());
+          System.out.println("STEED-DIAG steed zone battlefield=" + steed.isInZone(ZoneType.Battlefield)
+                  + " controller=" + steed.getController()
+                  + " isCreature=" + steed.isCreature());
+          for (Card c : a.getCardsIn(ZoneType.Battlefield)) {
+              System.out.println("STEED-DIAG battlefield name=" + c.getName()
+                      + " creature=" + c.isCreature()
+                      + " land=" + c.isLand()
+                      + " controller=" + c.getController());
+          }
+          '''
+          p.write_text(s.replace(anchor,diag+anchor))
+          PY
+      - name: Run untap regression with card state instrumentation
+        working-directory: forge-source
+        continue-on-error: true
+        run: |
+          mkdir -p ../diagnostics
+          set -o pipefail
+          xvfb-run -a mvn -B -ntp -pl forge-gui-desktop -am test -DfailIfNoTests=false -Dsurefire.failIfNoSpecifiedTests=false -Dtest=UntapStepCastTest -DtrimStackTrace=false 2>&1 | tee ../diagnostics/untap-${{ matrix.variant }}.log
+      - name: Print targeted diagnostic summary
+        if: always()
+        run: |
+          grep -E 'STEED-DIAG|Tests run: 3|<<< FAILURE|COMPILATION ERROR|BUILD (SUCCESS|FAILURE)' diagnostics/untap-${{ matrix.variant }}.log || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: phantom-steed-${{ matrix.variant }}
+          path: |
+            diagnostics/
+            forge-source/**/target/surefire-reports/
+          if-no-files-found: warn
