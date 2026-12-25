@@ -1,0 +1,40 @@
+package forge.ai;
+
+import forge.game.card.Card;
+import forge.game.player.Player;
+
+/**
+ * Experimental Phase 3 live Forge adapter. Evaluates a narrow survival-first
+ * ramp decision, using actual players and creature combat damage estimates.
+ *
+ * This is a conservative screening heuristic, not a rules simulation. It is
+ * called only when SmartAi.PHASE3 is enabled and never changes legality.
+ */
+public final class Phase3Planner {
+    private Phase3Planner() {}
+
+    /**
+     * Avoid investing in mana acceleration if an opponent could deal lethal
+     * damage with creatures next turn. Conservatively ignores blocking,
+     * summoning sickness, tricks and noncombat damage: the existing Forge AI
+     * remains responsible for legal decisions and combat.
+     */
+    public static boolean rampSafe(final Player ai) {
+        if (ai == null || ai.getLife() <= 0) {
+            return false;
+        }
+        for (final Player opponent : ai.getOpponents()) {
+            long potentialDamage = 0;
+            for (final Card creature : opponent.getCreaturesInPlay()) {
+                if (creature.getNetCombatDamage() > 0
+                        && ComputerUtilCombat.canAttackNextTurn(creature, ai)) {
+                    potentialDamage += creature.getNetCombatDamage();
+                    if (potentialDamage >= ai.getLife()) {
+                        return false;
+                    }
+                }
+            }
+        }
+        return true;
+    }
+}
