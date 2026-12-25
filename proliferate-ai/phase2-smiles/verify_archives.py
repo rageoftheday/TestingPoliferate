@@ -11,6 +11,8 @@ import io
 import json
 import sys
 import urllib.request
+import urllib.error
+import time
 import zipfile
 
 ROOT = ("https://raw.githubusercontent.com/rageoftheday/TestingPoliferate/"
@@ -24,8 +26,18 @@ SOURCES = {
 
 def download(url):
     req = urllib.request.Request(url, headers={"User-Agent": "Proliferate-Phase2-Integrity/1.0"})
-    with urllib.request.urlopen(req, timeout=180) as response:
-        return response.read()
+    last_error = None
+    for attempt in range(4):
+        try:
+            with urllib.request.urlopen(req, timeout=180) as response:
+                return response.read()
+        except (urllib.error.URLError, TimeoutError, ConnectionError) as exc:
+            last_error = exc
+            if isinstance(exc, urllib.error.HTTPError) and exc.code not in (429, 500, 502, 503, 504):
+                raise
+            if attempt < 3:
+                time.sleep(2 ** attempt)
+    raise last_error
 
 def verify(label, prefix, manifest_name, archive_name):
     manifest_bytes = download(ROOT + prefix + manifest_name)
