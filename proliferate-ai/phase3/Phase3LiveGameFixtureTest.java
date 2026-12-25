@@ -343,7 +343,7 @@ public class Phase3LiveGameFixtureTest extends SimulationTest {
         try {
             SmartAi.test = (player, piece) -> !SmartAi.PHASE3.equals(piece);
             AssertJUnit.assertFalse("Phase 2 retains its single-opponent threshold",
-                    SmartAi.bigAttackThreatens(ai));
+                    ((Boolean) attackThreat.invoke(null, ai)).booleanValue());
         } finally {
             SmartAi.test = prior;
         }
