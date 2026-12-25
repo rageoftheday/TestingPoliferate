@@ -14,10 +14,12 @@ public final class Phase3Planner {
     private Phase3Planner() {}
 
     /**
-     * Avoid investing in mana acceleration if opponents collectively threaten a third of life or one can deal lethal
-     * damage with creatures next turn. Conservatively ignores blocking,
-     * summoning sickness, tricks and noncombat damage: the existing Forge AI
-     * remains responsible for legal decisions and combat.
+     * Avoid investing in mana acceleration if opponents collectively threaten
+     * a third of life or one can deal lethal creature damage next turn.
+     * Uses Forge's next-turn attack eligibility check, but deliberately does
+     * not model blockers, combat tricks, noncombat damage or opponents choosing
+     * to attack each other. This can overestimate danger in multiplayer games.
+     * The existing Forge AI remains responsible for legality and combat.
      */
     public static boolean rampSafe(final Player ai) {
         if (ai == null || ai.getLife() <= 0) {
