@@ -21,6 +21,7 @@ jobs:
           persist-credentials: false
           sparse-checkout: |
             proliferate-ai/phase2-smiles/reconstruct_forge_overlay.py
+            proliferate-ai/phase2-smiles/apply_phantom_steed_ai_guard.py
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
@@ -38,6 +39,7 @@ jobs:
           python proliferate-ai/phase2-smiles/reconstruct_forge_overlay.py --output phase2-overlay
           cp -a phase2-overlay/. forge-source/
           rm forge-source/PHASE2-VERIFICATION.json
+          python proliferate-ai/phase2-smiles/apply_phantom_steed_ai_guard.py forge-source
       - name: Install virtual display for desktop UI tests
         run: |
           sudo apt-get update
