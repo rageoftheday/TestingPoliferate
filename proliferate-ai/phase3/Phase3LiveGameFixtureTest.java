@@ -241,4 +241,34 @@ public class Phase3LiveGameFixtureTest extends SimulationTest {
         AssertJUnit.assertTrue("One small attacker among three rivals should not freeze ramp",
                 ((Boolean) ramp.invoke(null, ai, rock)).booleanValue());
     }
+    @Test
+    public void fourPlayerRampGateRespondsToChangingBoard() throws Exception {
+        Game game = initMultiplayerGame(4);
+        Player ai = game.getPlayers().get(0);
+        game.getPhaseHandler().devModeSet(PhaseType.MAIN1, ai);
+        Card rock = addCard("Sol Ring", ai);
+        addCardToZone("Colossal Dreadmaw", ai, forge.game.zone.ZoneType.Hand);
+        java.lang.reflect.Method ramp = SmartAi.class.getDeclaredMethod("rampsNow",
+                Player.class, Card.class);
+        ramp.setAccessible(true);
+        SmartAi.turnOn(game, SmartAi.PHASE3);
+        AssertJUnit.assertTrue("Safe opening board should allow development",
+                ((Boolean) ramp.invoke(null, ai, rock)).booleanValue());
+        Player rivalA = game.getPlayers().get(1);
+        Player rivalB = game.getPlayers().get(2);
+        for (Player rival : new Player[]{rivalA, rivalB}) {
+            for (int i = 0; i < 2; i++) {
+                Card bear = addCard("Runeclaw Bear", rival);
+                bear.setSickness(false);
+            }
+        }
+        AssertJUnit.assertFalse("Combined opponent pressure should stop development",
+                ((Boolean) ramp.invoke(null, ai, rock)).booleanValue());
+        // Removing one rival's attackers must make the same board safe again.
+        for (Card bear : new java.util.ArrayList<Card>(rivalB.getCreaturesInPlay())) {
+            rivalB.getZone(forge.game.zone.ZoneType.Battlefield).remove(bear);
+        }
+        AssertJUnit.assertTrue("Removing the extra attackers should restore ramp",
+                ((Boolean) ramp.invoke(null, ai, rock)).booleanValue());
+    }
 }
