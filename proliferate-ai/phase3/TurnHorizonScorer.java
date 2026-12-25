@@ -35,10 +35,12 @@ public final class TurnHorizonScorer {
 
     public static Evaluation evaluate(final Candidate c) {
         if (c == null || c.immediate() == null || c.nextTurn() == null
-                || c.name() == null || !Double.isFinite(c.probabilityNextTurn())
+                || c.name() == null || c.name().isBlank() || !Double.isFinite(c.probabilityNextTurn())
                 || c.probabilityNextTurn() < 0 || c.probabilityNextTurn() > 1) {
             throw new IllegalArgumentException("Invalid candidate");
         }
+        // Reject invalid future estimates even when their probability is zero.
+        // A malformed candidate must not silently enter the action ranking.
         final double now = score(c.immediate());
         // A likely future position contributes, but never erases a current lethal threat.
         final double later = score(c.nextTurn());
