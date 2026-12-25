@@ -79,6 +79,7 @@ public final class SmartAi {
 
     /** One rival has four attackers or more, or half the AI's life in power (at least 6). */
     static boolean bigAttackThreatens(final Player ai) {
+        long combinedDamage = 0;
         for (final Player rival : ai.getOpponents()) {
             int attackers = 0;
             long damage = 0;
@@ -93,8 +94,13 @@ public final class SmartAi {
             if (attackers >= 4 || damage >= Math.max(6, ai.getLife() / 2)) {
                 return true;
             }
+            // Phase 3 considers pressure from all opponents, not only the
+            // largest single army. Keep Phase 2 behavior when disabled.
+            if (on(ai, PHASE3)) {
+                combinedDamage = Phase3Planner.saturatedAdd(combinedDamage, damage);
+            }
         }
-        return false;
+        return on(ai, PHASE3) && combinedDamage >= Math.max(6, ai.getLife() / 2);
     }
 
     /** "Creatures can't attack you unless their controller pays ..." */
