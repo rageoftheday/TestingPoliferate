@@ -1,0 +1,47 @@
+name: Phase 2 AI-only temporary casting safeguards
+on:
+  workflow_dispatch:
+  push:
+    branches: [development/proliferate-ai-0.3.4]
+    paths:
+      - 'proliferate-ai/phase2-smiles/apply_phantom_steed_ai_guard.py'
+      - '.github/workflows/phase2-ai-casting-safeguards.yml'
+permissions:
+  contents: read
+jobs:
+  compile-ai-safeguards:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            proliferate-ai/phase2-smiles/reconstruct_forge_overlay.py
+            proliferate-ai/phase2-smiles/apply_phantom_steed_ai_guard.py
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Reconstruct Forge source and apply AI-only policy
+        run: |
+          git clone --filter=blob:none --no-checkout https://github.com/Card-Forge/forge.git forge-source
+          git -C forge-source checkout 50b6a8fa93451e515a292cabe90690a4a1dbe299
+          python proliferate-ai/phase2-smiles/reconstruct_forge_overlay.py --output phase2-overlay
+          cp -a phase2-overlay/. forge-source/
+          python proliferate-ai/phase2-smiles/apply_phantom_steed_ai_guard.py forge-source
+      - name: Check source-level scope of both temporary restrictions
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          s=Path('forge-source/forge-ai/src/main/java/forge/ai/AiController.java').read_text()
+          assert 'private boolean phantomSteedHasSafeEtbTarget(final SpellAbility sa)' in s
+          assert 'candidate.isCreature() && !candidate.isLand()' in s
+          assert 'sa.isSpell() && "Nature\'s Revolt".equals(sa.getHostCard().getName())' in s
+          assert s.index('if (!phantomSteedHasSafeEtbTarget(sa))') < s.index('if (hasFailedToCast(sa))')
+          assert s.index('if (sa.isSpell() && "Nature\'s Revolt"') < s.index('if (hasFailedToCast(sa))')
+          print('PASS: both AI-only guards installed before ordinary cast evaluation')
+          PY
+      - name: Compile Forge AI with Phase 2 overlay
+        working-directory: forge-source
+        run: mvn -B -ntp -pl forge-ai -am -DskipTests compile
