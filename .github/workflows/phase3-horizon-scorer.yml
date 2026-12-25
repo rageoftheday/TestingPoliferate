@@ -18,6 +18,8 @@ jobs:
           distribution: temurin
           java-version: '17'
       - name: Compile isolated planning kernel
-        run: javac -d /tmp/phase3-classes proliferate-ai/phase3/TurnHorizonScorer.java proliferate-ai/phase3/TurnHorizonScorerTest.java
+        run: javac -d /tmp/phase3-classes proliferate-ai/phase3/TurnHorizonScorer.java proliferate-ai/phase3/TurnHorizonScorerTest.java proliferate-ai/phase3/MultiplayerThreatModel.java proliferate-ai/phase3/MultiplayerThreatModelTest.java
       - name: Run deterministic assertions
-        run: java -ea -cp /tmp/phase3-classes phase3.TurnHorizonScorerTest
+        run: |
+          java -ea -cp /tmp/phase3-classes phase3.TurnHorizonScorerTest
+          java -ea -cp /tmp/phase3-classes phase3.MultiplayerThreatModelTest
