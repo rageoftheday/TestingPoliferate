@@ -141,4 +141,28 @@ public class Phase3LiveGameFixtureTest extends SimulationTest {
         AssertJUnit.assertTrue("Baseline should favor useful mana acceleration", before);
         AssertJUnit.assertEquals("No combat pressure: Phase 3 must preserve ramp", before, after);
     }
+    @Test
+    public void tappedOpposingCreaturesDoNotCreateFalseRampThreat() throws Exception {
+        Game game = initAndCreateGame();
+        Player ai = game.getPlayers().get(1);
+        Player rival = game.getPlayers().get(0);
+        game.getPhaseHandler().devModeSet(PhaseType.MAIN1, ai);
+        Card rock = addCard("Sol Ring", ai);
+        addCardToZone("Colossal Dreadmaw", ai, forge.game.zone.ZoneType.Hand);
+        for (int i = 0; i < 3; i++) {
+            Card bear = addCard("Runeclaw Bear", rival);
+            bear.setSickness(false);
+            bear.setTapped(true);
+        }
+        // A tapped creature may untap on its controller's next turn, so
+        // Phase3Planner must use Forge's next-turn attack eligibility rather
+        // than treating current tapped state as guaranteed protection.
+        java.lang.reflect.Method ramp = SmartAi.class.getDeclaredMethod("rampsNow",
+                Player.class, Card.class);
+        ramp.setAccessible(true);
+        SmartAi.turnOn(game, SmartAi.PHASE3);
+        AssertJUnit.assertEquals("Tapped creatures can attack after untapping",
+                Phase3Planner.rampSafe(ai),
+                (Boolean) ramp.invoke(null, ai, rock));
+    }
 }
