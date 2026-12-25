@@ -26,6 +26,16 @@ public final class TurnHorizonScorerTest {
             TurnHorizonScorer.evaluate(new TurnHorizonScorer.Candidate("invalid",p(1,0,0,0,0,0),p(1,0,0,0,0,0),1.5));
             throw new AssertionError("Invalid probability accepted");
         } catch (IllegalArgumentException expected) { }
-        System.out.println("Phase 3 horizon scorer: 5 assertions passed");
+        try {
+            TurnHorizonScorer.score(p(20, 0, Double.MAX_VALUE, 0, 0, 0));
+            throw new AssertionError("Overflowed immediate score accepted");
+        } catch (IllegalArgumentException expected) { }
+        try {
+            TurnHorizonScorer.evaluate(new TurnHorizonScorer.Candidate("overflowed horizon",
+                    p(20, 0, Double.MAX_VALUE / 8, 0, 0, 0),
+                    p(20, 0, Double.MAX_VALUE / 8, 0, 0, 0), 1));
+            throw new AssertionError("Overflowed horizon score accepted");
+        } catch (IllegalArgumentException expected) { }
+        System.out.println("Phase 3 horizon scorer: 7 assertions passed");
     }
 }
