@@ -74,7 +74,9 @@ public final class TurnHorizonScorer {
                     || (!survives && !bestSurvives && margin > bestMargin)
                     || (survives == bestSurvives
                         && (survives || margin == bestMargin)
-                        && e.horizonScore() > best.horizonScore())) {
+                        && (e.horizonScore() > best.horizonScore()
+                            || (e.horizonScore() == best.horizonScore()
+                                && e.action().compareTo(best.action()) < 0)))) {
                 best = e;
                 bestMargin = margin;
             }
