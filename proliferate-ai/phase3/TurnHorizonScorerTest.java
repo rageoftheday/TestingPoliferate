@@ -44,6 +44,13 @@ public final class TurnHorizonScorerTest {
                     p(20, 0, Double.MAX_VALUE / 3.1, 0, 0, 0), 1));
             throw new AssertionError("Overflowed horizon score accepted");
         } catch (IllegalArgumentException expected) { }
-        System.out.println("Phase 3 horizon scorer: 9 assertions passed");
+        for (String invalidName : new String[]{null, "", "   "}) {
+            try {
+                TurnHorizonScorer.evaluate(new TurnHorizonScorer.Candidate(invalidName,
+                        p(20, 0, 1, 1, 1, 0), p(20, 0, 1, 1, 1, 0), 1));
+                throw new AssertionError("Unnamed action accepted");
+            } catch (IllegalArgumentException expected) { }
+        }
+        System.out.println("Phase 3 horizon scorer: action-name validation checks passed");
     }
 }
