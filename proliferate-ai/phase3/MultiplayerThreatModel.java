@@ -1,0 +1,44 @@
+package phase3;
+
+import java.util.List;
+
+/**
+ * Pure-data multiplayer threat ranking. Estimates are supplied by Forge adapter;
+ * this class never makes legality or targeting decisions.
+ */
+public final class MultiplayerThreatModel {
+    private MultiplayerThreatModel() {}
+    public record Opponent(String id, double incomingDamage, double commanderDamage,
+                           double comboUrgency, double availableMana, double cardsInHand,
+                           double vulnerability) {}
+    public record Threat(String id, double score) {}
+
+    public static Threat highestThreat(final List<Opponent> opponents, final double ourLife,
+                                       final double commanderDamageAlreadyTaken) {
+        if (opponents == null || opponents.isEmpty() || !Double.isFinite(ourLife) || ourLife <= 0
+                || !Double.isFinite(commanderDamageAlreadyTaken) || commanderDamageAlreadyTaken < 0) {
+            throw new IllegalArgumentException("Invalid threat context");
+        }
+        Threat highest = null;
+        for (Opponent o : opponents) {
+            if (o == null || o.id() == null || o.id().isBlank()
+                    || !Double.isFinite(o.incomingDamage()) || !Double.isFinite(o.commanderDamage())
+                    || !Double.isFinite(o.comboUrgency()) || !Double.isFinite(o.availableMana())
+                    || !Double.isFinite(o.cardsInHand()) || !Double.isFinite(o.vulnerability())) {
+                throw new IllegalArgumentException("Invalid opponent");
+            }
+            final double damage = Math.max(0, o.incomingDamage());
+            final double commander = Math.max(0, o.commanderDamage());
+            final boolean lethal = damage >= ourLife || commanderDamageAlreadyTaken + commander >= 21;
+            final double score = (lethal ? 10000 : 0)
+                    + 90 * Math.max(0, Math.min(1, o.comboUrgency()))
+                    + 7 * damage / ourLife
+                    + 5 * Math.min(1, (commanderDamageAlreadyTaken + commander) / 21)
+                    + 0.7 * Math.max(0, o.availableMana())
+                    + 0.5 * Math.max(0, o.cardsInHand())
+                    - 0.25 * Math.max(0, o.vulnerability());
+            if (highest == null || score > highest.score()) highest = new Threat(o.id(),score);
+        }
+        return highest;
+    }
+}
