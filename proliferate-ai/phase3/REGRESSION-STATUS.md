@@ -54,3 +54,9 @@ The deterministic harness verifies the live `SmartAi.phase3RampAllowed` gate wit
 - Added four additional edge scenarios (one-life survival and exact one-third threshold), bringing the next benchmark to 12 scenarios; **not yet certified by CI**.
 - Note that `damageBudgetSafe(1, 0)` returns false because the minimum threshold is one. This is deliberately documented as a possible overconservative edge case, **not** a proven gameplay improvement. A future policy review should decide whether zero incoming damage at one life should permit ramp.
 - Existing game-state and seeded-match acceptance criteria remain outstanding. Engineering estimate remains 45%.
+
+## One-life survival edge fix
+
+- Fixed `damageBudgetSafe(1, 0)` to allow ramp when **zero** incoming creature damage is projected; `damageBudgetSafe(1, 1)` remains false.
+- Added two direct budget checks (15 total) and updated both one-life rows in the 12-scenario benchmark.
+- This is a policy correctness fix, not a demonstrated win-rate gain. Await CI confirmation before claiming 15/15 or 12/12.
