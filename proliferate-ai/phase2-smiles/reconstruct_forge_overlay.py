@@ -56,14 +56,19 @@ def main():
         url = ("https://raw.githubusercontent.com/" + REPO + "/" + BACKUP + "/" +
                quote(ROOT + relative, safe="/"))
         try:
-            content = get(url)
+            archived_path = "Proliferate-main/engine/forge/" + relative
+            # Individual raw GitHub downloads can fail intermittently. The
+            # compact source archive is already loaded and every candidate
+            # must pass the same manifest checksum before being written.
+            try:
+                content = get(url)
+                origin = "backup-tree"
+            except (HTTPError, OSError) as network_error:
+                content = archive.read(archived_path)
+                origin = "archived-zip-network-fallback"
             digest = hashlib.sha256(content).hexdigest().upper()
             valid = digest == row["SHA256"].upper() and len(content) == int(row["Bytes"])
-            origin = "backup-tree"
-            if not valid:
-                # The compact archive is the immutable snapshot corresponding to the
-                # manifest. Prefer its bytes only when their checksum matches.
-                archived_path = "Proliferate-main/engine/forge/" + relative
+            if not valid and origin == "backup-tree":
                 content = archive.read(archived_path)
                 digest = hashlib.sha256(content).hexdigest().upper()
                 valid = digest == row["SHA256"].upper() and len(content) == int(row["Bytes"])
