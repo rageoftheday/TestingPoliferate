@@ -1,0 +1,81 @@
+name: Phase 2 dependency-aware regression reconstruction
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - development/proliferate-ai-0.3.4
+    paths:
+      - '.github/workflows/phase2-dependency-reconstruction.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  reconstruct:
+    strategy:
+      fail-fast: false
+      matrix:
+        variant: [baseline, ai-game, ai-game-core, full]
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            proliferate-ai/phase2-smiles/reconstruct_forge_overlay.py
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install GUI test prerequisites
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y xvfb libgtk-3-0 libasound2t64
+      - name: Checkout known-good Forge baseline
+        run: |
+          git clone --filter=blob:none --no-checkout https://github.com/Card-Forge/forge.git forge-source
+          git -C forge-source checkout 50b6a8fa93451e515a292cabe90690a4a1dbe299
+          test "$(git -C forge-source rev-parse HEAD)" = 50b6a8fa93451e515a292cabe90690a4a1dbe299
+      - name: Reconstruct source and apply dependency-compatible module groups
+        env:
+          VARIANT: ${{ matrix.variant }}
+        run: |
+          python proliferate-ai/phase2-smiles/reconstruct_forge_overlay.py --output phase2-overlay
+          python - <<'PY'
+          import os,pathlib,shutil
+          variant=os.environ["VARIANT"]
+          modules={"baseline":set(),"ai-game":{"forge-ai","forge-game"},"ai-game-core":{"forge-ai","forge-game","forge-core"},"full":None}[variant]
+          root=pathlib.Path("phase2-overlay")
+          applied=[]
+          for p in root.rglob("*"):
+              if not p.is_file() or p.name=="PHASE2-VERIFICATION.json":continue
+              rel=p.relative_to(root)
+              if modules is not None and rel.parts[0] not in modules:continue
+              target=pathlib.Path("forge-source")/rel
+              target.parent.mkdir(parents=True,exist_ok=True)
+              shutil.copy2(p,target)
+              applied.append(str(rel))
+          pathlib.Path("applied-files.txt").write_text("\n".join(sorted(applied))+"\n")
+          print(f"{variant}: applied {len(applied)} verified overlay files")
+          PY
+          git -C forge-source diff --stat > change-summary.txt
+          git -C forge-source diff -- forge-game/src/main/java/forge/game/GameAction.java forge-game/src/main/java/forge/game/phase/PhaseHandler.java forge-ai/src/main/java/forge/ai/AiController.java forge-ai/src/main/java/forge/ai/PlayerControllerAi.java > priority-ai-diff.patch
+      - name: Run three untap tests (failures are meaningful)
+        working-directory: forge-source
+        run: xvfb-run -a mvn -B -ntp -pl forge-gui-desktop -am test -DfailIfNoTests=false -Dsurefire.failIfNoSpecifiedTests=false -Dtest=UntapStepCastTest
+      - name: Upload exact file list, code diffs and test evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: phase2-dependency-${{ matrix.variant }}
+          path: |
+            applied-files.txt
+            change-summary.txt
+            priority-ai-diff.patch
+            forge-source/**/target/surefire-reports/
+          if-no-files-found: warn
