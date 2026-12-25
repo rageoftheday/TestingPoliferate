@@ -18,3 +18,21 @@ The above proves compilation and regression compatibility of a **disabled-by-def
 6. Integrate the multi-turn scorer and per-commander threat model through Forge state adapters only after rules-aware testing.
 
 Do not claim Phase 3 complete until gameplay certification and handoff have passed.
+
+## Current CI checkpoint (2026-12-25 UTC)
+
+- Phase 2 source reconstruction: PASS, run 51736991656.
+- Phase 2 targeted Forge regression: PASS, run 51736991646.
+- Phase 3 live Forge integration compilation and 10 deterministic budget/feature-gate checks: PASS, run 51736758501.
+- Phase 3 full Forge regression with the 3 documented UntapStepCastTest exclusions **and** 10 budget/feature-gate checks: PASS, run 51737320983.
+- Phase 3 remains OFF by default. None of the above establishes an improvement in match win rate.
+
+## Next gameplay fixture acceptance criteria
+
+1. Build a real Forge Game with two AI configurations using the same deck, board, turn, and RNG seed; explicitly enable `SmartAi.PHASE3` for only the treatment.
+2. Verify the ramp decision changes only when projected combat damage meets/exceeds the budget threshold; include a control board with no attackers where both versions agree.
+3. Add multiplayer board state with two opponents individually under the threshold but collectively over it. Record each opponent's projected attack damage and the resulting ramp choice.
+4. Validate actual attack legality, blockers, mana costs, and response windows separately; the current damage budget is deliberately a screening heuristic.
+5. Execute paired seed-and-seat-swapped matches; record per-game result, turns survived, mana development, missed lethal opportunities, and decision traces. Publish the complete raw results and sample count, not just a win percentage.
+
+Engineering completion estimate: **45% of Phase 3**, based on foundation and CI milestones; this is not a measured performance score.
