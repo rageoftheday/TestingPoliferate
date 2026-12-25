@@ -19,7 +19,12 @@ public final class Phase3RampPolicyBenchmark {
         new Scenario("critical_one_life", 1, new long[]{0, 0}, true),
         new Scenario("one_life_no_damage", 1, new long[]{0, 0}, true),
         new Scenario("threshold_below", 40, new long[]{6, 6}, true),
-        new Scenario("three_rivals", 40, new long[]{4, 4, 5}, false)
+        new Scenario("three_rivals", 40, new long[]{4, 4, 5}, false),
+        new Scenario("single_life_damage", 1, new long[]{1}, false),
+        new Scenario("two_life_zero_damage", 2, new long[]{0}, true),
+        new Scenario("two_life_one_damage", 2, new long[]{1}, false),
+        new Scenario("one_third_boundary_30", 30, new long[]{9, 0}, true),
+        new Scenario("one_third_exact_30", 30, new long[]{9, 1}, false)
     };
     public static void main(String[] args) {
         System.out.println("scenario,life,projected_damage,phase2_allows,phase3_allows,expected");
