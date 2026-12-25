@@ -7,7 +7,7 @@ Target: integration for Smiles, Proliferate AI 0.3.4. This is a **checklist**, n
 - [x] Phase 3 default-enabled source change committed.
 - [x] Phase 2 verified 185-file source reconstruction workflow available.
 - [x] Default-enabled change passes documented Forge regression on commit `dc5c03d`: [run 51834078598](https://github.com/rageoftheday/TestingPoliferate/actions/runs/51834078598), BUILD SUCCESS; 2,643 tests, 0 failures, 0 errors, 11 skipped in final Maven summary. The TestSuite line reports 2,644 tests and 12 skipped; the three additional `UntapStepCastTest` exclusions are outside this suite. This certifies only the documented regression, not all Phase 3 features.
-- [ ] Phase 2 vs Phase 3 seat-level baseline comparison with no global `SmartAi.test` leakage across concurrent games.
+- [x] Phase 2 vs Phase 3 seat-level baseline comparison with no global `SmartAi.test` mutation by the Phase 3 fixtures. Commit `d7fd3601` passed [Forge regression 51864307880](https://github.com/rageoftheday/TestingPoliferate/actions/runs/51864307880): real same-table seat swaps, independent-match concurrent flag reads and Forge simulation-copy inheritance; Maven final module summary 2,651 tests, 0 failures, 0 errors, 11 skipped (TestSuite: 2,652 / 12 skipped; three separate Untap exclusions). This is not a paired-match win-rate result.
 - [ ] No new failures relative to the pinned Phase 2 baseline; disclose three excluded UntapStepCastTest cases.
 
 ## Live gameplay strategy
