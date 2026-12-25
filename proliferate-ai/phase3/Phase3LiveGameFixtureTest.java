@@ -389,4 +389,21 @@ public class Phase3LiveGameFixtureTest extends SimulationTest {
         AssertJUnit.assertTrue("Removing Arcades must restore normal defender restrictions",
                 ((Boolean) ramp.invoke(null, ai, rock)).booleanValue());
     }
+    @Test
+    public void highAlertEnablesDefendersToThreatenCombat() {
+        Game game = initAndCreateGame();
+        Player ai = game.getPlayers().get(1);
+        Player rival = game.getPlayers().get(0);
+        game.getPhaseHandler().devModeSet(PhaseType.MAIN1, ai);
+        for (int i = 0; i < 3; i++) {
+            Card wall = addCard("Wall of Omens", rival);
+            wall.setSickness(false);
+        }
+        AssertJUnit.assertTrue("Defenders alone should not count as incoming attacks",
+                Phase3Planner.rampSafe(ai));
+        addCard("High Alert", rival);
+        game.getAction().checkStateEffects(true);
+        AssertJUnit.assertFalse("High Alert permits defender attacks using toughness",
+                Phase3Planner.rampSafe(ai));
+    }
 }
