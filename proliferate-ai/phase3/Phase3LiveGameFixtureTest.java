@@ -322,6 +322,31 @@ public class Phase3LiveGameFixtureTest extends SimulationTest {
     }
 
     @Test
+    public void liveAttackTaxUrgencyAggregatesMultiplayerPressureOnlyInPhase3() {
+        Game game = initMultiplayerGame(4);
+        Player ai = game.getPlayers().get(0);
+        game.getPhaseHandler().devModeSet(PhaseType.MAIN1, ai);
+        for (int seat = 1; seat < 4; seat++) {
+            Player rival = game.getPlayers().get(seat);
+            for (int i = 0; i < 2; i++) {
+                Card bear = addCard("Runeclaw Bear", rival);
+                bear.setSickness(false);
+            }
+        }
+        // Each opponent has only four damage, but combined damage is twelve.
+        AssertJUnit.assertTrue("Phase 3 sees combined multiplayer attack pressure",
+                SmartAi.bigAttackThreatens(ai));
+        java.util.function.BiPredicate<Player, String> prior = SmartAi.test;
+        try {
+            SmartAi.test = (player, piece) -> !SmartAi.PHASE3.equals(piece);
+            AssertJUnit.assertFalse("Phase 2 retains its single-opponent threshold",
+                    SmartAi.bigAttackThreatens(ai));
+        } finally {
+            SmartAi.test = prior;
+        }
+    }
+
+    @Test
     public void fourPlayerSingleSmallRivalStillAllowsDevelopment() throws Exception {
         Game game = initMultiplayerGame(4);
         Player ai = game.getPlayers().get(0);
