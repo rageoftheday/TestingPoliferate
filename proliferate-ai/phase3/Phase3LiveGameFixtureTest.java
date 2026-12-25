@@ -425,4 +425,28 @@ public class Phase3LiveGameFixtureTest extends SimulationTest {
         AssertJUnit.assertTrue("Defenders should stop threatening when High Alert leaves",
                 Phase3Planner.rampSafe(ai));
     }
+    @Test
+    public void highAlertOnlyEnablesItsControllersDefendersInMultiplayer() {
+        Game game = initMultiplayerGame(4);
+        Player ai = game.getPlayers().get(0);
+        Player highAlertPlayer = game.getPlayers().get(1);
+        Player otherWallPlayer = game.getPlayers().get(2);
+        game.getPhaseHandler().devModeSet(PhaseType.MAIN1, ai);
+        for (Player rival : new Player[]{highAlertPlayer, otherWallPlayer}) {
+            for (int i = 0; i < 3; i++) {
+                Card wall = addCard("Wall of Omens", rival);
+                wall.setSickness(false);
+            }
+        }
+        AssertJUnit.assertTrue("Neither set of walls attacks without permission",
+                Phase3Planner.rampSafe(ai));
+        Card alert = addCard("High Alert", highAlertPlayer);
+        game.getAction().checkStateEffects(true);
+        AssertJUnit.assertFalse("Only the enchantment controller's walls are enabled, but still dangerous",
+                Phase3Planner.rampSafe(ai));
+        highAlertPlayer.getZone(forge.game.zone.ZoneType.Battlefield).remove(alert);
+        game.getAction().checkStateEffects(true);
+        AssertJUnit.assertTrue("Other opponent's walls remain unable to attack",
+                Phase3Planner.rampSafe(ai));
+    }
 }
