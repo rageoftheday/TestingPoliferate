@@ -1,0 +1,53 @@
+package phase3;
+
+/**
+ * Experimental deterministic multi-turn scoring kernel for Proliferate AI.
+ * This class has no Forge dependencies: it can be benchmarked before integration.
+ * Inputs are estimated deltas for a candidate legal action, not rules decisions.
+ */
+public final class TurnHorizonScorer {
+    private TurnHorizonScorer() {}
+
+    public record Position(double life, double expectedIncomingDamage, double boardValue,
+                           double cards, double mana, double winProgress) {}
+    public record Candidate(String name, Position immediate, Position nextTurn,
+                            double probabilityNextTurn) {}
+    public record Evaluation(String action, double immediateScore, double horizonScore) {}
+
+    public static double score(final Position p) {
+        if (p == null) throw new IllegalArgumentException("Position required");
+        if (!Double.isFinite(p.life()) || !Double.isFinite(p.expectedIncomingDamage())
+                || !Double.isFinite(p.boardValue()) || !Double.isFinite(p.cards())
+                || !Double.isFinite(p.mana()) || !Double.isFinite(p.winProgress())) {
+            throw new IllegalArgumentException("Non-finite position estimate");
+        }
+        // Survival dominates greed: a line that expects lethal damage is strongly penalized.
+        final double margin = p.life() - Math.max(0, p.expectedIncomingDamage());
+        final double survival = margin <= 0 ? -10000 - 100 * Math.abs(margin)
+                : 12 * Math.min(margin, 10) + 2 * Math.min(Math.max(0, margin - 10), 20);
+        return survival + 3 * p.boardValue() + 2.5 * p.cards() + 1.8 * p.mana()
+                + 8 * p.winProgress();
+    }
+
+    public static Evaluation evaluate(final Candidate c) {
+        if (c == null || c.immediate() == null || c.nextTurn() == null
+                || c.name() == null || !Double.isFinite(c.probabilityNextTurn())
+                || c.probabilityNextTurn() < 0 || c.probabilityNextTurn() > 1) {
+            throw new IllegalArgumentException("Invalid candidate");
+        }
+        final double now = score(c.immediate());
+        // A likely future position contributes, but never erases a current lethal threat.
+        final double later = score(c.nextTurn());
+        return new Evaluation(c.name(), now, now + 0.55 * c.probabilityNextTurn() * later);
+    }
+
+    public static Evaluation choose(final java.util.List<Candidate> candidates) {
+        if (candidates == null || candidates.isEmpty()) throw new IllegalArgumentException("No candidates");
+        Evaluation best = null;
+        for (final Candidate candidate : candidates) {
+            final Evaluation e = evaluate(candidate);
+            if (best == null || e.horizonScore() > best.horizonScore()) best = e;
+        }
+        return best;
+    }
+}
