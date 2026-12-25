@@ -23,6 +23,9 @@ public final class TurnHorizonScorer {
         }
         // Survival dominates greed: a line that expects lethal damage is strongly penalized.
         final double margin = p.life() - Math.max(0, p.expectedIncomingDamage());
+        if (!Double.isFinite(margin)) {
+            throw new IllegalArgumentException("Survival margin overflow");
+        }
         final double survival = margin <= 0 ? -10000 - 100 * Math.abs(margin)
                 : 12 * Math.min(margin, 10) + 2 * Math.min(Math.max(0, margin - 10), 20);
         final double total = survival + 3 * p.boardValue() + 2.5 * p.cards()
@@ -62,6 +65,9 @@ public final class TurnHorizonScorer {
             // comes closest to surviving rather than speculative future value.
             final double margin = candidate.immediate().life()
                     - Math.max(0, candidate.immediate().expectedIncomingDamage());
+            if (!Double.isFinite(margin)) {
+                throw new IllegalArgumentException("Candidate survival margin overflow");
+            }
             final boolean survives = margin > 0;
             final boolean bestSurvives = bestMargin > 0;
             if (best == null || (survives && !bestSurvives)
