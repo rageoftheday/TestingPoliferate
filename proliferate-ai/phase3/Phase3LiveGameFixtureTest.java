@@ -239,6 +239,37 @@ public class Phase3LiveGameFixtureTest extends SimulationTest {
                 ((Boolean) ramp.invoke(null, ai, rock)).booleanValue());
     }
     @Test
+    public void multiplayerRampPressureIsIndependentOfOpponentSeatOrder() throws Exception {
+        // A distributed threat must not depend on which opponent is
+        // enumerated first. Test actual Forge player/card instances.
+        for (int pressuredSeat = 1; pressuredSeat <= 3; pressuredSeat++) {
+            Game game = initMultiplayerGame(4);
+            Player ai = game.getPlayers().get(0);
+            game.getPhaseHandler().devModeSet(PhaseType.MAIN1, ai);
+            Card rock = addCard("Sol Ring", ai);
+            addCardToZone("Colossal Dreadmaw", ai, forge.game.zone.ZoneType.Hand);
+            java.lang.reflect.Method ramp = SmartAi.class.getDeclaredMethod("rampsNow",
+                    Player.class, Card.class);
+            ramp.setAccessible(true);
+            for (int i = 1; i <= 3; i++) {
+                Player rival = game.getPlayers().get(i);
+                // Six damage at one seat is unsafe at 20 life;
+                // the other two seats have no attackers.
+                if (i == pressuredSeat) {
+                    for (int j = 0; j < 3; j++) {
+                        Card bear = addCard("Runeclaw Bear", rival);
+                        bear.setSickness(false);
+                    }
+                }
+            }
+            AssertJUnit.assertFalse("Six damage must veto ramp regardless of rival seat " + pressuredSeat,
+                    Phase3Planner.rampSafe(ai));
+            AssertJUnit.assertFalse("Live SmartAi must respect threat at rival seat " + pressuredSeat,
+                    ((Boolean) ramp.invoke(null, ai, rock)).booleanValue());
+        }
+    }
+
+    @Test
     public void fourPlayerSingleSmallRivalStillAllowsDevelopment() throws Exception {
         Game game = initMultiplayerGame(4);
         Player ai = game.getPlayers().get(0);
