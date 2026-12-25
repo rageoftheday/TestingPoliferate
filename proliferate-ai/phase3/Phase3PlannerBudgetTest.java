@@ -17,6 +17,8 @@ public final class Phase3PlannerBudgetTest {
         check(false, 0, 0, "zero life");
         check(false, -1, 0, "negative life");
         check(false, 40, -1, "negative projected damage");
+        check(true, 1, 0, "one life but no projected damage");
+        check(false, 1, 1, "one life with projected damage");
         java.util.function.BiPredicate<forge.game.player.Player, String> prior = SmartAi.test;
         try {
             SmartAi.test = (seat, feature) -> !SmartAi.PHASE3.equals(feature);
@@ -45,6 +47,6 @@ public final class Phase3PlannerBudgetTest {
         if (!rejectedNegative) {
             throw new AssertionError("Negative damage must be rejected");
         }
-        System.out.println("Phase 3 budget, feature gate and overflow: 13 deterministic checks passed");
+        System.out.println("Phase 3 budget, feature gate and overflow: 15 deterministic checks passed");
     }
 }
