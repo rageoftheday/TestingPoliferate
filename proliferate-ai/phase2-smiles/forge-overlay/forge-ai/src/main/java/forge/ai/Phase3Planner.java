@@ -32,12 +32,12 @@ public final class Phase3Planner {
                 if (creature.getNetCombatDamage() > 0
                         && ComputerUtilCombat.canAttackNextTurn(creature, ai)) {
                     potentialDamage = saturatedAdd(potentialDamage, creature.getNetCombatDamage());
-                    if (potentialDamage >= ai.getLife()) {
-                        return false;
-                    }
                 }
             }
             combinedDamage = saturatedAdd(combinedDamage, potentialDamage);
+            if (!damageBudgetSafe(ai.getLife(), combinedDamage)) {
+                return false;
+            }
         }
         // Multiplayer: several individually nonlethal attacks can collectively
         // threaten survival. Reserve ramp for boards with a safer damage budget.
