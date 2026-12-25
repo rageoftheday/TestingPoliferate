@@ -11,6 +11,7 @@ on:
       - '.github/workflows/phase3-forge-regression.yml'
       - 'proliferate-ai/phase2-smiles/reconstruct_forge_overlay.py'
       - 'proliferate-ai/phase3/Phase3PlannerBudgetTest.java'
+      - 'proliferate-ai/phase3/Phase3RampPolicyBenchmark.java'
 
 permissions:
   contents: read
@@ -30,6 +31,7 @@ jobs:
             proliferate-ai/phase2-smiles/forge-overlay/forge-ai/src/main/java/forge/ai/SmartAi.java
             proliferate-ai/phase2-smiles/forge-overlay/forge-ai/src/main/java/forge/ai/Phase3Planner.java
             proliferate-ai/phase3/Phase3PlannerBudgetTest.java
+            proliferate-ai/phase3/Phase3RampPolicyBenchmark.java
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
@@ -74,8 +76,9 @@ jobs:
           mkdir -p phase3-test-classes
           FORGE_CLASSES=$(find forge-source -type d -path '*/target/classes' -print | paste -sd: -)
           test -n "$FORGE_CLASSES"
-          javac -cp "$FORGE_CLASSES" -d phase3-test-classes proliferate-ai/phase3/Phase3PlannerBudgetTest.java
+          javac -cp "$FORGE_CLASSES" -d phase3-test-classes proliferate-ai/phase3/Phase3PlannerBudgetTest.java proliferate-ai/phase3/Phase3RampPolicyBenchmark.java
           java -cp "phase3-test-classes:$FORGE_CLASSES" forge.ai.Phase3PlannerBudgetTest
+          java -cp "phase3-test-classes:$FORGE_CLASSES" forge.ai.Phase3RampPolicyBenchmark | tee phase3-policy-scenarios.csv
       - name: Upload test reports
         if: always()
         uses: actions/upload-artifact@v4
@@ -84,4 +87,5 @@ jobs:
           path: |
             forge-source/**/target/surefire-reports/
             phase2-overlay/PHASE2-VERIFICATION.json
+            phase3-policy-scenarios.csv
           if-no-files-found: warn
