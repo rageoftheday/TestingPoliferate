@@ -26,7 +26,11 @@ public class Phase3LiveGameFixtureTest extends SimulationTest {
         AssertJUnit.assertNotNull(rock);
         AssertJUnit.assertTrue("No opposing creatures should permit ramp",
                 Phase3Planner.rampSafe(ai));
+        AssertJUnit.assertFalse("Experimental policy must be off by default",
+                SmartAi.on(ai, SmartAi.PHASE3));
         SmartAi.turnOn(game, SmartAi.PHASE3);
+        AssertJUnit.assertTrue("Explicit opt-in must enable Phase 3",
+                SmartAi.on(ai, SmartAi.PHASE3));
         AssertJUnit.assertTrue("Phase 3 remains safe on empty opponent battlefield",
                 Phase3Planner.rampSafe(ai));
         AssertJUnit.assertEquals(0, rival.getCreaturesInPlay().size());
@@ -77,4 +81,23 @@ public class Phase3LiveGameFixtureTest extends SimulationTest {
                 Phase3Planner.rampSafe(ai));
     }
 
+    @Test
+    public void boundaryCombatPressureChangesDecisionOnRealBoard() {
+        Game game = initAndCreateGame();
+        Player ai = game.getPlayers().get(1);
+        Player rival = game.getPlayers().get(0);
+        game.getPhaseHandler().devModeSet(PhaseType.MAIN1, ai);
+        // At 20 life, four damage remains below the 1/3-life budget.
+        for (int i = 0; i < 2; i++) {
+            Card bear = addCard("Runeclaw Bear", rival);
+            bear.setSickness(false);
+        }
+        AssertJUnit.assertTrue("Four projected damage should permit ramp",
+                Phase3Planner.rampSafe(ai));
+        // A third attacker increases projected damage to six: veto.
+        Card thirdBear = addCard("Runeclaw Bear", rival);
+        thirdBear.setSickness(false);
+        AssertJUnit.assertFalse("Six projected damage should veto ramp",
+                Phase3Planner.rampSafe(ai));
+    }
 }
