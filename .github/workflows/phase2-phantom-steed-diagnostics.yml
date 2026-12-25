@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
   push:
     branches: [development/proliferate-ai-0.3.4]
-    paths: ['.github/workflows/phase2-phantom-steed-diagnostics.yml']
+    paths: ['.github/workflows/phase2-phantom-steed-diagnostics.yml', 'proliferate-ai/phase2-smiles/apply_phantom_steed_ai_guard.py']
 permissions:
   contents: read
 jobs:
