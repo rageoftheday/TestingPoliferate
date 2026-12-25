@@ -51,6 +51,16 @@ public final class TurnHorizonScorerTest {
                 throw new AssertionError("Unnamed action accepted");
             } catch (IllegalArgumentException expected) { }
         }
-        System.out.println("Phase 3 horizon scorer: action-name validation checks passed");
+        try {
+            TurnHorizonScorer.score(p(-Double.MAX_VALUE, Double.MAX_VALUE, 0, 0, 0, 0));
+            throw new AssertionError("Overflowed survival margin accepted");
+        } catch (IllegalArgumentException expected) { }
+        try {
+            TurnHorizonScorer.choose(List.of(new TurnHorizonScorer.Candidate(
+                    "overflowed survival", p(-Double.MAX_VALUE, Double.MAX_VALUE, 0, 0, 0, 0),
+                    p(20, 0, 0, 0, 0, 0), 1)));
+            throw new AssertionError("Overflowed candidate survival margin accepted");
+        } catch (IllegalArgumentException expected) { }
+        System.out.println("Phase 3 horizon scorer: action-name and survival-overflow checks passed");
     }
 }
