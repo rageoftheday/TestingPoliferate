@@ -17,6 +17,19 @@ public final class Phase3PlannerBudgetTest {
         check(false, 0, 0, "zero life");
         check(false, -1, 0, "negative life");
         check(false, 40, -1, "negative projected damage");
-        System.out.println("Phase 3 damage budget: 8 deterministic checks passed");
+        java.util.function.BiPredicate<forge.game.player.Player, String> prior = SmartAi.test;
+        try {
+            SmartAi.test = (seat, feature) -> !SmartAi.PHASE3.equals(feature);
+            if (!SmartAi.phase3RampAllowed(null)) {
+                throw new AssertionError("Phase 3 OFF must preserve old ramp decision");
+            }
+            SmartAi.test = (seat, feature) -> true;
+            if (SmartAi.phase3RampAllowed(null)) {
+                throw new AssertionError("Phase 3 ON must invoke survival guard");
+            }
+        } finally {
+            SmartAi.test = prior;
+        }
+        System.out.println("Phase 3 budget and feature gate: 10 deterministic checks passed");
     }
 }
