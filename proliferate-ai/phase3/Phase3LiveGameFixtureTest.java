@@ -225,12 +225,15 @@ public class Phase3LiveGameFixtureTest extends SimulationTest {
                 ((Boolean) ramp.invoke(null, ai, rock)).booleanValue());
         // Temporarily disable Phase 3 for a Phase 2 baseline comparison, then
         // restore the shared test hook even when an assertion fails.
+        java.util.function.BiPredicate<Player, String> prior = SmartAi.test;
         try {
             SmartAi.test = (seat, piece) -> !SmartAi.PHASE3.equals(piece);
             AssertJUnit.assertTrue("Phase 2 baseline allows ramp despite distributed pressure",
                     ((Boolean) ramp.invoke(null, ai, rock)).booleanValue());
         } finally {
-            SmartAi.test = null;
+            // Preserve the caller's existing test configuration, rather than
+            // silently clearing a hook installed by another fixture.
+            SmartAi.test = prior;
         }
         AssertJUnit.assertFalse("Restored default-on Phase 3 rejects ramp across three opponents",
                 ((Boolean) ramp.invoke(null, ai, rock)).booleanValue());
