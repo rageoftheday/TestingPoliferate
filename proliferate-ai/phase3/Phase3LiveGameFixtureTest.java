@@ -292,4 +292,22 @@ public class Phase3LiveGameFixtureTest extends SimulationTest {
         AssertJUnit.assertTrue("Live ramp choice should ignore nonattacking defenders",
                 ((Boolean) ramp.invoke(null, ai, rock)).booleanValue());
     }
+    @Test
+    public void arcadesAllowsDefendersToThreatenUsingToughness() {
+        Game game = initAndCreateGame();
+        Player ai = game.getPlayers().get(1);
+        Player rival = game.getPlayers().get(0);
+        game.getPhaseHandler().devModeSet(PhaseType.MAIN1, ai);
+        for (int i = 0; i < 3; i++) {
+            Card wall = addCard("Wall of Omens", rival);
+            wall.setSickness(false);
+        }
+        AssertJUnit.assertTrue("Unassisted defenders should not threaten combat damage",
+                Phase3Planner.rampSafe(ai));
+        Card arcades = addCard("Arcades, the Strategist", rival);
+        arcades.setSickness(false);
+        game.getAction().checkStateEffects(true);
+        AssertJUnit.assertFalse("Arcades grants defenders attack permission and toughness damage",
+                Phase3Planner.rampSafe(ai));
+    }
 }
