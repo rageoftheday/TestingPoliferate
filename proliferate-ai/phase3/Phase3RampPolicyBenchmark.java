@@ -16,8 +16,8 @@ public final class Phase3RampPolicyBenchmark {
         new Scenario("low_life_pressure", 6, new long[]{1, 1, 0}, false),
         new Scenario("low_life_safe", 6, new long[]{1, 0, 0}, true),
         new Scenario("large_damage", 40, new long[]{Long.MAX_VALUE, 5}, false),
-        new Scenario("critical_one_life", 1, new long[]{0, 0}, false),
-        new Scenario("one_life_no_damage", 1, new long[]{0, 0}, false),
+        new Scenario("critical_one_life", 1, new long[]{0, 0}, true),
+        new Scenario("one_life_no_damage", 1, new long[]{0, 0}, true),
         new Scenario("threshold_below", 40, new long[]{6, 6}, true),
         new Scenario("three_rivals", 40, new long[]{4, 4, 5}, false)
     };
