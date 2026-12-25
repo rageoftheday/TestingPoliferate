@@ -58,8 +58,11 @@ public final class SmartAi {
     /** A chosen group of the cards marked "not for the AI": searches, mana for a spell of this turn, and cards put into play. */
     public static final String PLAN = "plan";
 
+    /** Phase 3 experimental survival-aware ramp selection; disabled until Forge gameplay certification. */
+    public static final String PHASE3 = "phase3";
+
     /** Built and tested, but not better in games of the new AI against the old one: off in the app. */
-    private static final java.util.Set<String> OFF = java.util.Set.of(TARGET, BLOCK_TRADE);
+    private static final java.util.Set<String> OFF = java.util.Set.of(TARGET, BLOCK_TRADE, PHASE3);
 
     /**
      * Pieces of OFF that are on in one game, by its rules object: each match has its own, and the AI's look-ahead copies and
@@ -109,7 +112,7 @@ public final class SmartAi {
             return false;
         }
         final int mana = (int) ai.getCardsIn(forge.game.zone.ZoneType.Battlefield).stream().filter(p -> !p.getManaAbilities().isEmpty()).count();
-        return mana < 6 && !bigAttackThreatens(ai)
+        return (!on(ai, PHASE3) || Phase3Planner.rampSafe(ai)) && mana < 6 && !bigAttackThreatens(ai)
                 && (ai.getCardsIn(forge.game.zone.ZoneType.Hand).anyMatch(h -> !h.isLand() && h.getCMC() > mana)
                 || ai.getCardsIn(forge.game.zone.ZoneType.Command).anyMatch(h -> h.isCommander() && h.getCMC() > mana));
     }
