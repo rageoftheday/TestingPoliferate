@@ -27,8 +27,6 @@ jobs:
         with:
           distribution: temurin
           java-version: '17'
-          cache: maven
-          cache-dependency-path: '**/pom.xml'
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
