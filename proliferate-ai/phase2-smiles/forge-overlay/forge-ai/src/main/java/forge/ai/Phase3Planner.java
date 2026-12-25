@@ -29,17 +29,25 @@ public final class Phase3Planner {
             for (final Card creature : opponent.getCreaturesInPlay()) {
                 if (creature.getNetCombatDamage() > 0
                         && ComputerUtilCombat.canAttackNextTurn(creature, ai)) {
-                    potentialDamage += creature.getNetCombatDamage();
+                    potentialDamage = saturatedAdd(potentialDamage, creature.getNetCombatDamage());
                     if (potentialDamage >= ai.getLife()) {
                         return false;
                     }
                 }
             }
-            combinedDamage += potentialDamage;
+            combinedDamage = saturatedAdd(combinedDamage, potentialDamage);
         }
         // Multiplayer: several individually nonlethal attacks can collectively
         // threaten survival. Reserve ramp for boards with a safer damage budget.
         return damageBudgetSafe(ai.getLife(), combinedDamage);
+    }
+
+    /** Saturating arithmetic avoids overflow when copied or doubled combat damage is huge. */
+    static long saturatedAdd(final long left, final long right) {
+        if (left < 0 || right < 0) {
+            throw new IllegalArgumentException("Damage estimates must be nonnegative");
+        }
+        return left > Long.MAX_VALUE - right ? Long.MAX_VALUE : left + right;
     }
 
     /** Package-visible pure decision seam for deterministic regression tests. */
