@@ -44,9 +44,19 @@ public final class TurnHorizonScorer {
     public static Evaluation choose(final java.util.List<Candidate> candidates) {
         if (candidates == null || candidates.isEmpty()) throw new IllegalArgumentException("No candidates");
         Evaluation best = null;
+        boolean bestSurvives = false;
         for (final Candidate candidate : candidates) {
             final Evaluation e = evaluate(candidate);
-            if (best == null || e.horizonScore() > best.horizonScore()) best = e;
+            // A projected lethal hit this turn must never be outweighed by
+            // arbitrarily large next-turn board/mana estimates. Keep this
+            // ordering explicit instead of relying on a finite score penalty.
+            final boolean survives = candidate.immediate().life()
+                    > Math.max(0, candidate.immediate().expectedIncomingDamage());
+            if (best == null || (survives && !bestSurvives)
+                    || (survives == bestSurvives && e.horizonScore() > best.horizonScore())) {
+                best = e;
+                bestSurvives = survives;
+            }
         }
         return best;
     }
