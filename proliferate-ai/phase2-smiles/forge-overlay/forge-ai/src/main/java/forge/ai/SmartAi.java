@@ -112,9 +112,14 @@ public final class SmartAi {
             return false;
         }
         final int mana = (int) ai.getCardsIn(forge.game.zone.ZoneType.Battlefield).stream().filter(p -> !p.getManaAbilities().isEmpty()).count();
-        return (!on(ai, PHASE3) || Phase3Planner.rampSafe(ai)) && mana < 6 && !bigAttackThreatens(ai)
+        return phase3RampAllowed(ai) && mana < 6 && !bigAttackThreatens(ai)
                 && (ai.getCardsIn(forge.game.zone.ZoneType.Hand).anyMatch(h -> !h.isLand() && h.getCMC() > mana)
                 || ai.getCardsIn(forge.game.zone.ZoneType.Command).anyMatch(h -> h.isCommander() && h.getCMC() > mana));
+    }
+
+    /** Phase 3 gate: the old ramp decision is unchanged while the flag is off. */
+    static boolean phase3RampAllowed(final Player ai) {
+        return !on(ai, PHASE3) || Phase3Planner.rampSafe(ai);
     }
 
     /** Whether the AI may play this card although its script says "not for the AI" (for the note about a deck's cards it never casts). */
