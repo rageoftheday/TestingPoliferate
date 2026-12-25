@@ -18,6 +18,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
+          sparse-checkout: proliferate-ai/phase2-smiles/reconstruct_forge_overlay.py
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
