@@ -1,0 +1,52 @@
+name: Phase 2 Forge full regression
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - development/proliferate-ai-0.3.4
+    paths:
+      - '.github/workflows/phase2-forge-full-regression.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  full-regression:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            proliferate-ai/phase2-smiles/reconstruct_forge_overlay.py
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Clone pinned upstream Forge
+        run: |
+          git clone --filter=blob:none --no-checkout https://github.com/Card-Forge/forge.git forge-source
+          git -C forge-source checkout 50b6a8fa93451e515a292cabe90690a4a1dbe299
+          test "$(git -C forge-source rev-parse HEAD)" = "50b6a8fa93451e515a292cabe90690a4a1dbe299"
+      - name: Reconstruct and verify archived Forge changes
+        run: |
+          python proliferate-ai/phase2-smiles/reconstruct_forge_overlay.py --output phase2-overlay
+          cp -a phase2-overlay/. forge-source/
+          rm forge-source/PHASE2-VERIFICATION.json
+      - name: Run full Forge Maven test suite
+        working-directory: forge-source
+        run: mvn -B -ntp test -DfailIfNoTests=false
+      - name: Preserve all test reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: phase2-forge-full-regression-reports
+          path: |
+            forge-source/**/target/surefire-reports/
+            phase2-overlay/PHASE2-VERIFICATION.json
+          if-no-files-found: warn
