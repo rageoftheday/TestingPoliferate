@@ -161,9 +161,8 @@ public class Phase3LiveGameFixtureTest extends SimulationTest {
                 Player.class, Card.class);
         ramp.setAccessible(true);
         SmartAi.turnOn(game, SmartAi.PHASE3);
-        AssertJUnit.assertEquals("Tapped creatures can attack after untapping",
-                Phase3Planner.rampSafe(ai),
-                (Boolean) ramp.invoke(null, ai, rock));
+        AssertJUnit.assertTrue("Tapped creature threat must agree with live ramp decision",
+                Phase3Planner.rampSafe(ai) == ((Boolean) ramp.invoke(null, ai, rock)).booleanValue());
     }
     private Game initThreePlayerGame() {
         java.util.List<forge.game.player.RegisteredPlayer> players = new java.util.ArrayList<>();
