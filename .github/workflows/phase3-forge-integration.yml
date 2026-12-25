@@ -34,8 +34,14 @@ jobs:
           python-version: '3.12'
       - name: Clone pinned Forge source
         run: |
-          git clone --filter=blob:none --no-checkout https://github.com/Card-Forge/forge.git forge-source
-          git -C forge-source checkout 50b6a8fa93451e515a292cabe90690a4a1dbe299
+          for attempt in 1 2 3 4; do
+            rm -rf forge-source
+            if git -c http.version=HTTP/1.1 clone --filter=blob:none --no-checkout https://github.com/Card-Forge/forge.git forge-source && git -C forge-source checkout 50b6a8fa93451e515a292cabe90690a4a1dbe299; then
+              break
+            fi
+            if [ "$attempt" -eq 4 ]; then echo 'Upstream Forge unavailable after 4 attempts' >&2; exit 1; fi
+            sleep $((attempt * 15))
+          done
           test "$(git -C forge-source rev-parse HEAD)" = "50b6a8fa93451e515a292cabe90690a4a1dbe299"
       - name: Reconstruct certified Phase 2 baseline and overlay Phase 3 candidates
         run: |
