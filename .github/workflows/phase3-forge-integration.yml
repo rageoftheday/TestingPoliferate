@@ -58,8 +58,10 @@ jobs:
       - name: Run deterministic Phase 3 multiplayer ramp budget checks
         run: |
           mkdir -p phase3-test-classes
-          javac -cp forge-source/forge-ai/target/classes -d phase3-test-classes proliferate-ai/phase3/Phase3PlannerBudgetTest.java
-          java -cp phase3-test-classes:forge-source/forge-ai/target/classes forge.ai.Phase3PlannerBudgetTest
+          FORGE_CLASSES=$(find forge-source -type d -path '*/target/classes' -print | paste -sd: -)
+          test -n "$FORGE_CLASSES"
+          javac -cp "$FORGE_CLASSES" -d phase3-test-classes proliferate-ai/phase3/Phase3PlannerBudgetTest.java
+          java -cp "phase3-test-classes:$FORGE_CLASSES" forge.ai.Phase3PlannerBudgetTest
       - name: Upload compilation reports
         if: always()
         uses: actions/upload-artifact@v4
