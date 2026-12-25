@@ -66,3 +66,10 @@ The deterministic harness verifies the live `SmartAi.phase3RampAllowed` gate wit
 - Forge integration run 51742383026 **PASS**: 15/15 deterministic checks, 12/12 policy scenarios, six scenarios differ from Phase 2 permissive budget baseline.
 - Subsequent commit adds five low-life/threshold cases, targeting 17 total; CI verification pending.
 - CI checks confirm pure budget behavior and Forge compilation, not actual improved gameplay. Real Game/Player fixtures and paired seeded matches remain open.
+
+## Default-enabled Phase 3 regression checkpoint (December 25, 2026)
+
+- Commit `dc5c03db`: [Forge regression run 51834078598](https://github.com/rageoftheday/TestingPoliferate/actions/runs/51834078598) **PASS**; Maven BUILD SUCCESS, final module summary 2,643 tests, 0 failures, 0 errors, 11 skipped. The TestSuite line shows 2,644 tests, 12 skipped. Three additional UntapStepCastTest cases were explicitly excluded by workflow.
+- Commit `5707491`: [horizon scorer run 51833916827](https://github.com/rageoftheday/TestingPoliferate/actions/runs/51833916827) **PASS**.
+- Previous regression run `51831118795` exposed a default-ON fixture assertion bug, corrected in `5707491`; run `51833916804` was blocked by a transient upstream 503 during reconstruction, addressed by retries in `dc5c03d`.
+- This establishes documented default-ON regression compatibility only. The pure-data multi-turn, multiplayer threat, and per-source Commander models are still not live Forge decision integrations. Seeded paired matches, MDFC face choice and Smiles target-app certification remain open.
