@@ -361,4 +361,32 @@ public class Phase3LiveGameFixtureTest extends SimulationTest {
         AssertJUnit.assertFalse("Arcades-enabled defenders should veto risky ramp",
                 ((Boolean) ramp.invoke(null, ai, rock)).booleanValue());
     }
+    @Test
+    public void removingArcadesRestoresDefenderAttackRestriction() throws Exception {
+        Game game = initAndCreateGame();
+        Player ai = game.getPlayers().get(1);
+        Player rival = game.getPlayers().get(0);
+        game.getPhaseHandler().devModeSet(PhaseType.MAIN1, ai);
+        Card rock = addCard("Sol Ring", ai);
+        addCardToZone("Colossal Dreadmaw", ai, forge.game.zone.ZoneType.Hand);
+        for (int i = 0; i < 3; i++) {
+            Card wall = addCard("Wall of Omens", rival);
+            wall.setSickness(false);
+        }
+        java.lang.reflect.Method ramp = SmartAi.class.getDeclaredMethod("rampsNow",
+                Player.class, Card.class);
+        ramp.setAccessible(true);
+        SmartAi.turnOn(game, SmartAi.PHASE3);
+        AssertJUnit.assertTrue("Walls alone cannot attack",
+                ((Boolean) ramp.invoke(null, ai, rock)).booleanValue());
+        Card arcades = addCard("Arcades, the Strategist", rival);
+        arcades.setSickness(false);
+        game.getAction().checkStateEffects(true);
+        AssertJUnit.assertFalse("Arcades makes the same walls dangerous",
+                ((Boolean) ramp.invoke(null, ai, rock)).booleanValue());
+        rival.getZone(forge.game.zone.ZoneType.Battlefield).remove(arcades);
+        game.getAction().checkStateEffects(true);
+        AssertJUnit.assertTrue("Removing Arcades must restore normal defender restrictions",
+                ((Boolean) ramp.invoke(null, ai, rock)).booleanValue());
+    }
 }
