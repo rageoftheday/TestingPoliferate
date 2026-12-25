@@ -5,6 +5,7 @@ on:
     branches: [development/proliferate-ai-0.3.4]
     paths:
       - 'proliferate-ai/phase2-smiles/apply_phantom_steed_ai_guard.py'
+      - 'proliferate-ai/phase2-smiles/exclude_steed_revolt_combo.py'
       - '.github/workflows/phase2-ai-casting-safeguards.yml'
 permissions:
   contents: read
@@ -19,6 +20,7 @@ jobs:
           sparse-checkout: |
             proliferate-ai/phase2-smiles/reconstruct_forge_overlay.py
             proliferate-ai/phase2-smiles/apply_phantom_steed_ai_guard.py
+            proliferate-ai/phase2-smiles/exclude_steed_revolt_combo.py
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
@@ -30,6 +32,7 @@ jobs:
           python proliferate-ai/phase2-smiles/reconstruct_forge_overlay.py --output phase2-overlay
           cp -a phase2-overlay/. forge-source/
           python proliferate-ai/phase2-smiles/apply_phantom_steed_ai_guard.py forge-source
+          python proliferate-ai/phase2-smiles/exclude_steed_revolt_combo.py forge-source
       - name: Check source-level scope of both temporary restrictions
         run: |
           python - <<'PY'
@@ -40,7 +43,11 @@ jobs:
           assert 'sa.isSpell() && "Nature\'s Revolt".equals(sa.getHostCard().getName())' in s
           assert s.index('if (!phantomSteedHasSafeEtbTarget(sa))') < s.index('if (hasFailedToCast(sa))')
           assert s.index('if (sa.isSpell() && "Nature\'s Revolt"') < s.index('if (hasFailedToCast(sa))')
-          print('PASS: both AI-only guards installed before ordinary cast evaluation')
+          catalog=Path('forge-source/forge-ai/src/main/java/forge/ai/simulation/ComboCatalog.java').read_text()
+          assert 'private static boolean excludedAiCombo(final String... specs)' in catalog
+          assert 'if (excludedAiCombo(slots))' in catalog
+          assert 'if (excludedAiCombo(p.first, p.second))' in catalog
+          print('PASS: AI-only casting guards and both catalog exclusion paths installed')
           PY
       - name: Run 35 targeted Phase 2 AI regression tests
         working-directory: forge-source
