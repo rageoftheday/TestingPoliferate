@@ -125,4 +125,20 @@ public class Phase3LiveGameFixtureTest extends SimulationTest {
         AssertJUnit.assertFalse("Phase 3 should reject ramp at six incoming damage",
                 (Boolean) ramp.invoke(null, ai, rock));
     }
+    @Test
+    public void phase3DoesNotVetoRampWithoutCombatPressure() throws Exception {
+        Game game = initAndCreateGame();
+        Player ai = game.getPlayers().get(1);
+        game.getPhaseHandler().devModeSet(PhaseType.MAIN1, ai);
+        Card rock = addCard("Sol Ring", ai);
+        addCardToZone("Colossal Dreadmaw", ai, forge.game.zone.ZoneType.Hand);
+        java.lang.reflect.Method ramp = SmartAi.class.getDeclaredMethod("rampsNow",
+                Player.class, Card.class);
+        ramp.setAccessible(true);
+        boolean before = (Boolean) ramp.invoke(null, ai, rock);
+        SmartAi.turnOn(game, SmartAi.PHASE3);
+        boolean after = (Boolean) ramp.invoke(null, ai, rock);
+        AssertJUnit.assertTrue("Baseline should favor useful mana acceleration", before);
+        AssertJUnit.assertEquals("No combat pressure: Phase 3 must preserve ramp", before, after);
+    }
 }
