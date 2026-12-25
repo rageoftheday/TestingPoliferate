@@ -24,15 +24,22 @@ public final class CommanderThreatModel {
         }
         Result best = null;
         double bestTotal = -1;
+        final java.util.Set<String> seenCommanders = new java.util.HashSet<>();
         for (Commander c : state.opposingCommanders()) {
             if (c == null || c.id() == null || c.id().isBlank() || c.controller() == null
                     || c.controller().isBlank() || !Double.isFinite(c.projectedCombatDamage())
                     || c.projectedCombatDamage() < 0) {
                 throw new IllegalArgumentException("Invalid commander");
             }
+            if (!seenCommanders.add(c.id())) {
+                throw new IllegalArgumentException("Duplicate commander identity: " + c.id());
+            }
             final int already = state.damageAlreadyTaken().getOrDefault(c.id(), 0);
             if (already < 0) throw new IllegalArgumentException("Negative commander damage");
             final double total = already + c.projectedCombatDamage();
+            if (!Double.isFinite(total)) {
+                throw new IllegalArgumentException("Commander damage overflow");
+            }
             if (best == null || total > bestTotal) {
                 best = new Result(c.id(), c.controller(), already, c.projectedCombatDamage(), total >= 21);
                 bestTotal = total;
