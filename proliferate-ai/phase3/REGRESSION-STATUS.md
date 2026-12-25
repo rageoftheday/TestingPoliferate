@@ -60,3 +60,9 @@ The deterministic harness verifies the live `SmartAi.phase3RampAllowed` gate wit
 - Fixed `damageBudgetSafe(1, 0)` to allow ramp when **zero** incoming creature damage is projected; `damageBudgetSafe(1, 1)` remains false.
 - Added two direct budget checks (15 total) and updated both one-life rows in the 12-scenario benchmark.
 - This is a policy correctness fix, not a demonstrated win-rate gain. Await CI confirmation before claiming 15/15 or 12/12.
+
+## Verified one-life policy checkpoint
+
+- Forge integration run 51742383026 **PASS**: 15/15 deterministic checks, 12/12 policy scenarios, six scenarios differ from Phase 2 permissive budget baseline.
+- Subsequent commit adds five low-life/threshold cases, targeting 17 total; CI verification pending.
+- CI checks confirm pure budget behavior and Forge compilation, not actual improved gameplay. Real Game/Player fixtures and paired seeded matches remain open.
