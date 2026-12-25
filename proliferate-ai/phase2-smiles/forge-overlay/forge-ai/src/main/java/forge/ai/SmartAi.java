@@ -80,11 +80,14 @@ public final class SmartAi {
     /** One rival has four attackers or more, or half the AI's life in power (at least 6). */
     static boolean bigAttackThreatens(final Player ai) {
         for (final Player rival : ai.getOpponents()) {
-            int attackers = 0, damage = 0;
+            int attackers = 0;
+            long damage = 0;
             for (final forge.game.card.Card c : rival.getCreaturesInPlay()) {
                 if (c.getNetCombatDamage() > 0 && ComputerUtilCombat.canAttackNextTurn(c, ai)) {
                     attackers++;
-                    damage += c.getNetCombatDamage();
+                    // Huge power and multiple attackers must never wrap an int
+                    // and make a lethal board look safe for mana development.
+                    damage = Phase3Planner.saturatedAdd(damage, c.getNetCombatDamage());
                 }
             }
             if (attackers >= 4 || damage >= Math.max(6, ai.getLife() / 2)) {
