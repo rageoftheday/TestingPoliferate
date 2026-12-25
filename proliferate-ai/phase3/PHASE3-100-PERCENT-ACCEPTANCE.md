@@ -12,7 +12,7 @@ Target: integration for Smiles, Proliferate AI 0.3.4. This is a **checklist**, n
 
 ## Live gameplay strategy
 - [x] Connect `TurnHorizonScorer`'s **sampled-rollout blend** to legal Forge spell/action candidates on state copies. `FlatMonteCarloPicker` applies it after Forge successfully plays and simulates the candidate, and looks at the actual next opposing seat. Commit `1fdc5bdf` passed [Forge compile 51865720667](https://github.com/rageoftheday/TestingPoliferate/actions/runs/51865720667) and [Forge regression 51865720507](https://github.com/rageoftheday/TestingPoliferate/actions/runs/51865720507), 2,654 tests / 0 failures / 0 errors / 11 skipped (TestSuite 2,655 / 12 skipped; known three separate Untap exclusions). The generic Position/Candidate ranking API and full-cycle multiplayer search are not implemented as separate production selectors.
-- [ ] Connect `MultiplayerThreatModel` to real multiplayer opponent targeting, threat, and response decisions.
+- [ ] Connect `MultiplayerThreatModel` to real multiplayer opponent targeting, threat, and response decisions. Candidate source now routes real public lethal pressure through `AiAttackController.choosePreferredDefenderPlayer`; actual legal targeting stays with Forge. Standalone tests passed locally; real Forge fixture/CI and broader response decisions remain pending.
 - [x] Connect `CommanderThreatModel` to **per-source** commander damage and multiplayer Commander ramp/tax urgency. Commit `82fb5c70` passed [Forge regression 51864526684](https://github.com/rageoftheday/TestingPoliferate/actions/runs/51864526684): 2,653 tests, 0 failures, 0 errors, 11 skipped (TestSuite: 2,654 / 12 skipped; three known separate Untap exclusions). This is a conservative eligible unblocked-attack warning, not full Commander target selection or win-rate evidence.
 - [ ] Verify double-faced/MDFC face selection (including Esika // The Prismatic Bridge), land/spell modes, and transform permissions.
 - [ ] Verify proactive survival blocking, attack taxes, counterspells, blink/ETB, tutoring, ramp and combo choices without rules regressions.
@@ -20,7 +20,7 @@ Target: integration for Smiles, Proliferate AI 0.3.4. This is a **checklist**, n
 - [ ] Confirm no detrimental changes to Phase 2 features or existing formats.
 
 ## Match-level evidence
-- [ ] Paired, seeded, seat-swapped Phase 2 vs Phase 3 AI-versus-AI matches with reproducible decks and seeds. Dedicated pinned-precon smoke harness committed in `1e2f0b52`; first [paired workflow 51866192505](https://github.com/rageoftheday/TestingPoliferate/actions/runs/51866192505) pending. See `PAIRED-MATCH-PROTOCOL.md`.
+- [ ] Paired, seeded, seat-swapped Phase 2 vs Phase 3 AI-versus-AI matches with reproducible decks and seeds. Dedicated pinned-precon smoke harness committed in `1e2f0b52`; first [paired workflow 51866192505](https://github.com/rageoftheday/TestingPoliferate/actions/runs/51866192505) failed before gameplay due to raw HTTP 503; pinned-archive reconstruction fixed this, [paired rerun 51866769352](https://github.com/rageoftheday/TestingPoliferate/actions/runs/51866769352) reached the actual match test and is still running. See `PAIRED-MATCH-PROTOCOL.md`.
 - [ ] Record raw results: win/loss/draw, turns survived, mana development, missed lethal, decision traces and sample size.
 - [ ] Run multiplayer Commander and representative other formats; quantify both improvement and regressions.
 - [ ] Investigate all failed or flaky tests; no unexplained failures hidden behind a green summary.

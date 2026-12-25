@@ -4,6 +4,8 @@ import forge.game.GameType;
 import forge.game.card.Card;
 import forge.game.player.Player;
 import phase3.CommanderThreatModel;
+import phase3.MultiplayerThreatModel;
+import forge.game.zone.ZoneType;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -100,6 +102,82 @@ public final class Phase3Planner {
         final CommanderThreatModel.Result worst = CommanderThreatModel.mostDangerous(
                 new CommanderThreatModel.State(ai.getLife(), damage, candidates));
         return worst != null && worst.lethal();
+    }
+
+    /**
+     * Rank eligible opposing seats with a credible, individually lethal next
+     * combat. This is a public-information warning, not guaranteed combat:
+     * blockers, new effects and the enemy's choice to attack someone else
+     * remain uncertain. The caller supplies the eligible preference set and
+     * Forge remains responsible for actual target / attack legality.
+     *
+     * Return null for ordinary pressure so the established Phase 2 board and
+     * low-life target heuristic still decides. Never combine distinct partners'
+     * or opponents' commander-damage histories.
+     */
+    public static Player urgentThreatOpponent(final Player ai, final Iterable<Player> eligible) {
+        if (ai == null || eligible == null || ai.getLife() <= 0 || ai.cantLose()) {
+            return null;
+        }
+        final forge.game.GameRules rules = ai.getGame().getRules();
+        final boolean commanderRules = rules.hasAppliedVariant(GameType.Commander)
+                && !rules.hasAppliedVariant(GameType.Oathbreaker)
+                && !rules.hasAppliedVariant(GameType.TinyLeaders)
+                && !rules.hasAppliedVariant(GameType.Brawl);
+        final boolean lifeDamageMatters = ai.canLoseLife() && !ai.cantLoseForZeroOrLessLife();
+        final List<MultiplayerThreatModel.Opponent> threats = new ArrayList<>();
+        final Map<String, Double> priorCommanderDamage = new HashMap<>();
+        final Map<String, Player> players = new HashMap<>();
+        for (final Player opponent : eligible) {
+            if (opponent == null || !opponent.isInGame() || !opponent.isOpponentOf(ai)) {
+                continue;
+            }
+            final String id = Integer.toString(opponent.getId());
+            if (players.containsKey(id)) {
+                continue;
+            }
+            long incoming = 0;
+            double worstCommander = 0;
+            int worstPrior = 0;
+            for (final Card creature : opponent.getCreaturesInPlay()) {
+                final int damage = creature.getNetCombatDamage();
+                if (damage <= 0 || !ComputerUtilCombat.canAttackNextTurn(creature, ai)
+                        || ComputerUtilCombat.isCombatDamagePrevented(creature, ai, damage)) {
+                    continue;
+                }
+                final long projected = (long) damage * (creature.hasDoubleStrike() ? 2L : 1L);
+                if (lifeDamageMatters && !creature.isInfectDamage(ai)) {
+                    incoming = saturatedAdd(incoming, projected);
+                }
+                if (commanderRules && creature.isCommander()) {
+                    final Card real = creature.getRealCommander();
+                    if (real != null) {
+                        final int prior = Math.max(0, ai.getCommanderDamage(real));
+                        if ((double) prior + projected > worstPrior + worstCommander) {
+                            worstPrior = prior;
+                            worstCommander = projected;
+                        }
+                    }
+                }
+            }
+            if (incoming < ai.getLife() && worstPrior + worstCommander < 21) {
+                continue; // nonlethal pressure does not override the legacy preference
+            }
+            final int manaSources = (int) opponent.getCardsIn(ZoneType.Battlefield).stream()
+                    .filter(c -> !c.getManaAbilities().isEmpty()).count();
+            // Unknown combo probability and vulnerability stay neutral rather
+            // than inferring hidden cards. Hand size is public, not card identity.
+            threats.add(new MultiplayerThreatModel.Opponent(id, incoming, worstCommander, 0,
+                    manaSources, opponent.getCardsIn(ZoneType.Hand).size(), 0));
+            priorCommanderDamage.put(id, (double) worstPrior);
+            players.put(id, opponent);
+        }
+        if (threats.isEmpty()) {
+            return null;
+        }
+        final MultiplayerThreatModel.Threat best = MultiplayerThreatModel.highestThreat(
+                threats, ai.getLife(), priorCommanderDamage);
+        return best == null ? null : players.get(best.id());
     }
 
     /** Saturating arithmetic avoids overflow when copied or doubled combat damage is huge. */

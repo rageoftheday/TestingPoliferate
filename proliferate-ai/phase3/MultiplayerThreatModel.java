@@ -47,12 +47,17 @@ public final class MultiplayerThreatModel {
             throw new IllegalArgumentException("Invalid threat context");
         }
         Threat highest = null;
+        boolean highestLethal = false;
+        final java.util.Set<String> ids = new java.util.HashSet<>();
         for (Opponent o : opponents) {
             if (o == null || o.id() == null || o.id().isBlank()
                     || !Double.isFinite(o.incomingDamage()) || !Double.isFinite(o.commanderDamage())
                     || !Double.isFinite(o.comboUrgency()) || !Double.isFinite(o.availableMana())
                     || !Double.isFinite(o.cardsInHand()) || !Double.isFinite(o.vulnerability())) {
                 throw new IllegalArgumentException("Invalid opponent");
+            }
+            if (!ids.add(o.id())) {
+                throw new IllegalArgumentException("Duplicate opponent identity: " + o.id());
             }
             final double already = commanderDamageByOpponent.getOrDefault(o.id(), 0.0);
             if (!Double.isFinite(already) || already < 0) {
@@ -68,7 +73,17 @@ public final class MultiplayerThreatModel {
                     + 0.7 * Math.max(0, o.availableMana())
                     + 0.5 * Math.max(0, o.cardsInHand())
                     - 0.25 * Math.max(0, o.vulnerability());
-            if (highest == null || score > highest.score()) highest = new Threat(o.id(),score);
+            if (!Double.isFinite(score)) {
+                throw new IllegalArgumentException("Non-finite threat score for " + o.id());
+            }
+            // Lethality is a priority category, not just an additive bonus.
+            // A contrived huge nonlethal mana/hand score cannot eclipse it.
+            if (highest == null || (lethal && !highestLethal)
+                    || (lethal == highestLethal && (score > highest.score()
+                        || (score == highest.score() && o.id().compareTo(highest.id()) < 0)))) {
+                highest = new Threat(o.id(), score);
+                highestLethal = lethal;
+            }
         }
         return highest;
     }

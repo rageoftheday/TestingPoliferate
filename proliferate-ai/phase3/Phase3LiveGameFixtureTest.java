@@ -127,6 +127,9 @@ public class Phase3LiveGameFixtureTest extends SimulationTest {
         AssertJUnit.assertEquals(19, ai.getCommanderDamage(tymna));
         AssertJUnit.assertTrue("Nineteen prior damage plus two from the same commander is lethal",
                 Phase3Planner.commanderLethalThreat(ai));
+        AssertJUnit.assertSame("Multiplayer targeting must preserve the lethal individual commander source",
+                rival, Phase3Planner.urgentThreatOpponent(ai, ai.getOpponents()));
+        AssertJUnit.assertSame(rival, forge.ai.AiAttackController.choosePreferredDefenderPlayer(ai, false));
         AssertJUnit.assertFalse("Live Phase 3 ramp must respect individual commander lethality",
                 ((Boolean) ramp.invoke(null, ai, rock)).booleanValue());
         AssertJUnit.assertTrue("Live attack-tax urgency must respect commander lethality",
@@ -201,6 +204,44 @@ public class Phase3LiveGameFixtureTest extends SimulationTest {
                 ai, original.getPhaseHandler().getPlayerTurn());
         AssertJUnit.assertEquals(PhaseType.MAIN2, original.getPhaseHandler().getPhase());
         SmartAi.clearPhase3Override(ai);
+    }
+
+    @Test
+    public void liveOpponentPreferenceIdentifiesIndividualLethalThreat() {
+        Game game = initMultiplayerGame(4);
+        Player ai = game.getPlayers().get(0);
+        Player dangerous = game.getPlayers().get(1);
+        Player weak = game.getPlayers().get(2);
+        Player rival = game.getPlayers().get(3);
+        game.getPhaseHandler().devModeSet(PhaseType.MAIN1, ai);
+        ai.setLife(10, null);
+        weak.setLife(1, null);
+        for (Player p : new Player[]{dangerous, rival}) {
+            for (int i = 0; i < 3; i++) {
+                addCard("Runeclaw Bear", p).setSickness(false);
+            }
+        }
+        AssertJUnit.assertNull("Six damage each is not individual lethal, even when combined pressure is unsafe",
+                Phase3Planner.urgentThreatOpponent(ai, ai.getOpponents()));
+        for (int i = 0; i < 2; i++) {
+            addCard("Runeclaw Bear", dangerous).setSickness(false);
+        }
+        AssertJUnit.assertSame("Ten eligible damage is an individual lethal warning",
+                dangerous, Phase3Planner.urgentThreatOpponent(ai, ai.getOpponents()));
+        AssertJUnit.assertSame("Actual hostile opponent preference prioritizes the lethal seat",
+                dangerous, forge.ai.AiAttackController.choosePreferredDefenderPlayer(ai, false));
+        AssertJUnit.assertNull("Excluded seats must not leak into the eligible preference set",
+                Phase3Planner.urgentThreatOpponent(ai, java.util.List.of(weak, rival)));
+
+        // Removing the lethal attackers restores legacy behavior; a defender
+        // without attack permission does not take their place.
+        for (Card creature : new java.util.ArrayList<Card>(dangerous.getCreaturesInPlay())) {
+            dangerous.getZone(forge.game.zone.ZoneType.Battlefield).remove(creature);
+        }
+        for (int i = 0; i < 6; i++) {
+            addCard("Wall of Omens", dangerous).setSickness(false);
+        }
+        AssertJUnit.assertNull(Phase3Planner.urgentThreatOpponent(ai, ai.getOpponents()));
     }
 
     @Test

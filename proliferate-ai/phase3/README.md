@@ -1,5 +1,7 @@
 # Phase 3 — integration engineering
 
+**Current scope (December 25):** Default-enabled live survival/ramp and attack-tax urgency, real per-commander-source damage warnings, per-seat policy comparisons, and sampled next-opponent-turn rollout scoring have passed documented Forge regression. The new live multiplayer opponent preference candidate has passed standalone tests locally and awaits Forge CI. See `SMILES-PHASE3-INTEGRATION-HANDOFF.md` for the current production file map and exact evidence, and `PHASE3-100-PERCENT-ACCEPTANCE.md` for unfinished work. The sections below describe the historical foundation and do not supersede the current handoff.
+
 ## Verified current scope
 Standalone Java 17 prototypes:
 - `TurnHorizonScorer`: two-position heuristic with survival-first penalty.

@@ -1,5 +1,7 @@
 # Phase 3 verification status
 
+**Latest checkpoint:** commit `43d5ee98` verified archive reconstruction and Phase 3 Forge regression ([51866769344](https://github.com/rageoftheday/TestingPoliferate/actions/runs/51866769344)): 2,654 tests, 0 failures, 0 errors, 11 skipped (TestSuite 2,655 / 12 skipped; three separately excluded Untap cases). [Phase 2 targeted](https://github.com/rageoftheday/TestingPoliferate/actions/runs/51866769359), [Phase 3 compile](https://github.com/rageoftheday/TestingPoliferate/actions/runs/51866769408) and both reconstruction/integrity jobs passed. Phase 3 is enabled by default; paired live gameplay test and the new multiplayer threat candidate's Forge verification remain pending. Below are historical snapshots, not current activation or feature status.
+
 Verified GitHub Actions:
 - Standalone horizon, multiplayer and per-commander threat models: PASS, run 51729642537.
 - Reconstructed Forge + Phase 3 live adapter Maven compilation: PASS, run 51729959467.

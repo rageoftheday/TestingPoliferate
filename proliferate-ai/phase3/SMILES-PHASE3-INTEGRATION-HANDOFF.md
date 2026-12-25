@@ -1,54 +1,33 @@
 # Phase 3 — Smiles integration handoff (December 25, 2026)
 
-**Target:** Proliferate AI 0.3.4. **Deadline:** December 26, 2026. **Status:** limited, default-enabled Forge integration is ready for source review; full Phase 3 strategy is **not** complete or gameplay-certified.
+**Target:** Proliferate AI 0.3.4. **Status:** default-enabled integration preview; latest previously verified production commit `43d5ee98ddc7fed00a7252c3edaaf94010386f0d` includes pinned source recovery. The multiplayer opponent-preference change in the current branch is a candidate awaiting Forge CI. Neither the entire Phase 3 checklist nor unmodified full-suite certification is complete.
 
-## Integrate together as one reviewed source change
+## Current production source map
 
-The *actual live integration* is these two overlay files and the shared Commander model, on top of the reconstructed Phase 2 Forge source:
+Integrate from the **current branch**, not from outdated earlier checkpoint text. Reconstruct the immutable Phase 2 archive first, then copy these overlay files from `proliferate-ai/phase2-smiles/forge-overlay/` to the identical paths in the isolated Forge checkout:
 
-1. `proliferate-ai/phase2-smiles/forge-overlay/forge-ai/src/main/java/forge/ai/SmartAi.java` — adds `SmartAi.PHASE3` (ON by default) and gates the existing ramp decision.
-2. `proliferate-ai/phase2-smiles/forge-overlay/forge-ai/src/main/java/forge/ai/Phase3Planner.java` — estimates combined next-turn eligible attacker damage across opponents and screens risky ramp.
-3. `proliferate-ai/phase3/CommanderThreatModel.java` — copy this same shared model into `forge-ai/src/main/java/phase3/CommanderThreatModel.java`; the planner consumes actual Forge per-commander damage history.
+- `forge-ai/src/main/java/forge/ai/SmartAi.java` — default-enabled Phase 3, seat-local comparison, survival/ramp and tax urgency.
+- `forge-ai/src/main/java/forge/ai/Phase3Planner.java` — eligible combined attack pressure and individual commander damage; candidate individual lethal opponent preference.
+- `forge-ai/src/main/java/forge/ai/simulation/FlatMonteCarloPicker.java` — existing legal simulated candidates with sampled next-opponent-turn scoring.
+- `forge-ai/src/main/java/forge/ai/AiAttackController.java` — candidate live hostile preference and combat shortlist refinement.
 
-The following files are **test/experimental code, not additional production hooks**:
+Copy these shared sources from `proliferate-ai/phase3/` into `forge-ai/src/main/java/phase3/`: `CommanderThreatModel.java`, `TurnHorizonScorer.java`, and candidate `MultiplayerThreatModel.java`. The original archived Phase 2 files remain unchanged. The new attack-controller source started from the exact Phase 2 manifest file (SHA-256 `0f3ccfc441f0a15f9380023d4cdbe7ab05231d4c5adcd7c6bc6fdc1f1672b23e`).
 
-- `proliferate-ai/phase3/Phase3LiveGameFixtureTest.java` — real Forge Game/Player/Card integration fixtures; copy to `forge-gui-desktop/src/test/java/forge/ai/simulation/` for testing.
-- `proliferate-ai/phase3/Phase3PlannerBudgetTest.java` — deterministic arithmetic and feature-gate checks.
-- `proliferate-ai/phase3/Phase3RampPolicyBenchmark.java` — policy scenarios, **not win-rate measurements**.
-- `proliferate-ai/phase3/TurnHorizonScorer.java`, `MultiplayerThreatModel.java` and their corresponding tests — standalone research prototypes; **not wired into Forge gameplay**.
+## Reproduce in an isolated checkout
 
-## Reproduce the validated build
+- Java 17, Maven 3.9.x, Python 3.10+; Forge pin `50b6a8fa93451e515a292cabe90690a4a1dbe299`.
+- Follow `.github/workflows/phase3-forge-regression.yml` for pinned archive checkout and verification, source copies, compatibility guards, live test fixture, Xvfb and Maven tests. The archive checkout at `f0a17b17e636f29c034947b3b3be4730ab8ce2e8` avoids raw HTTP availability; do not alter the verified 185-file manifest or skip `apply_phantom_steed_ai_guard.py` / `exclude_steed_revolt_combo.py`.
+- Follow `.github/workflows/phase3-paired-live-matches.yml` for the live paired-match fixture and raw output checks. Compare per-seat `SmartAi.setPhase3Enabled(Player, boolean)` on identical decks and seeds; do not globally mutate `SmartAi.test`.
+- Do not overwrite an installed application. A Windows patch ZIP must include a BAT with DRY-RUN/APPLY/ROLLBACK, backups and checksums; this is currently a source handoff.
 
-- Java 17, Maven 3.9.x, Python 3.10+.
-- Pinned Forge revision: `50b6a8fa93451e515a292cabe90690a4a1dbe299`.
-- Reconstruct and checksum-verify all 185 archived Phase 2 Forge files using `proliferate-ai/phase2-smiles/reconstruct_forge_overlay.py` (see `proliferate-ai/phase2-smiles/README.md`). Apply the verified Phase 2 overlay to an **isolated** checkout of the pinned Forge revision.
-- Follow `.github/workflows/phase3-forge-regression.yml` exactly for the Phase 2 compatibility guards, two Phase 3 overlay files, shared Commander model, Forge fixture, Xvfb and Maven tests. Do not skip `apply_phantom_steed_ai_guard.py` or `exclude_steed_revolt_combo.py`.
-- Keep `SmartAi.PHASE3` ON by default. Turn it on explicitly in an isolated test game with `SmartAi.turnOn(game, SmartAi.PHASE3)`.
-- Do **not** overwrite `D:\Proliferate`. This is a source handoff, not a Windows binary installer. If distributing a Windows patch ZIP, add a BAT with DRY-RUN/APPLY/ROLLBACK, backups and checksums.
+## Latest evidence / limitations
 
-## Verified evidence and exclusions
+- Archive reconstruction verified 185/185 source files and deliberately tampered archive rejected (local); [source integrity](https://github.com/rageoftheday/TestingPoliferate/actions/runs/51866769358), [reconstruction](https://github.com/rageoftheday/TestingPoliferate/actions/runs/51866769394), [targeted Phase 2](https://github.com/rageoftheday/TestingPoliferate/actions/runs/51866769359), [Phase 3 compile](https://github.com/rageoftheday/TestingPoliferate/actions/runs/51866769408) and [Phase 3 Forge regression](https://github.com/rageoftheday/TestingPoliferate/actions/runs/51866769344) passed for `43d5ee98`. Final Maven summary 2,654 tests / 0 failures / 0 errors / 11 skipped (TestSuite 2,655 / 12 skipped). Three separate Untap cases remain intentionally excluded.
+- [Paired match run 51866769352](https://github.com/rageoftheday/TestingPoliferate/actions/runs/51866769352) reached the actual live match test after successful reconstruction; results are pending. First run 51866192505 failed before gameplay during reconstruction.
+- Candidate threat ranking tests passed locally. New live fixture tests individually lethal threats, excluded seats, and per-source commander damage; CI still required. The model uses public battlefield/hand size, not hidden card identities. It estimates eligible unblocked damage, not full blocker/combat-trick probability or noncombat combo pressure. It does **not** force attacks or replace legality. Legacy Phase 2 preference remains unchanged with the Phase 3 flag disabled.
+- Remaining: full suite including three Untap failures, legacy bridge/Firesong certification, broader live response/tutor/MDFC decisions, paired performance evidence, full changed-file checksums and Smiles target-app verification. **Do not tag this 100% complete.**
 
-- Successful Forge regression before the latest two High Alert removal/multiplayer commits: [run 51827784442](https://github.com/rageoftheday/TestingPoliferate/actions/runs/51827784442). It includes real Forge tests of defender attack permissions, Arcades and High Alert.
-- Newer regression runs for the High Alert removal and multiplayer controller-scope fixtures were **still running at the time this document was prepared**: [run 51829868953](https://github.com/rageoftheday/TestingPoliferate/actions/runs/51829868953), [run 51829930383](https://github.com/rageoftheday/TestingPoliferate/actions/runs/51829930383). Check their final status before claiming these cases passed.
-- The Forge regression deliberately excludes the **three unresolved `UntapStepCastTest` cases**. Therefore a green workflow is not an unmodified full-suite pass.
-- Standalone horizon tests pass in CI, but these tests do **not** establish production integration.
-- Phase 2 historical bridge failures and the missing Firesong fixture remain separate certification gaps.
-
-## What the current live feature does and does not do
-
-**Does:** By default, veto some otherwise legal mana-development choices if estimated combined enemy creature attack damage exceeds a conservative life budget. The underlying Forge engine supplies combat attack eligibility and combat-damage evaluation, including tested Arcades/High Alert defender interactions.
-
-**Does not:** Rewrite Forge combat rules, choose blockers, simulate opponent responses, evaluate commander damage by source, select modal double-faced card faces, use the standalone multi-turn horizon scorer, or demonstrate improved match win rate. Attack-damage estimates remain conservative and can overcount attackers that will attack other players or be blocked.
-
-## Suggested integration sequence for December 26
-
-1. Merge **Phase 2 verified reconstruction + the two Phase 3 production overlay files** into Smiles's integration branch, preserving the default-ON flag.
-2. Run targeted real Forge fixture and full documented regression; review every failure and exclusion. Do not call an in-progress run green.
-3. Smoke-test default-ON and explicitly overridden OFF decisions on the same multiplayer board. Ensure baseline decisions remain unchanged with the flag OFF.
-4. Integrate the standalone models only as a later, separately gated change after a real Forge state adapter and paired, seat-swapped AI-versus-AI games exist.
-5. Record the exact integration commit, changed-file manifest, source checksums, Forge pin, tests and known limitations before tagging a release.
-
-**Release designation:** Phase 3 **early integration / preview**, not Phase 3 complete.
+## Historical checkpoints (superseded where they describe earlier scope)
 
 ## Verified default-enabled regression (December 25)
 

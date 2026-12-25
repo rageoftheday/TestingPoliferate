@@ -18,8 +18,10 @@ on:
       - '.github/workflows/phase3-paired-live-matches.yml'
       - 'proliferate-ai/phase2-smiles/forge-overlay/forge-ai/src/main/java/forge/ai/SmartAi.java'
       - 'proliferate-ai/phase2-smiles/forge-overlay/forge-ai/src/main/java/forge/ai/Phase3Planner.java'
+      - 'proliferate-ai/phase2-smiles/forge-overlay/forge-ai/src/main/java/forge/ai/AiAttackController.java'
       - 'proliferate-ai/phase2-smiles/forge-overlay/forge-ai/src/main/java/forge/ai/simulation/FlatMonteCarloPicker.java'
       - 'proliferate-ai/phase3/CommanderThreatModel.java'
+      - 'proliferate-ai/phase3/MultiplayerThreatModel.java'
       - 'proliferate-ai/phase3/TurnHorizonScorer.java'
 
 permissions:
@@ -42,9 +44,11 @@ jobs:
             proliferate-ai/phase2-smiles/exclude_steed_revolt_combo.py
             proliferate-ai/phase2-smiles/forge-overlay/forge-ai/src/main/java/forge/ai/SmartAi.java
             proliferate-ai/phase2-smiles/forge-overlay/forge-ai/src/main/java/forge/ai/Phase3Planner.java
+            proliferate-ai/phase2-smiles/forge-overlay/forge-ai/src/main/java/forge/ai/AiAttackController.java
             proliferate-ai/phase2-smiles/forge-overlay/forge-ai/src/main/java/forge/ai/simulation/FlatMonteCarloPicker.java
             proliferate-ai/phase3/TurnHorizonScorer.java
             proliferate-ai/phase3/CommanderThreatModel.java
+            proliferate-ai/phase3/MultiplayerThreatModel.java
             proliferate-ai/phase3/Phase3PlannerBudgetTest.java
             proliferate-ai/phase3/Phase3RampPolicyBenchmark.java
             proliferate-ai/phase3/Phase3PairedDuelTest.java
@@ -86,8 +90,10 @@ jobs:
           python proliferate-ai/phase2-smiles/exclude_steed_revolt_combo.py forge-source
           cp proliferate-ai/phase2-smiles/forge-overlay/forge-ai/src/main/java/forge/ai/SmartAi.java forge-source/forge-ai/src/main/java/forge/ai/SmartAi.java
           cp proliferate-ai/phase2-smiles/forge-overlay/forge-ai/src/main/java/forge/ai/Phase3Planner.java forge-source/forge-ai/src/main/java/forge/ai/Phase3Planner.java
+          cp proliferate-ai/phase2-smiles/forge-overlay/forge-ai/src/main/java/forge/ai/AiAttackController.java forge-source/forge-ai/src/main/java/forge/ai/AiAttackController.java
           mkdir -p forge-source/forge-ai/src/main/java/phase3
           cp proliferate-ai/phase3/CommanderThreatModel.java forge-source/forge-ai/src/main/java/phase3/CommanderThreatModel.java
+          cp proliferate-ai/phase3/MultiplayerThreatModel.java forge-source/forge-ai/src/main/java/phase3/MultiplayerThreatModel.java
           cp proliferate-ai/phase3/TurnHorizonScorer.java forge-source/forge-ai/src/main/java/phase3/TurnHorizonScorer.java
           cp proliferate-ai/phase2-smiles/forge-overlay/forge-ai/src/main/java/forge/ai/simulation/FlatMonteCarloPicker.java forge-source/forge-ai/src/main/java/forge/ai/simulation/FlatMonteCarloPicker.java
       - name: Install dedicated match fixture

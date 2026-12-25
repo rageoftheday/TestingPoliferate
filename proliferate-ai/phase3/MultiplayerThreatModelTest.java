@@ -26,6 +26,17 @@ public final class MultiplayerThreatModelTest {
                     Map.of("A",Double.NaN));
             throw new AssertionError("Invalid per-opponent damage accepted");
         } catch (IllegalArgumentException expected) { }
-        System.out.println("Phase 3 multiplayer threat model: 6 assertions passed");
+        var hugeMana = new MultiplayerThreatModel.Opponent("rich", 0, 0, 0, 1_000_000, 0, 0);
+        assert MultiplayerThreatModel.highestThreat(List.of(hugeMana, attacker), 20, Map.of()).id().equals("attacker")
+                : "No amount of nonlethal resource value may eclipse lethal";
+        var equalA = new MultiplayerThreatModel.Opponent("a", 20, 0, 0, 2, 1, 0);
+        var equalB = new MultiplayerThreatModel.Opponent("b", 20, 0, 0, 2, 1, 0);
+        assert MultiplayerThreatModel.highestThreat(List.of(equalB, equalA), 20, Map.of()).id().equals("a");
+        assert MultiplayerThreatModel.highestThreat(List.of(equalA, equalB), 20, Map.of()).id().equals("a");
+        try {
+            MultiplayerThreatModel.highestThreat(List.of(equalA, equalA), 20, Map.of());
+            throw new AssertionError("Duplicate opponent accepted");
+        } catch (IllegalArgumentException expected) { }
+        System.out.println("Phase 3 multiplayer threat model: individual and deterministic threat checks passed");
     }
 }
