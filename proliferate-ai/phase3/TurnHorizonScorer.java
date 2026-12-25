@@ -52,18 +52,23 @@ public final class TurnHorizonScorer {
     public static Evaluation choose(final java.util.List<Candidate> candidates) {
         if (candidates == null || candidates.isEmpty()) throw new IllegalArgumentException("No candidates");
         Evaluation best = null;
-        boolean bestSurvives = false;
+        double bestMargin = Double.NEGATIVE_INFINITY;
         for (final Candidate candidate : candidates) {
             final Evaluation e = evaluate(candidate);
-            // A projected lethal hit this turn must never be outweighed by
-            // arbitrarily large next-turn board/mana estimates. Keep this
-            // ordering explicit instead of relying on a finite score penalty.
-            final boolean survives = candidate.immediate().life()
-                    > Math.max(0, candidate.immediate().expectedIncomingDamage());
+            // Lexicographic survival ordering: any surviving line outranks
+            // lethal lines. If every line is lethal, prefer the line that
+            // comes closest to surviving rather than speculative future value.
+            final double margin = candidate.immediate().life()
+                    - Math.max(0, candidate.immediate().expectedIncomingDamage());
+            final boolean survives = margin > 0;
+            final boolean bestSurvives = bestMargin > 0;
             if (best == null || (survives && !bestSurvives)
-                    || (survives == bestSurvives && e.horizonScore() > best.horizonScore())) {
+                    || (!survives && !bestSurvives && margin > bestMargin)
+                    || (survives == bestSurvives
+                        && (survives || margin == bestMargin)
+                        && e.horizonScore() > best.horizonScore())) {
                 best = e;
-                bestSurvives = survives;
+                bestMargin = margin;
             }
         }
         return best;
