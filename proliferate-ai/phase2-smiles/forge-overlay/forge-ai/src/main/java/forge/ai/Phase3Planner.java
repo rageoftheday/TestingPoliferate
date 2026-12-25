@@ -39,6 +39,12 @@ public final class Phase3Planner {
         }
         // Multiplayer: several individually nonlethal attacks can collectively
         // threaten survival. Reserve ramp for boards with a safer damage budget.
-        return combinedDamage < Math.max(1, (long) ai.getLife() / 3);
+        return damageBudgetSafe(ai.getLife(), combinedDamage);
+    }
+
+    /** Package-visible pure decision seam for deterministic regression tests. */
+    static boolean damageBudgetSafe(final int life, final long projectedDamage) {
+        return life > 0 && projectedDamage >= 0
+                && projectedDamage < Math.max(1L, (long) life / 3);
     }
 }
