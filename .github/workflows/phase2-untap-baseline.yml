@@ -48,6 +48,7 @@ jobs:
         continue-on-error: true
         working-directory: baseline
         run: |
+          set +e
           xvfb-run -a mvn -B -ntp -pl forge-gui-desktop -am test -DfailIfNoTests=false -Dsurefire.failIfNoSpecifiedTests=false -Dtest=UntapStepCastTest > ../baseline-untap.log 2>&1
           rc=$?
           cat ../baseline-untap.log | tail -65
@@ -58,6 +59,7 @@ jobs:
         continue-on-error: true
         working-directory: phase2
         run: |
+          set +e
           xvfb-run -a mvn -B -ntp -pl forge-gui-desktop -am test -DfailIfNoTests=false -Dsurefire.failIfNoSpecifiedTests=false -Dtest=UntapStepCastTest > ../phase2-untap.log 2>&1
           rc=$?
           cat ../phase2-untap.log | tail -65
