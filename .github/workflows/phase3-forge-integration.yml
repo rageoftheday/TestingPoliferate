@@ -9,6 +9,7 @@ on:
       - 'proliferate-ai/phase2-smiles/forge-overlay/forge-ai/src/main/java/forge/ai/SmartAi.java'
       - 'proliferate-ai/phase2-smiles/forge-overlay/forge-ai/src/main/java/forge/ai/Phase3Planner.java'
       - '.github/workflows/phase3-forge-integration.yml'
+      - 'proliferate-ai/phase3/Phase3PlannerBudgetTest.java'
 
 permissions:
   contents: read
@@ -25,6 +26,7 @@ jobs:
             proliferate-ai/phase2-smiles/reconstruct_forge_overlay.py
             proliferate-ai/phase2-smiles/forge-overlay/forge-ai/src/main/java/forge/ai/SmartAi.java
             proliferate-ai/phase2-smiles/forge-overlay/forge-ai/src/main/java/forge/ai/Phase3Planner.java
+            proliferate-ai/phase3/Phase3PlannerBudgetTest.java
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
@@ -53,6 +55,11 @@ jobs:
       - name: Compile Forge AI with Phase 3 integration
         working-directory: forge-source
         run: mvn -B -ntp -pl forge-ai -am -DskipTests compile
+      - name: Run deterministic Phase 3 multiplayer ramp budget checks
+        run: |
+          mkdir -p phase3-test-classes
+          javac -cp forge-source/forge-ai/target/classes -d phase3-test-classes proliferate-ai/phase3/Phase3PlannerBudgetTest.java
+          java -cp phase3-test-classes:forge-source/forge-ai/target/classes forge.ai.Phase3PlannerBudgetTest
       - name: Upload compilation reports
         if: always()
         uses: actions/upload-artifact@v4
