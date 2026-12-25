@@ -322,6 +322,23 @@ public class Phase3LiveGameFixtureTest extends SimulationTest {
     }
 
     @Test
+    public void eliminatedSeatCannotBeConsideredSafeForManaDevelopment() throws Exception {
+        Game game = initAndCreateGame();
+        Player ai = game.getPlayers().get(1);
+        game.getPhaseHandler().devModeSet(PhaseType.MAIN1, ai);
+        java.lang.reflect.Method attackThreat = SmartAi.class.getDeclaredMethod(
+                "bigAttackThreatens", Player.class);
+        attackThreat.setAccessible(true);
+        AssertJUnit.assertFalse("Healthy empty battlefield should not imply attack pressure",
+                ((Boolean) attackThreat.invoke(null, ai)).booleanValue());
+        ai.setLife(0, null);
+        AssertJUnit.assertTrue("Eliminated seat must never be treated as safe",
+                ((Boolean) attackThreat.invoke(null, ai)).booleanValue());
+        AssertJUnit.assertFalse("Eliminated seat must not ramp",
+                Phase3Planner.rampSafe(ai));
+    }
+
+    @Test
     public void liveAttackTaxUrgencyAggregatesMultiplayerPressureOnlyInPhase3() throws Exception {
         Game game = initMultiplayerGame(4);
         Player ai = game.getPlayers().get(0);
