@@ -83,6 +83,7 @@ public final class SmartAi {
             return true;
         }
         long combinedDamage = 0;
+        int combinedAttackers = 0;
         for (final Player rival : ai.getOpponents()) {
             int attackers = 0;
             long damage = 0;
@@ -101,9 +102,11 @@ public final class SmartAi {
             // largest single army. Keep Phase 2 behavior when disabled.
             if (on(ai, PHASE3)) {
                 combinedDamage = Phase3Planner.saturatedAdd(combinedDamage, damage);
+                combinedAttackers = Math.min(4, combinedAttackers + attackers);
             }
         }
-        return on(ai, PHASE3) && combinedDamage >= Math.max(6, ai.getLife() / 2);
+        return on(ai, PHASE3) && (combinedAttackers >= 4
+                || combinedDamage >= Math.max(6, ai.getLife() / 2));
     }
 
     /** "Creatures can't attack you unless their controller pays ..." */
