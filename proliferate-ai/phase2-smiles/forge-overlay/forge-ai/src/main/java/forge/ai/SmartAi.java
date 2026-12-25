@@ -79,6 +79,9 @@ public final class SmartAi {
 
     /** One rival has four attackers or more, or half the AI's life in power (at least 6). */
     static boolean bigAttackThreatens(final Player ai) {
+        if (ai == null || ai.getLife() <= 0) {
+            return true;
+        }
         long combinedDamage = 0;
         for (final Player rival : ai.getOpponents()) {
             int attackers = 0;
