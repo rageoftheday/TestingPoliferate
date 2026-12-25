@@ -26,7 +26,7 @@ public class Phase3LiveGameFixtureTest extends SimulationTest {
         AssertJUnit.assertNotNull(rock);
         AssertJUnit.assertTrue("No opposing creatures should permit ramp",
                 Phase3Planner.rampSafe(ai));
-        AssertJUnit.assertFalse("Experimental policy must be off by default",
+        AssertJUnit.assertTrue("Phase 3 policy must be on by default",
                 SmartAi.on(ai, SmartAi.PHASE3));
         SmartAi.turnOn(game, SmartAi.PHASE3);
         AssertJUnit.assertTrue("Explicit opt-in must enable Phase 3",
@@ -115,15 +115,18 @@ public class Phase3LiveGameFixtureTest extends SimulationTest {
         java.lang.reflect.Method ramp = SmartAi.class.getDeclaredMethod("rampsNow",
                 Player.class, Card.class);
         ramp.setAccessible(true);
-        AssertJUnit.assertFalse("Phase 3 must be off before opt-in",
+        AssertJUnit.assertTrue("Phase 3 must be enabled by default",
                 SmartAi.on(ai, SmartAi.PHASE3));
-        AssertJUnit.assertTrue("Phase 2 should allow mana rock development",
+        AssertJUnit.assertFalse("Default Phase 3 rejects ramp at six incoming damage",
                 ((Boolean) ramp.invoke(null, ai, rock)).booleanValue());
-        SmartAi.turnOn(game, SmartAi.PHASE3);
-        AssertJUnit.assertTrue("Phase 3 must be enabled after opt-in",
-                SmartAi.on(ai, SmartAi.PHASE3));
-        AssertJUnit.assertFalse("Phase 3 should reject ramp at six incoming damage",
-                ((Boolean) ramp.invoke(null, ai, rock)).booleanValue());
+        java.util.function.BiPredicate<Player, String> prior = SmartAi.test;
+        try {
+            SmartAi.test = (seat, piece) -> !SmartAi.PHASE3.equals(piece);
+            AssertJUnit.assertTrue("Phase 2 comparison allows mana rock development",
+                    ((Boolean) ramp.invoke(null, ai, rock)).booleanValue());
+        } finally {
+            SmartAi.test = prior;
+        }
     }
     @Test
     public void phase3DoesNotVetoRampWithoutCombatPressure() throws Exception {
