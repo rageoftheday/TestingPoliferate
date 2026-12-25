@@ -221,10 +221,18 @@ public class Phase3LiveGameFixtureTest extends SimulationTest {
                 bear.setSickness(false);
             }
         }
-        AssertJUnit.assertTrue("Baseline allows ramp despite distributed pressure",
+        AssertJUnit.assertFalse("Default-on Phase 3 rejects combined multiplayer pressure",
                 ((Boolean) ramp.invoke(null, ai, rock)).booleanValue());
-        SmartAi.turnOn(game, SmartAi.PHASE3);
-        AssertJUnit.assertFalse("Phase 3 must reject ramp across three opponents",
+        // Temporarily disable Phase 3 for a Phase 2 baseline comparison, then
+        // restore the shared test hook even when an assertion fails.
+        try {
+            SmartAi.test = (seat, piece) -> !SmartAi.PHASE3.equals(piece);
+            AssertJUnit.assertTrue("Phase 2 baseline allows ramp despite distributed pressure",
+                    ((Boolean) ramp.invoke(null, ai, rock)).booleanValue());
+        } finally {
+            SmartAi.test = null;
+        }
+        AssertJUnit.assertFalse("Restored default-on Phase 3 rejects ramp across three opponents",
                 ((Boolean) ramp.invoke(null, ai, rock)).booleanValue());
     }
     @Test
