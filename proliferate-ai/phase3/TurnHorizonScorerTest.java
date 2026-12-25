@@ -69,6 +69,18 @@ public final class TurnHorizonScorerTest {
                 : "Equal-scoring choices should use stable action-name ordering";
         assert TurnHorizonScorer.choose(List.of(tieZ, tieA)).action().equals("alpha")
                 : "Tie-break must be independent of input order";
-        System.out.println("Phase 3 horizon scorer: deterministic tie-break checks passed");
+        var illegalJackpot = new TurnHorizonScorer.Candidate("illegal jackpot",
+                p(100, 0, 100, 100, 100, 100), p(100, 0, 100, 100, 100, 100), 1);
+        assert TurnHorizonScorer.chooseLegal(List.of(illegalJackpot, tieA),
+                java.util.Set.of("alpha")).action().equals("alpha")
+                : "An illegal high-scoring action must never be chosen";
+        assert TurnHorizonScorer.chooseLegal(List.of(tieA, illegalJackpot),
+                java.util.Set.of("alpha")).action().equals("alpha")
+                : "Legal filtering must be independent of candidate order";
+        try {
+            TurnHorizonScorer.chooseLegal(List.of(illegalJackpot), java.util.Set.of("alpha"));
+            throw new AssertionError("No legal candidates should fail closed");
+        } catch (IllegalArgumentException expected) { }
+        System.out.println("Phase 3 horizon scorer: legal-action filter checks passed");
     }
 }
