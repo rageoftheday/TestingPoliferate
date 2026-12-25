@@ -33,7 +33,7 @@ public final class Phase3RampPolicyBenchmark {
             System.out.println(c.id + "," + c.life + "," + total + ",true,"
                     + phase3 + "," + c.expectedAllow);
         }
-        System.out.println("# " + CASES.length + " policy scenarios verified; "
+        System.err.println(CASES.length + " policy scenarios verified; "
                 + changed + " differ from the permissive Phase 2 budget baseline.");
     }
 }
