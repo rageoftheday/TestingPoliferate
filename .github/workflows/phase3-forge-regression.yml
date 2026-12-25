@@ -74,7 +74,18 @@ jobs:
           sudo apt-get install -y xvfb libgtk-3-0 libasound2t64
       - name: Run Forge regression under virtual display
         working-directory: forge-source
-        run: xvfb-run -a -s '-screen 0 1920x1080x24' mvn -B -ntp test -DfailIfNoTests=false
+        run: |
+          for attempt in 1 2 3; do
+            if xvfb-run -a -s '-screen 0 1920x1080x24' mvn -B -ntp test -DfailIfNoTests=false; then
+              exit 0
+            fi
+            if [ "$attempt" -eq 3 ]; then
+              echo 'Forge Maven regression failed after 3 attempts; inspect logs to distinguish dependency retrieval from test failure.' >&2
+              exit 1
+            fi
+            echo "Forge Maven attempt $attempt failed; retrying after dependency/network cooldown..."
+            sleep $((attempt * 30))
+          done
       - name: Verify live Phase 3 budget and feature gate after regression
         run: |
           mkdir -p phase3-test-classes
