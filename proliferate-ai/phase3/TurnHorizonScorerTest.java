@@ -13,10 +13,19 @@ public final class TurnHorizonScorerTest {
         var ramp = new TurnHorizonScorer.Candidate("ramp",p(20,1,3,3,5,1),p(20,1,7,4,8,3),1);
         var small = new TurnHorizonScorer.Candidate("small threat",p(20,1,5,3,5,1),p(20,1,5,3,5,1),1);
         assert TurnHorizonScorer.choose(List.of(small,ramp)).action().equals("ramp") : "Future payoff must count";
+        // Large speculative future rewards must never justify dying immediately.
+        var doomedJackpot = new TurnHorizonScorer.Candidate("doomed jackpot",
+                p(5, 6, 0, 0, 0, 0), p(100, 0, 100000, 100000, 100000, 100000), 1);
+        var survive = new TurnHorizonScorer.Candidate("survive",
+                p(5, 4, 0, 0, 0, 0), p(5, 4, 0, 0, 0, 0), 1);
+        assert TurnHorizonScorer.choose(List.of(doomedJackpot, survive)).action().equals("survive")
+                : "Immediate survival must take priority over unlimited future payoff";
+        assert TurnHorizonScorer.choose(List.of(survive, doomedJackpot)).action().equals("survive")
+                : "Survival priority must not depend on candidate order";
         try {
             TurnHorizonScorer.evaluate(new TurnHorizonScorer.Candidate("invalid",p(1,0,0,0,0,0),p(1,0,0,0,0,0),1.5));
             throw new AssertionError("Invalid probability accepted");
         } catch (IllegalArgumentException expected) { }
-        System.out.println("Phase 3 horizon scorer: 3 assertions passed");
+        System.out.println("Phase 3 horizon scorer: 5 assertions passed");
     }
 }
