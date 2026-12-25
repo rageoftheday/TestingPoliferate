@@ -165,4 +165,37 @@ public class Phase3LiveGameFixtureTest extends SimulationTest {
                 Phase3Planner.rampSafe(ai),
                 (Boolean) ramp.invoke(null, ai, rock));
     }
+    private Game initThreePlayerGame() {
+        java.util.List<forge.game.player.RegisteredPlayer> players = new java.util.ArrayList<>();
+        for (int i = 0; i < 3; i++) {
+            players.add(new forge.game.player.RegisteredPlayer(new forge.deck.Deck())
+                    .setPlayer(new forge.ai.LobbyPlayerAi("phase3-player-" + i, null)));
+        }
+        forge.game.GameRules rules = new forge.game.GameRules(forge.game.GameType.Constructed);
+        forge.game.Match match = new forge.game.Match(rules, players, "Phase 3 multiplayer fixture");
+        Game game = new Game(players, rules, match);
+        game.setAge(forge.game.GameStage.Play);
+        game.EXPERIMENTAL_RESTORE_SNAPSHOT = false;
+        return game;
+    }
+
+    @Test
+    public void twoRivalsCombineIntoUnsafeCombatPressure() {
+        Game game = initThreePlayerGame();
+        Player ai = game.getPlayers().get(0);
+        Player rivalA = game.getPlayers().get(1);
+        Player rivalB = game.getPlayers().get(2);
+        game.getPhaseHandler().devModeSet(PhaseType.MAIN1, ai);
+        // Each rival contributes four damage, below the six-damage
+        // budget. Both together threaten eight, so ramp must be vetoed.
+        for (Player rival : new Player[]{rivalA, rivalB}) {
+            for (int i = 0; i < 2; i++) {
+                Card bear = addCard("Runeclaw Bear", rival);
+                bear.setSickness(false);
+            }
+        }
+        AssertJUnit.assertEquals(2, ai.getOpponents().size());
+        AssertJUnit.assertFalse("Two modest rivals must combine into unsafe pressure",
+                Phase3Planner.rampSafe(ai));
+    }
 }
