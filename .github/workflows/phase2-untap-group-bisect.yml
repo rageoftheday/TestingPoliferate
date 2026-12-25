@@ -1,0 +1,80 @@
+name: Phase 2 untap dependency-group bisect
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - development/proliferate-ai-0.3.4
+    paths:
+      - '.github/workflows/phase2-untap-group-bisect.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  group-bisect:
+    strategy:
+      fail-fast: false
+      matrix:
+        revert_group: [core, ai, game-ability, game-card-combat, game-trigger-stack, game-other]
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            proliferate-ai/phase2-smiles/reconstruct_forge_overlay.py
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install desktop test prerequisites
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y xvfb libgtk-3-0 libasound2t64
+      - name: Checkout pinned Forge and apply complete Phase 2 overlay
+        run: |
+          git clone --filter=blob:none --no-checkout https://github.com/Card-Forge/forge.git forge-source
+          git -C forge-source checkout 50b6a8fa93451e515a292cabe90690a4a1dbe299
+          python proliferate-ai/phase2-smiles/reconstruct_forge_overlay.py --output phase2-overlay
+          cp -a phase2-overlay/. forge-source/
+          rm forge-source/PHASE2-VERIFICATION.json
+      - name: Restore baseline for selected dependency group
+        env:
+          REVERT_GROUP: ${{ matrix.revert_group }}
+        run: |
+          python - <<'PY'
+          import os,subprocess,pathlib
+          group=os.environ["REVERT_GROUP"]
+          root=pathlib.Path("forge-source")
+          paths=subprocess.check_output(["git","-C",str(root),"diff","--name-only"],text=True).splitlines()
+          def selected(p):
+              if group=="core":return p.startswith("forge-core/")
+              if group=="ai":return p.startswith("forge-ai/")
+              if not p.startswith("forge-game/"):return False
+              if group=="game-ability":return "/ability/" in p or "/spellability/" in p
+              if group=="game-card-combat":return "/card/" in p or "/combat/" in p
+              if group=="game-trigger-stack":return "/trigger/" in p or "/replacement/" in p or "/zone/" in p
+              if group=="game-other":return not any(t in p for t in ("/ability/","/spellability/","/card/","/combat/","/trigger/","/replacement/","/zone/"))
+              return False
+          restore=[p for p in paths if selected(p)]
+          pathlib.Path("reverted-files.txt").write_text("\n".join(restore)+"\n")
+          print(f"Restoring {len(restore)} baseline files for group {group}")
+          if restore:subprocess.run(["git","-C",str(root),"restore","--source=HEAD","--",*restore],check=True)
+          PY
+      - name: Run untap tests with compilation failures reported separately
+        working-directory: forge-source
+        run: xvfb-run -a mvn -B -ntp -pl forge-gui-desktop -am test -DfailIfNoTests=false -Dsurefire.failIfNoSpecifiedTests=false -Dtest=UntapStepCastTest
+      - name: Preserve restored file list and test reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: untap-group-${{ matrix.revert_group }}
+          path: |
+            reverted-files.txt
+            forge-source/**/target/surefire-reports/
+          if-no-files-found: warn
