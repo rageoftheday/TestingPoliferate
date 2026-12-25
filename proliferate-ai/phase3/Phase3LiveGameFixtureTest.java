@@ -270,6 +270,30 @@ public class Phase3LiveGameFixtureTest extends SimulationTest {
     }
 
     @Test
+    public void rampDecisionReevaluatesLifeTotalWithoutChangingBoard() throws Exception {
+        Game game = initAndCreateGame();
+        Player ai = game.getPlayers().get(1);
+        Player rival = game.getPlayers().get(0);
+        game.getPhaseHandler().devModeSet(PhaseType.MAIN1, ai);
+        Card rock = addCard("Sol Ring", ai);
+        addCardToZone("Colossal Dreadmaw", ai, forge.game.zone.ZoneType.Hand);
+        Card bear = addCard("Runeclaw Bear", rival);
+        bear.setSickness(false);
+        java.lang.reflect.Method ramp = SmartAi.class.getDeclaredMethod("rampsNow",
+                Player.class, Card.class);
+        ramp.setAccessible(true);
+        AssertJUnit.assertTrue("At 20 life, two potential damage permits ramp",
+                ((Boolean) ramp.invoke(null, ai, rock)).booleanValue());
+        // Same legal card options, but the immediate survival budget shrinks.
+        ai.setLife(6, null);
+        AssertJUnit.assertFalse("At six life, two damage exhausts the ramp safety budget",
+                ((Boolean) ramp.invoke(null, ai, rock)).booleanValue());
+        ai.setLife(20, null);
+        AssertJUnit.assertTrue("Recovering life should restore the same legal ramp option",
+                ((Boolean) ramp.invoke(null, ai, rock)).booleanValue());
+    }
+
+    @Test
     public void fourPlayerSingleSmallRivalStillAllowsDevelopment() throws Exception {
         Game game = initMultiplayerGame(4);
         Player ai = game.getPlayers().get(0);
