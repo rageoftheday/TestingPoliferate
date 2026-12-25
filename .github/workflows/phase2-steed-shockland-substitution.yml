@@ -1,4 +1,4 @@
-name: Phase 2 Phantom Steed basic Island diagnostic
+name: Phase 2 Phantom Steed Swamp combo-break diagnostic
 on:
   workflow_dispatch:
   push:
@@ -7,7 +7,7 @@ on:
 permissions:
   contents: read
 jobs:
-  basic-island:
+  swamp-combo-break:
     runs-on: ubuntu-latest
     timeout-minutes: 90
     steps:
@@ -35,15 +35,15 @@ jobs:
           cp -a phase2-overlay/. forge-source/
           python proliferate-ai/phase2-smiles/apply_phantom_steed_ai_guard.py forge-source
           python proliferate-ai/phase2-smiles/exclude_steed_revolt_combo.py forge-source
-      - name: Substitute basic Island in isolated test only
+      - name: Replace Nature's Revolt with Swamp in isolated test only
         run: python proliferate-ai/phase2-smiles/use_hallowed_fountain_in_untap_test.py forge-source
-      - name: Run all three untap tests with alternate shock land
+      - name: Run untap tests with Steam Vents and Swamp
         working-directory: forge-source
         run: xvfb-run -a mvn -B -ntp -pl forge-gui-desktop -am test -DfailIfNoTests=false -Dsurefire.failIfNoSpecifiedTests=false -Dtest=UntapStepCastTest
       - name: Save reports
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: alternate-shockland-untap-reports
+          name: swamp-combo-break-untap-reports
           path: forge-source/**/target/surefire-reports/
           if-no-files-found: warn
