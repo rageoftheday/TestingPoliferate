@@ -49,6 +49,13 @@ The following files are **test/experimental code, not additional production hook
 
 **Release designation:** Phase 3 **early integration / preview**, not Phase 3 complete.
 
+## Verified default-enabled regression (December 25)
+
+- [Forge regression run 51834078598](https://github.com/rageoftheday/TestingPoliferate/actions/runs/51834078598) completed successfully on commit `dc5c03db` (default-ON Phase 3). Maven reported **BUILD SUCCESS**, final module summary **2,643 tests, 0 failures, 0 errors, 11 skipped**; the TestSuite line reports 2,644 tests and 12 skipped. Three `UntapStepCastTest` cases remain explicitly excluded.
+- The earlier failure [run 51831118795](https://github.com/rageoftheday/TestingPoliferate/actions/runs/51831118795) was a real multiplayer fixture assertion still assuming default-OFF; test correction `5707491` compares default-ON behavior with a temporarily disabled Phase 2 baseline and restores the test hook in `finally`.
+- [run 51833916804](https://github.com/rageoftheday/TestingPoliferate/actions/runs/51833916804) failed during Phase 2 reconstruction on upstream HTTP 503, not a Forge test failure. Workflow retry commit `dc5c03d` subsequently passed.
+- **Not established:** unmodified full suite, live multi-turn/Commander/MDFC integration, paired seeded match superiority, or Smiles target-app build.
+
 ## December 25 activation update
 
-User explicitly requested Phase 3 enabled by default for Smiles's integration. `SmartAi.PHASE3` was removed from `OFF` in commit `2b1837d`; real Forge fixture default/Phase 2 comparison assertions updated in commit `3d5acc3`. **CI must pass on these new commits before integration certification.** This enables the implemented ramp gate only; standalone multi-turn and Commander models remain unwired. This is an intentional behavioral change from the earlier default-OFF integration recommendation.
+User explicitly requested Phase 3 enabled by default for Smiles's integration. `SmartAi.PHASE3` was removed from `OFF` in commit `2b1837d`; real Forge fixture default/Phase 2 comparison assertions updated in commit `3d5acc3`. **The documented Forge regression subsequently passed on commit `dc5c03d` (run 51834078598), with the stated exclusions.** This enables the implemented ramp gate only; standalone multi-turn and Commander models remain unwired. This is an intentional behavioral change from the earlier default-OFF integration recommendation.
