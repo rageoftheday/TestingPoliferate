@@ -8,6 +8,7 @@ import argparse
 import csv
 import hashlib
 import io
+import zipfile
 import json
 from pathlib import Path
 import sys
@@ -20,6 +21,9 @@ BACKUP = "desktop-backup"
 ROOT = ("Poliferate-Patches/0.3.4/"
         "ai-survival-20261223-132011-f66e4bd5/"
         "Proliferate-main/engine/forge/")
+ARCHIVE = ("https://raw.githubusercontent.com/" + REPO + "/desktop-backup/"
+           "Poliferate-Patches/0.3.4/Phase2-Compact-Source-Exporter-r2/"
+           "Phase2-Compact-Source-Exporter-r2/output/Phase2-Changed-Source.zip")
 MANIFEST = ("https://raw.githubusercontent.com/" + REPO +
             "/development/proliferate-ai-0.3.4/"
             "proliferate-ai/phase2-smiles/FORGE-INCLUDED-FILES-SHA256.csv")
@@ -42,6 +46,7 @@ def main():
         return 2
     if not args.dry_run:
         output.mkdir(parents=True, exist_ok=True)
+    archive = zipfile.ZipFile(io.BytesIO(get(ARCHIVE)))
     results = []
     for index, row in enumerate(rows, 1):
         relative = row["Path"].replace("\\", "/")
@@ -54,15 +59,24 @@ def main():
             content = get(url)
             digest = hashlib.sha256(content).hexdigest().upper()
             valid = digest == row["SHA256"].upper() and len(content) == int(row["Bytes"])
+            origin = "backup-tree"
+            if not valid:
+                # The compact archive is the immutable snapshot corresponding to the
+                # manifest. Prefer its bytes only when their checksum matches.
+                archived_path = "Proliferate-main/engine/forge/" + relative
+                content = archive.read(archived_path)
+                digest = hashlib.sha256(content).hexdigest().upper()
+                valid = digest == row["SHA256"].upper() and len(content) == int(row["Bytes"])
+                origin = "archived-zip"
             if valid and not args.dry_run:
                 target = output / rel
                 target.parent.mkdir(parents=True, exist_ok=True)
                 target.write_bytes(content)
-            result = {"path": relative, "type": row["Type"], "verified": valid,
+            result = {"path": relative, "type": row["Type"], "origin": origin, "verified": valid,
                       "sha256": digest, "bytes": len(content)}
             if not valid:
                 result["error"] = "Manifest digest or byte count mismatch"
-        except (HTTPError, OSError, ValueError) as error:
+        except (HTTPError, OSError, ValueError, KeyError, zipfile.BadZipFile) as error:
             result = {"path": relative, "type": row["Type"],
                       "verified": False, "error": str(error)}
         results.append(result)
