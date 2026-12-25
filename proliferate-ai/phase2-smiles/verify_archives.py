@@ -76,6 +76,9 @@ def main():
         results.append(result)
         print(f"{label}: {result.get('verified', 0)}/{result.get('manifest_rows', '?')} verified; "
               f"{result['failed']} failures")
+    for result in results:
+        for failure in result.get("failures", []):
+            print("FAIL", result["source"], failure, file=sys.stderr)
     with open(args.report, "w", encoding="utf-8") as output:
         json.dump({"results": results, "scope": "archive integrity only; not a build or regression certification"},
                   output, indent=2)
