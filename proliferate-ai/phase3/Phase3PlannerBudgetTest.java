@@ -1,30 +1,22 @@
 package forge.ai;
 
-import org.junit.jupiter.api.Test;
-import static org.junit.jupiter.api.Assertions.*;
-
-/** Deterministic Phase 3 ramp budget tests; no mock combat state required. */
-public class Phase3PlannerBudgetTest {
-    @Test void noDamageAllowsRamp() {
-        assertTrue(Phase3Planner.damageBudgetSafe(40, 0));
+/** Standalone deterministic budget checks, compiled against the real Forge AI classes. */
+public final class Phase3PlannerBudgetTest {
+    private static void check(boolean expected, int life, long damage, String scenario) {
+        boolean actual = Phase3Planner.damageBudgetSafe(life, damage);
+        if (actual != expected) {
+            throw new AssertionError(scenario + ": expected " + expected + ", got " + actual);
+        }
     }
-    @Test void combinedNonlethalMultiplayerPressureBlocksRamp() {
-        // Two opponents each threatening 7 damage: neither is lethal,
-        // but 14 combined exceeds the one-third-life reserve at 40 life.
-        assertFalse(Phase3Planner.damageBudgetSafe(40, 7 + 7));
-    }
-    @Test void belowBudgetAllowsRamp() {
-        assertTrue(Phase3Planner.damageBudgetSafe(40, 12));
-    }
-    @Test void exactlyAtBudgetBlocksRamp() {
-        assertFalse(Phase3Planner.damageBudgetSafe(40, 13));
-    }
-    @Test void lethalAndInvalidLifeBlockRamp() {
-        assertFalse(Phase3Planner.damageBudgetSafe(10, 10));
-        assertFalse(Phase3Planner.damageBudgetSafe(0, 0));
-        assertFalse(Phase3Planner.damageBudgetSafe(-1, 0));
-    }
-    @Test void negativeDamageIsInvalid() {
-        assertFalse(Phase3Planner.damageBudgetSafe(40, -1));
+    public static void main(String[] args) {
+        check(true, 40, 0, "no pressure");
+        check(true, 40, 12, "below threshold");
+        check(false, 40, 7 + 7, "two nonlethal opponents together exceed budget");
+        check(false, 40, 13, "exact threshold");
+        check(false, 10, 10, "lethal");
+        check(false, 0, 0, "zero life");
+        check(false, -1, 0, "negative life");
+        check(false, 40, -1, "negative projected damage");
+        System.out.println("Phase 3 damage budget: 8 deterministic checks passed");
     }
 }
