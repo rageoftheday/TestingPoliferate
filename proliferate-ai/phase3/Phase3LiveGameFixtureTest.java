@@ -44,4 +44,37 @@ public class Phase3LiveGameFixtureTest extends SimulationTest {
         AssertJUnit.assertTrue("One small attacker at 20 life should not veto ramp",
                 Phase3Planner.rampSafe(ai));
     }
+    @Test
+    public void lethalUnblockedCreaturePressureVetoesRamp() {
+        Game game = initAndCreateGame();
+        Player ai = game.getPlayers().get(1);
+        Player rival = game.getPlayers().get(0);
+        game.getPhaseHandler().devModeSet(PhaseType.MAIN1, ai);
+        // Ten 2-power creatures threaten the default 20-life player.
+        // They are real Forge cards and next-turn attack eligibility is
+        // evaluated by Phase3Planner, not a mocked damage number.
+        for (int i = 0; i < 10; i++) {
+            Card bear = addCard("Runeclaw Bear", rival);
+            bear.setSickness(false);
+        }
+        AssertJUnit.assertEquals(10, rival.getCreaturesInPlay().size());
+        AssertJUnit.assertFalse("Lethal opposing combat pressure must veto ramp",
+                Phase3Planner.rampSafe(ai));
+    }
+
+    @Test
+    public void thresholdPressureVetoesRampBeforeLethal() {
+        Game game = initAndCreateGame();
+        Player ai = game.getPlayers().get(1);
+        Player rival = game.getPlayers().get(0);
+        game.getPhaseHandler().devModeSet(PhaseType.MAIN1, ai);
+        // Four 2-power creatures exceed the 20-life / 3 safety budget.
+        for (int i = 0; i < 4; i++) {
+            Card bear = addCard("Runeclaw Bear", rival);
+            bear.setSickness(false);
+        }
+        AssertJUnit.assertFalse("Eight projected damage must veto ramp at 20 life",
+                Phase3Planner.rampSafe(ai));
+    }
+
 }
