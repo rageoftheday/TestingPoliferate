@@ -26,6 +26,14 @@ public final class TurnHorizonScorerTest {
             TurnHorizonScorer.evaluate(new TurnHorizonScorer.Candidate("invalid",p(1,0,0,0,0,0),p(1,0,0,0,0,0),1.5));
             throw new AssertionError("Invalid probability accepted");
         } catch (IllegalArgumentException expected) { }
+        var almostSurvive = new TurnHorizonScorer.Candidate("least damage",
+                p(5, 6, 0, 0, 0, 0), p(5, 6, 0, 0, 0, 0), 1);
+        var overkillJackpot = new TurnHorizonScorer.Candidate("overkill jackpot",
+                p(5, 20, 0, 0, 0, 0), p(100, 0, 10000, 10000, 10000, 10000), 1);
+        assert TurnHorizonScorer.choose(List.of(overkillJackpot, almostSurvive)).action().equals("least damage")
+                : "When all lines are lethal, minimize immediate lethal deficit";
+        assert TurnHorizonScorer.choose(List.of(almostSurvive, overkillJackpot)).action().equals("least damage")
+                : "Lethal-deficit priority must not depend on candidate order";
         try {
             TurnHorizonScorer.score(p(20, 0, Double.MAX_VALUE, 0, 0, 0));
             throw new AssertionError("Overflowed immediate score accepted");
@@ -36,6 +44,6 @@ public final class TurnHorizonScorerTest {
                     p(20, 0, Double.MAX_VALUE / 3.1, 0, 0, 0), 1));
             throw new AssertionError("Overflowed horizon score accepted");
         } catch (IllegalArgumentException expected) { }
-        System.out.println("Phase 3 horizon scorer: 7 assertions passed");
+        System.out.println("Phase 3 horizon scorer: 9 assertions passed");
     }
 }
