@@ -90,6 +90,76 @@ public class Phase3LiveGameFixtureTest extends SimulationTest {
     }
 
     @Test
+    public void realCommanderLedgerChangesLiveRampAndTaxUrgency() throws Exception {
+        Game game = initMultiplayerGame(4);
+        game.getRules().addAppliedVariant(forge.game.GameType.Commander);
+        Player ai = game.getPlayers().get(0);
+        Player rival = game.getPlayers().get(1);
+        Player other = game.getPlayers().get(2);
+        for (Player seat : game.getPlayers()) {
+            seat.setLife(40, null);
+        }
+        game.getPhaseHandler().devModeSet(PhaseType.MAIN1, ai);
+        Card rock = addCard("Sol Ring", ai);
+        addCardToZone("Colossal Dreadmaw", ai, forge.game.zone.ZoneType.Hand);
+        Card tymna = addCard("Tymna the Weaver", rival);
+        Card thrasios = addCard("Thrasios, Triton Hero", rival);
+        Card isamaru = addCard("Isamaru, Hound of Konda", other);
+        rival.addCommander(tymna);
+        rival.addCommander(thrasios);
+        other.addCommander(isamaru);
+        for (Card commander : new Card[]{tymna, thrasios, isamaru}) {
+            commander.setSickness(false);
+        }
+        ai.addCommanderDamage(tymna, 12);
+        ai.addCommanderDamage(thrasios, 9);
+        ai.addCommanderDamage(isamaru, 10);
+        java.lang.reflect.Method ramp = SmartAi.class.getDeclaredMethod("rampsNow",
+                Player.class, Card.class);
+        ramp.setAccessible(true);
+        java.lang.reflect.Method threat = SmartAi.class.getDeclaredMethod("bigAttackThreatens", Player.class);
+        threat.setAccessible(true);
+        AssertJUnit.assertFalse("Partner or opponent commander damage must not pool",
+                Phase3Planner.commanderLethalThreat(ai));
+        AssertJUnit.assertTrue("Small nonlethal commander attacks permit ramp at 40 life",
+                ((Boolean) ramp.invoke(null, ai, rock)).booleanValue());
+        ai.addCommanderDamage(tymna, 7);
+        AssertJUnit.assertEquals(19, ai.getCommanderDamage(tymna));
+        AssertJUnit.assertTrue("Nineteen prior damage plus two from the same commander is lethal",
+                Phase3Planner.commanderLethalThreat(ai));
+        AssertJUnit.assertFalse("Live Phase 3 ramp must respect individual commander lethality",
+                ((Boolean) ramp.invoke(null, ai, rock)).booleanValue());
+        AssertJUnit.assertTrue("Live attack-tax urgency must respect commander lethality",
+                ((Boolean) threat.invoke(null, ai)).booleanValue());
+        SmartAi.setPhase3Enabled(ai, false);
+        AssertJUnit.assertTrue("Phase 2 comparison remains unchanged",
+                ((Boolean) ramp.invoke(null, ai, rock)).booleanValue());
+        AssertJUnit.assertFalse("Phase 2 attack-tax threshold remains unchanged",
+                ((Boolean) threat.invoke(null, ai)).booleanValue());
+        SmartAi.clearPhase3Override(ai);
+        rival.getZone(forge.game.zone.ZoneType.Battlefield).remove(tymna);
+        AssertJUnit.assertFalse("Commander damage history alone is not an incoming attack",
+                Phase3Planner.commanderLethalThreat(ai));
+        AssertJUnit.assertTrue("Removing the lethal attacker restores ramp",
+                ((Boolean) ramp.invoke(null, ai, rock)).booleanValue());
+    }
+
+    @Test
+    public void commanderWarningDoesNotChangeConstructedRules() {
+        Game game = initAndCreateGame();
+        Player ai = game.getPlayers().get(1);
+        Player rival = game.getPlayers().get(0);
+        ai.setLife(40, null);
+        game.getPhaseHandler().devModeSet(PhaseType.MAIN1, ai);
+        Card isamaru = addCard("Isamaru, Hound of Konda", rival);
+        rival.addCommander(isamaru);
+        isamaru.setSickness(false);
+        ai.addCommanderDamage(isamaru, 20);
+        AssertJUnit.assertFalse("Non-Commander variants must ignore commander damage",
+                Phase3Planner.commanderLethalThreat(ai));
+    }
+
+    @Test
     public void noOpposingAttackersPermitRamp() {
         Game game = initAndCreateGame();
         Player ai = game.getPlayers().get(1);

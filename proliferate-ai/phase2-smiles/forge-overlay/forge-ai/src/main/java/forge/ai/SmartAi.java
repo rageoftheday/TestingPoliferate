@@ -109,6 +109,9 @@ public final class SmartAi {
         if (ai == null || ai.getLife() <= 0) {
             return true;
         }
+        if (on(ai, PHASE3) && Phase3Planner.commanderLethalThreat(ai)) {
+            return true;
+        }
         long combinedDamage = 0;
         int combinedAttackers = 0;
         for (final Player rival : ai.getOpponents()) {

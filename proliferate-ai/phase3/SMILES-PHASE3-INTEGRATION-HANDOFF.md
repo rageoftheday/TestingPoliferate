@@ -4,24 +4,25 @@
 
 ## Integrate together as one reviewed source change
 
-The *actual live integration* is exactly these two overlay files, on top of the reconstructed Phase 2 Forge source:
+The *actual live integration* is these two overlay files and the shared Commander model, on top of the reconstructed Phase 2 Forge source:
 
 1. `proliferate-ai/phase2-smiles/forge-overlay/forge-ai/src/main/java/forge/ai/SmartAi.java` — adds `SmartAi.PHASE3` (ON by default) and gates the existing ramp decision.
 2. `proliferate-ai/phase2-smiles/forge-overlay/forge-ai/src/main/java/forge/ai/Phase3Planner.java` — estimates combined next-turn eligible attacker damage across opponents and screens risky ramp.
+3. `proliferate-ai/phase3/CommanderThreatModel.java` — copy this same shared model into `forge-ai/src/main/java/phase3/CommanderThreatModel.java`; the planner consumes actual Forge per-commander damage history.
 
 The following files are **test/experimental code, not additional production hooks**:
 
 - `proliferate-ai/phase3/Phase3LiveGameFixtureTest.java` — real Forge Game/Player/Card integration fixtures; copy to `forge-gui-desktop/src/test/java/forge/ai/simulation/` for testing.
 - `proliferate-ai/phase3/Phase3PlannerBudgetTest.java` — deterministic arithmetic and feature-gate checks.
 - `proliferate-ai/phase3/Phase3RampPolicyBenchmark.java` — policy scenarios, **not win-rate measurements**.
-- `proliferate-ai/phase3/TurnHorizonScorer.java`, `MultiplayerThreatModel.java`, `CommanderThreatModel.java` and their corresponding tests — standalone research prototypes; **not wired into Forge gameplay**.
+- `proliferate-ai/phase3/TurnHorizonScorer.java`, `MultiplayerThreatModel.java` and their corresponding tests — standalone research prototypes; **not wired into Forge gameplay**.
 
 ## Reproduce the validated build
 
 - Java 17, Maven 3.9.x, Python 3.10+.
 - Pinned Forge revision: `50b6a8fa93451e515a292cabe90690a4a1dbe299`.
 - Reconstruct and checksum-verify all 185 archived Phase 2 Forge files using `proliferate-ai/phase2-smiles/reconstruct_forge_overlay.py` (see `proliferate-ai/phase2-smiles/README.md`). Apply the verified Phase 2 overlay to an **isolated** checkout of the pinned Forge revision.
-- Follow `.github/workflows/phase3-forge-regression.yml` exactly for the Phase 2 compatibility guards, two Phase 3 overlay files, Forge fixture, Xvfb and Maven tests. Do not skip `apply_phantom_steed_ai_guard.py` or `exclude_steed_revolt_combo.py`.
+- Follow `.github/workflows/phase3-forge-regression.yml` exactly for the Phase 2 compatibility guards, two Phase 3 overlay files, shared Commander model, Forge fixture, Xvfb and Maven tests. Do not skip `apply_phantom_steed_ai_guard.py` or `exclude_steed_revolt_combo.py`.
 - Keep `SmartAi.PHASE3` ON by default. Turn it on explicitly in an isolated test game with `SmartAi.turnOn(game, SmartAi.PHASE3)`.
 - Do **not** overwrite `D:\Proliferate`. This is a source handoff, not a Windows binary installer. If distributing a Windows patch ZIP, add a BAT with DRY-RUN/APPLY/ROLLBACK, backups and checksums.
 
@@ -70,3 +71,13 @@ User explicitly requested Phase 3 enabled by default for Smiles's integration. `
 - The safety guard rejects a null or zero-life AI seat for threat assessment; the real Forge fixture verifies zero-life behavior.
 - **Integration file scope remains unchanged:** only the two production overlay files above are live; `Phase3LiveGameFixtureTest.java` is the integration test fixture. Pull the **current branch versions** rather than older archived copies.
 - **Unresolved:** legal action candidate evaluation, state-copy horizon integration, per-source Commander damage, MDFC choice, paired seeded match results, Smiles target-app verification, and full suite without known exclusions. Do not tag this Phase 3 100%.
+
+
+## Pending verification — seat-local comparison and Commander warning
+
+The earlier verified commit remains the release baseline until the new runs pass. The current candidate adds:
+
+- `SmartAi.setPhase3Enabled(Player, boolean)` and `clearPhase3Override(Player)`: explicitly configure every comparison seat. The assignment uses distinct match rules objects and stable seat IDs, including ordinary simulation copies. Legacy `SmartAi.test` remains for earlier Phase 2 tests but Phase 3 fixtures no longer mutate it. No paired win-rate results yet.
+- Live `Phase3Planner.commanderLethalThreat`: in the Commander variant, examine actual individual commander damage already taken and projected eligible unblocked combat damage (including inherent double strike). Never pool partners or different opponents. In Phase 3 this can veto ramp and raise the existing attack-tax urgency even at 40 life. Non-Commander variants retain their existing behavior.
+- Both Forge workflows install the same `CommanderThreatModel.java` source, not a second copy that can drift. It is now a required production dependency.
+- New real Forge fixtures exercise seat isolation, simulation copies and swapping policies, multiplayer partner/opponent damage isolation, and a lethal commander threshold. **Pending CI; not verified yet.** This is a conservative warning, not a full combat/probability simulation or complete Commander strategy.
