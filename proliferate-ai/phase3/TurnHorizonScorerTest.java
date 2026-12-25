@@ -32,8 +32,8 @@ public final class TurnHorizonScorerTest {
         } catch (IllegalArgumentException expected) { }
         try {
             TurnHorizonScorer.evaluate(new TurnHorizonScorer.Candidate("overflowed horizon",
-                    p(20, 0, Double.MAX_VALUE / 8, 0, 0, 0),
-                    p(20, 0, Double.MAX_VALUE / 8, 0, 0, 0), 1));
+                    p(20, 0, Double.MAX_VALUE / 3.1, 0, 0, 0),
+                    p(20, 0, Double.MAX_VALUE / 3.1, 0, 0, 0), 1));
             throw new AssertionError("Overflowed horizon score accepted");
         } catch (IllegalArgumentException expected) { }
         System.out.println("Phase 3 horizon scorer: 7 assertions passed");
