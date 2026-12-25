@@ -36,3 +36,14 @@ Do not claim Phase 3 complete until gameplay certification and handoff have pass
 5. Execute paired seed-and-seat-swapped matches; record per-game result, turns survived, mana development, missed lethal opportunities, and decision traces. Publish the complete raw results and sample count, not just a win percentage.
 
 Engineering completion estimate: **45% of Phase 3**, based on foundation and CI milestones; this is not a measured performance score.
+
+## Phase 3 hardening checkpoint (2026-12-25 UTC)
+
+- Phase 3 compiled Forge adapter and **13/13** deterministic checks: PASS, run 51740043108.
+- Phase 3 Forge Maven regression with three known `UntapStepCastTest` exclusions: PASS, run 51740043193.
+- Damage aggregation uses saturating long arithmetic, preventing overflow from turning enormous combat damage into a negative threat.
+- Feature remains OFF by default. This is not evidence of a higher match win rate.
+
+### Real-game certification is still blocked on an executable Forge fixture
+
+The deterministic harness verifies the live `SmartAi.phase3RampAllowed` gate with the feature OFF/ON, but uses a null Player for the ON case. That is an integration smoke test, **not** a real board-state test. A meaningful next fixture must instantiate a Game, players, opposing creatures, legal attack context and mana rock in hand; then compare actual `SmartAi.rampsNow` with the flag OFF versus ON on identical game states. Do not increase the engineering completion percentage for documentation or smoke tests alone.
