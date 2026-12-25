@@ -56,6 +56,8 @@ The outer manifest lists **1,032 candidate files**. Because the outer Proliferat
 7. Publish the resulting integration commit and a **verified** per-file additions/modifications/deletions report, including conflict resolutions, dependencies, checksums and test results.
 8. For any Windows patch package, provide BAT commands for `DRY-RUN`, `APPLY`, and `ROLLBACK`, with backups and safety checks. Do **not** write into `D:\Proliferate` during source review.
 
+**CI reconstruction:** [`phase2-reconstruct-forge.yml`](../../../.github/workflows/phase2-reconstruct-forge.yml) runs the 185-file reconstruction/checksum process on GitHub-hosted Ubuntu and uploads the resulting verified source overlay as an Actions artifact. This is distinct from the archive integrity workflow and does not claim to build the complete game. If GitHub Actions is disabled for this repository or no run is produced, execution remains unverified.
+
 ## Windows verification\n\nRun [`VERIFY-PHASE2.bat`](VERIFY-PHASE2.bat) from its own folder on a machine with Python 3.10+ and internet access. This only checks archived source ZIP integrity and writes `phase2-integrity-results.json`; it does not install anything.\n\n## Automated source integrity check
 
 - [Read-only ZIP/manifest verifier](verify_archives.py) downloads the two archived source ZIPs, validates every listed member's SHA-256 and byte count, and writes a JSON report. It does **not** execute or install archive contents.
