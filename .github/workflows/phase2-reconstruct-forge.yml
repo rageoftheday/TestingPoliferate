@@ -1,0 +1,38 @@
+name: Phase 2 full Forge source reconstruction
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - development/proliferate-ai-0.3.4
+    paths:
+      - 'proliferate-ai/phase2-smiles/reconstruct_forge_overlay.py'
+      - 'proliferate-ai/phase2-smiles/FORGE-INCLUDED-FILES-SHA256.csv'
+      - '.github/workflows/phase2-reconstruct-forge.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  reconstruct-and-verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            proliferate-ai/phase2-smiles/reconstruct_forge_overlay.py
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Reconstruct all 185 source files from desktop-backup and check SHA256
+        run: |
+          python proliferate-ai/phase2-smiles/reconstruct_forge_overlay.py --output phase2-verified-forge-overlay
+      - name: Upload verified overlay and per-file report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: phase2-verified-forge-overlay
+          path: phase2-verified-forge-overlay/
+          if-no-files-found: warn
