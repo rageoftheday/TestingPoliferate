@@ -25,8 +25,12 @@ public final class TurnHorizonScorer {
         final double margin = p.life() - Math.max(0, p.expectedIncomingDamage());
         final double survival = margin <= 0 ? -10000 - 100 * Math.abs(margin)
                 : 12 * Math.min(margin, 10) + 2 * Math.min(Math.max(0, margin - 10), 20);
-        return survival + 3 * p.boardValue() + 2.5 * p.cards() + 1.8 * p.mana()
-                + 8 * p.winProgress();
+        final double total = survival + 3 * p.boardValue() + 2.5 * p.cards()
+                + 1.8 * p.mana() + 8 * p.winProgress();
+        if (!Double.isFinite(total)) {
+            throw new IllegalArgumentException("Position score overflow");
+        }
+        return total;
     }
 
     public static Evaluation evaluate(final Candidate c) {
@@ -38,7 +42,11 @@ public final class TurnHorizonScorer {
         final double now = score(c.immediate());
         // A likely future position contributes, but never erases a current lethal threat.
         final double later = score(c.nextTurn());
-        return new Evaluation(c.name(), now, now + 0.55 * c.probabilityNextTurn() * later);
+        final double horizon = now + 0.55 * c.probabilityNextTurn() * later;
+        if (!Double.isFinite(horizon)) {
+            throw new IllegalArgumentException("Horizon score overflow");
+        }
+        return new Evaluation(c.name(), now, horizon);
     }
 
     public static Evaluation choose(final java.util.List<Candidate> candidates) {
