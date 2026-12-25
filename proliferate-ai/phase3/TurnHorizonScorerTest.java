@@ -61,6 +61,14 @@ public final class TurnHorizonScorerTest {
                     p(20, 0, 0, 0, 0, 0), 1)));
             throw new AssertionError("Overflowed candidate survival margin accepted");
         } catch (IllegalArgumentException expected) { }
-        System.out.println("Phase 3 horizon scorer: action-name and survival-overflow checks passed");
+        var tieA = new TurnHorizonScorer.Candidate("alpha", p(20, 2, 3, 2, 3, 0),
+                p(20, 2, 3, 2, 3, 0), 1);
+        var tieZ = new TurnHorizonScorer.Candidate("zeta", p(20, 2, 3, 2, 3, 0),
+                p(20, 2, 3, 2, 3, 0), 1);
+        assert TurnHorizonScorer.choose(List.of(tieA, tieZ)).action().equals("alpha")
+                : "Equal-scoring choices should use stable action-name ordering";
+        assert TurnHorizonScorer.choose(List.of(tieZ, tieA)).action().equals("alpha")
+                : "Tie-break must be independent of input order";
+        System.out.println("Phase 3 horizon scorer: deterministic tie-break checks passed");
     }
 }
