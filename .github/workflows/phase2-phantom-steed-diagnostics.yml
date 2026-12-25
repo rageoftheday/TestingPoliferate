@@ -18,7 +18,9 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-          sparse-checkout: proliferate-ai/phase2-smiles/reconstruct_forge_overlay.py
+          sparse-checkout: |
+            proliferate-ai/phase2-smiles/reconstruct_forge_overlay.py
+            proliferate-ai/phase2-smiles/apply_phantom_steed_ai_guard.py
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
@@ -36,6 +38,7 @@ jobs:
           if [ "$VARIANT" = phase2 ]; then
             python proliferate-ai/phase2-smiles/reconstruct_forge_overlay.py --output phase2-overlay
             cp -a phase2-overlay/. forge-source/
+            python proliferate-ai/phase2-smiles/apply_phantom_steed_ai_guard.py forge-source
           fi
       - name: Instrument setup immediately before exile assertion
         run: |
