@@ -67,7 +67,6 @@ jobs:
           PY
       - name: Run untap regression with card state instrumentation
         working-directory: forge-source
-        continue-on-error: true
         run: |
           mkdir -p ../diagnostics
           set -o pipefail
