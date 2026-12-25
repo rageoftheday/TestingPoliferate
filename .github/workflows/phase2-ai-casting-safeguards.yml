@@ -42,6 +42,7 @@ jobs:
           assert s.index('if (sa.isSpell() && "Nature\'s Revolt"') < s.index('if (hasFailedToCast(sa))')
           print('PASS: both AI-only guards installed before ordinary cast evaluation')
           PY
-      - name: Compile Forge AI with Phase 2 overlay
+      - name: Run 35 targeted Phase 2 AI regression tests
         working-directory: forge-source
-        run: mvn -B -ntp -pl forge-ai -am -DskipTests compile
+        run: |
+          mvn -B -ntp -pl forge-gui-desktop -am test -DfailIfNoTests=false -Dsurefire.failIfNoSpecifiedTests=false -Dtest=Phase2DThreatClassifierTest,AiIllegalTargetCastTest,Phase2ILethalCounterProbeTest,Phase2GEmergencyCounterTest,FlatMonteCarloCounterWallTest,CountersProliferateAiTest,CountersPutAiTest
