@@ -322,7 +322,7 @@ public class Phase3LiveGameFixtureTest extends SimulationTest {
     }
 
     @Test
-    public void liveAttackTaxUrgencyAggregatesMultiplayerPressureOnlyInPhase3() {
+    public void liveAttackTaxUrgencyAggregatesMultiplayerPressureOnlyInPhase3() throws Exception {
         Game game = initMultiplayerGame(4);
         Player ai = game.getPlayers().get(0);
         game.getPhaseHandler().devModeSet(PhaseType.MAIN1, ai);
@@ -333,9 +333,12 @@ public class Phase3LiveGameFixtureTest extends SimulationTest {
                 bear.setSickness(false);
             }
         }
+        java.lang.reflect.Method attackThreat = SmartAi.class.getDeclaredMethod(
+                "bigAttackThreatens", Player.class);
+        attackThreat.setAccessible(true);
         // Each opponent has only four damage, but combined damage is twelve.
         AssertJUnit.assertTrue("Phase 3 sees combined multiplayer attack pressure",
-                SmartAi.bigAttackThreatens(ai));
+                ((Boolean) attackThreat.invoke(null, ai)).booleanValue());
         java.util.function.BiPredicate<Player, String> prior = SmartAi.test;
         try {
             SmartAi.test = (player, piece) -> !SmartAi.PHASE3.equals(piece);
