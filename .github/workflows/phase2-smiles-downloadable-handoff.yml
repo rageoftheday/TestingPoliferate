@@ -1,0 +1,77 @@
+name: Phase 2 Smiles downloadable source handoff
+on:
+  workflow_dispatch:
+  push:
+    branches: [development/proliferate-ai-0.3.4]
+    paths: ['.github/workflows/phase2-smiles-downloadable-handoff.yml']
+permissions:
+  contents: read
+jobs:
+  package-source:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            proliferate-ai/phase2-smiles
+            proliferate-ai/PHASE2-SMILES-INTEGRATION-HANDOFF.md
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Reconstruct and checksum all 185 Forge files
+        run: python proliferate-ai/phase2-smiles/reconstruct_forge_overlay.py --output phase2-verified-forge-overlay
+      - name: Build handoff archive with source, manifests and integration tools
+        shell: python
+        run: |
+          from pathlib import Path
+          import csv, hashlib, json, shutil, urllib.request, zipfile
+          root=Path('phase2-smiles-handoff')
+          (root/'FORGE-CHANGED-SOURCE').mkdir(parents=True)
+          shutil.copytree('phase2-verified-forge-overlay',root/'FORGE-CHANGED-SOURCE',dirs_exist_ok=True)
+          shutil.copytree('proliferate-ai/phase2-smiles',root/'HANDOFF-DOCS-AND-TOOLS',
+                          ignore=shutil.ignore_patterns('__pycache__','*.pyc'))
+          shutil.copy('proliferate-ai/PHASE2-SMILES-INTEGRATION-HANDOFF.md',root/'HANDOFF-DOCS-AND-TOOLS')
+          url=('https://raw.githubusercontent.com/rageoftheday/TestingPoliferate/desktop-backup/'
+               'Poliferate-Patches/0.3.4/Phase2-Outer-Source-Auditor/'
+               'Phase2-Outer-Source-Auditor/output/Phase2-Outer-Source-Review.zip')
+          outer=root/'OUTER-SOURCE-CANDIDATES-REVIEW-ONLY.zip'
+          with urllib.request.urlopen(urllib.request.Request(url,headers={'User-Agent':'Phase2-Smiles-Handoff'}),timeout=120) as response:
+              outer.write_bytes(response.read())
+          with zipfile.ZipFile(outer) as z:
+              assert z.testzip() is None, 'Outer candidate ZIP corrupt'
+          report=json.loads((root/'FORGE-CHANGED-SOURCE/PHASE2-VERIFICATION.json').read_text())
+          assert report['verified']==185 and report['failed']==0
+          manifest=list(csv.DictReader(open('proliferate-ai/phase2-smiles/OUTER-CANDIDATES-SHA256.csv',encoding='utf-8-sig')))
+          assert len(manifest)==1032
+          (root/'START-HERE.txt').write_text(
+              'PROLIFERATE AI 0.3.4 - PHASE 2 HANDOFF FOR SMILES\n'
+              'FORGE-CHANGED-SOURCE: 185 checksum-verified Forge files, preserving relative paths.\n'
+              'HANDOFF-DOCS-AND-TOOLS: manifests, BAT launchers, Python verification, documentation.\n'
+              'OUTER-SOURCE-CANDIDATES-REVIEW-ONLY.zip: 1,032 candidates, NOT proven changes.\n'
+              'Do not blindly overwrite an existing application. Work in a separate source checkout.\n'
+              'Forge baseline: 50b6a8fa93451e515a292cabe90690a4a1dbe299. Java 17, Maven 3.9.x.\n'
+              'CI source integrity and targeted tests passed. Modified Forge suite passed with 3\n'
+              'UntapStepCastTest cases EXCLUDED; those cases remain unresolved.\n'
+              'Bridge and multiplayer Commander gameplay certification remains pending.\n'
+              'AI-only Nature\'s Revolt/Phantom Steed guards and combo exclusion are separate\n'
+              'integration scripts in HANDOFF-DOCS-AND-TOOLS; run them on an isolated Forge checkout.\n'
+              'Preserve Forge/Proliferate licensing and attribution.\n',encoding='utf-8')
+          out=Path('Proliferate-AI-034-Phase2-Smiles-Handoff.zip')
+          with zipfile.ZipFile(out,'w',compression=zipfile.ZIP_DEFLATED,compresslevel=6) as z:
+              for p in sorted(root.rglob('*')):
+                  if p.is_file(): z.write(p,p.relative_to(root.parent))
+          with zipfile.ZipFile(out) as z: assert z.testzip() is None
+          digest=hashlib.sha256(out.read_bytes()).hexdigest()
+          Path('Proliferate-AI-034-Phase2-Smiles-Handoff.zip.sha256').write_text(
+              digest+'  '+out.name+'\n',encoding='ascii')
+          print('HANDOFF ZIP:',out,'bytes:',out.stat().st_size,'sha256:',digest)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Proliferate-AI-034-Phase2-Smiles-Handoff
+          path: |
+            Proliferate-AI-034-Phase2-Smiles-Handoff.zip
+            Proliferate-AI-034-Phase2-Smiles-Handoff.zip.sha256
+          if-no-files-found: error
+          retention-days: 30
