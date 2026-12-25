@@ -164,9 +164,9 @@ public class Phase3LiveGameFixtureTest extends SimulationTest {
         AssertJUnit.assertTrue("Tapped creature threat must agree with live ramp decision",
                 Phase3Planner.rampSafe(ai) == ((Boolean) ramp.invoke(null, ai, rock)).booleanValue());
     }
-    private Game initThreePlayerGame() {
+    private Game initMultiplayerGame(final int playerCount) {
         java.util.List<forge.game.player.RegisteredPlayer> players = new java.util.ArrayList<>();
-        for (int i = 0; i < 3; i++) {
+        for (int i = 0; i < playerCount; i++) {
             players.add(new forge.game.player.RegisteredPlayer(new forge.deck.Deck())
                     .setPlayer(new forge.ai.LobbyPlayerAi("phase3-player-" + i, null)));
         }
@@ -180,7 +180,7 @@ public class Phase3LiveGameFixtureTest extends SimulationTest {
 
     @Test
     public void twoRivalsCombineIntoUnsafeCombatPressure() {
-        Game game = initThreePlayerGame();
+        Game game = initMultiplayerGame(3);
         Player ai = game.getPlayers().get(0);
         Player rivalA = game.getPlayers().get(1);
         Player rivalB = game.getPlayers().get(2);
@@ -196,5 +196,32 @@ public class Phase3LiveGameFixtureTest extends SimulationTest {
         AssertJUnit.assertEquals(2, ai.getOpponents().size());
         AssertJUnit.assertFalse("Two modest rivals must combine into unsafe pressure",
                 Phase3Planner.rampSafe(ai));
+    }
+    @Test
+    public void fourPlayerCommanderScalePressureChangesLiveRampChoice() throws Exception {
+        Game game = initMultiplayerGame(4);
+        Player ai = game.getPlayers().get(0);
+        game.getPhaseHandler().devModeSet(PhaseType.MAIN1, ai);
+        Card rock = addCard("Sol Ring", ai);
+        addCardToZone("Colossal Dreadmaw", ai, forge.game.zone.ZoneType.Hand);
+        java.lang.reflect.Method ramp = SmartAi.class.getDeclaredMethod("rampsNow",
+                Player.class, Card.class);
+        ramp.setAccessible(true);
+        AssertJUnit.assertEquals(3, ai.getOpponents().size());
+        AssertJUnit.assertTrue("No pressure: baseline should ramp",
+                ((Boolean) ramp.invoke(null, ai, rock)).booleanValue());
+        // Each rival supplies only four damage, insufficient to veto
+        // development individually at 20 life; all three total twelve.
+        for (Player rival : ai.getOpponents()) {
+            for (int i = 0; i < 2; i++) {
+                Card bear = addCard("Runeclaw Bear", rival);
+                bear.setSickness(false);
+            }
+        }
+        AssertJUnit.assertTrue("Baseline allows ramp despite distributed pressure",
+                ((Boolean) ramp.invoke(null, ai, rock)).booleanValue());
+        SmartAi.turnOn(game, SmartAi.PHASE3);
+        AssertJUnit.assertFalse("Phase 3 must reject ramp across three opponents",
+                ((Boolean) ramp.invoke(null, ai, rock)).booleanValue());
     }
 }
