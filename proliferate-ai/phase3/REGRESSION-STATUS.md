@@ -47,3 +47,10 @@ Engineering completion estimate: **45% of Phase 3**, based on foundation and CI 
 ### Real-game certification is still blocked on an executable Forge fixture
 
 The deterministic harness verifies the live `SmartAi.phase3RampAllowed` gate with the feature OFF/ON, but uses a null Player for the ON case. That is an integration smoke test, **not** a real board-state test. A meaningful next fixture must instantiate a Game, players, opposing creatures, legal attack context and mana rock in hand; then compare actual `SmartAi.rampsNow` with the flag OFF versus ON on identical game states. Do not increase the engineering completion percentage for documentation or smoke tests alone.
+
+## Policy benchmark checkpoint (2026-12-25 UTC)
+
+- Forge integration run 51741318003: **PASS**; 13/13 deterministic checks and 8/8 scenario rows; 5/8 differ from permissive Phase 2 budget baseline.
+- Added four additional edge scenarios (one-life survival and exact one-third threshold), bringing the next benchmark to 12 scenarios; **not yet certified by CI**.
+- Note that `damageBudgetSafe(1, 0)` returns false because the minimum threshold is one. This is deliberately documented as a possible overconservative edge case, **not** a proven gameplay improvement. A future policy review should decide whether zero incoming damage at one life should permit ramp.
+- Existing game-state and seeded-match acceptance criteria remain outstanding. Engineering estimate remains 45%.
