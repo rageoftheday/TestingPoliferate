@@ -18,6 +18,17 @@ class SpellAbilityCopyContract(unittest.TestCase):
         self.assertIn("stackMap.get(o)", body)
         self.assertIn("Couldn't map", body)
 
+    def test_alternative_cost_stack_spell_recovery_is_unique_and_guarded(self):
+        root = Path(__file__).resolve().parents[3]
+        source = root / "forge-source/forge-ai/src/main/java/forge/ai/simulation/GameCopier.java"
+        if not source.exists():
+            self.skipTest("Forge source checkout not available")
+        body = source.read_text()
+        self.assertIn("requestedSpell.getHostCard().getId()", body)
+        self.assertIn("original.getHostCard().getId()", body)
+        self.assertIn("Ambiguous copied stack spell", body)
+        self.assertIn("if (recovered != null)", body)
+
     def test_choice_copier_does_not_silently_drop_spell_targets(self):
         root = Path(__file__).resolve().parents[3]
         source = root / "forge-source/forge-ai/src/main/java/forge/ai/simulation/SpellAbilityChoiceCopier.java"
