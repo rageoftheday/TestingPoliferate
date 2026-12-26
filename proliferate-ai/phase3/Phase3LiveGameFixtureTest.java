@@ -288,6 +288,40 @@ public class Phase3LiveGameFixtureTest extends SimulationTest {
     }
 
     @Test
+    public void landAdventureModesStayDistinctInSimulation() {
+        Game game = initMultiplayerGame(2);
+        Player ai = game.getPlayers().get(0);
+        game.getPhaseHandler().devModeSet(PhaseType.MAIN1, ai);
+        for (int i = 0; i < 3; i++) {
+            addCard("Swamp", ai);
+        }
+        addCardToZone("Swamp", ai, forge.game.zone.ZoneType.Library);
+        addCardToZone("Swamp", ai, forge.game.zone.ZoneType.Library);
+        Card midgar = addCardToZone("Midgar, City of Mako", ai, forge.game.zone.ZoneType.Hand);
+        game.getAction().checkStateEffects(true);
+        java.util.List<forge.game.spellability.SpellAbility> candidates = midgar.getAllPossibleAbilities(ai, true);
+        forge.game.spellability.SpellAbility land = candidates.stream()
+                .filter(forge.game.spellability.SpellAbility::isLandAbility).findFirst().orElseThrow();
+        forge.game.spellability.SpellAbility raid = candidates.stream()
+                .filter(sa -> sa.isSpell() && sa.isAdventure()).findFirst().orElseThrow();
+        AssertJUnit.assertEquals("Reactor Raid", raid.getCardState().getName());
+
+        GameSimulator landRoll = GameSimulator.forRollout(game, ai, false);
+        AssertJUnit.assertTrue(landRoll.applySpellAbility(land));
+        Card playedLand = landRoll.getSimulatedGameState().findById(midgar.getId());
+        AssertJUnit.assertTrue(playedLand.isInPlay() && playedLand.isLand());
+        AssertJUnit.assertEquals("Midgar, City of Mako", playedLand.getName());
+
+        GameSimulator spellRoll = GameSimulator.forRollout(game, ai, false);
+        AssertJUnit.assertTrue(spellRoll.applySpellAbility(raid, false));
+        forge.game.spellability.SpellAbility stacked = spellRoll.getSimulatedGameState().getStack().peekAbility();
+        AssertJUnit.assertNotNull(stacked);
+        AssertJUnit.assertTrue("The adventure is a spell, never a land play", stacked.isSpell() && stacked.isAdventure());
+        AssertJUnit.assertEquals("Reactor Raid", stacked.getCardState().getName());
+        AssertJUnit.assertTrue(midgar.isInZone(forge.game.zone.ZoneType.Hand));
+    }
+
+    @Test
     public void esikaAndBridgeRemainSeparateLegalSpellCandidates() {
         Game game = initMultiplayerGame(2);
         Player ai = game.getPlayers().get(0);
@@ -298,6 +332,11 @@ public class Phase3LiveGameFixtureTest extends SimulationTest {
         }
         Card esika = addCardToZone("Esika, God of the Tree", ai, forge.game.zone.ZoneType.Command);
         ai.addCommander(esika);
+        // The fixture adds cards directly, so refresh the real command-zone
+        // MayPlay static effect before enumerating legal cast options.
+        game.getAction().checkStateEffects(true);
+        AssertJUnit.assertFalse("Commander effect grants actual command-zone play permission",
+                esika.mayPlay(ai).isEmpty());
         java.util.List<forge.game.spellability.SpellAbility> spells = esika.getAllPossibleAbilities(ai, true)
                 .stream().filter(forge.game.spellability.SpellAbility::isSpell).toList();
         forge.game.spellability.SpellAbility front = spells.stream()

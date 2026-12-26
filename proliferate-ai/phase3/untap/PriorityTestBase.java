@@ -128,25 +128,37 @@ public abstract class PriorityTestBase extends AITest {
         }
 
         /**
-         * A rules regression must not depend on a particular AI heuristic's
-         * choice of one of several legal targets. Script the intended target
-         * only for a named trigger and still require actual rules legality.
+         * Nonstatic triggers use the simultaneous-stack path, not playTrigger
+         * (which is for static triggers). Explicitly choose a legal target
+         * before the standard stack/payment path, for this fixture only.
          */
         @Override
-        public boolean playTrigger(final Card host, final WrappedAbility wrapper, final boolean mandatory) {
-            if (scriptedTriggerTarget == null || !host.getName().equals(scriptedTriggerHost)) {
-                return super.playTrigger(host, wrapper, mandatory);
+        public void orderAndPlaySimultaneousSa(final List<SpellAbility> activePlayerSAs) {
+            if (scriptedTriggerTarget == null) {
+                super.orderAndPlaySimultaneousSa(activePlayerSAs);
+                return;
             }
-            final SpellAbility sa = wrapper.getWrappedAbility();
+            final boolean match = activePlayerSAs.stream().anyMatch(sa ->
+                    sa.isTrigger() && !sa.isCopied() && sa.getHostCard().getName().equals(scriptedTriggerHost));
+            if (!match) {
+                super.orderAndPlaySimultaneousSa(activePlayerSAs);
+                return;
+            }
+            // The scripted Steed ETB is the sole trigger in this fixture.
+            // Fail loudly if that setup changes rather than alter APNAP order.
+            assertTrue(activePlayerSAs.size() == 1, "Scripted ETB fixture needs one stack entry");
+            final SpellAbility wrapper = orderSimultaneousSa(activePlayerSAs).get(0);
+            final SpellAbility sa = wrapper instanceof WrappedAbility w ? w.getWrappedAbility() : wrapper;
             final Card target = getGame().findById(scriptedTriggerTarget.getId());
-            scriptedTriggerTarget = null;
-            scriptedTriggerHost = null;
             assertTrue(target != null && sa.usesTargeting() && sa.canTarget(target),
-                    "Scripted trigger must have its actual legal target: " + host);
+                    "Scripted trigger must have its actual legal target: " + wrapper.getHostCard());
             sa.resetTargets();
             sa.getTargets().add(target);
-            assertTrue(sa.isTargetNumberValid(), "Scripted trigger must satisfy target count: " + host);
-            return ComputerUtil.playNoStack(wrapper.getActivatingPlayer(), wrapper, getGame(), true);
+            assertTrue(sa.isTargetNumberValid(), "Scripted trigger must satisfy target count");
+            scriptedTriggerTarget = null;
+            scriptedTriggerHost = null;
+            assertTrue(ComputerUtil.playStack(wrapper, player, getGame()),
+                    "Scripted legal trigger must be put on the stack");
         }
 
         /** Takes every optional replacement, e.g. Archmage Ascension's search instead of a draw. */

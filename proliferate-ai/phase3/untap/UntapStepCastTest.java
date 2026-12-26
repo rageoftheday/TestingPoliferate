@@ -53,6 +53,7 @@ public class UntapStepCastTest extends PriorityTestBase {
         addCard("Sol Ring", a);
         cast("Phantom Steed", a);
         resolveAll();
+        assertTrue(ctrl(a).scriptedTriggerTarget == null, "Scripted ETB target was consumed on the normal stack path");
         final Card steed = a.getCardsIn(ZoneType.Battlefield).stream().filter(c -> c.getName().equals("Phantom Steed")).findFirst().get();
         final Card exiled = game.findById(vents.getId());
         assertTrue(exiled != null && exiled.isInZone(ZoneType.Exile), "Phantom Steed exiled Steam Vents\n" + log);
