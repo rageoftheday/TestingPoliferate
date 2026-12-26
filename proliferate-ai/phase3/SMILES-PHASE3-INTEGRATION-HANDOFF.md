@@ -9,7 +9,8 @@ Integrate from the **current branch**, not from outdated earlier checkpoint text
 - `forge-ai/src/main/java/forge/ai/SmartAi.java` — default-enabled Phase 3, seat-local comparison, survival/ramp and tax urgency.
 - `forge-ai/src/main/java/forge/ai/Phase3Planner.java` — eligible combined attack pressure and individual commander damage; candidate individual lethal opponent preference.
 - `forge-ai/src/main/java/forge/ai/simulation/FlatMonteCarloPicker.java` — existing legal simulated candidates with sampled next-opponent-turn scoring.
-- `forge-ai/src/main/java/forge/ai/AiAttackController.java` — candidate live hostile preference and combat shortlist refinement.
+- `forge-ai/src/main/java/forge/ai/AiAttackController.java` — candidate live hostile preference and combat shortlist refinement (compile passed; live regression pending).
+- `forge-ai/src/main/java/forge/ai/simulation/GameCopier.java` — candidate shared fix for eliminated seats, unmapped departed commander sources and historical damage in rollout copies. Source base is pinned upstream Forge (not a changed Phase 2 archive file).
 
 Copy these shared sources from `proliferate-ai/phase3/` into `forge-ai/src/main/java/phase3/`: `CommanderThreatModel.java`, `TurnHorizonScorer.java`, and candidate `MultiplayerThreatModel.java`. The original archived Phase 2 files remain unchanged. The new attack-controller source started from the exact Phase 2 manifest file (SHA-256 `0f3ccfc441f0a15f9380023d4cdbe7ab05231d4c5adcd7c6bc6fdc1f1672b23e`).
 
@@ -23,7 +24,7 @@ Copy these shared sources from `proliferate-ai/phase3/` into `forge-ai/src/main/
 ## Latest evidence / limitations
 
 - Archive reconstruction verified 185/185 source files and deliberately tampered archive rejected (local); [source integrity](https://github.com/rageoftheday/TestingPoliferate/actions/runs/51866769358), [reconstruction](https://github.com/rageoftheday/TestingPoliferate/actions/runs/51866769394), [targeted Phase 2](https://github.com/rageoftheday/TestingPoliferate/actions/runs/51866769359), [Phase 3 compile](https://github.com/rageoftheday/TestingPoliferate/actions/runs/51866769408) and [Phase 3 Forge regression](https://github.com/rageoftheday/TestingPoliferate/actions/runs/51866769344) passed for `43d5ee98`. Final Maven summary 2,654 tests / 0 failures / 0 errors / 11 skipped (TestSuite 2,655 / 12 skipped). Three separate Untap cases remain intentionally excluded.
-- [Paired match run 51866769352](https://github.com/rageoftheday/TestingPoliferate/actions/runs/51866769352) reached the actual live match test after successful reconstruction; results are pending. First run 51866192505 failed before gameplay during reconstruction.
+- [Paired match run 51866769352](https://github.com/rageoftheday/TestingPoliferate/actions/runs/51866769352) completed four live games with raw results, but contained rollout fallback and event-bus errors; see the latest findings below. First run 51866192505 failed before gameplay during reconstruction.
 - Candidate threat ranking tests passed locally. New live fixture tests individually lethal threats, excluded seats, and per-source commander damage; CI still required. The model uses public battlefield/hand size, not hidden card identities. It estimates eligible unblocked damage, not full blocker/combat-trick probability or noncombat combo pressure. It does **not** force attacks or replace legality. Legacy Phase 2 preference remains unchanged with the Phase 3 flag disabled.
 - Remaining: full suite including three Untap failures, legacy bridge/Firesong certification, broader live response/tutor/MDFC decisions, paired performance evidence, full changed-file checksums and Smiles target-app verification. **Do not tag this 100% complete.**
 
@@ -74,3 +75,14 @@ Commit `1fdc5bdf38ceccc8ad089446d56131521cf6f9bf` includes **two additional requ
 ## Paired match smoke harness
 
 Commit `1e2f0b52f006592fa82f63acb0694d72facfdcbe` adds the dedicated `Phase3PairedDuelTest.java` and `phase3-paired-live-matches.yml`; [first paired run 51866192505](https://github.com/rageoftheday/TestingPoliferate/actions/runs/51866192505) is pending. See `PAIRED-MATCH-PROTOCOL.md` for seeds, pinned decks, seat assignments, time/turn caps and raw output. This is test infrastructure only; the verified production source commit remains `1fdc5bdf`. No superiority claim until actual results and adequate sample size exist.
+
+## First paired live smoke results and discovered copy issue
+
+[Run 51866769352](https://github.com/rageoftheday/TestingPoliferate/actions/runs/51866769352) on `43d5ee98` completed four actual AI-versus-AI games (one paired seed per format) and verified 12 seat rows, same deck and seed per swapped seat. Archived raw results: [artifact 17879378574](https://github.com/rageoftheday/TestingPoliferate/actions/runs/51866769352/artifacts/17879378574).
+
+| Format | Phase 2 (W/L/D/censored seats) | Phase 3 (W/L/D/censored seats) |
+|---|---|---|
+| Commander | 1 / 1 / 0 / 2 | 0 / 2 / 0 / 2 |
+| Constructed | 1 / 1 / 0 / 0 | 1 / 1 / 0 / 0 |
+
+This is a smoke test with tiny sample size, **not improved win-rate evidence**. Commander log exposed repeated `Couldn't map` rollout fallback for departed commanders and event-bus null active-seat exceptions. The new `GameCopier.java` overlay candidate preserves registered/active/lost seats, maps stable per-commander card IDs, and omits only absent commander ledger sources whose owner has left (not future damage sources) from the simulation; original historical damage is unchanged. This shared simulation correctness fix applies to both policy arms for fair comparison, not the immutable Phase 2 archive. New live elimination/ledger fixture and diagnostic gate are pending CI; later paired runs must upload the raw log and fail if these mapping/rollout/event exceptions recur. 

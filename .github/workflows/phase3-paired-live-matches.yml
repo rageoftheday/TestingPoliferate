@@ -20,6 +20,7 @@ on:
       - 'proliferate-ai/phase2-smiles/forge-overlay/forge-ai/src/main/java/forge/ai/Phase3Planner.java'
       - 'proliferate-ai/phase2-smiles/forge-overlay/forge-ai/src/main/java/forge/ai/AiAttackController.java'
       - 'proliferate-ai/phase2-smiles/forge-overlay/forge-ai/src/main/java/forge/ai/simulation/FlatMonteCarloPicker.java'
+      - 'proliferate-ai/phase2-smiles/forge-overlay/forge-ai/src/main/java/forge/ai/simulation/GameCopier.java'
       - 'proliferate-ai/phase3/CommanderThreatModel.java'
       - 'proliferate-ai/phase3/MultiplayerThreatModel.java'
       - 'proliferate-ai/phase3/TurnHorizonScorer.java'
@@ -46,6 +47,7 @@ jobs:
             proliferate-ai/phase2-smiles/forge-overlay/forge-ai/src/main/java/forge/ai/Phase3Planner.java
             proliferate-ai/phase2-smiles/forge-overlay/forge-ai/src/main/java/forge/ai/AiAttackController.java
             proliferate-ai/phase2-smiles/forge-overlay/forge-ai/src/main/java/forge/ai/simulation/FlatMonteCarloPicker.java
+            proliferate-ai/phase2-smiles/forge-overlay/forge-ai/src/main/java/forge/ai/simulation/GameCopier.java
             proliferate-ai/phase3/TurnHorizonScorer.java
             proliferate-ai/phase3/CommanderThreatModel.java
             proliferate-ai/phase3/MultiplayerThreatModel.java
@@ -96,6 +98,7 @@ jobs:
           cp proliferate-ai/phase3/MultiplayerThreatModel.java forge-source/forge-ai/src/main/java/phase3/MultiplayerThreatModel.java
           cp proliferate-ai/phase3/TurnHorizonScorer.java forge-source/forge-ai/src/main/java/phase3/TurnHorizonScorer.java
           cp proliferate-ai/phase2-smiles/forge-overlay/forge-ai/src/main/java/forge/ai/simulation/FlatMonteCarloPicker.java forge-source/forge-ai/src/main/java/forge/ai/simulation/FlatMonteCarloPicker.java
+          cp proliferate-ai/phase2-smiles/forge-overlay/forge-ai/src/main/java/forge/ai/simulation/GameCopier.java forge-source/forge-ai/src/main/java/forge/ai/simulation/GameCopier.java
       - name: Install dedicated match fixture
         run: cp proliferate-ai/phase3/Phase3PairedDuelTest.java forge-source/forge-gui-desktop/src/test/java/forge/ai/simulation/Phase3PairedDuelTest.java
       - name: Install Xvfb
@@ -106,11 +109,12 @@ jobs:
         working-directory: forge-source
         run: |
           mkdir -p "$GITHUB_WORKSPACE/phase3-paired-output"
+          set -o pipefail
           xvfb-run -a -s '-screen 0 1920x1080x24' mvn -B -ntp -pl forge-gui-desktop -am \
             -Dtest=Phase3PairedDuelTest -Dsurefire.failIfNoSpecifiedTests=false -DfailIfNoTests=false \
             "-Dphase3.pairs=$PHASE3_PAIRS" "-Dphase3.quest=$PWD/forge-gui/res/quest" \
             "-Dphase3.results=$GITHUB_WORKSPACE/phase3-paired-output/results.csv" \
-            "-Dphase3.events=$GITHUB_WORKSPACE/phase3-paired-output/events.csv" test
+            "-Dphase3.events=$GITHUB_WORKSPACE/phase3-paired-output/events.csv" test 2>&1 | tee "$GITHUB_WORKSPACE/phase3-paired-output/maven.log"
       - name: Verify matched seeds and complete raw rows
         run: |
           python - <<'PY'
@@ -142,6 +146,28 @@ jobs:
                   selected = [r for r in rows if r['format'] == format and r['phase3'] == policy]
                   totals = {k: sum(r['result'] == k for r in selected) for k in ('WIN','LOSS','DRAW','CENSORED')}
                   print(format, 'Phase3=' + policy, totals)
+          PY
+      - name: Reject silent simulation-copy or event-bus failures
+        if: always()
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          output = Path('phase3-paired-output')
+          log = output / 'maven.log'
+          if not log.exists():
+              raise SystemExit('Missing raw gameplay log; no certification')
+          lines = log.read_text(errors='replace').splitlines()
+          failures = [line for line in lines if
+                      'Flat Monte Carlo rollout failed' in line
+                      or "Couldn't map " in line
+                      or 'handleSubscriberException' in line
+                      or 'SEVERE: Exception' in line]
+          (output / 'simulation-diagnostics.txt').write_text(
+              f'{len(failures)} matching diagnostic lines (not distinct events)\n'
+              + '\n'.join(failures) + '\n')
+          print(f'{len(failures)} simulation/event diagnostic lines')
+          if failures:
+              raise SystemExit('Gameplay completed with simulation or event errors; see raw log and diagnostics')
           PY
       - name: Upload raw matches and reports
         if: always()

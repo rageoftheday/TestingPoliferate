@@ -13,6 +13,7 @@ on:
       - 'proliferate-ai/phase2-smiles/forge-overlay/forge-ai/src/main/java/forge/ai/AiAttackController.java'
       - '.github/workflows/phase3-forge-integration.yml'
       - 'proliferate-ai/phase2-smiles/forge-overlay/forge-ai/src/main/java/forge/ai/simulation/FlatMonteCarloPicker.java'
+      - 'proliferate-ai/phase2-smiles/forge-overlay/forge-ai/src/main/java/forge/ai/simulation/GameCopier.java'
       - 'proliferate-ai/phase3/TurnHorizonScorer.java'
       - 'proliferate-ai/phase3/CommanderThreatModel.java'
       - 'proliferate-ai/phase3/MultiplayerThreatModel.java'
@@ -37,6 +38,7 @@ jobs:
             proliferate-ai/phase2-smiles/forge-overlay/forge-ai/src/main/java/forge/ai/Phase3Planner.java
             proliferate-ai/phase2-smiles/forge-overlay/forge-ai/src/main/java/forge/ai/AiAttackController.java
             proliferate-ai/phase2-smiles/forge-overlay/forge-ai/src/main/java/forge/ai/simulation/FlatMonteCarloPicker.java
+            proliferate-ai/phase2-smiles/forge-overlay/forge-ai/src/main/java/forge/ai/simulation/GameCopier.java
             proliferate-ai/phase3/TurnHorizonScorer.java
             proliferate-ai/phase3/CommanderThreatModel.java
             proliferate-ai/phase3/MultiplayerThreatModel.java
@@ -84,6 +86,7 @@ jobs:
           cp proliferate-ai/phase3/MultiplayerThreatModel.java forge-source/forge-ai/src/main/java/phase3/MultiplayerThreatModel.java
           cp proliferate-ai/phase3/TurnHorizonScorer.java forge-source/forge-ai/src/main/java/phase3/TurnHorizonScorer.java
           cp proliferate-ai/phase2-smiles/forge-overlay/forge-ai/src/main/java/forge/ai/simulation/FlatMonteCarloPicker.java forge-source/forge-ai/src/main/java/forge/ai/simulation/FlatMonteCarloPicker.java
+          cp proliferate-ai/phase2-smiles/forge-overlay/forge-ai/src/main/java/forge/ai/simulation/GameCopier.java forge-source/forge-ai/src/main/java/forge/ai/simulation/GameCopier.java
       - name: Compile Forge AI with Phase 3 integration
         working-directory: forge-source
         run: mvn -B -ntp -pl forge-ai -am -DskipTests compile

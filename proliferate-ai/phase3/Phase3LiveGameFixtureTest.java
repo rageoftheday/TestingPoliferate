@@ -207,6 +207,65 @@ public class Phase3LiveGameFixtureTest extends SimulationTest {
     }
 
     @Test
+    public void commanderCopyAfterEliminationRetainsActiveSeatsAndDamage() {
+        Game game = initMultiplayerGame(4);
+        game.getRules().addAppliedVariant(forge.game.GameType.Commander);
+        Player ai = game.getPlayers().get(0);
+        Player departed = game.getPlayers().get(1);
+        Player rival = game.getPlayers().get(2);
+        Player other = game.getPlayers().get(3);
+        game.getPhaseHandler().devModeSet(PhaseType.MAIN1, ai);
+        game.setStartingPlayer(departed);
+        for (Player seat : game.getPlayers()) {
+            seat.setStartingLife(40);
+            seat.setLife(40, null);
+        }
+        Card gone = addCard("Isamaru, Hound of Konda", departed);
+        Card live = addCard("Isamaru, Hound of Konda", rival);
+        departed.addCommander(gone);
+        rival.addCommander(live);
+        ai.addCommanderDamage(gone, 15);
+        ai.addCommanderDamage(live, 9);
+        // The active seat can leave during its own turn. Preserve its
+        // identity through that transitional state instead of passing null.
+        game.getPhaseHandler().devModeSet(PhaseType.MAIN1, departed);
+        departed.concede();
+        game.onPlayerLost(departed);
+        AssertJUnit.assertEquals(3, game.getPlayers().size());
+        AssertJUnit.assertNull("Departed player's commander actually left the game", game.findById(gone.getId()));
+        AssertJUnit.assertEquals("Original historical damage is not mutated", 15, ai.getCommanderDamage(gone));
+        SmartAi.setPhase3Enabled(ai, false);
+        SmartAi.setPhase3Enabled(rival, true);
+        Game copy = new GameCopier(game).makeCopy();
+        Player copiedAi = copy.getPlayer(ai.getId());
+        Player copiedRival = copy.getPlayer(rival.getId());
+        Player copiedDeparted = copy.getPlayer(departed.getId());
+        AssertJUnit.assertEquals(4, copy.getRegisteredPlayers().size());
+        AssertJUnit.assertEquals(3, copy.getPlayers().size());
+        AssertJUnit.assertFalse("Eliminated seat stays eliminated", copiedDeparted.isInGame());
+        AssertJUnit.assertTrue(copy.getLostPlayers().contains(copiedDeparted));
+        AssertJUnit.assertFalse(copiedAi.getOpponents().contains(copiedDeparted));
+        AssertJUnit.assertSame("Retain registered-seat turn order", copiedRival, copy.getNextPlayerAfter(copiedAi));
+        AssertJUnit.assertSame("Retain starting seat even though it lost", copiedDeparted, copy.getStartingPlayer());
+        AssertJUnit.assertSame("The current turn seat must be mapped even if it just lost",
+                copy.getPlayer(game.getPhaseHandler().getPlayerTurn().getId()),
+                copy.getPhaseHandler().getPlayerTurn());
+        AssertJUnit.assertNull("Do not resurrect eliminated commander", copy.findById(gone.getId()));
+        Card copiedLive = copy.findById(live.getId());
+        AssertJUnit.assertNotNull(copiedLive);
+        AssertJUnit.assertSame(copiedRival, copiedLive.getOwner());
+        AssertJUnit.assertEquals("Live commander damage remains source-specific",
+                9, copiedAi.getCommanderDamage(copiedLive));
+        AssertJUnit.assertEquals(40, copiedAi.getStartingLife());
+        AssertJUnit.assertFalse(SmartAi.on(copiedAi, SmartAi.PHASE3));
+        AssertJUnit.assertTrue(SmartAi.on(copiedRival, SmartAi.PHASE3));
+        AssertJUnit.assertEquals(15, ai.getCommanderDamage(gone));
+        AssertJUnit.assertSame(other, game.getPlayer(other.getId()));
+        SmartAi.clearPhase3Override(ai);
+        SmartAi.clearPhase3Override(rival);
+    }
+
+    @Test
     public void liveOpponentPreferenceIdentifiesIndividualLethalThreat() {
         Game game = initMultiplayerGame(4);
         Player ai = game.getPlayers().get(0);

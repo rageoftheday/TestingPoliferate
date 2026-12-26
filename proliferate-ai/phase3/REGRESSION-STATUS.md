@@ -1,6 +1,6 @@
 # Phase 3 verification status
 
-**Latest checkpoint:** commit `43d5ee98` verified archive reconstruction and Phase 3 Forge regression ([51866769344](https://github.com/rageoftheday/TestingPoliferate/actions/runs/51866769344)): 2,654 tests, 0 failures, 0 errors, 11 skipped (TestSuite 2,655 / 12 skipped; three separately excluded Untap cases). [Phase 2 targeted](https://github.com/rageoftheday/TestingPoliferate/actions/runs/51866769359), [Phase 3 compile](https://github.com/rageoftheday/TestingPoliferate/actions/runs/51866769408) and both reconstruction/integrity jobs passed. Phase 3 is enabled by default; paired live gameplay test and the new multiplayer threat candidate's Forge verification remain pending. Below are historical snapshots, not current activation or feature status.
+**Latest checkpoint:** commit `43d5ee98` verified archive reconstruction and Phase 3 Forge regression ([51866769344](https://github.com/rageoftheday/TestingPoliferate/actions/runs/51866769344)): 2,654 tests, 0 failures, 0 errors, 11 skipped (TestSuite 2,655 / 12 skipped; three separately excluded Untap cases). [Phase 2 targeted](https://github.com/rageoftheday/TestingPoliferate/actions/runs/51866769359), [Phase 3 compile](https://github.com/rageoftheday/TestingPoliferate/actions/runs/51866769408) and both reconstruction/integrity jobs passed. Phase 3 is enabled by default; the first live paired smoke completed (copy exceptions discovered); the new multiplayer threat candidate's Forge compile passed, full regression pending. Below are historical snapshots, not current activation or feature status.
 
 Verified GitHub Actions:
 - Standalone horizon, multiplayer and per-commander threat models: PASS, run 51729642537.
@@ -75,3 +75,14 @@ The deterministic harness verifies the live `SmartAi.phase3RampAllowed` gate wit
 - Commit `5707491`: [horizon scorer run 51833916827](https://github.com/rageoftheday/TestingPoliferate/actions/runs/51833916827) **PASS**.
 - Previous regression run `51831118795` exposed a default-ON fixture assertion bug, corrected in `5707491`; run `51833916804` was blocked by a transient upstream 503 during reconstruction, addressed by retries in `dc5c03d`.
 - This establishes documented default-ON regression compatibility only. The pure-data multi-turn, multiplayer threat, and per-source Commander models are still not live Forge decision integrations. Seeded paired matches, MDFC face choice and Smiles target-app certification remain open.
+
+## First paired live smoke results and discovered copy issue
+
+[Run 51866769352](https://github.com/rageoftheday/TestingPoliferate/actions/runs/51866769352) on `43d5ee98` completed four actual AI-versus-AI games (one paired seed per format) and verified 12 seat rows, same deck and seed per swapped seat. Archived raw results: [artifact 17879378574](https://github.com/rageoftheday/TestingPoliferate/actions/runs/51866769352/artifacts/17879378574).
+
+| Format | Phase 2 (W/L/D/censored seats) | Phase 3 (W/L/D/censored seats) |
+|---|---|---|
+| Commander | 1 / 1 / 0 / 2 | 0 / 2 / 0 / 2 |
+| Constructed | 1 / 1 / 0 / 0 | 1 / 1 / 0 / 0 |
+
+This is a smoke test with tiny sample size, **not improved win-rate evidence**. Commander log exposed repeated `Couldn't map` rollout fallback for departed commanders and event-bus null active-seat exceptions. The new `GameCopier.java` overlay candidate preserves registered/active/lost seats, maps stable per-commander card IDs, and omits only absent commander ledger sources whose owner has left (not future damage sources) from the simulation; original historical damage is unchanged. This shared simulation correctness fix applies to both policy arms for fair comparison, not the immutable Phase 2 archive. New live elimination/ledger fixture and diagnostic gate are pending CI; later paired runs must upload the raw log and fail if these mapping/rollout/event exceptions recur. 

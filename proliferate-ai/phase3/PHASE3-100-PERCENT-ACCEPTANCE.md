@@ -20,8 +20,8 @@ Target: integration for Smiles, Proliferate AI 0.3.4. This is a **checklist**, n
 - [ ] Confirm no detrimental changes to Phase 2 features or existing formats.
 
 ## Match-level evidence
-- [ ] Paired, seeded, seat-swapped Phase 2 vs Phase 3 AI-versus-AI matches with reproducible decks and seeds. Dedicated pinned-precon smoke harness committed in `1e2f0b52`; first [paired workflow 51866192505](https://github.com/rageoftheday/TestingPoliferate/actions/runs/51866192505) failed before gameplay due to raw HTTP 503; pinned-archive reconstruction fixed this, [paired rerun 51866769352](https://github.com/rageoftheday/TestingPoliferate/actions/runs/51866769352) reached the actual match test and is still running. See `PAIRED-MATCH-PROTOCOL.md`.
-- [ ] Record raw results: win/loss/draw, turns survived, mana development, missed lethal, decision traces and sample size.
+- [ ] Paired, seeded, seat-swapped Phase 2 vs Phase 3 AI-versus-AI matches with reproducible decks and seeds. Dedicated pinned-precon smoke harness committed in `1e2f0b52`; first [paired workflow 51866192505](https://github.com/rageoftheday/TestingPoliferate/actions/runs/51866192505) failed before gameplay due to raw HTTP 503; pinned-archive reconstruction fixed this, [paired rerun 51866769352](https://github.com/rageoftheday/TestingPoliferate/actions/runs/51866769352) completed four matches; log exposed simulation-copy faults, so gameplay certification is incomplete. See `PAIRED-MATCH-PROTOCOL.md`.
+- [ ] Record raw results: win/loss/draw, turns survived, mana development, missed lethal, decision traces and sample size. First live paired artifact includes raw results and gameplay events, but sample is too small and simulation diagnostics require repair.
 - [ ] Run multiplayer Commander and representative other formats; quantify both improvement and regressions.
 - [ ] Investigate all failed or flaky tests; no unexplained failures hidden behind a green summary.
 
@@ -32,3 +32,14 @@ Target: integration for Smiles, Proliferate AI 0.3.4. This is a **checklist**, n
 - [ ] Smiles integration commit built and tested in the target application.
 
 **Completion rule:** Mark Phase 3 100% only when all applicable boxes above are checked with verifiable run IDs, commits and raw results. Default-enabled is **not** the same as fully implemented or proven superior.
+
+## First paired live smoke results and discovered copy issue
+
+[Run 51866769352](https://github.com/rageoftheday/TestingPoliferate/actions/runs/51866769352) on `43d5ee98` completed four actual AI-versus-AI games (one paired seed per format) and verified 12 seat rows, same deck and seed per swapped seat. Archived raw results: [artifact 17879378574](https://github.com/rageoftheday/TestingPoliferate/actions/runs/51866769352/artifacts/17879378574).
+
+| Format | Phase 2 (W/L/D/censored seats) | Phase 3 (W/L/D/censored seats) |
+|---|---|---|
+| Commander | 1 / 1 / 0 / 2 | 0 / 2 / 0 / 2 |
+| Constructed | 1 / 1 / 0 / 0 | 1 / 1 / 0 / 0 |
+
+This is a smoke test with tiny sample size, **not improved win-rate evidence**. Commander log exposed repeated `Couldn't map` rollout fallback for departed commanders and event-bus null active-seat exceptions. The new `GameCopier.java` overlay candidate preserves registered/active/lost seats, maps stable per-commander card IDs, and omits only absent commander ledger sources whose owner has left (not future damage sources) from the simulation; original historical damage is unchanged. This shared simulation correctness fix applies to both policy arms for fair comparison, not the immutable Phase 2 archive. New live elimination/ledger fixture and diagnostic gate are pending CI; later paired runs must upload the raw log and fail if these mapping/rollout/event exceptions recur. 
