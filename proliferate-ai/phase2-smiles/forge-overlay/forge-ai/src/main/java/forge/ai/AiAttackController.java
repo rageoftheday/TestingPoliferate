@@ -1107,16 +1107,9 @@ public class AiAttackController {
                     final GameEntity finalDefender = defender;
                     tasks.add(withDeadline(deadline, () -> {
                         GameEntity mustAttackDef = null;
-                        if (attacker.getSVar("MustAttack").equals("True")) {
-                            mustAttackDef = finalDefender;
-                        } else if (attacker.hasSVar("EndOfTurnLeavePlay")
-                                && isEffectiveAttacker(ai, attacker, combat, finalDefender)) {
-                            mustAttackDef = finalDefender;
-                        } else if (seasonOfTheWitch) {
-                            //TODO: if there are other ways to tap this creature (like mana creature), then don't need to attack
-                            mustAttackDef = finalDefender;
-                        } else {
-                            if (combat.getAttackConstraints().getRequirements().get(attacker) == null) return 0;
+                        // A specific rules requirement (Encore, goad, etc.) outranks generic
+                        // AI attack hints and the strategically preferred defender.
+                        if (combat.getAttackConstraints().getRequirements().get(attacker) != null) {
                             // check defenders in order of maximum requirements
                             List<Pair<GameEntity, Integer>> reqs = combat.getAttackConstraints().getRequirements().get(attacker).getSortedRequirements();
                             final GameEntity def = finalDefender;
@@ -1150,6 +1143,17 @@ public class AiAttackController {
                                     mustAttackDef = mustAttackDefMaybe;
                                     break;
                                 }
+                            }
+                        }
+                        if (mustAttackDef == null) {
+                            if (attacker.getSVar("MustAttack").equals("True")) {
+                                mustAttackDef = finalDefender;
+                            } else if (attacker.hasSVar("EndOfTurnLeavePlay")
+                                    && isEffectiveAttacker(ai, attacker, combat, finalDefender)) {
+                                mustAttackDef = finalDefender;
+                            } else if (seasonOfTheWitch) {
+                                // TODO: other tap abilities may satisfy Season of the Witch instead.
+                                mustAttackDef = finalDefender;
                             }
                         }
                         if (mustAttackDef != null) {
