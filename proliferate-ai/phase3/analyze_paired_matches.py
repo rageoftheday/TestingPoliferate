@@ -37,6 +37,20 @@ def analyze(rows):
             raise ValueError("Inconsistent seed within pair: " + str(key))
         seeds[fmt][pair] = games[0]["seed"]
         by_format[fmt].extend(games)
+    # Within-seat comparisons control for the same deck and seat position.
+    # Do not assign a win/loss delta to a censored pair.
+    paired_by_format = defaultdict(list)
+    for (fmt, pair, seat), games in grouped.items():
+        p3 = next(g for g in games if g["phase3"] == "true")
+        p2 = next(g for g in games if g["phase3"] == "false")
+        natural = p3["termination"] == p2["termination"] == "NATURAL"
+        paired_by_format[fmt].append({
+            "pair": pair, "seat": seat, "deck": p3["deck"],
+            "phase3_result": p3["result"], "phase2_result": p2["result"],
+            "natural_both": natural,
+            "win_delta": (int(p3["result"] == "WIN") - int(p2["result"] == "WIN")) if natural else None,
+            "metric_deltas": {m: round(float(p3[m]) - float(p2[m]), 3) for m in METRICS},
+        })
     for fmt, pair_seeds in seeds.items():
         if len(set(pair_seeds.values())) != len(pair_seeds):
             raise ValueError("Distinct pairs reuse a seed in " + fmt)
@@ -52,6 +66,22 @@ def analyze(rows):
                                "natural_win_rate": round(counts["WIN"] / natural, 4) if natural else None,
                                "mean_metrics_all_seats": metrics}
         report["formats"][fmt] = {
+            "paired_seats": {
+                "natural_both": sum(p["natural_both"] for p in paired_by_format[fmt]),
+                "phase3_better": sum(p["win_delta"] == 1 for p in paired_by_format[fmt]),
+                "phase2_better": sum(p["win_delta"] == -1 for p in paired_by_format[fmt]),
+                "tied": sum(p["win_delta"] == 0 for p in paired_by_format[fmt]),
+                "censored_pairs": sum(not p["natural_both"] for p in paired_by_format[fmt]),
+                "by_deck": {
+                    deck: {
+                        "phase3_better": sum(p["win_delta"] == 1 for p in paired_by_format[fmt] if p["deck"] == deck),
+                        "phase2_better": sum(p["win_delta"] == -1 for p in paired_by_format[fmt] if p["deck"] == deck),
+                        "tied": sum(p["win_delta"] == 0 for p in paired_by_format[fmt] if p["deck"] == deck),
+                        "censored_pairs": sum(not p["natural_both"] for p in paired_by_format[fmt] if p["deck"] == deck),
+                    } for deck in sorted({p["deck"] for p in paired_by_format[fmt]})
+                },
+                "rows": sorted(paired_by_format[fmt], key=lambda p: (int(p["pair"]), int(p["seat"]))),
+            },
             "pairs": len({g["pair"] for g in games}),
             "games": len({(g["pair"], g["game"]) for g in games}),
             "policies": policies,

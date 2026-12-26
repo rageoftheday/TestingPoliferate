@@ -24,6 +24,21 @@ class PairedReportTests(unittest.TestCase):
         self.assertIsNone(report["formats"]["Constructed"]["policies"]["phase3"]["natural_win_rate"])
         self.assertIsNone(report["formats"]["Constructed"]["phase3_minus_phase2_natural_win_rate"])
 
+
+    def test_same_seat_deck_comparison(self):
+        report = analyze([seat(0, True, "WIN"), seat(1, False, "LOSS")])
+        paired = report["formats"]["Constructed"]["paired_seats"]
+        self.assertEqual((paired["phase3_better"], paired["phase2_better"], paired["tied"]), (1, 0, 0))
+        self.assertEqual(paired["by_deck"]["Deck A"]["phase3_better"], 1)
+        self.assertEqual(paired["rows"][0]["win_delta"], 1)
+
+    def test_censored_pair_not_scored_as_defeat(self):
+        report = analyze([seat(0, True, "CENSORED", "TURN_CAP"), seat(1, False, "WIN")])
+        paired = report["formats"]["Constructed"]["paired_seats"]
+        self.assertEqual(paired["censored_pairs"], 1)
+        self.assertEqual(paired["phase2_better"], 0)
+        self.assertIsNone(paired["rows"][0]["win_delta"])
+
     def test_rejects_missing_swap(self):
         with self.assertRaises(ValueError):
             analyze([seat(0, True, "WIN"), seat(1, True, "LOSS")])
