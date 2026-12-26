@@ -25,6 +25,7 @@ on:
       - 'proliferate-ai/phase3/Phase3RampPolicyBenchmark.java'
       - 'proliferate-ai/phase3/Phase3LiveGameFixtureTest.java'
       - 'proliferate-ai/phase3/regression/SpellAbilityPickerSimulationTest.java'
+      - 'proliferate-ai/phase3/activator/**'
 
 permissions:
   contents: read
@@ -56,6 +57,7 @@ jobs:
             proliferate-ai/phase3/Phase3RampPolicyBenchmark.java
             proliferate-ai/phase3/Phase3LiveGameFixtureTest.java
             proliferate-ai/phase3/regression/SpellAbilityPickerSimulationTest.java
+            proliferate-ai/phase3/activator/
       - name: Check out pinned verified Phase 2 archive
         uses: actions/checkout@v4
         with:
@@ -106,6 +108,12 @@ jobs:
           python proliferate-ai/phase2-smiles/exclude_steed_revolt_combo.py forge-source
           grep -Fq 'phantomSteedHasSafeEtbTarget' forge-source/forge-ai/src/main/java/forge/ai/AiController.java
           grep -Fq 'excludedAiCombo' forge-source/forge-ai/src/main/java/forge/ai/simulation/ComboCatalog.java
+      - name: Validate and apply preview-only activator warning fix
+        run: |
+          python -m unittest discover -s proliferate-ai/phase3/activator -p 'test_*.py' -v
+          python proliferate-ai/phase3/activator/apply_condition_preview_fix.py forge-source
+          python proliferate-ai/phase3/activator/apply_condition_preview_fix.py forge-source --check
+          ! grep -Fq 'Did not have activator set in SpellAbility_Condition.checkConditions()' forge-source/forge-game/src/main/java/forge/game/spellability/SpellAbilityCondition.java
       - name: Explicitly exclude 3 unresolved UntapStepCastTest cases
         run: |
           test -f forge-source/forge-gui-desktop/src/test/java/forge/gamesimulationtests/priority/UntapStepCastTest.java
