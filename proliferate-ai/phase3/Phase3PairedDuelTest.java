@@ -56,6 +56,8 @@ public class Phase3PairedDuelTest extends AITest {
         final Path results = Path.of(System.getProperty("phase3.results", "phase3-paired-results.csv"));
         final Path events = Path.of(System.getProperty("phase3.events", "phase3-paired-events.csv"));
         final int pairs = Integer.getInteger("phase3.pairs", 1);
+        final long seedBase = Long.getLong("phase3.seedBase", 50_000L);
+        Assert.assertTrue(seedBase >= 0 && seedBase <= Long.MAX_VALUE - Math.max(1, pairs), "Invalid seed range");
         final int timeoutSeconds = Integer.getInteger("phase3.gameTimeout", 300);
         final int commanderCap = Integer.getInteger("phase3.commanderTurnCap", 60);
         final int constructedCap = Integer.getInteger("phase3.constructedTurnCap", 40);
@@ -73,7 +75,7 @@ public class Phase3PairedDuelTest extends AITest {
                 final String[] names = commander ? COMMANDER : CONSTRUCTED;
                 final Path folder = quest.resolve(commander ? "commanderprecons" : "precons");
                 for (int pair = 0; pair < pairs; pair++) {
-                    final long seed = 50_000L + pair;
+                    final long seed = seedBase + pair;
                     for (int game = 0; game < 2; game++) {
                         if (runOne(format, folder, names, pair, game, seed, timeoutSeconds,
                                 commander ? commanderCap : constructedCap, aiTimeout, out, trace)) {
