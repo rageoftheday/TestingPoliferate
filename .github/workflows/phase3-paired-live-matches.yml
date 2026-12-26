@@ -8,10 +8,16 @@ on:
         required: true
         type: number
         default: 4
+      seed_base:
+        description: "First seed for the matched block (50000 original, 50004 independent)"
+        required: true
+        type: number
+        default: 50000
   push:
     branches:
       - development/proliferate-ai-0.3.4
       - diagnostics/phase3-zone-correction
+      - integration/phase3-stack-mayplay
     paths:
       - 'proliferate-ai/phase2-smiles/reconstruct_forge_overlay.py'
       - 'proliferate-ai/phase2-smiles/FORGE-INCLUDED-FILES-SHA256.csv'
@@ -44,6 +50,7 @@ jobs:
     timeout-minutes: 120
     env:
       PHASE3_PAIRS: ${{ inputs.pairs || 4 }}
+      PHASE3_SEED_BASE: ${{ inputs.seed_base || 50000 }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -142,6 +149,8 @@ jobs:
           python proliferate-ai/phase3/activator/apply_permanent_confirm_action_fix.py forge-source --check
           python proliferate-ai/phase3/activator/apply_simulation_terminal_guard.py forge-source
           python proliferate-ai/phase3/activator/apply_simulation_terminal_guard.py forge-source --check
+          python proliferate-ai/phase3/activator/apply_stack_elimination_guard.py forge-source
+          python proliferate-ai/phase3/activator/apply_stack_elimination_guard.py forge-source --check
           grep -Fq 'public boolean confirmAction(' forge-source/forge-ai/src/main/java/forge/ai/ability/PermanentCreatureAi.java
           grep -Fq 'SVar:X:Targeted$CardPower' forge-source/forge-gui/res/cardsfolder/u/unleash_fury.txt
           ! grep -Fq 'Did not have activator set in SpellAbilityRestriction.canPlay()' forge-source/forge-game/src/main/java/forge/game/spellability/SpellAbilityRestriction.java
@@ -159,7 +168,7 @@ jobs:
           set -o pipefail
           xvfb-run -a -s '-screen 0 1920x1080x24' mvn -B -ntp -pl forge-gui-desktop -am \
             -Dtest=Phase3PairedDuelTest -Dsurefire.failIfNoSpecifiedTests=false -DfailIfNoTests=false \
-            "-Dphase3.pairs=$PHASE3_PAIRS" "-Dphase3.quest=$PWD/forge-gui/res/quest" \
+            "-Dphase3.pairs=$PHASE3_PAIRS" "-Dphase3.seedBase=$PHASE3_SEED_BASE" "-Dphase3.quest=$PWD/forge-gui/res/quest" \
             "-Dphase3.results=$GITHUB_WORKSPACE/phase3-paired-output/results.csv" \
             "-Dphase3.events=$GITHUB_WORKSPACE/phase3-paired-output/events.csv" test 2>&1 | tee "$GITHUB_WORKSPACE/phase3-paired-output/maven.log"
       - name: Verify matched seeds and complete raw rows
@@ -170,6 +179,8 @@ jobs:
           with open('phase3-paired-output/results.csv', newline='') as f:
               rows = list(csv.DictReader(f))
           pairs = int(os.environ['PHASE3_PAIRS'])
+          seed_base = int(os.environ['PHASE3_SEED_BASE'])
+          assert {int(r['seed']) for r in rows} == set(range(seed_base, seed_base + pairs)), 'Unexpected seed block'
           assert len(rows) == 12 * pairs, f'Expected {12*pairs} seat rows; got {len(rows)}'
           grouped = defaultdict(list)
           for row in rows:
