@@ -1,6 +1,7 @@
 package forge.ai.simulation;
 
 import forge.ai.SmartAi;
+import forge.ai.ComputerUtilMana;
 import forge.game.Game;
 import forge.game.card.Card;
 import forge.game.phase.PhaseType;
@@ -189,6 +190,58 @@ public class Phase3TutorDevelopmentTest extends SimulationTest {
             } finally {
                 SmartAi.clearPhase3Override(ai);
             }
+        }
+        for (boolean phase3 : new boolean[] {false, true}) {
+            verifyManaProductionAndSpending("Chromatic Lantern", phase3);
+            verifyManaProductionAndSpending("Chromatic Orrery", phase3);
+        }
+    }
+
+    // Called by the mandatory continuous-mana-effects regression. Tapping the artifact
+    // forces payment to come from the Islands, not the artifact's own mana activation.
+    private void verifyManaProductionAndSpending(final String effect, final boolean phase3) {
+        final Game game = initAndCreateGame();
+        final Player ai = game.getPlayers().get(0);
+        final Player rival = game.getPlayers().get(1);
+        SmartAi.setPhase3Enabled(ai, phase3);
+        try {
+            game.getPhaseHandler().devModeSet(PhaseType.MAIN1, ai);
+            final Card first = addCard("Island", ai);
+            final Card second = addCard("Island", ai);
+            fillLibrary(ai, 12);
+            fillLibrary(rival, 12);
+            final Card bear = addCardToZone("Runeclaw Bear", ai, ZoneType.Hand);
+            game.getAction().checkStateEffects(true);
+            final SpellAbility spell = bear.getAllPossibleAbilities(ai, true).stream()
+                    .filter(SpellAbility::isSpell).findFirst().orElseThrow();
+            spell.setActivatingPlayer(ai);
+            AssertJUnit.assertFalse("Two Islands cannot pay a green cost without a relevant effect",
+                    ComputerUtilMana.canPayManaCost(spell, ai, 0, false));
+            final Card artifact = addCard(effect, ai);
+            artifact.setTapped(true);
+            game.getAction().checkStateEffects(true);
+            final boolean lantern = "Chromatic Lantern".equals(effect);
+            for (Card land : new Card[] {first, second}) {
+                AssertJUnit.assertTrue("Island retains blue production", produces(land, "U"));
+                AssertJUnit.assertEquals(effect + " actual green production", lantern, produces(land, "G"));
+                AssertJUnit.assertFalse(effect + " does not add Forest subtype", land.getType().hasSubtype("Forest"));
+            }
+            AssertJUnit.assertTrue(effect + " enables green spell payment using Islands",
+                    ComputerUtilMana.canPayManaCost(spell, ai, 0, false));
+            final GameSimulator rollout = GameSimulator.forRollout(game, ai, false);
+            AssertJUnit.assertTrue(effect + " enables actual spell resolution in the copied game",
+                    rollout.applySpellAbility(spell));
+            final Player copiedAi = rollout.getSimulatedAiPlayer();
+            AssertJUnit.assertTrue("Creature must reach the copied battlefield",
+                    copiedAi.getCardsIn(ZoneType.Battlefield).stream().anyMatch(c -> c.getId() == bear.getId()));
+            AssertJUnit.assertEquals("Both Islands must be tapped to pay the two-mana spell", 2L,
+                    copiedAi.getCardsIn(ZoneType.Battlefield).stream()
+                            .filter(c -> "Island".equals(c.getName()) && c.isTapped()).count());
+            AssertJUnit.assertTrue("Original state remains isolated", bear.isInZone(ZoneType.Hand));
+            AssertJUnit.assertFalse(first.isTapped());
+            AssertJUnit.assertFalse(second.isTapped());
+        } finally {
+            SmartAi.clearPhase3Override(ai);
         }
     }
 
