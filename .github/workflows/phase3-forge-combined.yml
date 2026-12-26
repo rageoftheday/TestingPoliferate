@@ -8,6 +8,7 @@ on:
       - diagnostics/phase3-attack-tax
       - integration/phase3-zone-correction
       - integration/phase3-stack-mayplay
+      - integration/phase3-cost-reducer-regression
     paths:
       - 'proliferate-ai/phase2-smiles/FORGE-INCLUDED-FILES-SHA256.csv'
       - 'proliferate-ai/phase2-smiles/exclude_steed_revolt_combo.py'
@@ -213,7 +214,8 @@ jobs:
                       encore.append([c.tag for c in case if c.tag in ('failure','error','skipped')])
           assert encore and not any(encore), f'Encore regression missing, failed or skipped: {encore}'
           print('Combined suite included and passed the Encore specific-defender case')
-          required = {'monteCarloRetainsLegalVoluntaryNoAttackOption',
+          required = {'spellReducersAndTaxAgreeWithActualAiPayment',
+                      'creatureAbilityReducersRespectColorAndOneManaFloor','monteCarloRetainsLegalVoluntaryNoAttackOption',
                       'covetedJewelTransfersOncePerAttackAndCopiesAreIsolated',
                       'modalLandFacesAreDistinctAndPlayCorrectlyInRollout',
                       'spellLandMdfcRolloutUsesLandFaceNotOriginalSpell',
@@ -247,7 +249,7 @@ jobs:
                   if case.attrib.get('classname','').endswith('.Phase3LiveGameFixtureTest') and case.attrib.get('name') in required:
                       verified.setdefault(case.attrib['name'], []).extend(c.tag for c in case if c.tag in ('failure','error','skipped'))
           assert set(verified) == required and not any(verified.values()), f'Phase 3 fixture gate failed: {verified}'
-          print('Combined suite included and passed all twenty-eight mandatory Phase 3 named cases')
+          print(f'Combined suite included and passed all {len(required)} mandatory Phase 3 named cases')
           PY
       - name: Certify inherited targeted AI strategy regressions inside the combined suite
         run: |
