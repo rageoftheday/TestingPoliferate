@@ -788,6 +788,23 @@ public class GameCopier {
                 }
             }
         }
+        if (o instanceof Card) {
+            final Card card = (Card) o;
+            final StringBuilder details = new StringBuilder();
+            for (final Map.Entry<Card, Card> entry : cardMap.entrySet()) {
+                if (entry.getKey().getId() == card.getId()) {
+                    final Card source = entry.getKey();
+                    details.append(" sourceZone=").append(source.getZone())
+                            .append(" sourceTimestamp=").append(source.getGameTimestamp())
+                            .append(" sourceClass=").append(source.getClass().getSimpleName());
+                }
+            }
+            throw new RuntimeException("Couldn't map " + card + "/" + System.identityHashCode(card)
+                    + " zone=" + card.getZone() + " phasedOut=" + card.isPhasedOut()
+                    + " timestamp=" + card.getGameTimestamp() + " class=" + card.getClass().getSimpleName()
+                    + " copyHasId=" + (getCopiedGame() != null && getCopiedGame().findById(card.getId()) != null)
+                    + " mappedEntries=" + cardMap.size() + details);
+        }
         if (o != null)
             throw new RuntimeException("Couldn't map " + o + "/" + System.identityHashCode(o));
         return result;
