@@ -14,6 +14,7 @@ on:
       - 'proliferate-ai/phase2-smiles/forge-overlay/forge-ai/src/main/java/forge/ai/AiAttackController.java'
       - 'proliferate-ai/phase2-smiles/forge-overlay/forge-ai/src/main/java/forge/ai/AiController.java'
       - '.github/workflows/phase3-forge-combined.yml'
+      - 'proliferate-ai/phase3/activator/**'
       - 'proliferate-ai/phase2-smiles/reconstruct_forge_overlay.py'
       - 'proliferate-ai/phase2-smiles/forge-overlay/forge-ai/src/main/java/forge/ai/simulation/FlatMonteCarloPicker.java'
       - 'proliferate-ai/phase2-smiles/forge-overlay/forge-ai/src/main/java/forge/ai/simulation/GameCopier.java'
@@ -56,6 +57,7 @@ jobs:
             proliferate-ai/phase3/MultiplayerThreatModel.java
             proliferate-ai/phase3/Phase3PlannerBudgetTest.java
             proliferate-ai/phase3/Phase3RampPolicyBenchmark.java
+            proliferate-ai/phase3/activator/
             proliferate-ai/phase3/Phase3LiveGameFixtureTest.java
             proliferate-ai/phase3/regression/SpellAbilityPickerSimulationTest.java
             proliferate-ai/phase3/untap/PriorityTestBase.java
@@ -110,6 +112,21 @@ jobs:
           python proliferate-ai/phase2-smiles/exclude_steed_revolt_combo.py forge-source
           grep -Fq 'phantomSteedHasSafeEtbTarget' forge-source/forge-ai/src/main/java/forge/ai/AiController.java
           grep -Fq 'excludedAiCombo' forge-source/forge-ai/src/main/java/forge/ai/simulation/ComboCatalog.java
+      - name: Apply and verify the same Phase 3 runtime patches as paired matches
+        run: |
+          python -m unittest discover -s proliferate-ai/phase3/activator -p 'test_*.py' -v
+          python proliferate-ai/phase3/activator/apply_condition_preview_fix.py forge-source
+          python proliferate-ai/phase3/activator/apply_condition_preview_fix.py forge-source --check
+          python proliferate-ai/phase3/activator/apply_restriction_warning_fix.py forge-source
+          python proliferate-ai/phase3/activator/apply_restriction_warning_fix.py forge-source --check
+          python proliferate-ai/phase3/activator/apply_unleash_fury_card_fix.py forge-source
+          python proliferate-ai/phase3/activator/apply_unleash_fury_card_fix.py forge-source --check
+          python proliferate-ai/phase3/activator/apply_permanent_confirm_action_fix.py forge-source
+          python proliferate-ai/phase3/activator/apply_permanent_confirm_action_fix.py forge-source --check
+          grep -Fq 'public boolean confirmAction(' forge-source/forge-ai/src/main/java/forge/ai/ability/PermanentCreatureAi.java
+          grep -Fq 'SVar:X:Targeted$CardPower' forge-source/forge-gui/res/cardsfolder/u/unleash_fury.txt
+          ! grep -Fq 'Did not have activator set in SpellAbilityRestriction.canPlay()' forge-source/forge-game/src/main/java/forge/game/spellability/SpellAbilityRestriction.java
+          ! grep -Fq 'Did not have activator set in SpellAbility_Condition.checkConditions()' forge-source/forge-game/src/main/java/forge/game/spellability/SpellAbilityCondition.java
       - name: Install repaired Untap rules fixtures (no exclusions)
         run: |
           path=forge-source/forge-gui-desktop/src/test/java/forge/gamesimulationtests/priority
@@ -151,6 +168,13 @@ jobs:
           assert set(actual) == expected, f'Expected all three Untap tests in combined suite, got {actual}'
           assert not any(actual.values()), f'Untap failures, errors or skips: {actual}'
           print('Combined suite included and passed all three Untap cases')
+          encore = []
+          for report in pathlib.Path('forge-source').glob('**/target/surefire-reports/TEST-*.xml'):
+              for case in ET.parse(report).getroot().iter('testcase'):
+                  if case.attrib.get('classname','').endswith('.Phase3LiveGameFixtureTest') and case.attrib.get('name') == 'encoreSpecificDefenderOutranksGenericAttackHint':
+                      encore.append([c.tag for c in case if c.tag in ('failure','error','skipped')])
+          assert encore and not any(encore), f'Encore regression missing, failed or skipped: {encore}'
+          print('Combined suite included and passed the Encore specific-defender case')
           PY
       - name: Verify live Phase 3 budget and feature gate after regression
         run: |

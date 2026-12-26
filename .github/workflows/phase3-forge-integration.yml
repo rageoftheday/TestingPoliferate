@@ -15,6 +15,7 @@ on:
       - 'proliferate-ai/phase2-smiles/forge-overlay/forge-ai/src/main/java/forge/ai/AiAttackController.java'
       - 'proliferate-ai/phase2-smiles/forge-overlay/forge-ai/src/main/java/forge/ai/AiController.java'
       - '.github/workflows/phase3-forge-integration.yml'
+      - 'proliferate-ai/phase3/activator/**'
       - 'proliferate-ai/phase2-smiles/forge-overlay/forge-ai/src/main/java/forge/ai/simulation/FlatMonteCarloPicker.java'
       - 'proliferate-ai/phase2-smiles/forge-overlay/forge-ai/src/main/java/forge/ai/simulation/GameCopier.java'
       - 'proliferate-ai/phase2-smiles/forge-overlay/forge-ai/src/main/java/forge/ai/simulation/GameSimulator.java'
@@ -52,6 +53,7 @@ jobs:
             proliferate-ai/phase3/MultiplayerThreatModel.java
             proliferate-ai/phase3/Phase3PlannerBudgetTest.java
             proliferate-ai/phase3/Phase3RampPolicyBenchmark.java
+            proliferate-ai/phase3/activator/
       - name: Check out pinned verified Phase 2 archive
         uses: actions/checkout@v4
         with:
@@ -102,6 +104,21 @@ jobs:
           python proliferate-ai/phase2-smiles/exclude_steed_revolt_combo.py forge-source
           grep -Fq 'phantomSteedHasSafeEtbTarget' forge-source/forge-ai/src/main/java/forge/ai/AiController.java
           grep -Fq 'excludedAiCombo' forge-source/forge-ai/src/main/java/forge/ai/simulation/ComboCatalog.java
+      - name: Apply and verify the same Phase 3 runtime patches as paired matches
+        run: |
+          python -m unittest discover -s proliferate-ai/phase3/activator -p 'test_*.py' -v
+          python proliferate-ai/phase3/activator/apply_condition_preview_fix.py forge-source
+          python proliferate-ai/phase3/activator/apply_condition_preview_fix.py forge-source --check
+          python proliferate-ai/phase3/activator/apply_restriction_warning_fix.py forge-source
+          python proliferate-ai/phase3/activator/apply_restriction_warning_fix.py forge-source --check
+          python proliferate-ai/phase3/activator/apply_unleash_fury_card_fix.py forge-source
+          python proliferate-ai/phase3/activator/apply_unleash_fury_card_fix.py forge-source --check
+          python proliferate-ai/phase3/activator/apply_permanent_confirm_action_fix.py forge-source
+          python proliferate-ai/phase3/activator/apply_permanent_confirm_action_fix.py forge-source --check
+          grep -Fq 'public boolean confirmAction(' forge-source/forge-ai/src/main/java/forge/ai/ability/PermanentCreatureAi.java
+          grep -Fq 'SVar:X:Targeted$CardPower' forge-source/forge-gui/res/cardsfolder/u/unleash_fury.txt
+          ! grep -Fq 'Did not have activator set in SpellAbilityRestriction.canPlay()' forge-source/forge-game/src/main/java/forge/game/spellability/SpellAbilityRestriction.java
+          ! grep -Fq 'Did not have activator set in SpellAbility_Condition.checkConditions()' forge-source/forge-game/src/main/java/forge/game/spellability/SpellAbilityCondition.java
       - name: Compile Forge AI with Phase 3 integration
         working-directory: forge-source
         run: mvn -B -ntp -pl forge-ai -am -DskipTests compile

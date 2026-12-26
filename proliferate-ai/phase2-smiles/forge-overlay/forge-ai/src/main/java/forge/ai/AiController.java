@@ -1739,12 +1739,16 @@ public class AiController {
 
         // if invalid: just try an attack declaration that we know to be legal
         if (!CombatUtil.validateAttackers(combat)) {
+            final Map<Card, GameEntity> attempted = new LinkedHashMap<>(combat.getAttackersAndDefenders());
+            final int attemptedViolations = combat.getAttackConstraints().countViolations(attempted);
             // only this player's attackers are replaced, so a teammate's part of a team attack stays (CR 805.10b)
             for (final Card own : CardLists.filterControlledBy(combat.getAttackers(), attacker)) {
                 combat.removeFromCombat(own);
             }
             final Map<Card, GameEntity> legal = combat.getAttackConstraints().getLegalAttackers().getLeft();
-            System.err.println("AI Attack declaration invalid, defaulting to: " + legal);
+            System.err.println("AI Attack declaration invalid, defaulting to: " + legal
+                    + "; attempted: " + attempted + "; attempted violations: " + attemptedViolations
+                    + "; phase: " + game.getPhaseHandler().getPhase());
             for (final Map.Entry<Card, GameEntity> mandatoryAttacker : legal.entrySet()) {
                 if (mandatoryAttacker.getKey().getController().equals(attacker)) {
                     combat.addAttacker(mandatoryAttacker.getKey(), mandatoryAttacker.getValue());
