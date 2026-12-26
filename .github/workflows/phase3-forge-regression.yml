@@ -115,6 +115,9 @@ jobs:
           python proliferate-ai/phase3/activator/apply_condition_preview_fix.py forge-source --check
           python proliferate-ai/phase3/activator/apply_restriction_warning_fix.py forge-source
           python proliferate-ai/phase3/activator/apply_restriction_warning_fix.py forge-source --check
+          python proliferate-ai/phase3/activator/apply_unleash_fury_card_fix.py forge-source
+          python proliferate-ai/phase3/activator/apply_unleash_fury_card_fix.py forge-source --check
+          grep -Fq 'SVar:X:Targeted$CardPower' forge-source/forge-gui/res/cardsfolder/u/unleash_fury.txt
           ! grep -Fq 'Did not have activator set in SpellAbilityRestriction.canPlay()' forge-source/forge-game/src/main/java/forge/game/spellability/SpellAbilityRestriction.java
           ! grep -Fq 'Did not have activator set in SpellAbility_Condition.checkConditions()' forge-source/forge-game/src/main/java/forge/game/spellability/SpellAbilityCondition.java
       - name: Explicitly exclude 3 unresolved UntapStepCastTest cases
