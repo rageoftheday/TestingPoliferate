@@ -5,6 +5,7 @@ on:
   push:
     branches:
       - development/proliferate-ai-0.3.4
+      - integration/phase3-counter-priority
     paths:
       - 'proliferate-ai/phase2-smiles/reconstruct_forge_overlay.py'
       - 'proliferate-ai/phase2-smiles/FORGE-INCLUDED-FILES-SHA256.csv'
@@ -119,6 +120,8 @@ jobs:
           python proliferate-ai/phase3/activator/apply_simulation_terminal_guard.py forge-source --check
           python proliferate-ai/phase3/activator/apply_stack_elimination_guard.py forge-source
           python proliferate-ai/phase3/activator/apply_stack_elimination_guard.py forge-source --check
+          python proliferate-ai/phase3/activator/apply_phase3_counter_priority.py forge-source
+          python proliferate-ai/phase3/activator/apply_phase3_counter_priority.py forge-source --check
           grep -Fq 'public boolean confirmAction(' forge-source/forge-ai/src/main/java/forge/ai/ability/PermanentCreatureAi.java
           grep -Fq 'SVar:X:Targeted$CardPower' forge-source/forge-gui/res/cardsfolder/u/unleash_fury.txt
           ! grep -Fq 'Did not have activator set in SpellAbilityRestriction.canPlay()' forge-source/forge-game/src/main/java/forge/game/spellability/SpellAbilityRestriction.java
