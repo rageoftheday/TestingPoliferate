@@ -1,0 +1,42 @@
+#!/usr/bin/env python3
+"""Deterministic integrity checks for the paired-match report."""
+import unittest
+from analyze_paired_matches import analyze
+
+def seat(game, flag, result, termination="NATURAL"):
+    return dict(format="Constructed", pair="0", game=str(game), seat="0",
+                phase3=str(flag).lower(), seed="50000", deck="Deck A",
+                deck_sha256="abc", result=result, termination=termination,
+                own_turns="8", last_surviving_turn="15",
+                max_mana_sources="5", combat_damage_taken="3", spells_cast="4")
+
+class PairedReportTests(unittest.TestCase):
+    def test_swapped_natural_results(self):
+        report = analyze([seat(0, True, "WIN"), seat(1, False, "LOSS")])
+        item = report["formats"]["Constructed"]
+        self.assertEqual(item["pairs"], 1)
+        self.assertEqual(item["policies"]["phase3"]["natural_win_rate"], 1.0)
+        self.assertEqual(item["phase3_minus_phase2_natural_win_rate"], 1.0)
+
+    def test_censoring_does_not_inflate_win_rate(self):
+        report = analyze([seat(0, True, "CENSORED", "TURN_CAP"),
+                          seat(1, False, "LOSS")])
+        self.assertIsNone(report["formats"]["Constructed"]["policies"]["phase3"]["natural_win_rate"])
+        self.assertIsNone(report["formats"]["Constructed"]["phase3_minus_phase2_natural_win_rate"])
+
+    def test_rejects_missing_swap(self):
+        with self.assertRaises(ValueError):
+            analyze([seat(0, True, "WIN"), seat(1, True, "LOSS")])
+
+    def test_rejects_capped_win(self):
+        with self.assertRaises(ValueError):
+            analyze([seat(0, True, "WIN", "TURN_CAP"), seat(1, False, "LOSS")])
+
+    def test_rejects_mismatched_seed(self):
+        other = seat(1, False, "LOSS")
+        other["seed"] = "50001"
+        with self.assertRaises(ValueError):
+            analyze([seat(0, True, "WIN"), other])
+
+if __name__ == "__main__":
+    unittest.main()

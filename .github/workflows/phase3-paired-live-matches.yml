@@ -18,6 +18,7 @@ on:
       - 'proliferate-ai/phase2-smiles/apply_phantom_steed_ai_guard.py'
       - 'proliferate-ai/phase3/Phase3PairedDuelTest.java'
       - 'proliferate-ai/phase3/analyze_paired_matches.py'
+      - 'proliferate-ai/phase3/test_analyze_paired_matches.py'
       - '.github/workflows/phase3-paired-live-matches.yml'
       - 'proliferate-ai/phase2-smiles/forge-overlay/forge-ai/src/main/java/forge/ai/SmartAi.java'
       - 'proliferate-ai/phase2-smiles/forge-overlay/forge-ai/src/main/java/forge/ai/Phase3Planner.java'
@@ -62,6 +63,7 @@ jobs:
             proliferate-ai/phase3/Phase3RampPolicyBenchmark.java
             proliferate-ai/phase3/Phase3PairedDuelTest.java
             proliferate-ai/phase3/analyze_paired_matches.py
+            proliferate-ai/phase3/test_analyze_paired_matches.py
       - name: Check out pinned verified Phase 2 archive
         uses: actions/checkout@v4
         with:
@@ -78,6 +80,8 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - name: Test paired-result analysis and censoring safeguards
+        run: python -m unittest discover -s proliferate-ai/phase3 -p 'test_analyze_paired_matches.py' -v
       - name: Clone pinned Forge
         run: |
           for attempt in 1 2 3 4; do
