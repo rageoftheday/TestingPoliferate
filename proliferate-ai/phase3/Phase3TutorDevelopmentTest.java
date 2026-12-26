@@ -1,0 +1,66 @@
+package forge.ai.simulation;
+
+import forge.ai.SmartAi;
+import forge.game.Game;
+import forge.game.card.Card;
+import forge.game.phase.PhaseType;
+import forge.game.player.Player;
+import forge.game.spellability.SpellAbility;
+import forge.game.zone.ZoneType;
+import org.testng.AssertJUnit;
+import org.testng.annotations.Test;
+
+/** Resolve actual Demonic Tutor searches in copied games through the AI selection controller. */
+public class Phase3TutorDevelopmentTest extends SimulationTest {
+    private void runTutor(boolean tax, boolean rock, boolean dork, boolean moreOpponentLands,
+                          boolean greenMana, String expected) {
+        final Game game = initAndCreateGame();
+        final Player ai = game.getPlayers().get(0);
+        final Player rival = game.getPlayers().get(1);
+        SmartAi.setPhase3Enabled(ai, true);
+        try {
+            game.getPhaseHandler().devModeSet(PhaseType.MAIN1, ai);
+            addCard("Swamp", ai);
+            addCard("Plains", ai);
+            addCard(greenMana ? "Forest" : "Swamp", ai);
+            for (int i = 0; i < (moreOpponentLands ? 4 : 3); i++) {
+                addCard("Island", rival);
+            }
+            fillLibrary(ai, 12);
+            fillLibrary(rival, 12);
+            if (tax) addCardToZone("Land Tax", ai, ZoneType.Library);
+            if (rock) addCardToZone("Sol Ring", ai, ZoneType.Library);
+            if (dork) addCardToZone("Llanowar Elves", ai, ZoneType.Library);
+            final Card tutor = addCardToZone("Demonic Tutor", ai, ZoneType.Hand);
+            game.getAction().checkStateEffects(true);
+            final SpellAbility spell = tutor.getAllPossibleAbilities(ai, true).stream()
+                    .filter(SpellAbility::isSpell).findFirst().orElseThrow();
+            spell.setActivatingPlayer(ai);
+            final int libraryBefore = ai.getCardsIn(ZoneType.Library).size();
+            final GameSimulator rollout = GameSimulator.forRollout(game, ai, false);
+            AssertJUnit.assertTrue("Actual tutor must be paid for and resolve", rollout.applySpellAbility(spell));
+            final Player copiedAi = rollout.getSimulatedAiPlayer();
+            AssertJUnit.assertEquals(1, copiedAi.getCardsIn(ZoneType.Hand).size());
+            final Card selected = copiedAi.getCardsIn(ZoneType.Hand).getFirst();
+            if (expected == null) {
+                AssertJUnit.assertTrue("No affordable development card; recover the land drop", selected.isLand());
+            } else {
+                AssertJUnit.assertEquals(expected, selected.getName());
+            }
+            AssertJUnit.assertEquals(libraryBefore - 1, copiedAi.getCardsIn(ZoneType.Library).size());
+            AssertJUnit.assertEquals(libraryBefore, ai.getCardsIn(ZoneType.Library).size());
+            AssertJUnit.assertTrue(tutor.isInZone(ZoneType.Hand));
+        } finally {
+            SmartAi.clearPhase3Override(ai);
+        }
+    }
+
+    @Test(timeOut = 60000)
+    public void liveTutorDevelopmentPreferenceRespectsAvailabilityAndColor() {
+        runTutor(true, true, true, true, true, "Land Tax");
+        runTutor(true, true, true, false, true, "Sol Ring");
+        runTutor(false, true, true, true, true, "Sol Ring");
+        runTutor(false, false, true, true, true, "Llanowar Elves");
+        runTutor(false, false, true, true, false, null);
+    }
+}
