@@ -196,7 +196,22 @@ public class GameSimulator {
             return sa;
         }
         Card origHostCard = sa.getHostCard();
-        Card hostCard = copier.find(origHostCard);
+        // Some legal free-cast offers are represented by a transient Card view
+        // rather than the exact object registered when this game was copied.
+        // Resolve by stable id only when both games still contain that card.
+        // Never manufacture a new card or silently map to a different id.
+        Card hostCard;
+        final Card currentOriginal = origHostCard.getGame().findById(origHostCard.getId());
+        if (currentOriginal != null && currentOriginal.getId() == origHostCard.getId()) {
+            hostCard = simGame.findById(origHostCard.getId());
+        } else {
+            hostCard = null;
+        }
+        if (hostCard == null) {
+            // A vanished or uncopyable offer is not a legal simulation
+            // candidate. The caller already handles a null ability.
+            return null;
+        }
         String desc = sa.getDescription();
 
         SpellAbility result = saMatcher(hostCard.getAllPossibleAbilities(aiPlayer, true), sa);
