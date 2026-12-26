@@ -1,37 +1,28 @@
-import importlib.util
 import unittest
-from pathlib import Path
-
-spec = importlib.util.spec_from_file_location("zone_logging", Path(__file__).with_name("apply_zone_correction_logging.py"))
-module = importlib.util.module_from_spec(spec)
-spec.loader.exec_module(module)
+from apply_zone_correction_logging import METHOD, GUARD, OLD, NEW, patch
 
 class ZoneLoggingPatchTests(unittest.TestCase):
     def setUp(self):
-        self.source = (
-            "    public final void controllerChangeZoneCorrection(final Card c) {\n"
-            + module.OLD + "\n"
-            + "        if (oldBattlefield == null) { return; }\n"
-            + module.ANCHOR + "\n"
-            + "    }\n"
-            + "\n    // Temporarily disable anything\n"
-        )
+        self.source = METHOD + "\n" + GUARD + "\n\n" + OLD + "\n        oldBattlefield.remove(c);\n    }\n\n    // Temporarily disable anything\n"
 
-    def test_logging_after_guards_only(self):
-        patched = module.patch(self.source)
-        self.assertNotIn(module.OLD, patched)
-        self.assertIn("Report only genuine controller/zone mismatches", patched)
-        self.assertIn('" from " + oldBattlefield.getZoneType()', patched)
-        self.assertLess(patched.index("oldBattlefield == null"), patched.index('System.out.println("Correcting zone for'))
-        self.assertEqual(module.patch(patched), patched)
+    def test_only_diagnostic_changes(self):
+        patched = patch(self.source)
+        self.assertEqual(patched.replace(NEW, OLD), self.source)
+        self.assertLess(patched.index(GUARD), patched.index(NEW))
+        self.assertIn('game.isSimulationCopy() ? "simulation" : "live"', patched)
 
-    def test_previously_silenced_reconstructed_source_is_preserved(self):
-        silenced = self.source.replace(module.OLD, module.NEW)
-        self.assertEqual(module.patch(silenced), silenced)
+    def test_idempotent(self):
+        self.assertEqual(patch(patch(self.source)), patch(self.source))
 
-    def test_rejects_changed_source(self):
+    def test_rejects_unknown_or_missing_log(self):
+        for source in (self.source.replace(OLD, ""), self.source.replace(GUARD, ""), self.source.replace(OLD, OLD + "\n" + OLD)):
+            with self.subTest(source=source):
+                with self.assertRaises(ValueError):
+                    patch(source)
+
+    def test_rejects_log_before_guard(self):
         with self.assertRaises(ValueError):
-            module.patch(self.source.replace(module.ANCHOR, "other guard"))
+            patch(self.source.replace(GUARD + "\n\n" + OLD, OLD + "\n\n" + GUARD))
 
 if __name__ == "__main__":
     unittest.main()
