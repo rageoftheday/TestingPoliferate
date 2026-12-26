@@ -1,3 +1,9 @@
+## Diagnostic follow-up — 2026-12-26 UTC
+
+- Commit `91348bb0`: all five CI workflows green: [combined](https://github.com/rageoftheday/TestingPoliferate/actions/runs/51921541779), [paired live](https://github.com/rageoftheday/TestingPoliferate/actions/runs/51921541778), [integration compile](https://github.com/rageoftheday/TestingPoliferate/actions/runs/51921541758), [known-exclusion regression](https://github.com/rageoftheday/TestingPoliferate/actions/runs/51921541803), [horizon tests](https://github.com/rageoftheday/TestingPoliferate/actions/runs/51921541774).
+- The paired workflow's **raw Maven log** warning classifier counted **73** zone corrections, all `Coveted Jewel` instance `620`; `critical_total=0`. Do not confuse this with 75 matching lines in the GitHub job log, which additionally echoes the warning example in JSON output. Previous run had 153 raw log occurrences, but seeded game trajectories and winners differed; this is **not** evidence that the diagnostic change fixed or reduced the underlying defect.
+- [Issue #15](https://github.com/rageoftheday/TestingPoliferate/issues/15) remains open. Next step: instrument the zone-correction callsite to record old/new zones and distinguish simulated copies from live state; write deterministic reproduction before modifying card movement.
+
 ## Latest verified checkpoint — 2026-12-26 UTC
 
 - [Combined Forge regression run 51918786570](https://github.com/rageoftheday/TestingPoliferate/actions/runs/51918786570): **PASS** with control-gain choice patch applied. Maven summary: 2,675 tests, 0 failures, 0 errors, 11 skipped (TestSuite reports 2,676 / 12 skipped). Three control-gain Python patch tests passed. Existing exclusions remain; this is not unmodified Forge certification.
