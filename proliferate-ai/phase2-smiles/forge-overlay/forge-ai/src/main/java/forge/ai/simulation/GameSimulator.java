@@ -365,11 +365,65 @@ public class GameSimulator {
         return applySpellAbility(origSa, true);
     }
 
+    // A candidate can retain a target reference from an earlier probe. Resolve
+    // only the exact still-present rules object (stable ID + game timestamp),
+    // not a new incarnation of that card after a zone change.
+    private Card currentRolloutTarget(final Card target) {
+        final Game original = copier.getOriginalGame();
+        if (original == null || target.getGame() != original) {
+            return null;
+        }
+        final Card current = original.findById(target.getId());
+        return current != null && current.equalsWithGameTimestamp(target)
+                && current.getOwner() == target.getOwner() ? current : null;
+    }
+
+    private boolean hasCurrentRolloutTargets(final SpellAbility ability) {
+        for (SpellAbility part = ability; part != null; part = part.getSubAbility()) {
+            if (!part.usesTargeting()) {
+                continue;
+            }
+            for (forge.game.GameObject target : part.getTargets()) {
+                if (target instanceof Card) {
+                    final Card current = currentRolloutTarget((Card) target);
+                    // A card can remain findable by ID while it is phased out
+                    // or awaiting entry into a zone. Neither is a legal target.
+                    // Revalidate the actual zone and card-specific restrictions,
+                    // without re-adding the already selected target (which can
+                    // wrongly fail unique-target and aggregate constraints).
+                    if (current == null || current.getZone() == null
+                            || !part.getTargetRestrictions().getZone().contains(current.getZone().getZoneType())
+                            || !current.canBeTargetedBy(part)) {
+                        return false;
+                    }
+                }
+            }
+        }
+        return true;
+    }
+
+    private forge.game.GameObject mapRolloutTarget(final forge.game.GameObject target) {
+        if (target instanceof Card) {
+            final Card current = currentRolloutTarget((Card) target);
+            if (current == null) {
+                throw new IllegalStateException("Rollout target changed after preflight: " + target);
+            }
+            return copier.find(current);
+        }
+        return copier.find(target);
+    }
+
     /**
      * @param resolveStack false to leave the play on the stack: used when responding to a spell, where only what the AI
      *                     put there should resolve before it gets priority again (see {@link #resolveOwnTop})
      */
     public boolean applySpellAbility(SpellAbility origSa, boolean resolveStack) {
+        if (!hasCurrentRolloutTargets(origSa)) {
+            if (Boolean.getBoolean("flatmc.trace")) {
+                System.err.println("[sim] rejected stale card target before payment: " + origSa);
+            }
+            return false;
+        }
         if (origSa.isLandAbility()) {
             if (playLandInSimGame(origSa) == null) {
                 return false;
@@ -386,7 +440,7 @@ public class GameSimulator {
 
             simGame.copyLastState();
             boolean success = ComputerUtil.handlePlayingSpellAbility(aiPlayer, sa,
-                    playingSa -> SpellAbilityChoiceCopier.copyTargets(origSa, playingSa, copier::find));
+                    playingSa -> SpellAbilityChoiceCopier.copyTargets(origSa, playingSa, this::mapRolloutTarget));
             if (!success) {
                 if (Boolean.getBoolean("flatmc.trace")) {
                     System.err.println("[sim] applySpellAbility: could not pay/play " + sa + " cost=" + sa.getPayCosts());
