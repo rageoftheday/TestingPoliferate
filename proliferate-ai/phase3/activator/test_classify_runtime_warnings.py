@@ -14,6 +14,20 @@ class RuntimeWarningClassificationTests(unittest.TestCase):
         self.assertEqual(report["counts"]["default_confirm_action"], 1)
         self.assertEqual(report["critical_total"], 3)
 
+    def test_zone_corrections_are_counted_per_instance_without_masking_failures(self):
+        report = classify([
+            "Correcting zone for Coveted Jewel (620)",
+            "Correcting zone for Coveted Jewel (620)",
+            "Correcting zone for Coveted Jewel (621)",
+            "Correcting zone for Kiki-Jiki, Mirror Breaker (131)",
+            "Flat Monte Carlo rollout failed",
+        ])
+        self.assertEqual(report["counts"]["zone_correction"], 4)
+        self.assertEqual(report["critical_total"], 1)
+        self.assertEqual(report["zone_corrections_by_card"][0],
+                         {"card": "Coveted Jewel", "id": "620", "count": 2})
+        self.assertEqual(len(report["zone_corrections_by_card"]), 3)
+
     def test_clean_log_is_zero(self):
         report = classify(["PHASE3_PAIRED Commander pair=0", "BUILD SUCCESS"])
         self.assertEqual(report["critical_total"], 0)
