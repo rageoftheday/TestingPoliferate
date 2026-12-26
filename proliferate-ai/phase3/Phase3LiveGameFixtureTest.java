@@ -207,6 +207,25 @@ public class Phase3LiveGameFixtureTest extends SimulationTest {
     }
 
     @Test
+    public void temporaryPhase2AiCastingRestrictionsSurvivePhase3Overlay() {
+        Game game = initMultiplayerGame(2);
+        Player ai = game.getPlayers().get(0);
+        game.getPhaseHandler().devModeSet(PhaseType.MAIN1, ai);
+        forge.ai.AiController brain = ((forge.ai.PlayerControllerAi) ai.getController()).getAi();
+        for (String name : new String[]{"Nature's Revolt", "Phantom Steed"}) {
+            Card card = addCardToZone(name, ai, forge.game.zone.ZoneType.Hand);
+            forge.game.spellability.SpellAbility spell = card.getAllPossibleAbilities(ai, true)
+                    .stream().filter(forge.game.spellability.SpellAbility::isSpell).findFirst().orElseThrow();
+            for (boolean phase3 : new boolean[]{false, true}) {
+                SmartAi.setPhase3Enabled(ai, phase3);
+                AssertJUnit.assertEquals("Temporary AI guard applies to both seat policies: " + name,
+                        forge.ai.AiPlayDecision.NeedsToPlayCriteriaNotMet, brain.canPlaySa(spell));
+            }
+        }
+        SmartAi.clearPhase3Override(ai);
+    }
+
+    @Test
     public void modalLandFacesAreDistinctAndPlayCorrectlyInRollout() {
         Game game = initMultiplayerGame(2);
         Player ai = game.getPlayers().get(0);

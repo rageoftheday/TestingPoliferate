@@ -7,6 +7,8 @@ on:
       - development/proliferate-ai-0.3.4
     paths:
       - 'proliferate-ai/phase2-smiles/FORGE-INCLUDED-FILES-SHA256.csv'
+      - 'proliferate-ai/phase2-smiles/exclude_steed_revolt_combo.py'
+      - 'proliferate-ai/phase2-smiles/apply_phantom_steed_ai_guard.py'
       - 'proliferate-ai/phase2-smiles/forge-overlay/forge-ai/src/main/java/forge/ai/SmartAi.java'
       - 'proliferate-ai/phase2-smiles/forge-overlay/forge-ai/src/main/java/forge/ai/Phase3Planner.java'
       - 'proliferate-ai/phase2-smiles/forge-overlay/forge-ai/src/main/java/forge/ai/AiAttackController.java'
@@ -86,8 +88,6 @@ jobs:
           python proliferate-ai/phase2-smiles/reconstruct_forge_overlay.py --manifest proliferate-ai/phase2-smiles/FORGE-INCLUDED-FILES-SHA256.csv --archive "$archive" --output phase2-overlay
           cp -a phase2-overlay/. forge-source/
           rm forge-source/PHASE2-VERIFICATION.json
-          python proliferate-ai/phase2-smiles/apply_phantom_steed_ai_guard.py forge-source
-          python proliferate-ai/phase2-smiles/exclude_steed_revolt_combo.py forge-source
           cp proliferate-ai/phase2-smiles/forge-overlay/forge-ai/src/main/java/forge/ai/SmartAi.java forge-source/forge-ai/src/main/java/forge/ai/SmartAi.java
           cp proliferate-ai/phase2-smiles/forge-overlay/forge-ai/src/main/java/forge/ai/Phase3Planner.java forge-source/forge-ai/src/main/java/forge/ai/Phase3Planner.java
           cp proliferate-ai/phase2-smiles/forge-overlay/forge-ai/src/main/java/forge/ai/AiAttackController.java forge-source/forge-ai/src/main/java/forge/ai/AiAttackController.java
@@ -99,6 +99,11 @@ jobs:
           cp proliferate-ai/phase2-smiles/forge-overlay/forge-ai/src/main/java/forge/ai/simulation/FlatMonteCarloPicker.java forge-source/forge-ai/src/main/java/forge/ai/simulation/FlatMonteCarloPicker.java
           cp proliferate-ai/phase2-smiles/forge-overlay/forge-ai/src/main/java/forge/ai/simulation/GameCopier.java forge-source/forge-ai/src/main/java/forge/ai/simulation/GameCopier.java
           cp proliferate-ai/phase2-smiles/forge-overlay/forge-ai/src/main/java/forge/ai/simulation/GameSimulator.java forge-source/forge-ai/src/main/java/forge/ai/simulation/GameSimulator.java
+          # Apply temporary AI-only Phase 2 policies LAST, after every source overlay.
+          python proliferate-ai/phase2-smiles/apply_phantom_steed_ai_guard.py forge-source
+          python proliferate-ai/phase2-smiles/exclude_steed_revolt_combo.py forge-source
+          grep -Fq 'phantomSteedHasSafeEtbTarget' forge-source/forge-ai/src/main/java/forge/ai/AiController.java
+          grep -Fq 'excludedAiCombo' forge-source/forge-ai/src/main/java/forge/ai/simulation/ComboCatalog.java
       - name: Explicitly exclude 3 unresolved UntapStepCastTest cases
         run: |
           test -f forge-source/forge-gui-desktop/src/test/java/forge/gamesimulationtests/priority/UntapStepCastTest.java
