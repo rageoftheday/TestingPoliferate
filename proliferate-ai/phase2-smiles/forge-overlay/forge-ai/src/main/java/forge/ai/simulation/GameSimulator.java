@@ -384,8 +384,18 @@ public class GameSimulator {
                 continue;
             }
             for (forge.game.GameObject target : part.getTargets()) {
-                if (target instanceof Card && currentRolloutTarget((Card) target) == null) {
-                    return false;
+                if (target instanceof Card) {
+                    final Card current = currentRolloutTarget((Card) target);
+                    // A card can remain findable by ID while it is phased out
+                    // or awaiting entry into a zone. Neither is a legal target.
+                    // Revalidate the actual zone and card-specific restrictions,
+                    // without re-adding the already selected target (which can
+                    // wrongly fail unique-target and aggregate constraints).
+                    if (current == null || current.getZone() == null
+                            || !part.getTargetRestrictions().getZone().contains(current.getZone().getZoneType())
+                            || !current.canBeTargetedBy(part)) {
+                        return false;
+                    }
                 }
             }
         }
