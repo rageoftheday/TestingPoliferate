@@ -1547,4 +1547,60 @@ public class Phase3LiveGameFixtureTest extends SimulationTest {
         AssertJUnit.assertEquals("Exactly one physical Jewel", 1, occurrences);
     }
 
+
+    @Test
+    public void ghostlyPrisonAttackTaxPaidOnlyWhenAffordable() {
+        verifyActualAttackTaxPayment("Ghostly Prison");
+    }
+
+    @Test
+    public void propagandaAttackTaxPaidOnlyWhenAffordable() {
+        verifyActualAttackTaxPayment("Propaganda");
+    }
+
+    @Test
+    public void windbornMuseAttackTaxPaidOnlyWhenAffordable() {
+        verifyActualAttackTaxPayment("Windborn Muse");
+    }
+
+    @Test
+    public void collectiveRestraintDomainAttackTaxPaidOnlyWhenAffordable() {
+        verifyActualAttackTaxPayment("Collective Restraint");
+    }
+
+    private void verifyActualAttackTaxPayment(String taxCard) {
+        for (boolean phase3 : new boolean[]{false, true}) {
+            final Game game = initAndCreateGame();
+            final Player ai = game.getPlayers().get(1);
+            final Player rival = game.getPlayers().get(0);
+            SmartAi.setPhase3Enabled(ai, phase3);
+            fillLibrary(ai, 12);
+            fillLibrary(rival, 12);
+            addCard(taxCard, rival);
+            // Two basic land types on the defender make Collective Restraint cost two.
+            addCard("Plains", rival);
+            addCard("Island", rival);
+            final Card first = addCard("Runeclaw Bear", ai);
+            final Card second = addCard("Runeclaw Bear", ai);
+            first.setSickness(false);
+            second.setSickness(false);
+            final Card manaOne = addCard("Forest", ai);
+            final Card manaTwo = addCard("Forest", ai);
+            game.getPhaseHandler().devModeSet(PhaseType.COMBAT_DECLARE_ATTACKERS, ai);
+            game.getAction().checkStateEffects(true);
+            final forge.game.combat.Combat combat = new forge.game.combat.Combat(ai);
+            game.getPhaseHandler().setCombat(combat);
+            combat.addAttacker(first, rival);
+            combat.addAttacker(second, rival);
+            final forge.game.cost.Cost cost = forge.game.combat.CombatUtil.getAttackCost(game, first, rival);
+            AssertJUnit.assertNotNull(taxCard + " must impose an actual attack tax", cost);
+            AssertJUnit.assertEquals(taxCard + " must charge two mana", 2, cost.getCostMana().getMana().getCMC());
+            AssertJUnit.assertTrue(taxCard + " AI must be able to pay for the first attacker",
+                    forge.game.combat.CombatUtil.checkPropagandaEffects(game, first, combat, java.util.List.of()));
+            AssertJUnit.assertTrue("Real payment must tap the first mana source", manaOne.isTapped());
+            AssertJUnit.assertTrue("Real payment must tap the second mana source", manaTwo.isTapped());
+            AssertJUnit.assertFalse(taxCard + " AI cannot pay the second tax using the exhausted lands",
+                    forge.game.combat.CombatUtil.checkPropagandaEffects(game, second, combat, java.util.List.of()));
+        }
+    }
 }
