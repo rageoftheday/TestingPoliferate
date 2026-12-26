@@ -365,10 +365,6 @@ public class GameSimulator {
         return applySpellAbility(origSa, true);
     }
 
-    /**
-     * @param resolveStack false to leave the play on the stack: used when responding to a spell, where only what the AI
-     *                     put there should resolve before it gets priority again (see {@link #resolveOwnTop})
-     */
     // A candidate can retain a target reference from an earlier probe. Resolve
     // only the exact still-present rules object (stable ID + game timestamp),
     // not a new incarnation of that card after a zone change.
@@ -407,6 +403,10 @@ public class GameSimulator {
         return copier.find(target);
     }
 
+    /**
+     * @param resolveStack false to leave the play on the stack: used when responding to a spell, where only what the AI
+     *                     put there should resolve before it gets priority again (see {@link #resolveOwnTop})
+     */
     public boolean applySpellAbility(SpellAbility origSa, boolean resolveStack) {
         if (!hasCurrentRolloutTargets(origSa)) {
             if (Boolean.getBoolean("flatmc.trace")) {
