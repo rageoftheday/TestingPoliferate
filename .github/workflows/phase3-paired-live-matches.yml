@@ -121,7 +121,7 @@ jobs:
           grep -Fq 'excludedAiCombo' forge-source/forge-ai/src/main/java/forge/ai/simulation/ComboCatalog.java
       - name: Apply verified condition-preview diagnostic fix
         run: |
-          python -m unittest discover -s proliferate-ai/phase3/control-gain -t proliferate-ai/phase3/control-gain -p 'test_*.py' -v
+          python proliferate-ai/phase3/control-gain/test_apply_control_gain_choice.py -v
           python proliferate-ai/phase3/control-gain/apply_control_gain_choice.py forge-source
           grep -Fq 'getMostExpensivePermanentAI(candidates)' forge-source/forge-ai/src/main/java/forge/ai/ability/ControlGainAi.java
           python -m unittest discover -s proliferate-ai/phase3/activator -p 'test_*.py' -v
