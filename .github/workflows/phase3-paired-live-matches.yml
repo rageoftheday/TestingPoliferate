@@ -4,10 +4,10 @@ on:
   workflow_dispatch:
     inputs:
       pairs:
-        description: "Paired matches per format (1-4; a smoke run is not statistical certification)"
+        description: "Paired matches per format (1-4; four pairs still exploratory)"
         required: true
         type: number
-        default: 1
+        default: 4
   push:
     branches:
       - development/proliferate-ai-0.3.4
@@ -39,7 +39,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 120
     env:
-      PHASE3_PAIRS: ${{ inputs.pairs || 1 }}
+      PHASE3_PAIRS: ${{ inputs.pairs || 4 }}
     steps:
       - uses: actions/checkout@v4
         with:
