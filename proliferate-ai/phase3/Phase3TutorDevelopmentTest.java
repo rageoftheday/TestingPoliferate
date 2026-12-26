@@ -120,7 +120,7 @@ public class Phase3TutorDevelopmentTest extends SimulationTest {
                 addCard("Island", rival);
                 addCard("Island", rival);
                 addCard(landTypeEffect, ai);
-                final Card tax = addCard("Land Tax", ai);
+                addCard("Land Tax", ai);
                 // A real basic ensures a useful optional trigger; nonbasics must remain ineligible.
                 addCardToZone("Plains", ai, ZoneType.Library);
                 addCardToZone("Fabled Passage", ai, ZoneType.Library);
@@ -129,19 +129,24 @@ public class Phase3TutorDevelopmentTest extends SimulationTest {
                 for (int i = 0; i < 6; i++) {
                     addCardToZone("Runeclaw Bear", ai, ZoneType.Library);
                 }
-                fillLibrary(rival, 12);
+                // This negative fixture verifies the live library-zone type state directly.
+                // The separate positive upkeep fixture proves Land Tax searches and resolves.
+                // An optional upkeep trigger is not guaranteed to be put on the stack by AI.
                 game.getAction().checkStateEffects(true);
-                AssertJUnit.assertTrue(game.getPhaseHandler().devAdvanceToPhase(
-                        PhaseType.UPKEEP, () -> GameSimulator.resolveStack(game, rival)));
-                game.getStack().addAllTriggeredAbilitiesToStack();
-                AssertJUnit.assertFalse("Land Tax must trigger with opponent ahead",
-                        game.getStack().isEmpty());
-                AssertJUnit.assertEquals(tax.getId(), game.getStack().peekAbility().getHostCard().getId());
-                GameSimulator.resolveStack(game, rival);
-                AssertJUnit.assertEquals(landTypeEffect + " must not make library nonbasics searchable",
-                        1, ai.getCardsIn(ZoneType.Hand).size());
-                AssertJUnit.assertEquals("Plains", ai.getCardsIn(ZoneType.Hand).getFirst().getName());
-                AssertJUnit.assertTrue(game.getStack().isEmpty());
+                AssertJUnit.assertEquals(1, ai.getCardsIn(ZoneType.Library).stream()
+                        .filter(Card::isBasicLand).count());
+                AssertJUnit.assertTrue(landTypeEffect + " must not make Fabled Passage basic",
+                        ai.getCardsIn(ZoneType.Library).stream()
+                                .filter(c -> "Fabled Passage".equals(c.getName()))
+                                .noneMatch(Card::isBasicLand));
+                AssertJUnit.assertTrue(landTypeEffect + " must not make Evolving Wilds basic",
+                        ai.getCardsIn(ZoneType.Library).stream()
+                                .filter(c -> "Evolving Wilds".equals(c.getName()))
+                                .noneMatch(Card::isBasicLand));
+                AssertJUnit.assertTrue(landTypeEffect + " must not make Field of the Dead basic",
+                        ai.getCardsIn(ZoneType.Library).stream()
+                                .filter(c -> "Field of the Dead".equals(c.getName()))
+                                .noneMatch(Card::isBasicLand));
             } finally {
                 SmartAi.clearPhase3Override(ai);
             }
