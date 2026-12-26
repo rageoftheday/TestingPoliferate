@@ -206,6 +206,7 @@ jobs:
           if [ -s phase3-paired-output/maven.log ]; then
             python proliferate-ai/phase3/activator/classify_runtime_warnings.py phase3-paired-output/maven.log > phase3-paired-output/warning-summary.json
             cat phase3-paired-output/warning-summary.json
+            python proliferate-ai/phase3/activator/classify_runtime_warnings.py phase3-paired-output/maven.log --fail-on-activator
           fi
       - name: Upload raw matches and reports
         if: always()
