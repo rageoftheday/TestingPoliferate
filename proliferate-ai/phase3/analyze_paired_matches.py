@@ -22,6 +22,7 @@ def analyze(rows):
         key = (row["format"], row["pair"], row["seat"])
         grouped[key].append(row)
     by_format = defaultdict(list)
+    seeds = defaultdict(dict)
     for key, games in grouped.items():
         if len(games) != 2 or {g["game"] for g in games} != {"0", "1"}:
             raise ValueError("Expected two seat-swapped games for " + str(key))
@@ -30,7 +31,15 @@ def analyze(rows):
         for field in ("seed", "deck", "deck_sha256"):
             if games[0][field] != games[1][field]:
                 raise ValueError("Unmatched " + field + ": " + str(key))
-        by_format[key[0]].extend(games)
+        fmt, pair, _seat = key
+        prior_seed = seeds[fmt].get(pair)
+        if prior_seed is not None and prior_seed != games[0]["seed"]:
+            raise ValueError("Inconsistent seed within pair: " + str(key))
+        seeds[fmt][pair] = games[0]["seed"]
+        by_format[fmt].extend(games)
+    for fmt, pair_seeds in seeds.items():
+        if len(set(pair_seeds.values())) != len(pair_seeds):
+            raise ValueError("Distinct pairs reuse a seed in " + fmt)
     report = {"warning": "Exploratory descriptive statistics only; seats in a multiplayer game are correlated. No superiority claim or significance test.", "formats": {}}
     for fmt, games in sorted(by_format.items()):
         policies = {}

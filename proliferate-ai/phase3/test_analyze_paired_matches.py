@@ -32,6 +32,16 @@ class PairedReportTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             analyze([seat(0, True, "WIN", "TURN_CAP"), seat(1, False, "LOSS")])
 
+    def test_rejects_duplicate_seat_row(self):
+        with self.assertRaises(ValueError):
+            analyze([seat(0, True, "WIN"), seat(0, True, "WIN"), seat(1, False, "LOSS")])
+
+    def test_rejects_reused_seed_across_pairs(self):
+        first = [seat(0, True, "WIN"), seat(1, False, "LOSS")]
+        second = [dict(row, pair="1") for row in first]
+        with self.assertRaises(ValueError):
+            analyze(first + second)
+
     def test_rejects_mismatched_seed(self):
         other = seat(1, False, "LOSS")
         other["seed"] = "50001"
