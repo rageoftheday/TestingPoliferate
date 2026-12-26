@@ -39,3 +39,21 @@ Source: [combined run 51979993654](https://github.com/rageoftheday/TestingPolife
 - Do not treat undefined `SVar X` in Garruk's discard ability as evidence of a cost reduction problem.
 
 This document records triage only. **No production behavior change is certified here.**
+
+## Surefire XML attribution verified
+
+Artifact `phase3-forge-combined-reports` (17924158736) was downloaded and each `TEST-TestSuite.xml` testcase's `system-out`/`system-err` was searched directly. The following cases **passed**:
+
+- `forge.ai.simulation.SpellAbilityPickerSimulationTest.ensureAllLandsArePlayable`: all six creature-type fallback warnings (Pilot five, Elemental one), plus six zone-correction messages. This is a broad land playability enumeration; adjacency in the aggregate log cannot identify the responsible land.
+- `forge.gamesimulationtests.util.PerfPatchFollowUpRulesTest.testVoloJournal`, `forge.gamesimulationtests.util.PerfPatchRulesTest.testVoloJournal`, and `forge.ai.simulation.GameSimulationTest.testVoloJournal`: Atog mana payment and failed-play messages (one of each per test).
+- `forge.ai.simulation.SpellAbilityPickerSimulationTest.testPithingNeedlePreventsAbilitiesFromBeingChosen`: both Goblin Bombardment failed-play messages.
+- `forge.ai.simulation.SpellAbilityPickerSimulationTest.threeDistinctTargetSpellCantBeCast`: four Incremental Growth failed-target messages.
+- `forge.ai.AiIllegalTargetCastTest.targetsThatTurnIllegalWhilePayingGiveEverythingBack`: one failed-target message.
+- `forge.ai.MagicStackIllegalTargetTest` cases `aCommanderGoesBackToTheCommandZone`, `anAbilityThatCannotBeAddedDoesNotTakeItsSourceAway`, `cabalTherapyFlashbackGoesBackToTheGraveyard`, `cabalTherapyIsNotLostFromHand`, `humanPathAlsoReturnsTheSpell`, `spellWithoutLegalTargetGoesBackToHand`, `theFailureCountStartsOverEachTurn` (two messages), `theManaIsGivenBack`: remaining illegal-target messages.
+- `forge.ai.StickerApplyTest.testMeldedPermanentGetsBothCardsStickers`: Graf Rats / MeldAi inherited chooser warning.
+- `forge.ai.AiReportScenarioTest.aiBehavesAsReported[#5897 Invert Polarity against a burn spell (should play Invert Polarity) [APPROX]](10)`: Invert Polarity / ChangeTargetsAi inherited confirmation warning.
+- `forge.ai.AiReportScenarioTest.aiBehavesAsReported[#12892 Garruk, Veiled Butcher -3: each opponent discards two cards (creature cards in the hand included) [EXACT]](69)`: five Garruk undefined-X warning pairs.
+- `forge.net.NetworkPlayIntegrationTest.testTrueNetworkTraffic`: missing headless music file warning.
+- `forge.gamemodes.net.WireDeserializationTest.testRejectsAClassNestedInsideAllowedCollections`: multiplayer wire-class rejection (expected by test name).
+
+**Conclusion:** The targeting, Atog, and Goblin Bombardment messages were emitted in specifically named regression scenarios which passed; no evidence from these warnings alone warrants a broad AI casting/payment fix. The creature-type fallback is reproduced by a *passed* enumeration test and still deserves targeted strategic-choice coverage. Warnings must not be suppressed without understanding their origin.
