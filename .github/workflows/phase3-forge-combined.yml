@@ -327,6 +327,7 @@ jobs:
                       'doubleStrikePressureCountsBothDamageStepsWithoutChangingPhase2',
                       'terminalRolloutWithPendingStackDoesNotAdvancePhase',
                       'lethalMultiplayerThreatGetsLegalRemovalTargetPriority',
+                      'sameSeatPublicComboGetsLegalRemovalPriorityWithoutPoolingOpponents',
                       'blinkChoosesUsefulEtbAndResolvesInCopiedGame',
                       'ghostlyPrisonAttackTaxPaidOnlyWhenAffordable',
                       'propagandaAttackTaxPaidOnlyWhenAffordable',

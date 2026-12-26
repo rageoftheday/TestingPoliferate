@@ -722,6 +722,71 @@ public class Phase3LiveGameFixtureTest extends SimulationTest {
     }
 
     @Test
+    public void sameSeatPublicComboGetsLegalRemovalPriorityWithoutPoolingOpponents() {
+        final Game game = initMultiplayerGame(4);
+        final Player ai = game.getPlayers().get(0);
+        final Player combo = game.getPlayers().get(1);
+        final Player other = game.getPlayers().get(2);
+        final Player lethal = game.getPlayers().get(3);
+        game.getPhaseHandler().devModeSet(PhaseType.MAIN1, ai);
+        ai.setLife(20, null);
+        other.setLife(1, null);
+        final Card blood = addCard("Exquisite Blood", combo);
+        final Card splitPiece = addCard("Sanguine Bond", other);
+        addCardToZone("Sanguine Bond", combo, forge.game.zone.ZoneType.Hand);
+        addCard("Colossal Dreadmaw", other).setSickness(false);
+        game.getAction().checkStateEffects(true);
+        AssertJUnit.assertEquals(0.0, Phase3Planner.visibleSeatComboUrgency(ai, combo), 0.0);
+        AssertJUnit.assertNull("Split opponent pieces and hidden hand cannot establish a public combo threat",
+                Phase3Planner.urgentThreatOpponent(ai, ai.getOpponents()));
+        AssertJUnit.assertFalse(Phase3Planner.isVisibleComboBreakingTarget(ai, blood));
+        other.getZone(forge.game.zone.ZoneType.Battlefield).remove(splitPiece);
+        final Card bond = addCard("Sanguine Bond", combo);
+        addCard("Forest", ai);
+        addCard("Forest", ai);
+        final Card decoy = addCard("Mirari's Wake", other);
+        final Card removal = addCardToZone("Naturalize", ai, forge.game.zone.ZoneType.Hand);
+        game.getAction().checkStateEffects(true);
+        AssertJUnit.assertEquals("Complete same-seat public winning combo", 1.0,
+                Phase3Planner.visibleSeatComboUrgency(ai, combo), 0.0);
+        AssertJUnit.assertTrue(Phase3Planner.isVisibleComboBreakingTarget(ai, bond));
+        AssertJUnit.assertTrue(Phase3Planner.isVisibleComboBreakingTarget(ai, blood));
+        AssertJUnit.assertSame(combo, Phase3Planner.urgentThreatOpponent(ai, ai.getOpponents()));
+        AssertJUnit.assertNull(Phase3Planner.urgentThreatOpponent(ai, java.util.List.of(other, lethal)));
+        final forge.game.spellability.SpellAbility spell = removal.getAllPossibleAbilities(ai, true).stream()
+                .filter(sa -> sa.isSpell() && sa.getApi() == forge.game.ability.ApiType.Destroy)
+                .findFirst().orElseThrow();
+        spell.setActivatingPlayer(ai);
+        AssertJUnit.assertTrue("Competing legal target exists", spell.canTarget(decoy));
+        AssertJUnit.assertFalse(Phase3Planner.isVisibleComboBreakingTarget(ai, decoy));
+        try {
+            SmartAi.setPhase3Enabled(ai, true);
+            final forge.game.GameObject chosen = FlatMonteCarloPicker.hostileTarget(ai, spell);
+            AssertJUnit.assertTrue(chosen instanceof Card);
+            AssertJUnit.assertTrue("Legal target must break the urgent seat's completed public combo",
+                    Phase3Planner.isVisibleComboBreakingTarget(ai, (Card) chosen));
+            AssertJUnit.assertTrue(spell.canTarget((Card) chosen));
+            AssertJUnit.assertTrue(spell.isTargetNumberValid());
+            final GameSimulator rollout = GameSimulator.forRollout(game, ai, false);
+            AssertJUnit.assertTrue("Actual legal disruption must pay for and resolve removal",
+                    rollout.applySpellAbility(spell));
+            final Player copiedOpponent = rollout.getSimulatedGameState().getPlayer(combo.getId());
+            AssertJUnit.assertEquals("Public combination is broken in the copied game", 0.0,
+                    Phase3Planner.visibleSeatComboUrgency(rollout.getSimulatedAiPlayer(), copiedOpponent), 0.0);
+            AssertJUnit.assertEquals("Original combo remains intact after copied resolution", 1.0,
+                    Phase3Planner.visibleSeatComboUrgency(ai, combo), 0.0);
+            for (int i = 0; i < 10; i++) {
+                addCard("Runeclaw Bear", lethal).setSickness(false);
+            }
+            game.getAction().checkStateEffects(true);
+            AssertJUnit.assertSame("Individually lethal combat keeps its existing priority category",
+                    lethal, Phase3Planner.urgentThreatOpponent(ai, ai.getOpponents()));
+        } finally {
+            SmartAi.clearPhase3Override(ai);
+        }
+    }
+
+    @Test
     public void noOpposingAttackersPermitRamp() {
         Game game = initAndCreateGame();
         Player ai = game.getPlayers().get(1);

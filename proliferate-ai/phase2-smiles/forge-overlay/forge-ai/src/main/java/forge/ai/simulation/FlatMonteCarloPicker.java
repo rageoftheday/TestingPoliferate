@@ -1625,6 +1625,12 @@ public final class FlatMonteCarloPicker {
         if (urgent == null || !(target instanceof Card card)) {
             return 0;
         }
+        // A legal removal target that actually breaks the selected seat's visible
+        // combo outranks generic combo-piece recognition and unrelated permanents.
+        if (card.getController() == urgent && !card.hasKeyword(Keyword.INDESTRUCTIBLE)
+                && forge.ai.Phase3Planner.isVisibleComboBreakingTarget(player, card)) {
+            return 3;
+        }
         // Preserve existing recognition of known enemy combo pieces.
         if (AntiCombo.rank(player, card) > 0) {
             return 2;

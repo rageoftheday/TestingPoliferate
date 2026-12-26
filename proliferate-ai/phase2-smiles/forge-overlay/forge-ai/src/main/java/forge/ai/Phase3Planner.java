@@ -3,6 +3,7 @@ package forge.ai;
 import forge.game.GameType;
 import forge.game.card.Card;
 import forge.game.player.Player;
+import forge.ai.simulation.ComboCatalog;
 import phase3.CommanderThreatModel;
 import phase3.MultiplayerThreatModel;
 import forge.game.zone.ZoneType;
@@ -105,7 +106,7 @@ public final class Phase3Planner {
 
     /**
      * Rank eligible opposing seats with a credible, individually lethal next
-     * combat. This is a public-information warning, not guaranteed combat:
+     * combat or a complete catalogued public battlefield combo. This is a public-information warning, not guaranteed combat:
      * blockers, new effects and the enemy's choice to attack someone else
      * remain uncertain. The caller supplies the eligible preference set and
      * Forge remains responsible for actual target / attack legality.
@@ -159,14 +160,15 @@ public final class Phase3Planner {
                     }
                 }
             }
-            if (incoming < ai.getLife() && worstPrior + worstCommander < 21) {
-                continue; // nonlethal pressure does not override the legacy preference
+            final double comboUrgency = visibleSeatComboUrgency(ai, opponent);
+            if (incoming < ai.getLife() && worstPrior + worstCommander < 21 && comboUrgency == 0) {
+                continue; // ordinary pressure does not override the legacy preference
             }
             final int manaSources = (int) opponent.getCardsIn(ZoneType.Battlefield).stream()
                     .filter(c -> !c.getManaAbilities().isEmpty()).count();
-            // Unknown combo probability and vulnerability stay neutral rather
-            // than inferring hidden cards. Hand size is public, not card identity.
-            threats.add(new MultiplayerThreatModel.Opponent(id, incoming, worstCommander, 0,
+            // The combo signal comes only from complete, same-seat public battlefield
+            // catalog entries. It is a threat warning, not proof of a winning line.
+            threats.add(new MultiplayerThreatModel.Opponent(id, incoming, worstCommander, comboUrgency,
                     manaSources, opponent.getCardsIn(ZoneType.Hand).size(), 0));
             priorCommanderDamage.put(id, (double) worstPrior);
             players.put(id, opponent);
@@ -177,6 +179,51 @@ public final class Phase3Planner {
         final MultiplayerThreatModel.Threat best = MultiplayerThreatModel.highestThreat(
                 threats, ai.getLife(), priorCommanderDamage);
         return best == null ? null : players.get(best.id());
+    }
+
+    /** Visible cards controlled by one opposing seat; no hand, library or cross-seat pooling. */
+    private static List<Card> visibleSeatBattlefield(final Player ai, final Player opponent) {
+        final List<Card> cards = new ArrayList<>();
+        if (ai == null || opponent == null || !opponent.isInGame() || !opponent.isOpponentOf(ai)) {
+            return cards;
+        }
+        for (Card card : opponent.getCardsIn(ZoneType.Battlefield)) {
+            if (card.getController() == opponent && !card.isFaceDown() && !card.isPhasedOut()) {
+                cards.add(card);
+            }
+        }
+        return cards;
+    }
+
+    /** Catalog membership is only a conservative public threat signal, not an executable combo proof. */
+    public static double visibleSeatComboUrgency(final Player ai, final Player opponent) {
+        final List<Card> cards = visibleSeatBattlefield(ai, opponent);
+        if (cards.size() < 2) {
+            return 0;
+        }
+        double urgency = 0;
+        for (ComboCatalog.Entry entry : ComboCatalog.assembledBy(cards)) {
+            urgency = Math.max(urgency, entry.type == ComboCatalog.Type.WIN ? 1.0 : 0.65);
+        }
+        return urgency;
+    }
+
+    /** True only if removing this visible card would break a complete same-seat catalog entry. */
+    public static boolean isVisibleComboBreakingTarget(final Player ai, final Card card) {
+        if (card == null || card.getController() == null) {
+            return false;
+        }
+        final List<Card> cards = visibleSeatBattlefield(ai, card.getController());
+        if (!cards.contains(card)) {
+            return false;
+        }
+        final List<ComboCatalog.Entry> before = ComboCatalog.assembledBy(cards);
+        if (before.isEmpty()) {
+            return false;
+        }
+        cards.remove(card);
+        final List<ComboCatalog.Entry> after = ComboCatalog.assembledBy(cards);
+        return before.stream().anyMatch(entry -> !after.contains(entry));
     }
 
     /** Conservative unblocked damage across both combat damage steps. */
