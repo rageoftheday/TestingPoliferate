@@ -17,6 +17,7 @@ on:
     branches:
       - development/proliferate-ai-0.3.4
       - fix/phase3-trample-excess-choice
+      - audit/phase3-independent-50008
       - diagnostics/phase3-zone-correction
       - integration/phase3-stack-mayplay
       - integration/phase3-counter-priority-reconciled
@@ -55,7 +56,7 @@ jobs:
     timeout-minutes: 120
     env:
       PHASE3_PAIRS: ${{ inputs.pairs || 4 }}
-      PHASE3_SEED_BASE: ${{ inputs.seed_base || (github.ref_name == 'integration/phase3-counter-priority-reconciled' && 50004 || 50000) }}
+      PHASE3_SEED_BASE: ${{ inputs.seed_base || (github.ref_name == 'audit/phase3-independent-50008' && 50008 || github.ref_name == 'integration/phase3-counter-priority-reconciled' && 50004 || 50000) }}
     steps:
       - uses: actions/checkout@v4
         with:
