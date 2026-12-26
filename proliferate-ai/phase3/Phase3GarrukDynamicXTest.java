@@ -62,4 +62,42 @@ public class Phase3GarrukDynamicXTest extends SimulationTest {
                 2, rival.getCardsIn(ZoneType.Hand).size());
         AssertJUnit.assertEquals(1, ai.getCardsIn(ZoneType.Hand).size());
     }
+
+    @Test
+    public void phase3GarrukPreviewUsesPublicDrawBoundAndNotStaleX() {
+        final Game game = initAndCreateGame();
+        final Player ai = game.getPlayers().get(0);
+        final Player rival = game.getPlayers().get(1);
+        game.getPhaseHandler().devModeSet(PhaseType.MAIN1, ai);
+        fillLibrary(ai, 4);
+        fillLibrary(rival, 12);
+        final Card garruk = addCard("Garruk, Veiled Butcher", ai);
+        garruk.setCounters(CounterEnumType.LOYALTY, 5);
+        addCardToZone("Forest", rival, ZoneType.Hand);
+        addCardToZone("Runeclaw Bear", rival, ZoneType.Hand);
+        game.getAction().checkStateEffects(true);
+        final SpellAbility draw = discardAbility(garruk, ai).findSubAbilityByType(ApiType.Draw);
+        AssertJUnit.assertNotNull(draw);
+        draw.setActivatingPlayer(ai);
+        final forge.ai.ability.DrawAi evaluator = new forge.ai.ability.DrawAi();
+
+        forge.ai.SmartAi.setPhase3Enabled(ai, false);
+        AssertJUnit.assertTrue("Phase 2 keeps legacy zero-count preview",
+                evaluator.chkDrawback(ai, draw).willingToPlay());
+        forge.ai.SmartAi.setPhase3Enabled(ai, true);
+        AssertJUnit.assertFalse("Phase 3 applies existing three-card safety buffer to one possible draw",
+                evaluator.chkDrawback(ai, draw).willingToPlay());
+
+        // Supply a stale result from a hypothetical prior resolution: preview
+        // must not rely on it or change live card/ability SVars.
+        garruk.setSVar("X", "Number$99");
+        draw.setSVar("X", "Number$99");
+        fillLibrary(ai, 8);
+        AssertJUnit.assertTrue("With sufficient library the public bound permits the draw drawback",
+                evaluator.chkDrawback(ai, draw).willingToPlay());
+        AssertJUnit.assertEquals("Number$99", draw.getSVar("X"));
+        AssertJUnit.assertEquals("Number$99", garruk.getSVar("X"));
+        AssertJUnit.assertEquals(2, rival.getCardsIn(ZoneType.Hand).size());
+        AssertJUnit.assertEquals(12, ai.getCardsIn(ZoneType.Library).size());
+    }
 }
