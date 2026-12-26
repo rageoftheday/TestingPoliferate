@@ -20,11 +20,11 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: Download the verified attack-tax source snapshot
+      - name: Download the verified integrated source snapshot
         uses: actions/download-artifact@v4
         with:
           name: phase3-tested-source-audit
-          run-id: 51951121013
+          run-id: 51952638819
           github-token: ${{ github.token }}
           path: source-audit
       - name: Verify actual package provenance and payload
@@ -34,8 +34,8 @@ jobs:
           py -3 --version
           if ($LASTEXITCODE -ne 0) { throw 'Python launcher unavailable' }
           $meta = Get-Content source-audit/SOURCE-INFO.json -Raw | ConvertFrom-Json
-          if ($meta.project_revision -ne 'e6c17747e31faa27f2461a0482e10eee3887638e') { throw 'Unexpected package revision' }
-          if ("$($meta.actions_run_id)" -ne '51951121013') { throw 'Unexpected producing run' }
+          if ($meta.project_revision -ne '57db1a105fd6174d3e75bffc838b843e241227ef') { throw 'Unexpected package revision' }
+          if ("$($meta.actions_run_id)" -ne '51952638819') { throw 'Unexpected producing run' }
       - name: Verify package using the shipped Windows launcher
         shell: cmd
         run: |
@@ -49,9 +49,40 @@ jobs:
           if ($LASTEXITCODE -ne 0) { throw 'Clone failed' }
           git -C forge-source config core.autocrlf false
           git -C forge-source config core.longpaths true
+          git -C forge-source config core.eol lf
+          git -C forge-source check-attr text eol -- forge-ai/src/main/java/forge/ai/AiAttackController.java
           git -C forge-source checkout --detach 50b6a8fa93451e515a292cabe90690a4a1dbe299
           if ($LASTEXITCODE -ne 0) { throw 'Pinned checkout failed' }
           if ((git -C forge-source rev-parse HEAD) -ne '50b6a8fa93451e515a292cabe90690a4a1dbe299') { throw 'Wrong pin' }
+      - name: Diagnose exact baseline bytes without modifying them
+        shell: pwsh
+        run: |
+          @'
+          import csv, hashlib, pathlib, subprocess
+          root = pathlib.Path("forge-source")
+          def sha(data):
+              return hashlib.sha256(data).hexdigest()
+          mismatches = []
+          with open("source-audit/SHA256.csv", encoding="utf-8", newline="") as stream:
+              for row in csv.DictReader(stream):
+                  name = row["path"]
+                  path = root / name
+                  expected = row["baseline_sha256"]
+                  if not expected:
+                      if path.exists():
+                          mismatches.append(name + " unexpected file")
+                      continue
+                  blob = subprocess.check_output(["git", "-C", str(root), "cat-file", "blob", "HEAD:" + name])
+                  actual = path.read_bytes()
+                  if sha(blob) != expected or sha(actual) != expected:
+                      print(name, "expected", expected, "blob", sha(blob), "checkout", sha(actual),
+                            "CRLF checkout/blob", actual.count(b"\r\n"), blob.count(b"\r\n"))
+                      mismatches.append(name)
+          if mismatches:
+              raise SystemExit("Byte-exact baseline mismatch: " + ", ".join(mismatches))
+          print("All baseline paths match the manifest and pinned Git blob bytes.")
+          '@ | py -3 -
+          if ($LASTEXITCODE -ne 0) { throw 'Baseline diagnostics failed' }
       - name: Run Windows dry-run, apply and rollback
         shell: cmd
         run: |
