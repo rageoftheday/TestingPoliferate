@@ -1,6 +1,7 @@
 package forge.ai.simulation;
 
 import forge.ai.SmartAi;
+import forge.ai.SpellApiToAi;
 import forge.ai.ComputerUtilMana;
 import forge.game.Game;
 import forge.game.card.Card;
@@ -66,6 +67,60 @@ public class Phase3TutorDevelopmentTest extends SimulationTest {
         runTutor(false, true, true, true, true, "Sol Ring");
         runTutor(false, false, true, true, true, "Llanowar Elves");
         runTutor(false, false, true, true, false, null);
+    }
+
+    private void runFetchManaChoice(String fetchName, boolean phase3, boolean grantGreen,
+                                    boolean landfall, boolean fourLands, boolean expectFetch) {
+        final Game game = initAndCreateGame();
+        final Player ai = game.getPlayers().get(0);
+        final Player rival = game.getPlayers().get(1);
+        SmartAi.setPhase3Enabled(ai, phase3);
+        try {
+            game.getPhaseHandler().devModeSet(PhaseType.MAIN1, ai);
+            final Card fetch = addCard(fetchName, ai);
+            if (grantGreen) addCard("Yavimaya, Cradle of Growth", ai).setTapped(true);
+            if (fourLands) {
+                addCard("Island", ai).setTapped(true);
+                addCard("Island", ai).setTapped(true);
+            }
+            if (landfall) addCard("Lotus Cobra", ai);
+            final Card elf = addCardToZone("Llanowar Elves", ai, ZoneType.Hand);
+            fillLibrary(ai, 12);
+            fillLibrary(rival, 12);
+            addCardToZone("Forest", ai, ZoneType.Library);
+            game.getAction().checkStateEffects(true);
+            final SpellAbility search = fetch.getAllPossibleAbilities(ai, true).stream()
+                    .filter(sa -> sa.getApi() == forge.game.ability.ApiType.ChangeZone).findFirst().orElseThrow();
+            search.setActivatingPlayer(ai);
+            AssertJUnit.assertEquals(fetchName + " fetch decision with current legal mana and triggers",
+                    expectFetch, SpellApiToAi.Converter.get(search).canPlayWithSubs(ai, search).willingToPlay());
+            AssertJUnit.assertFalse("Decision evaluation must not pay costs", fetch.isTapped());
+            AssertJUnit.assertTrue(fetch.isInZone(ZoneType.Battlefield));
+            if (!expectFetch) {
+                final SpellAbility spell = elf.getFirstSpellAbility();
+                spell.setActivatingPlayer(ai);
+                final GameSimulator rollout = GameSimulator.forRollout(game, ai, false);
+                AssertJUnit.assertTrue("Saved fetch-land mana must actually cast the creature",
+                        rollout.applySpellAbility(spell));
+                AssertJUnit.assertTrue(rollout.getSimulatedAiPlayer().getCardsIn(ZoneType.Battlefield).stream()
+                        .anyMatch(c -> c.getId() == fetch.getId() && c.isTapped()));
+                AssertJUnit.assertTrue(elf.isInZone(ZoneType.Hand));
+                AssertJUnit.assertFalse(fetch.isTapped());
+            }
+        } finally {
+            SmartAi.clearPhase3Override(ai);
+        }
+    }
+
+    @Test(timeOut = 60000)
+    public void fetchLandDefersSacrificeForImmediateManaButKeepsOtherFetchLines() {
+        runFetchManaChoice("Evolving Wilds", true, true, false, false, false);
+        runFetchManaChoice("Fabled Passage", true, true, false, false, false);
+        runFetchManaChoice("Evolving Wilds", false, true, false, false, true);
+        runFetchManaChoice("Fabled Passage", false, true, false, false, true);
+        runFetchManaChoice("Evolving Wilds", true, false, false, false, true);
+        runFetchManaChoice("Evolving Wilds", true, true, true, false, true);
+        runFetchManaChoice("Fabled Passage", true, true, false, true, true);
     }
 
     private void runLandTaxUpkeep(int basics, boolean opponentAhead, int expected) {

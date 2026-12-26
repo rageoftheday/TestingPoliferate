@@ -132,8 +132,93 @@ EFFECT_AFTER = '''                // one at a time
                     }
                     if (sa.hasParam("DifferentNames")) {'''
 
+FETCH_BEFORE = '''        if (ComputerUtil.playImmediately(ai, sa)) {
+            return new AiAbilityDecision(100, AiPlayDecision.WillPlay);
+        }
+
+        // don't use fetching to top of library/graveyard before main2'''
+FETCH_AFTER = '''        // Preserve immediate mana when replacing this land would enter tapped
+        // and the AI has a concrete spell that would use the land right now.
+        if (!activateForCost && phase3DeferTappedFetchForSpell(ai, sa)) {
+            return new AiAbilityDecision(0, AiPlayDecision.CantPlayAi);
+        }
+
+        if (ComputerUtil.playImmediately(ai, sa)) {
+            return new AiAbilityDecision(100, AiPlayDecision.WillPlay);
+        }
+
+        // don't use fetching to top of library/graveyard before main2'''
+FETCH_HELPER_BEFORE = '''    private static boolean canIgnoreEmptyDefinedPlayers(final Player ai, final SpellAbility sa,'''
+FETCH_HELPER_AFTER = '''    private static boolean phase3DeferTappedFetchForSpell(final Player ai, final SpellAbility sa) {
+        final Card land = sa.getHostCard();
+        final PhaseHandler phase = ai.getGame().getPhaseHandler();
+        if (!SmartAi.on(ai, SmartAi.PHASE3)
+                || !phase.isPlayerTurn(ai) || (phase.getPhase() != PhaseType.MAIN1 && phase.getPhase() != PhaseType.MAIN2)
+                || !ai.getGame().getStack().isEmpty()
+                || !land.isLand() || land.isTapped() || !land.isInZone(ZoneType.Battlefield)
+                || land.getController() != ai || !sa.isActivatedAbility()
+                || !"Library".equals(sa.getParam("Origin")) || !"Battlefield".equals(sa.getParam("Destination"))
+                || !"Land.Basic".equals(sa.getParam("ChangeType"))
+                || !"True".equals(sa.getParam("Tapped")) || !"1".equals(sa.getParamOrDefault("ChangeNum", "1"))
+                || sa.getPayCosts() == null || sa.getPayCosts().getCostParts().size() != 2
+                || sa.getPayCosts().getCostParts().stream().noneMatch(part -> part instanceof CostTap)
+                || sa.getPayCosts().getCostParts().stream().noneMatch(part -> part instanceof CostSacrifice && part.payCostFromSource())) {
+            return false;
+        }
+        // A conditional untap of the fetched land at four lands can preserve mana;
+        // otherwise avoid guessing about arbitrary follow-up effects.
+        final SpellAbility sub = sa.getSubAbility();
+        if (sub != null && (sub.getApi() != ApiType.Untap
+                || !"Land.YouCtrl".equals(sub.getParam("ConditionPresent"))
+                || !"GE4".equals(sub.getParam("ConditionCompare"))
+                || ai.getLandsInPlay().size() >= 4)) {
+            return false;
+        }
+        // Do not veto fetches if own permanents may benefit from a zone change
+        // (landfall, sacrifice, enter/leave triggers, or untap-on-entry payoffs).
+        for (Card permanent : ai.getCardsIn(ZoneType.Battlefield)) {
+            if (permanent.getTriggers().stream().anyMatch(trig ->
+                    trig.getMode() == forge.game.trigger.TriggerType.ChangesZone)) {
+                return false;
+            }
+        }
+        if (land.getManaAbilities().stream().noneMatch(mana -> mana.getPayCosts() != null
+                && !mana.getPayCosts().getCostParts().isEmpty()
+                && mana.getPayCosts().getCostParts().stream().allMatch(part -> part instanceof CostTap))) {
+            return false;
+        }
+        // Use the real mana-payment planner, including cost adjustments, not printed
+        // colors. The selected source must be part of a legal immediate payment.
+        // Restrict the initial policy to untargeted, mana-only permanent spells.
+        for (Card card : ai.getCardsIn(ZoneType.Hand)) {
+            if (!(card.isCreature() || card.isArtifact() || card.isEnchantment() || card.isPlaneswalker())) {
+                continue;
+            }
+            for (SpellAbility candidate : card.getAllPossibleAbilities(ai, true)) {
+                if (!candidate.isSpell() || candidate.usesTargeting() || candidate.getPayCosts() == null
+                        || candidate.getPayCosts().getCostParts().stream().anyMatch(part -> !(part instanceof CostPartMana))) {
+                    continue;
+                }
+                final SpellAbility spell = candidate.copy(ai);
+                if (!spell.canPlay()) {
+                    continue;
+                }
+                final ManaCostBeingPaid cost = ComputerUtilMana.calculateManaCost(
+                        spell.getPayCosts(), spell, ai, true, 0, false);
+                final CardCollection sources = ComputerUtilMana.getManaSourcesToPayCost(cost, spell, ai, false);
+                if (sources != null && sources.contains(land)) {
+                    return true;
+                }
+            }
+        }
+        return false;
+    }
+
+    private static boolean canIgnoreEmptyDefinedPlayers(final Player ai, final SpellAbility sa,'''
+
 PATCHES = (
-    (SOURCE, ((BEFORE, AFTER), (HELPER_BEFORE, HELPER_AFTER))),
+    (SOURCE, ((BEFORE, AFTER), (HELPER_BEFORE, HELPER_AFTER),
+              (FETCH_BEFORE, FETCH_AFTER), (FETCH_HELPER_BEFORE, FETCH_HELPER_AFTER))),
     (CONTROLLER, ((CONTROLLER_BEFORE, CONTROLLER_AFTER),)),
     (AI_CONTROLLER, ((AI_CONTROLLER_BEFORE, AI_CONTROLLER_AFTER),)),
     (EFFECT, ((EFFECT_BEFORE, EFFECT_AFTER),)),
