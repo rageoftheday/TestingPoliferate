@@ -2,7 +2,9 @@
 
 **Target:** Proliferate AI 0.3.4. **Current independently verified source:** `478a2c8c33967b1da8bbbc5e4da0799e3f264193` (development branch). Phase 3 default enabled; 15/21 acceptance gates verified. Smiles target-app build remains open.
 
-## Current integration delivery — December 26
+**INTERNAL CHECKPOINT — RELEASE HOLD.** User requires 100% (21/21) acceptance before final handoff. The archival references below are for internal verification and rollback only; no final release or delivery is authorized yet.
+
+## Current internal integration checkpoint — December 26
 
 Use this complete source snapshot, not a mixture of older files. The newer `dbdad761` fetch-tempo policy is deliberately excluded until its gameplay certification completes.
 
