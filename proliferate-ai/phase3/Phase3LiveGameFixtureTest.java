@@ -226,6 +226,41 @@ public class Phase3LiveGameFixtureTest extends SimulationTest {
     }
 
     @Test
+    public void blinkChoosesUsefulEtbAndResolvesInCopiedGame() {
+        final Game game = initMultiplayerGame(2);
+        final Player ai = game.getPlayers().get(0);
+        game.getPhaseHandler().devModeSet(PhaseType.MAIN1, ai);
+        for (Player seat : game.getPlayers()) {
+            fillLibrary(seat, 12);
+        }
+        addCard("Plains", ai);
+        final Card wall = addCard("Wall of Omens", ai);
+        final Card bear = addCard("Runeclaw Bear", ai);
+        final Card blink = addCardToZone("Ephemerate", ai, forge.game.zone.ZoneType.Hand);
+        game.getAction().checkStateEffects(true);
+        final forge.game.spellability.SpellAbility spell = blink.getAllPossibleAbilities(ai, true).stream()
+                .filter(forge.game.spellability.SpellAbility::isSpell).findFirst().orElseThrow();
+        AssertJUnit.assertTrue(forge.ai.SmartBlink.isBlink(spell));
+        final forge.game.card.CardCollection legal = new forge.game.card.CardCollection();
+        legal.add(bear);
+        legal.add(wall);
+        AssertJUnit.assertTrue("The useful ETB gives the blink a reason to be played",
+                forge.ai.SmartBlink.choose(ai, spell, legal));
+        AssertJUnit.assertSame(wall, spell.getTargets().getFirstTargetedCard());
+        AssertJUnit.assertTrue(spell.canTarget(wall));
+        final int libraryBefore = ai.getCardsIn(forge.game.zone.ZoneType.Library).size();
+        final GameSimulator rollout = GameSimulator.forRollout(game, ai, false);
+        AssertJUnit.assertTrue(rollout.applySpellAbility(spell));
+        final Player copiedAi = rollout.getSimulatedAiPlayer();
+        AssertJUnit.assertEquals("Blink resolves the Wall's actual ETB draw",
+                libraryBefore - 1, copiedAi.getCardsIn(forge.game.zone.ZoneType.Library).size());
+        AssertJUnit.assertEquals("Both creatures still exist after blink", 2, copiedAi.getCreaturesInPlay().size());
+        AssertJUnit.assertEquals("No copied draw affects the live library",
+                libraryBefore, ai.getCardsIn(forge.game.zone.ZoneType.Library).size());
+        AssertJUnit.assertTrue(blink.isInZone(forge.game.zone.ZoneType.Hand));
+    }
+
+    @Test
     public void modalLandFacesAreDistinctAndPlayCorrectlyInRollout() {
         Game game = initMultiplayerGame(2);
         Player ai = game.getPlayers().get(0);
