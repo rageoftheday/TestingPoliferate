@@ -181,7 +181,7 @@ def export(root, out, pin, revision, run_id, phase2_manifest=None):
             "If the dry run passes, APPLY-SOURCE.bat uses the same arguments and preserves backups. "
             "ROLLBACK-SOURCE.bat restores the verified original bytes using those same arguments; "
             "it refuses to overwrite changes made after the apply. Python 3 and Git are required. "
-            "Use a byte-identical checkout (core.autocrlf=false); close editors/builds first. "
+            "Use a byte-identical checkout (set core.autocrlf=false and core.eol=lf before checkout); close editors/builds first. "
             "Do not use on a Phase 2-overlay checkout or installed application.\n\n"
             "Use Java 17 and Maven. See the matching repository revision's combined workflow "
             "and its separately uploaded Surefire reports; the source snapshot is published only "
