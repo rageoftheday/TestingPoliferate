@@ -300,6 +300,13 @@ public class GameCopier {
                         continue;
                     }
                 }
+                // A copied spell needs its own cast metadata for player-loss
+                // reconciliation and other rules queries. This is a copied LKI
+                // ability, never the live game's cast ability.
+                final SpellAbility cast = newSa.copy(CardCopyService.getLKICopy(newCard), true);
+                cast.setLastStateBattlefield(newGame.getLastStateBattlefield());
+                cast.setLastStateGraveyard(newGame.getLastStateGraveyard());
+                newCard.setCastSA(cast);
                 newGame.getStack().add(newSa);
                 stackMap.put(origSa, newSa);
             }
