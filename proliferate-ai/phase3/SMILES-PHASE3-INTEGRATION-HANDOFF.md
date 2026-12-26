@@ -1,10 +1,33 @@
 # Phase 3 — Smiles integration handoff
 
-**Target:** Proliferate AI 0.3.4. **Current verified source:** production `3c8f10b` and tested source/fixture checkpoint `9c78a6a4` (see the checkpoint appended below). Phase 3 is default enabled; the entire acceptance checklist and Smiles target application build remain open.
+**Target:** Proliferate AI 0.3.4. **Current verified source:** merged runtime `5ef5c773a0d0a98d611c541d790f639dd82a4a41` (PR #34). Phase 3 is default enabled; 15/21 acceptance gates verified. Smiles target-application build remains open.
 
-## Current production source map
+## Current integration delivery — December 26
 
-Integrate from the **current branch**, not from outdated earlier checkpoint text. Reconstruct the immutable Phase 2 archive first, then copy these overlay files from `proliferate-ai/phase2-smiles/forge-overlay/` to the identical paths in the isolated Forge checkout:
+Use the **post-merge tested source snapshot**, not earlier checkpoint files or a mixture of versions.
+
+| Item | Verified reference |
+|---|---|
+| Merged source revision | [5ef5c773](https://github.com/rageoftheday/TestingPoliferate/commit/5ef5c773a0d0a98d611c541d790f639dd82a4a41) |
+| Source archive | [17931191154](https://github.com/rageoftheday/TestingPoliferate/actions/runs/51996057960/artifacts/17931191154) |
+| Source ZIP SHA-256 | `279e8b082aacfaa68a3c77e8d6b2f0a2e3f823c8aee62f73685d676cfd69f839` |
+| Payload manifest SHA-256 | `9416ce059e6856354247b712f2065a1ac9e8c01cb712cec8c1112c54ecf7aed1` (`SHA256.csv`) |
+| Inventory | 204 files (180 modified, 24 added, zero deleted); 185 archived Phase 2 paths checked |
+| Raw combined reports | [17930857208](https://github.com/rageoftheday/TestingPoliferate/actions/runs/51996057960/artifacts/17930857208) · SHA-256 `81a62de4c886c07b36a9d761c1ad1a74393e24bd01bfbcc9f608943bfe4d1ccf` |
+| Runtime compile | [51996057949](https://github.com/rageoftheday/TestingPoliferate/actions/runs/51996057949) passed |
+| Final pre-merge paired runtime | [51994304846](https://github.com/rageoftheday/TestingPoliferate/actions/runs/51994304846) passed, [raw 17931120065](https://github.com/rageoftheday/TestingPoliferate/actions/runs/51994304846/artifacts/17931120065), SHA-256 `2abae247ae34c2f1dada6ae38d56780b64b07bb72a3f3f2f620e39c78915e4ae` |
+
+Downloaded both postmerge artifacts and independently verified ZIP hashes and source manifest. The 204-file manifest is byte-identical to the final PR #34 tested archive. Relative to the previous audited 203-file PR #32 snapshot, exactly two payload differences exist: modified `forge-ai/src/main/java/forge/ai/ComputerUtilCombat.java`, added `forge-gui-desktop/src/test/java/forge/ai/simulation/Phase3TrampleExcessChoiceTest.java`; no paths removed. The source package includes the full accumulated Phase 2/3 inventory, not just those two files. Module counts: forge-ai 53, forge-game 55, forge-core 5, forge-gui 79, forge-gui-desktop 12.
+
+**Reproduction and safe application:** download the archive and extract to a separate directory. Java 17, Maven, Python 3, Git; start with the exact pinned clean Forge checkout `50b6a8fa93451e515a292cabe90690a4a1dbe299`, set `core.autocrlf=false` and `core.eol=lf` before checkout. Run `VERIFY-SOURCE.bat`, `DRY-RUN-SOURCE.bat <clean checkout> <new external backup folder>`, then `APPLY-SOURCE.bat` with the same arguments only when dry run succeeds; `ROLLBACK-SOURCE.bat` restores verified bytes and refuses unexpected edits. Use the matching revision's combined workflow for exact Maven commands and Xvfb on Linux. The actual 204-file source round-trip passed the combined Linux CI step; prior 200-file Windows round-trip was verified, not a new Windows execution of this archive. Do not apply to an installed application or already-overlaid checkout.
+
+**Validated:** postmerge combined raw JUnit XML: 2,695 desktop entries, 0 failures/errors, 12 skip entries; separate game 23 and GUI 27 entries, 0 failures/errors/skips; three Untap and the individual/aggregate-lethal trample fixture passed. The final premerge paired runtime had 16 natural games, 48 seat rows, 1,955 events, no classified critical warnings or matching diagnostic lines. Both policies tied in wins in both formats. No broad performance superiority or no-regression claim. Independent seed block 50008–50011 is pending [51996580471](https://github.com/rageoftheday/TestingPoliferate/actions/runs/51996580471); postmerge paired [51996057962](https://github.com/rageoftheday/TestingPoliferate/actions/runs/51996057962) pending at this checkpoint.
+
+**Not part of this archive:** draft [PR #35](https://github.com/rageoftheday/TestingPoliferate/pull/35) live tutor/Land Tax and draft [PR #36](https://github.com/rageoftheday/TestingPoliferate/pull/36) repeatable blink fixture. Do not integrate those candidates as verified. Bridge/Firesong legacy certification and Smiles' independently built and tested target application remain open. See [master acceptance](PHASE3-100-PERCENT-ACCEPTANCE.md) and [gameplay evidence](PHASE3-BEHAVIOR-EVIDENCE.md).
+
+## Historical production overlay map (earlier checkpoint; use the complete verified archive above)
+
+For manually reconstructing the earlier checkpoint, use the matching pinned workflow and archive. The current delivery above is the authoritative complete inventory. Reconstruct the immutable Phase 2 archive first, then copy these overlay files from `proliferate-ai/phase2-smiles/forge-overlay/` to the identical paths in the isolated Forge checkout:
 
 - `forge-ai/src/main/java/forge/ai/SmartAi.java` — default-enabled Phase 3, seat-local comparison, survival/ramp and tax urgency.
 - `forge-ai/src/main/java/forge/ai/Phase3Planner.java` — eligible combined attack pressure and individual commander damage; candidate individual lethal opponent preference.
@@ -23,7 +46,7 @@ Copy these shared sources from `proliferate-ai/phase3/` into `forge-ai/src/main/
 - Follow `.github/workflows/phase3-paired-live-matches.yml` for the live paired-match fixture and raw output checks. Compare per-seat `SmartAi.setPhase3Enabled(Player, boolean)` on identical decks and seeds; do not globally mutate `SmartAi.test`.
 - Do not overwrite an installed application. A Windows patch ZIP must include a BAT with DRY-RUN/APPLY/ROLLBACK, backups and checksums; this is currently a source handoff.
 
-## Latest evidence / limitations
+## Historical initial evidence / limitations (superseded by current delivery above)
 
 - Archive reconstruction verified 185/185 source files and deliberately tampered archive rejected (local); [source integrity](https://github.com/rageoftheday/TestingPoliferate/actions/runs/51866769358), [reconstruction](https://github.com/rageoftheday/TestingPoliferate/actions/runs/51866769394), [targeted Phase 2](https://github.com/rageoftheday/TestingPoliferate/actions/runs/51866769359), [Phase 3 compile](https://github.com/rageoftheday/TestingPoliferate/actions/runs/51866769408) and [Phase 3 Forge regression](https://github.com/rageoftheday/TestingPoliferate/actions/runs/51866769344) passed for `43d5ee98`. Final Maven summary 2,654 tests / 0 failures / 0 errors / 11 skipped (TestSuite 2,655 / 12 skipped). Three separate Untap cases remain intentionally excluded.
 - [Paired match run 51866769352](https://github.com/rageoftheday/TestingPoliferate/actions/runs/51866769352) completed four live games with raw results, but contained rollout fallback and event-bus errors; see the latest findings below. First run 51866192505 failed before gameplay during reconstruction.
