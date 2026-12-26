@@ -1,0 +1,129 @@
+name: Phase 3 Untap rules isolation (no excluded cases)
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - development/proliferate-ai-0.3.4
+    paths:
+      - 'proliferate-ai/phase3/untap/**'
+      - '.github/workflows/phase3-untap-rules-isolation.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  untap-rules:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            proliferate-ai/phase2-smiles/reconstruct_forge_overlay.py
+            proliferate-ai/phase2-smiles/FORGE-INCLUDED-FILES-SHA256.csv
+            proliferate-ai/phase2-smiles/apply_phantom_steed_ai_guard.py
+            proliferate-ai/phase2-smiles/exclude_steed_revolt_combo.py
+            proliferate-ai/phase2-smiles/forge-overlay/forge-ai/src/main/java/forge/ai/SmartAi.java
+            proliferate-ai/phase2-smiles/forge-overlay/forge-ai/src/main/java/forge/ai/Phase3Planner.java
+            proliferate-ai/phase2-smiles/forge-overlay/forge-ai/src/main/java/forge/ai/AiAttackController.java
+            proliferate-ai/phase2-smiles/forge-overlay/forge-ai/src/main/java/forge/ai/AiController.java
+            proliferate-ai/phase2-smiles/forge-overlay/forge-ai/src/main/java/forge/ai/simulation/FlatMonteCarloPicker.java
+            proliferate-ai/phase2-smiles/forge-overlay/forge-ai/src/main/java/forge/ai/simulation/GameCopier.java
+            proliferate-ai/phase2-smiles/forge-overlay/forge-ai/src/main/java/forge/ai/simulation/GameSimulator.java
+            proliferate-ai/phase3/TurnHorizonScorer.java
+            proliferate-ai/phase3/CommanderThreatModel.java
+            proliferate-ai/phase3/MultiplayerThreatModel.java
+            proliferate-ai/phase3/Phase3PlannerBudgetTest.java
+            proliferate-ai/phase3/Phase3RampPolicyBenchmark.java
+            proliferate-ai/phase3/untap/PriorityTestBase.java
+            proliferate-ai/phase3/untap/UntapStepCastTest.java
+      - name: Check out pinned verified Phase 2 archive
+        uses: actions/checkout@v4
+        with:
+          ref: f0a17b17e636f29c034947b3b3be4730ab8ce2e8
+          path: phase2-backup
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            Poliferate-Patches/0.3.4/Phase2-Compact-Source-Exporter-r2/Phase2-Compact-Source-Exporter-r2/output/Phase2-Changed-Source.zip
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Clone pinned Forge
+        run: |
+          for attempt in 1 2 3 4; do
+            rm -rf forge-source
+            if git -c http.version=HTTP/1.1 clone --filter=blob:none --no-checkout https://github.com/Card-Forge/forge.git forge-source && git -C forge-source checkout 50b6a8fa93451e515a292cabe90690a4a1dbe299; then
+              break
+            fi
+            if [ "$attempt" -eq 4 ]; then echo 'Upstream Forge unavailable after 4 attempts' >&2; exit 1; fi
+            sleep $((attempt * 15))
+          done
+          test "$(git -C forge-source rev-parse HEAD)" = "50b6a8fa93451e515a292cabe90690a4a1dbe299"
+      - name: Reconstruct Phase 2 and apply Phase 3 Forge source
+        run: |
+          archive="phase2-backup/Poliferate-Patches/0.3.4/Phase2-Compact-Source-Exporter-r2/Phase2-Compact-Source-Exporter-r2/output/Phase2-Changed-Source.zip"
+          printf '%s  %s\n' 31b4515c4d05f89278ddeb40d384d95d1e627aad174d92e82269b482c2adec2f "$archive" | sha256sum -c -
+          python proliferate-ai/phase2-smiles/reconstruct_forge_overlay.py --manifest proliferate-ai/phase2-smiles/FORGE-INCLUDED-FILES-SHA256.csv --archive "$archive" --output phase2-overlay
+          cp -a phase2-overlay/. forge-source/
+          rm forge-source/PHASE2-VERIFICATION.json
+          cp proliferate-ai/phase2-smiles/forge-overlay/forge-ai/src/main/java/forge/ai/SmartAi.java forge-source/forge-ai/src/main/java/forge/ai/SmartAi.java
+          cp proliferate-ai/phase2-smiles/forge-overlay/forge-ai/src/main/java/forge/ai/Phase3Planner.java forge-source/forge-ai/src/main/java/forge/ai/Phase3Planner.java
+          cp proliferate-ai/phase2-smiles/forge-overlay/forge-ai/src/main/java/forge/ai/AiAttackController.java forge-source/forge-ai/src/main/java/forge/ai/AiAttackController.java
+          cp proliferate-ai/phase2-smiles/forge-overlay/forge-ai/src/main/java/forge/ai/AiController.java forge-source/forge-ai/src/main/java/forge/ai/AiController.java
+          mkdir -p forge-source/forge-ai/src/main/java/phase3
+          cp proliferate-ai/phase3/CommanderThreatModel.java forge-source/forge-ai/src/main/java/phase3/CommanderThreatModel.java
+          cp proliferate-ai/phase3/MultiplayerThreatModel.java forge-source/forge-ai/src/main/java/phase3/MultiplayerThreatModel.java
+          cp proliferate-ai/phase3/TurnHorizonScorer.java forge-source/forge-ai/src/main/java/phase3/TurnHorizonScorer.java
+          cp proliferate-ai/phase2-smiles/forge-overlay/forge-ai/src/main/java/forge/ai/simulation/FlatMonteCarloPicker.java forge-source/forge-ai/src/main/java/forge/ai/simulation/FlatMonteCarloPicker.java
+          cp proliferate-ai/phase2-smiles/forge-overlay/forge-ai/src/main/java/forge/ai/simulation/GameCopier.java forge-source/forge-ai/src/main/java/forge/ai/simulation/GameCopier.java
+          cp proliferate-ai/phase2-smiles/forge-overlay/forge-ai/src/main/java/forge/ai/simulation/GameSimulator.java forge-source/forge-ai/src/main/java/forge/ai/simulation/GameSimulator.java
+          # Apply temporary AI-only Phase 2 policies LAST, after every source overlay.
+          python proliferate-ai/phase2-smiles/apply_phantom_steed_ai_guard.py forge-source
+          python proliferate-ai/phase2-smiles/exclude_steed_revolt_combo.py forge-source
+          grep -Fq 'phantomSteedHasSafeEtbTarget' forge-source/forge-ai/src/main/java/forge/ai/AiController.java
+          grep -Fq 'excludedAiCombo' forge-source/forge-ai/src/main/java/forge/ai/simulation/ComboCatalog.java
+      - name: Install explicit legal-target rules fixtures
+        run: |
+          path=forge-source/forge-gui-desktop/src/test/java/forge/gamesimulationtests/priority
+          cp proliferate-ai/phase3/untap/PriorityTestBase.java "$path/PriorityTestBase.java"
+          cp proliferate-ai/phase3/untap/UntapStepCastTest.java "$path/UntapStepCastTest.java"
+      - name: Install Xvfb
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y xvfb libgtk-3-0 libasound2t64
+      - name: Run all three UntapStepCastTest cases
+        working-directory: forge-source
+        run: |
+          xvfb-run -a -s '-screen 0 1920x1080x24' mvn -B -ntp -pl forge-gui-desktop -am \
+            -Dtest=UntapStepCastTest -Dsurefire.failIfNoSpecifiedTests=false -DfailIfNoTests=false test
+      - name: Require every named Untap rules case
+        run: |
+          python - <<'PY'
+          import pathlib, xml.etree.ElementTree as ET
+          expected = {'wurmCastByActivePlayerInUntap','wurmCastByNonActivePlayerInUntap',
+                      'wurmCastWithPendingTriggerInUntapDoesNotHang'}
+          actual = {}
+          for report in pathlib.Path('forge-source').glob('**/target/surefire-reports/TEST-*.xml'):
+              for test in ET.parse(report).getroot().iter('testcase'):
+                  if test.attrib.get('classname', '').endswith('.UntapStepCastTest'):
+                      actual[test.attrib['name']] = [child.tag for child in test if child.tag in ('failure','error','skipped')]
+          assert set(actual) == expected, f'Expected all three, received {actual}'
+          assert not any(actual.values()), f'Failures/errors/skips: {actual}'
+          print('Verified all 3 named Untap priority rules scenarios; no exclusions')
+          PY
+      - name: Upload isolation reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: phase3-untap-rules-isolation-reports
+          path: |
+            forge-source/**/target/surefire-reports/
+            phase2-overlay/PHASE2-VERIFICATION.json
+          if-no-files-found: warn
