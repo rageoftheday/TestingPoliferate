@@ -67,6 +67,7 @@ jobs:
             proliferate-ai/phase3/analyze_paired_matches.py
             proliferate-ai/phase3/test_analyze_paired_matches.py
             proliferate-ai/phase3/activator/
+            proliferate-ai/phase3/control-gain/
       - name: Check out pinned verified Phase 2 archive
         uses: actions/checkout@v4
         with:
