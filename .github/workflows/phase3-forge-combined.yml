@@ -2,6 +2,10 @@ name: Phase 3 Forge combined regression (Untap included)
 
 on:
   workflow_dispatch:
+  # Run the combined certification for integration PRs as well as branch pushes.
+  pull_request:
+    branches:
+      - development/proliferate-ai-0.3.4
   push:
     branches:
       - development/proliferate-ai-0.3.4
