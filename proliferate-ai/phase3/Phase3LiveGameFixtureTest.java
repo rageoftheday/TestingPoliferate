@@ -207,6 +207,100 @@ public class Phase3LiveGameFixtureTest extends SimulationTest {
     }
 
     @Test
+    public void modalLandFacesAreDistinctAndPlayCorrectlyInRollout() {
+        Game game = initMultiplayerGame(2);
+        Player ai = game.getPlayers().get(0);
+        game.getPhaseHandler().devModeSet(PhaseType.MAIN2, ai);
+        Card pathway = addCardToZone("Barkchannel Pathway", ai, forge.game.zone.ZoneType.Hand);
+        addCardToZone("Opt", ai, forge.game.zone.ZoneType.Hand);
+        // No artificial empty-library loss during an optional rollout.
+        for (Player p : game.getPlayers()) {
+            for (int i = 0; i < 5; i++) {
+                addCardToZone("Island", p, forge.game.zone.ZoneType.Library);
+            }
+        }
+        java.util.List<forge.game.spellability.SpellAbility> faces = pathway.getAllPossibleAbilities(ai, true)
+                .stream().filter(forge.game.spellability.SpellAbility::isLandAbility).toList();
+        AssertJUnit.assertEquals("Both Pathway faces are legally available", 2, faces.size());
+        AssertJUnit.assertEquals("Rollout candidate deduplication must retain both modes",
+                2, FlatMonteCarloPicker.dedupePlays(faces).size());
+        forge.game.spellability.SpellAbility blue = faces.stream()
+                .filter(sa -> sa.getCardStateName() == forge.card.CardStateName.Backside).findFirst().orElseThrow();
+        AssertJUnit.assertEquals("Tidechannel Pathway", blue.getCardState().getName());
+        AssertJUnit.assertSame("An otherwise unusable blue spell needs the blue face",
+                blue, forge.ai.AiController.preferredSimpleModalLandFace(ai, faces));
+        forge.ai.SmartAi.setPhase3Enabled(ai, true);
+        forge.ai.AiController brain = ((forge.ai.PlayerControllerAi) ai.getController()).getAi();
+        brain.setUseSimulation(null);
+        java.util.List<forge.game.spellability.SpellAbility> choice = brain.chooseSpellAbilityToPlay();
+        AssertJUnit.assertNotNull("A legal land play should be offered", choice);
+        AssertJUnit.assertTrue(choice.get(0).isLandAbility());
+        AssertJUnit.assertEquals("Tidechannel Pathway", choice.get(0).getCardState().getName());
+        GameSimulator roll = GameSimulator.forRollout(game, ai, false);
+        AssertJUnit.assertTrue(roll.applySpellAbility(blue));
+        Card landed = roll.getSimulatedGameState().findById(pathway.getId());
+        AssertJUnit.assertNotNull(landed);
+        AssertJUnit.assertTrue(landed.isInPlay());
+        AssertJUnit.assertEquals("Tidechannel Pathway", landed.getName());
+        AssertJUnit.assertEquals(forge.card.CardStateName.Backside, landed.getCurrentStateName());
+        AssertJUnit.assertTrue("Source is still in hand, unchanged", pathway.isInZone(forge.game.zone.ZoneType.Hand));
+        AssertJUnit.assertEquals(forge.card.CardStateName.Original, pathway.getCurrentStateName());
+        AssertJUnit.assertFalse("Cannot play the same physical land a second time", roll.applySpellAbility(blue));
+        forge.ai.SmartAi.clearPhase3Override(ai);
+    }
+
+    @Test
+    public void spellLandMdfcRolloutUsesLandFaceNotOriginalSpell() {
+        Game game = initMultiplayerGame(2);
+        Player ai = game.getPlayers().get(0);
+        game.getPhaseHandler().devModeSet(PhaseType.MAIN1, ai);
+        Card card = addCardToZone("Bala Ged Recovery", ai, forge.game.zone.ZoneType.Hand);
+        forge.game.spellability.SpellAbility land = card.getAllPossibleAbilities(ai, true).stream()
+                .filter(forge.game.spellability.SpellAbility::isLandAbility).findFirst().orElseThrow();
+        AssertJUnit.assertEquals("Bala Ged Sanctuary", land.getCardState().getName());
+        GameSimulator roll = GameSimulator.forRollout(game, ai, false);
+        AssertJUnit.assertTrue(roll.applySpellAbility(land));
+        Card played = roll.getSimulatedGameState().findById(card.getId());
+        AssertJUnit.assertTrue(played.isInPlay());
+        AssertJUnit.assertTrue("The sorcery face must not enter as a permanent", played.isLand());
+        AssertJUnit.assertEquals("Bala Ged Sanctuary", played.getName());
+        AssertJUnit.assertTrue("The real source is unaffected", card.isInZone(forge.game.zone.ZoneType.Hand));
+        AssertJUnit.assertEquals("Bala Ged Recovery", card.getName());
+    }
+
+    @Test
+    public void esikaAndBridgeRemainSeparateLegalSpellCandidates() {
+        Game game = initMultiplayerGame(2);
+        Player ai = game.getPlayers().get(0);
+        game.getRules().addAppliedVariant(forge.game.GameType.Commander);
+        game.getPhaseHandler().devModeSet(PhaseType.MAIN1, ai);
+        for (String name : new String[]{"Plains", "Island", "Swamp", "Mountain", "Forest", "Forest"}) {
+            addCard(name, ai);
+        }
+        Card esika = addCardToZone("Esika, God of the Tree", ai, forge.game.zone.ZoneType.Command);
+        ai.addCommander(esika);
+        java.util.List<forge.game.spellability.SpellAbility> spells = esika.getAllPossibleAbilities(ai, true)
+                .stream().filter(forge.game.spellability.SpellAbility::isSpell).toList();
+        forge.game.spellability.SpellAbility front = spells.stream()
+                .filter(sa -> sa.getCardStateName() == forge.card.CardStateName.Original).findFirst().orElseThrow();
+        forge.game.spellability.SpellAbility bridge = spells.stream()
+                .filter(sa -> sa.getCardStateName() == forge.card.CardStateName.Backside).findFirst().orElseThrow();
+        AssertJUnit.assertEquals("The Prismatic Bridge", bridge.getCardState().getName());
+        AssertJUnit.assertEquals("Distinct legal spell faces remain candidates",
+                2, FlatMonteCarloPicker.dedupePlays(java.util.List.of(front, bridge)).size());
+        GameSimulator roll = GameSimulator.forRollout(game, ai, false);
+        AssertJUnit.assertTrue("Five colors can pay the Bridge from command",
+                roll.applySpellAbility(bridge));
+        Card played = roll.getSimulatedGameState().findById(esika.getId());
+        AssertJUnit.assertNotNull(played);
+        AssertJUnit.assertEquals("The Prismatic Bridge", played.getName());
+        AssertJUnit.assertTrue(played.isInPlay());
+        AssertJUnit.assertTrue("Original command-zone card stays on its front face",
+                esika.isInZone(forge.game.zone.ZoneType.Command));
+        AssertJUnit.assertEquals(forge.card.CardStateName.Original, esika.getCurrentStateName());
+    }
+
+    @Test
     public void commanderCopyAfterEliminationRetainsActiveSeatsAndDamage() {
         Game game = initMultiplayerGame(4);
         game.getRules().addAppliedVariant(forge.game.GameType.Commander);

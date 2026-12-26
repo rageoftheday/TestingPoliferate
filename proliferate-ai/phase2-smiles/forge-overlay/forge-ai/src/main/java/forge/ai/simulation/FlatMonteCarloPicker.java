@@ -866,8 +866,7 @@ public final class FlatMonteCarloPicker {
         final List<SpellAbility> unique = new ArrayList<>(plays.size());
         final Set<String> seen = new HashSet<>();
         for (final SpellAbility sa : plays) {
-            final Card host = sa.getHostCard();
-            final String key = (host == null ? "" : host.getName()) + "|" + sa.getDescription() + "|"
+            final String key = playKey(sa) + "|"
                     + (sa.usesTargeting() ? String.valueOf(sa.getTargets()) : "");
             if (seen.add(key)) {
                 unique.add(sa);
@@ -1003,7 +1002,8 @@ public final class FlatMonteCarloPicker {
 
     private static String playKey(final SpellAbility sa) {
         final Card host = sa.getHostCard();
-        return (host == null ? "" : host.getName()) + "|" + sa.getDescription();
+        return (host == null ? "" : host.getName()) + "|" + sa.getDescription()
+                + (host != null && host.isModal() ? "|face=" + sa.getCardStateName() : "");
     }
 
     /** What a play is for, for keeping the candidates varied and for deciding what discovery may add. */
