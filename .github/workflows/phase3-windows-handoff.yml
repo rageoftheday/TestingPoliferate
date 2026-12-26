@@ -24,7 +24,7 @@ jobs:
         uses: actions/download-artifact@v4
         with:
           name: phase3-tested-source-audit
-          run-id: 51952638819
+          run-id: 51970919692
           github-token: ${{ github.token }}
           path: source-audit
       - name: Verify actual package provenance and payload
@@ -34,8 +34,8 @@ jobs:
           py -3 --version
           if ($LASTEXITCODE -ne 0) { throw 'Python launcher unavailable' }
           $meta = Get-Content source-audit/SOURCE-INFO.json -Raw | ConvertFrom-Json
-          if ($meta.project_revision -ne '57db1a105fd6174d3e75bffc838b843e241227ef') { throw 'Unexpected package revision' }
-          if ("$($meta.actions_run_id)" -ne '51952638819') { throw 'Unexpected producing run' }
+          if ($meta.project_revision -ne 'd54ed9da458d3c8414b7c55dbcf680cf131a5167') { throw 'Unexpected package revision' }
+          if ("$($meta.actions_run_id)" -ne '51970919692') { throw 'Unexpected producing run' }
       - name: Verify package using the shipped Windows launcher
         shell: cmd
         run: |
