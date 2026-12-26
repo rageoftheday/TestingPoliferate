@@ -13,19 +13,25 @@ PATTERNS = {
     "monte_carlo_fallback": re.compile(r"Flat Monte Carlo rollout failed"),
     "game_copier_mapping": re.compile(r"Couldn't map "),
     "missing_mana_or_color": re.compile(r"has neither ManaCost nor Color"),
+    "zone_correction": re.compile(r"Correcting zone for (?P<card>.+?) \((?P<id>\d+)\)"),
 }
 CRITICAL = {"invalid_attack_declaration", "monte_carlo_fallback", "game_copier_mapping"}
 
 def classify(lines):
     counts = collections.Counter()
     examples = {}
+    zone_cards = collections.Counter()
     for line in lines:
         for name, pattern in PATTERNS.items():
             if pattern.search(line):
                 counts[name] += 1
                 examples.setdefault(name, line.strip()[:400])
+                if name == "zone_correction":
+                    zone_cards[(pattern.search(line).group("card"), pattern.search(line).group("id"))] += 1
     return {"counts": {k: counts[k] for k in PATTERNS},
             "examples": examples,
+            "zone_corrections_by_card": [{"card": card, "id": card_id, "count": count}
+                for (card, card_id), count in sorted(zone_cards.items(), key=lambda item: (-item[1], item[0]))],
             "critical_total": sum(counts[k] for k in CRITICAL)}
 
 def main():
