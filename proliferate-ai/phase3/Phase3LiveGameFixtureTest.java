@@ -359,6 +359,37 @@ public class Phase3LiveGameFixtureTest extends SimulationTest {
     }
 
     @Test
+    public void terminalRolloutWithPendingStackDoesNotAdvancePhase() {
+        final Game game = initMultiplayerGame(2);
+        final Player ai = game.getPlayers().get(0);
+        game.getPhaseHandler().devModeSet(PhaseType.MAIN1, ai);
+        for (Player seat : game.getPlayers()) {
+            fillLibrary(seat, 12);
+        }
+        addCard("Island", ai);
+        final Card opt = addCardToZone("Opt", ai, forge.game.zone.ZoneType.Hand);
+        game.getAction().checkStateEffects(true);
+        final forge.game.spellability.SpellAbility spell = opt.getAllPossibleAbilities(ai, true).stream()
+                .filter(forge.game.spellability.SpellAbility::isSpell).findFirst().orElseThrow();
+        final GameSimulator rollout = GameSimulator.forRollout(game, ai, false);
+        AssertJUnit.assertTrue(rollout.applySpellAbility(spell, false));
+        final Game copy = rollout.getSimulatedGameState();
+        final forge.game.phase.PhaseHandler phase = copy.getPhaseHandler();
+        final int turn = phase.getTurn();
+        final PhaseType originalPhase = phase.getPhase();
+        AssertJUnit.assertFalse(copy.getStack().isEmpty());
+        // Model the resolver's terminal outcome while other objects remain on the
+        // stack. There is no subsequent priority or phase after game over.
+        AssertJUnit.assertFalse(phase.devAdvanceThroughTurnEnd(PhaseType.MAIN1,
+                () -> copy.setGameOver(forge.game.GameEndReason.Draw)));
+        AssertJUnit.assertTrue(copy.isGameOver());
+        AssertJUnit.assertFalse("Terminal effects need not resolve remaining stack objects", copy.getStack().isEmpty());
+        AssertJUnit.assertEquals(turn, phase.getTurn());
+        AssertJUnit.assertEquals(originalPhase, phase.getPhase());
+        AssertJUnit.assertFalse("A simulation termination cannot end the live game", game.isGameOver());
+    }
+
+    @Test
     public void transformPermissionIsNotAnAlternativeCastAndRequiresLegalActivation() {
         final Game game = initMultiplayerGame(2);
         final Player ai = game.getPlayers().get(0);

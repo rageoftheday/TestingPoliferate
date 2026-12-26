@@ -129,6 +129,8 @@ jobs:
           python proliferate-ai/phase3/activator/apply_unleash_fury_card_fix.py forge-source --check
           python proliferate-ai/phase3/activator/apply_permanent_confirm_action_fix.py forge-source
           python proliferate-ai/phase3/activator/apply_permanent_confirm_action_fix.py forge-source --check
+          python proliferate-ai/phase3/activator/apply_simulation_terminal_guard.py forge-source
+          python proliferate-ai/phase3/activator/apply_simulation_terminal_guard.py forge-source --check
           grep -Fq 'public boolean confirmAction(' forge-source/forge-ai/src/main/java/forge/ai/ability/PermanentCreatureAi.java
           grep -Fq 'SVar:X:Targeted$CardPower' forge-source/forge-gui/res/cardsfolder/u/unleash_fury.txt
           ! grep -Fq 'Did not have activator set in SpellAbilityRestriction.canPlay()' forge-source/forge-game/src/main/java/forge/game/spellability/SpellAbilityRestriction.java
