@@ -1,4 +1,4 @@
-name: Phase 3 paired live AI matches - target legality repair
+name: Phase 3 paired live AI matches - permission-cast stack repair
 
 on:
   workflow_dispatch:
@@ -10,7 +10,7 @@ on:
         default: 4
   push:
     branches:
-      - diagnostics/phase3-target-legality
+      - diagnostics/phase3-stack-mayplay
     paths:
       - 'proliferate-ai/phase2-smiles/reconstruct_forge_overlay.py'
       - 'proliferate-ai/phase2-smiles/FORGE-INCLUDED-FILES-SHA256.csv'
