@@ -286,7 +286,7 @@ jobs:
               for case in ET.parse(report).getroot().iter('testcase'):
                   if case.attrib.get('classname','').endswith('.Phase3TutorDevelopmentTest'):
                       tutor.setdefault(case.attrib['name'], []).extend(c.tag for c in case if c.tag in ('failure','error','skipped'))
-          assert set(tutor) == {'liveTutorDevelopmentPreferenceRespectsAvailabilityAndColor','landTaxResolvesLegalBasicLandQuantityAtUpkeep'} and not any(tutor.values()), f'Live tutor/Land Tax regressions missing, failed or skipped: {tutor}'
+          assert set(tutor) == {'liveTutorDevelopmentPreferenceRespectsAvailabilityAndColor','landTaxResolvesLegalBasicLandQuantityAtUpkeep','rootpathPurifierMakesLibraryNonbasicLandsEligibleForLandTax','landTypeEffectsDoNotMakeLibraryNonbasicLandsBasic'} and not any(tutor.values()), f'Live tutor/Land Tax regressions missing, failed or skipped: {tutor}'
           print('Combined suite included and passed the live tutor and Land Tax upkeep fixtures')
           required = {'spellReducersAndTaxAgreeWithActualAiPayment',
                       'creatureAbilityReducersRespectColorAndOneManaFloor','monteCarloRetainsLegalVoluntaryNoAttackOption',
