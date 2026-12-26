@@ -1823,4 +1823,73 @@ public class Phase3LiveGameFixtureTest extends SimulationTest {
         AssertJUnit.assertSame("Original pending cast is unaffected", pending, game.getStack().peekAbility());
         AssertJUnit.assertTrue(counter.isInZone(forge.game.zone.ZoneType.Hand));
     }
+
+    @Test
+    public void phase3CounterPrioritizesLegalLethalSpellBelowHarmlessTop() throws Exception {
+        final Game game = initMultiplayerGame(3);
+        final Player caster = game.getPlayers().get(0);
+        final Player ai = game.getPlayers().get(1);
+        final Player other = game.getPlayers().get(2);
+        game.getPhaseHandler().devModeSet(PhaseType.MAIN1, caster);
+        for (Player seat : game.getPlayers()) {
+            fillLibrary(seat, 12);
+        }
+        ai.setLife(3, null);
+        addCard("Mountain", caster);
+        addCards("Island", 2, ai);
+        addCard("Island", other);
+        final Card bolt = addCardToZone("Lightning Bolt", caster, forge.game.zone.ZoneType.Hand);
+        final Card opt = addCardToZone("Opt", other, forge.game.zone.ZoneType.Hand);
+        final Card counter = addCardToZone("Counterspell", ai, forge.game.zone.ZoneType.Hand);
+        game.getAction().checkStateEffects(true);
+        final forge.game.spellability.SpellAbility threat = bolt.getAllPossibleAbilities(caster, true).stream()
+                .filter(forge.game.spellability.SpellAbility::isSpell).findFirst().orElseThrow();
+        threat.setActivatingPlayer(caster);
+        AssertJUnit.assertTrue(threat.canTarget(ai));
+        threat.getTargets().add(ai);
+        AssertJUnit.assertTrue(forge.ai.ComputerUtil.handlePlayingSpellAbility(caster, threat, null));
+        final forge.game.spellability.SpellAbility pendingBolt = game.getStack().peekAbility();
+
+        final forge.game.spellability.SpellAbility harmless = opt.getAllPossibleAbilities(other, true).stream()
+                .filter(forge.game.spellability.SpellAbility::isSpell).findFirst().orElseThrow();
+        harmless.setActivatingPlayer(other);
+        AssertJUnit.assertTrue(forge.ai.ComputerUtil.handlePlayingSpellAbility(other, harmless, null));
+        AssertJUnit.assertEquals(opt.getId(), game.getStack().peekAbility().getHostCard().getId());
+        final forge.game.spellability.SpellAbility defense = counter.getAllPossibleAbilities(ai, true).stream()
+                .filter(forge.game.spellability.SpellAbility::isSpell).findFirst().orElseThrow();
+        defense.setActivatingPlayer(ai);
+        final forge.ai.ability.CounterAi policy = new forge.ai.ability.CounterAi();
+        final java.lang.reflect.Method choose = forge.ai.ability.CounterAi.class.getDeclaredMethod(
+                "checkApiLogic", Player.class, forge.game.spellability.SpellAbility.class);
+        choose.setAccessible(true);
+
+        try {
+            SmartAi.setPhase3Enabled(ai, false);
+            choose.invoke(policy, ai, defense);
+            AssertJUnit.assertFalse("Phase 2 retains its top-of-stack selection",
+                    defense.getTargets().getTargetSpells().contains(pendingBolt));
+            SmartAi.setPhase3Enabled(ai, true);
+            ai.setLife(4, null);
+            choose.invoke(policy, ai, defense);
+            AssertJUnit.assertFalse("Nonlethal damage is not a forced emergency target",
+                    defense.getTargets().getTargetSpells().contains(pendingBolt));
+            ai.setLife(3, null);
+            final forge.ai.AiAbilityDecision decision = (forge.ai.AiAbilityDecision) choose.invoke(policy, ai, defense);
+            AssertJUnit.assertTrue("Phase 3 elects to counter the lethal spell", decision.willingToPlay());
+            AssertJUnit.assertTrue("The legal lower spell, not Opt, must be chosen",
+                    defense.getTargets().getTargetSpells().contains(pendingBolt));
+
+            final GameSimulator rollout = GameSimulator.forRollout(game, ai, true);
+            AssertJUnit.assertTrue("Pay for and resolve the actual chosen Counterspell", rollout.applySpellAbility(defense));
+            final Game copy = rollout.getSimulatedGameState();
+            AssertJUnit.assertEquals("The AI survives at its original life", 3, copy.getPlayer(ai.getId()).getLife());
+            AssertJUnit.assertTrue(copy.findById(bolt.getId()).isInZone(forge.game.zone.ZoneType.Graveyard));
+            AssertJUnit.assertTrue(copy.findById(opt.getId()).isInZone(forge.game.zone.ZoneType.Graveyard));
+            AssertJUnit.assertTrue(copy.getStack().isEmpty());
+            AssertJUnit.assertEquals(2, game.getStack().size());
+            AssertJUnit.assertTrue(counter.isInZone(forge.game.zone.ZoneType.Hand));
+        } finally {
+            SmartAi.clearPhase3Override(ai);
+        }
+    }
 }
