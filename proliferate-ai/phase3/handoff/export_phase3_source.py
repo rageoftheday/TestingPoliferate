@@ -157,9 +157,18 @@ def export(root, out, pin, revision, run_id, phase2_manifest=None):
         shutil.copyfile(Path(__file__), out / "export_phase3_source.py")
         (out / "VERIFY-SOURCE.bat").write_bytes(
             b'@echo off\r\ncd /d "%~dp0"\r\npy -3 export_phase3_source.py verify .\r\nif errorlevel 1 exit /b 1\r\nexit /b 0\r\n')
+        shutil.copyfile(Path(__file__).with_name("apply_phase3_source.py"), out / "apply_phase3_source.py")
+        for command in ("dry-run", "apply", "rollback"):
+            launcher = command.upper() + "-SOURCE.bat"
+            (out / launcher).write_bytes(
+                ('@echo off\r\nif "%~2"=="" (\r\n'
+                 '  echo Usage: %~nx0 "PINNED_FORGE_SOURCE" "NEW_BACKUP_PATH"\r\n'
+                 '  exit /b 2\r\n)\r\n'
+                 'py -3 "%~dp0apply_phase3_source.py" ' + command + ' "%~1" "%~2"\r\n'
+                 'exit /b %errorlevel%\r\n').encode("ascii"))
         (out / "README.md").write_text(
             "# Proliferate AI 0.3.4 — Phase 3 source audit snapshot\n\n"
-            "Source only. No installer or automatic modifications to an installed game. "
+            "Source only. No installer for an installed game. "
             "Run VERIFY-SOURCE.bat on Windows (Python 3 required) or "
             "`python3 export_phase3_source.py verify .` to check every payload file.\n\n"
             "SHA256.csv lists all Git-visible changed files against the Forge pin, including "
@@ -167,6 +176,13 @@ def export(root, out, pin, revision, run_id, phase2_manifest=None):
             "regression fixtures. A/M files are stored at identical relative paths under files/; "
             "D rows are deletion notices. Verify the baseline SHA-256 before integrating any "
             "modified or deleted file. Do not overwrite a different baseline.\n\n"
+            "For a pristine isolated checkout of the exact Forge pin, run DRY-RUN-SOURCE.bat "
+            "with the source root and a new external backup directory as arguments. "
+            "If the dry run passes, APPLY-SOURCE.bat uses the same arguments and preserves backups. "
+            "ROLLBACK-SOURCE.bat restores the verified original bytes using those same arguments; "
+            "it refuses to overwrite changes made after the apply. Python 3 and Git are required. "
+            "Use a byte-identical checkout (core.autocrlf=false); close editors/builds first. "
+            "Do not use on a Phase 2-overlay checkout or installed application.\n\n"
             "Use Java 17 and Maven. See the matching repository revision's combined workflow "
             "and its separately uploaded Surefire reports; the source snapshot is published only "
             "after that workflow's acceptance checks succeed. Smiles must build and test in his "

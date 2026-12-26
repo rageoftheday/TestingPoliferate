@@ -147,6 +147,16 @@ jobs:
           python proliferate-ai/phase3/handoff/export_phase3_source.py export forge-source phase3-source-audit \
             --project-revision "$GITHUB_SHA" --run-id "$GITHUB_RUN_ID" \
             --phase2-manifest proliferate-ai/phase2-smiles/FORGE-INCLUDED-FILES-SHA256.csv
+      - name: Round-trip actual source snapshot on disposable pinned checkout
+        run: |
+          target="$GITHUB_WORKSPACE/phase3-roundtrip"
+          backup="$GITHUB_WORKSPACE/phase3-roundtrip-backup"
+          git -C forge-source worktree add --detach "$target" "$(git -C forge-source rev-parse HEAD)"
+          python phase3-source-audit/apply_phase3_source.py dry-run "$target" "$backup"
+          python phase3-source-audit/apply_phase3_source.py apply "$target" "$backup"
+          python phase3-source-audit/apply_phase3_source.py rollback "$target" "$backup"
+          test -z "$(git -C "$target" status --porcelain --untracked-files=all)"
+          git -C forge-source worktree remove "$target"
       - name: Install Xvfb
         run: |
           sudo apt-get update

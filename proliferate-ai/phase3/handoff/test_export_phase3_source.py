@@ -4,6 +4,7 @@ import subprocess
 import tempfile
 import unittest
 from export_phase3_source import export, verify, git
+from apply_phase3_source import transaction
 
 
 class SourceExportTest(unittest.TestCase):
@@ -62,6 +63,52 @@ class SourceExportTest(unittest.TestCase):
         with self.assertRaises(ValueError):
             export(self.root, self.out, self.pin, "candidate", "1")
 
+
+    def prepare_transaction(self):
+        export(self.root, self.out, self.pin, "candidate", "1")
+        git(self.root, "reset", "--hard", "HEAD")
+        (self.root / "new-test.java").unlink()
+        return Path(self.temp.name) / "backup"
+
+    def test_windows_launchers_and_transaction(self):
+        backup = self.prepare_transaction()
+        for name in ("DRY-RUN-SOURCE.bat", "APPLY-SOURCE.bat", "ROLLBACK-SOURCE.bat"):
+            self.assertTrue((self.out / name).is_file())
+        transaction(self.out, self.root, backup, "dry-run")
+        self.assertFalse(backup.exists())
+        self.assertEqual("baseline", (self.root / "changed.java").read_text())
+        transaction(self.out, self.root, backup, "apply")
+        self.assertEqual("candidate", (self.root / "changed.java").read_text())
+        self.assertFalse((self.root / "removed.java").exists())
+        self.assertEqual("new test", (self.root / "new-test.java").read_text())
+        transaction(self.out, self.root, backup, "rollback")
+        self.assertEqual(b"", git(self.root, "status", "--porcelain"))
+        self.assertTrue((backup / "transaction.json").exists())
+
+    def test_dirty_checkout_refused_before_writes(self):
+        backup = self.prepare_transaction()
+        (self.root / "unchanged.java").write_text("local edit")
+        with self.assertRaises(ValueError):
+            transaction(self.out, self.root, backup, "apply")
+        self.assertFalse(backup.exists())
+        self.assertEqual("baseline", (self.root / "changed.java").read_text())
+
+    def test_rollback_does_not_overwrite_new_edits(self):
+        backup = self.prepare_transaction()
+        transaction(self.out, self.root, backup, "apply")
+        (self.root / "changed.java").write_text("new user edit")
+        with self.assertRaises(ValueError):
+            transaction(self.out, self.root, backup, "rollback")
+        self.assertEqual("new user edit", (self.root / "changed.java").read_text())
+        self.assertTrue((self.root / "new-test.java").exists())
+
+    def test_tampered_backup_refused(self):
+        backup = self.prepare_transaction()
+        transaction(self.out, self.root, backup, "apply")
+        (backup / "original" / "changed.java").write_text("tampered")
+        with self.assertRaises(ValueError):
+            transaction(self.out, self.root, backup, "rollback")
+        self.assertEqual("candidate", (self.root / "changed.java").read_text())
 
 if __name__ == "__main__":
     unittest.main()
