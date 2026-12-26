@@ -6,6 +6,7 @@ on:
     branches:
       - development/proliferate-ai-0.3.4
       - diagnostics/phase3-attack-tax
+      - integration/phase3-zone-correction
     paths:
       - 'proliferate-ai/phase2-smiles/FORGE-INCLUDED-FILES-SHA256.csv'
       - 'proliferate-ai/phase2-smiles/exclude_steed_revolt_combo.py'
@@ -127,6 +128,9 @@ jobs:
 
       - name: Apply and verify the same Phase 3 runtime patches as paired matches
         run: |
+          python -m unittest discover -s proliferate-ai/phase3/zone-correction -v
+          python proliferate-ai/phase3/zone-correction/apply_zone_correction_logging.py forge-source
+          python proliferate-ai/phase3/zone-correction/apply_zone_correction_logging.py forge-source --check
           python -m unittest discover -s proliferate-ai/phase3/activator -p 'test_*.py' -v
           python proliferate-ai/phase3/activator/apply_condition_preview_fix.py forge-source
           python proliferate-ai/phase3/activator/apply_condition_preview_fix.py forge-source --check
