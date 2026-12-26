@@ -545,6 +545,47 @@ public class Phase3LiveGameFixtureTest extends SimulationTest {
     }
 
     @Test
+    public void lethalMultiplayerThreatGetsLegalRemovalTargetPriority() {
+        final Game game = initMultiplayerGame(3);
+        final Player ai = game.getPlayers().get(0);
+        final Player lethal = game.getPlayers().get(1);
+        final Player other = game.getPlayers().get(2);
+        game.getPhaseHandler().devModeSet(PhaseType.MAIN1, ai);
+        ai.setLife(10, null);
+        for (int i = 0; i < 5; i++) {
+            addCard("Runeclaw Bear", lethal).setSickness(false);
+        }
+        final Card bigNonlethal = addCard("Colossal Dreadmaw", other);
+        bigNonlethal.setSickness(false);
+        addCard("Swamp", ai);
+        addCard("Swamp", ai);
+        final Card removal = addCardToZone("Doom Blade", ai, forge.game.zone.ZoneType.Hand);
+        game.getAction().checkStateEffects(true);
+        final forge.game.spellability.SpellAbility spell = removal.getAllPossibleAbilities(ai, true).stream()
+                .filter(sa -> sa.isSpell() && sa.getApi() == forge.game.ability.ApiType.Destroy)
+                .findFirst().orElseThrow();
+        AssertJUnit.assertSame(lethal, Phase3Planner.urgentThreatOpponent(ai, ai.getOpponents()));
+        try {
+            SmartAi.setPhase3Enabled(ai, false);
+            AssertJUnit.assertSame("Phase 2 uses the prior permanent-value ranking", bigNonlethal,
+                    FlatMonteCarloPicker.hostileTarget(ai, spell));
+            SmartAi.setPhase3Enabled(ai, true);
+            final java.util.List<forge.game.GameObject> variants =
+                    FlatMonteCarloPicker.alternativeTargets(ai, spell, 1);
+            AssertJUnit.assertEquals(1, variants.size());
+            AssertJUnit.assertSame(lethal, ((Card) variants.get(0)).getController());
+            final forge.game.GameObject chosen = FlatMonteCarloPicker.hostileTarget(ai, spell);
+            AssertJUnit.assertTrue(chosen instanceof Card);
+            AssertJUnit.assertSame("Discovered removal considers the individually lethal seat",
+                    lethal, ((Card) chosen).getController());
+            AssertJUnit.assertTrue("Actual target is legal", spell.canTarget((Card) chosen));
+            AssertJUnit.assertTrue("No new targets are invented", spell.isTargetNumberValid());
+        } finally {
+            SmartAi.clearPhase3Override(ai);
+        }
+    }
+
+    @Test
     public void noOpposingAttackersPermitRamp() {
         Game game = initAndCreateGame();
         Player ai = game.getPlayers().get(1);

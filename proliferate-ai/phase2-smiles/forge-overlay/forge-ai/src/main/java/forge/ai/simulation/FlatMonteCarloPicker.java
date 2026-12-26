@@ -1502,14 +1502,18 @@ public final class FlatMonteCarloPicker {
             return null;
         }
         sa.setActivatingPlayer(player);
+        final Player urgent = urgentDestroyOpponent(player, ts);
         GameEntity best = null;
+        int bestPriority = Integer.MIN_VALUE;
         int bestRank = Integer.MIN_VALUE;
         for (final GameEntity e : tr.getAllCandidates(ts)) {
             if (!(e instanceof Card) || !Boolean.FALSE.equals(isOwnSide(player, e))) {
                 continue;
             }
+            final int priority = urgentDestroyPriority(player, e, urgent);
             final int rank = targetRank(player, e);
-            if (rank > bestRank) {
+            if (priority > bestPriority || (priority == bestPriority && rank > bestRank)) {
+                bestPriority = priority;
                 bestRank = rank;
                 best = e;
             }
@@ -1561,7 +1565,12 @@ public final class FlatMonteCarloPicker {
                 usable.add(e);
             }
         }
-        usable.sort((a, b) -> Integer.compare(targetRank(player, b), targetRank(player, a)));
+        final Player urgent = Boolean.FALSE.equals(wantsOwn) ? urgentDestroyOpponent(player, ts) : null;
+        usable.sort((a, b) -> {
+            final int urgency = Integer.compare(urgentDestroyPriority(player, b, urgent),
+                    urgentDestroyPriority(player, a, urgent));
+            return urgency != 0 ? urgency : Integer.compare(targetRank(player, b), targetRank(player, a));
+        });
         for (int i = 0; i < usable.size() && result.size() < max; i++) {
             result.add(usable.get(i));
         }
@@ -1600,6 +1609,30 @@ public final class FlatMonteCarloPicker {
             return controller == player || controller != null && !controller.isOpponentOf(player);
         }
         return null;
+    }
+
+    // Only reprioritize targeted destruction in multiplayer; the usual
+    // targeting rules, alternative costs, legality and rollout scoring remain.
+    private static Player urgentDestroyOpponent(final Player player, final SpellAbility targeting) {
+        if (!SmartAi.on(player, SmartAi.PHASE3) || player.getOpponents().size() < 2
+                || targeting.getApi() != ApiType.Destroy) {
+            return null;
+        }
+        return forge.ai.Phase3Planner.urgentThreatOpponent(player, player.getOpponents());
+    }
+
+    private static int urgentDestroyPriority(final Player player, final GameEntity target, final Player urgent) {
+        if (urgent == null || !(target instanceof Card card)) {
+            return 0;
+        }
+        // Preserve existing recognition of known enemy combo pieces.
+        if (AntiCombo.rank(player, card) > 0) {
+            return 2;
+        }
+        return card.getController() == urgent && card.isCreature() && card.getNetCombatDamage() > 0
+                && ComputerUtilCombat.canAttackNextTurn(card, player)
+                && !ComputerUtilCombat.isCombatDamagePrevented(card, player, card.getNetCombatDamage())
+                && !card.hasKeyword(Keyword.INDESTRUCTIBLE) ? 1 : 0;
     }
 
     private static int targetRank(final Player player, final GameEntity e) {
