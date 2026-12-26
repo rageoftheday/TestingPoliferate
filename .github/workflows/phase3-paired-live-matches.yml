@@ -176,6 +176,8 @@ jobs:
           with open('phase3-paired-output/events.csv', newline='') as f:
               events = list(csv.DictReader(f))
           assert events, 'No gameplay events recorded'
+          assert any(e['event'] == 'ATTACK_DECLARATION' for e in events), 'No attack decisions recorded'
+          assert any(e['event'] == 'BLOCK_DECLARATION' for e in events), 'No block decisions recorded'
           print(f'Paired input integrity verified: {len(rows)} seat rows, {len(events)} gameplay events')
           for format in sorted({r['format'] for r in rows}):
               for policy in ('false', 'true'):
@@ -187,7 +189,7 @@ jobs:
         if: always()
         run: |
           if [ -s phase3-paired-output/results.csv ]; then
-            python proliferate-ai/phase3/analyze_paired_matches.py phase3-paired-output/results.csv --output phase3-paired-output/summary.json
+            python proliferate-ai/phase3/analyze_paired_matches.py phase3-paired-output/results.csv --events phase3-paired-output/events.csv --output phase3-paired-output/summary.json
           fi
       - name: Reject silent simulation-copy or event-bus failures
         if: always()

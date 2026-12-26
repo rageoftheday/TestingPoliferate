@@ -92,16 +92,49 @@ def analyze(rows):
         }
     return report
 
+def summarize_decisions(rows, events):
+    """Join recorded public gameplay decisions to the exact seat and seed."""
+    keys = ("format", "pair", "game", "seed", "seat")
+    identity = {tuple(row[k] for k in keys): row["phase3"] for row in rows}
+    kinds = ("ATTACK_DECLARATION", "BLOCK_DECLARATION", "DECLINED_OPEN_BOARD_LETHAL_ESTIMATE")
+    totals = {fmt: {policy: {kind: 0 for kind in kinds}
+                    for policy in ("phase2", "phase3")}
+              for fmt in sorted({row["format"] for row in rows})}
+    estimated_turns = set()
+    for event in events:
+        if event["event"] not in kinds:
+            continue
+        key = tuple(event[k] for k in keys)
+        if key not in identity:
+            raise ValueError("Unmatched combat decision event: " + str(key))
+        policy = "phase3" if identity[key] == "true" else "phase2"
+        totals[event["format"]][policy][event["event"]] += 1
+        if event["event"] == kinds[2]:
+            estimated_turns.add((event["format"], policy, key, event["turn"]))
+    for fmt, policies in totals.items():
+        for policy, counts in policies.items():
+            counts["distinct_turns_with_estimate"] = sum(
+                entry[0] == fmt and entry[1] == policy for entry in estimated_turns)
+    return {
+        "warning": ("Only observed empty attacks with a legal tax-free open-board lethal damage estimate. "
+                    "Not confirmed missed wins; excludes blockers, other damage paths, responses and many decisions."),
+        "formats": totals,
+    }
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("results", type=Path)
     parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--events", type=Path)
     args = parser.parse_args()
     with args.results.open(newline="", encoding="utf-8") as handle:
         rows = list(csv.DictReader(handle))
     if not rows:
         raise SystemExit("No match results to analyze")
     report = analyze(rows)
+    if args.events is not None:
+        with args.events.open(newline='', encoding='utf-8') as handle:
+            report['decision_observations'] = summarize_decisions(rows, list(csv.DictReader(handle)))
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(json.dumps(report, indent=2, sort_keys=True) + "\n", encoding="utf-8")
     print(json.dumps(report, indent=2, sort_keys=True))

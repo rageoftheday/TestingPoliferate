@@ -225,6 +225,16 @@ public class Phase3PairedDuelTest extends AITest {
                 final int id = turn.turnOwner().getId();
                 metrics.get(id).ownTurns++;
                 row(trace, format, pair, gameIndex, seed, turn.turnNumber(), id, "TURN", "");
+            } else if (event instanceof forge.game.event.GameEventAttackersDeclared declaration) {
+                final int id = declaration.player().getId();
+                row(trace, format, pair, gameIndex, seed, game.getPhaseHandler().getTurn(),
+                        id, "ATTACK_DECLARATION", declaration.attackersMap().toString());
+                if (declaration.attackersMap().isEmpty()) {
+                    recordDeclinedOpenBoardLethal(game.getPlayer(id));
+                }
+            } else if (event instanceof forge.game.event.GameEventBlockersDeclared declaration) {
+                row(trace, format, pair, gameIndex, seed, game.getPhaseHandler().getTurn(),
+                        declaration.defendingPlayer().getId(), "BLOCK_DECLARATION", declaration.blockers().toString());
             } else if (event instanceof GameEventSpellAbilityCast cast && cast.sa().isSpell()
                     && cast.si() != null && cast.si().getActivatingPlayer() != null
                     && cast.sa().getHostCard() != null) {
@@ -240,6 +250,51 @@ public class Phase3PairedDuelTest extends AITest {
                 metrics.get(id).combatDamageTaken += damage.amount();
                 row(trace, format, pair, gameIndex, seed, game.getPhaseHandler().getTurn(),
                         id, "COMBAT_DAMAGE_TAKEN", damage.amount());
+            }
+        }
+
+        /**
+         * Narrow review signal, not a guaranteed missed win: an empty declared
+         * attack, an opponent with no creatures, and a legal, tax-free alternative
+         * whose current unblocked non-infect damage reaches that opponent's life.
+         * Never change the actual declaration or look at hidden information.
+         */
+        private void recordDeclinedOpenBoardLethal(final Player attacker) {
+            final forge.game.combat.Combat combat = game.getCombat();
+            if (attacker == null || combat == null || !combat.getAttackers().isEmpty()) {
+                return;
+            }
+            for (final Player defender : attacker.getOpponents()) {
+                if (!defender.isInGame() || defender.getLife() <= 0 || defender.cantLose()
+                        || defender.cantLoseForZeroOrLessLife() || !defender.canLoseLife()
+                        || !defender.getCreaturesInPlay().isEmpty()) {
+                    continue;
+                }
+                final Map<forge.game.card.Card, forge.game.GameEntity> alternative = new LinkedHashMap<>();
+                long damage = 0;
+                for (final forge.game.card.Card card : attacker.getCreaturesInPlay()) {
+                    final int power = card.getNetCombatDamage();
+                    if (power <= 0 || card.isInfectDamage(defender)
+                            || !forge.game.combat.CombatUtil.canAttack(card, defender)
+                            || forge.game.combat.CombatUtil.getAttackCost(game, card, defender) != null
+                            || forge.ai.ComputerUtilCombat.isCombatDamagePrevented(card, defender, power)) {
+                        continue;
+                    }
+                    alternative.put(card, defender);
+                    damage += (long) power * (card.hasDoubleStrike() ? 2L : 1L);
+                }
+                if (damage < defender.getLife()) {
+                    continue;
+                }
+                final forge.game.combat.AttackConstraints constraints = combat.getAttackConstraints();
+                final int violations = constraints.countViolations(alternative);
+                if (violations < 0 || violations > constraints.getLegalAttackers().getRight()) {
+                    continue;
+                }
+                row(trace, format, pair, gameIndex, seed, game.getPhaseHandler().getTurn(),
+                        attacker.getId(), "DECLINED_OPEN_BOARD_LETHAL_ESTIMATE",
+                        "defender=" + defender.getId() + ";life=" + defender.getLife()
+                                + ";unblocked_damage=" + damage + ";attackers=" + alternative.keySet());
             }
         }
     }

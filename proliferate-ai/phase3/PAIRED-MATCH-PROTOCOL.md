@@ -31,3 +31,7 @@ The backup archive is pinned to commit `f0a17b17e636f29c034947b3b3be4730ab8ce2e8
 ## Latest clean exploratory checkpoint
 
 [51905172365](https://github.com/rageoftheday/TestingPoliferate/actions/runs/51905172365): all 16 games terminated naturally, 48 per-seat rows and 1,320 gameplay events. Zero classified critical warnings and zero simulation/event diagnostics. Commander observed Phase 3 31.25% (5/16 seats) vs Phase 2 18.75% (3/16); both Constructed 50% (4/8). Repeat seed families are not independent evidence and the small paired sample does not prove superiority. Missed-lethal and exhaustive decision explanations are still missing.
+
+## Combat decision telemetry (pending paired CI)
+
+The paired event trace additionally records actual attack and block declarations, with a narrowly defined `DECLINED_OPEN_BOARD_LETHAL_ESTIMATE` event when an empty attack could instead have declared a legal tax-free attack against an opponent with no creatures and sufficient estimated unblocked non-infect damage. The live combat constraints are checked without changing the declared combat. This is a review signal, **not a proven missed win**: unknown responses, replacement effects, other attackers and other lethal lines are not exhaustively simulated. The summary joins events by seed/game/seat and counts per policy, including distinct turn counts to avoid conflating multiple possible opponents with multiple turns.

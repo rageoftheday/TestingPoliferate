@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Deterministic integrity checks for the paired-match report."""
 import unittest
-from analyze_paired_matches import analyze
+from analyze_paired_matches import analyze, summarize_decisions
 
 def seat(game, flag, result, termination="NATURAL"):
     return dict(format="Constructed", pair="0", game=str(game), seat="0",
@@ -62,6 +62,20 @@ class PairedReportTests(unittest.TestCase):
         other["seed"] = "50001"
         with self.assertRaises(ValueError):
             analyze([seat(0, True, "WIN"), other])
+
+    def test_combat_decision_join_and_deduplication(self):
+        rows = [seat(0, True, "WIN"), seat(1, False, "LOSS")]
+        event = dict(format="Constructed", pair="0", game="0", seed="50000", seat="0",
+                     turn="7", event="DECLINED_OPEN_BOARD_LETHAL_ESTIMATE", detail="defender=1")
+        attack = dict(event, event="ATTACK_DECLARATION")
+        report = summarize_decisions(rows, [event, dict(event, detail="defender=2"), attack])
+        counts = report["formats"]["Constructed"]["phase3"]
+        self.assertEqual(counts["DECLINED_OPEN_BOARD_LETHAL_ESTIMATE"], 2)
+        self.assertEqual(counts["distinct_turns_with_estimate"], 1)
+        self.assertEqual(counts["ATTACK_DECLARATION"], 1)
+        self.assertEqual(report["formats"]["Constructed"]["phase2"]["ATTACK_DECLARATION"], 0)
+        with self.assertRaises(ValueError):
+            summarize_decisions(rows, [dict(event, seed="99999")])
 
 if __name__ == "__main__":
     unittest.main()
