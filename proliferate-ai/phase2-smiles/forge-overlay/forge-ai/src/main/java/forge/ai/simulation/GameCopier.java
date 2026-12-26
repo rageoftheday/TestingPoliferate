@@ -755,6 +755,31 @@ public class GameCopier {
             result = (T) stackMap.get(o);
             if (result != null)
                 return result;
+            // A spell copied with an alternative casting cost (for example,
+            // "without paying its mana cost") can be represented by a distinct
+            // SpellAbility object from the one stored in the stack snapshot.
+            // Only recover an unambiguous entry for the same physical host
+            // card. Never substitute a different card or silently drop a
+            // counterspell target.
+            final SpellAbility requestedSpell = (SpellAbility) o;
+            if (requestedSpell.isSpell() && requestedSpell.getHostCard() != null) {
+                SpellAbility recovered = null;
+                for (final Map.Entry<SpellAbility, SpellAbility> entry : stackMap.entrySet()) {
+                    final SpellAbility original = entry.getKey();
+                    if (!original.isSpell() || original.getHostCard() == null
+                            || original.getHostCard().getId() != requestedSpell.getHostCard().getId()) {
+                        continue;
+                    }
+                    if (recovered != null) {
+                        throw new IllegalStateException("Ambiguous copied stack spell for card id="
+                                + requestedSpell.getHostCard().getId());
+                    }
+                    recovered = entry.getValue();
+                }
+                if (recovered != null) {
+                    return (T) recovered;
+                }
+            }
         }
         if (o != null)
             throw new RuntimeException("Couldn't map " + o + "/" + System.identityHashCode(o));
