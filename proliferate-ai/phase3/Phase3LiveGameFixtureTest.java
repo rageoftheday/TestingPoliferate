@@ -1867,17 +1867,17 @@ public class Phase3LiveGameFixtureTest extends SimulationTest {
             SmartAi.setPhase3Enabled(ai, false);
             choose.invoke(policy, ai, defense);
             AssertJUnit.assertFalse("Phase 2 retains its top-of-stack selection",
-                    defense.getTargets().getTargetSpells().contains(pendingBolt));
+                    defense.getTargets().contains(pendingBolt));
             SmartAi.setPhase3Enabled(ai, true);
             ai.setLife(4, null);
             choose.invoke(policy, ai, defense);
             AssertJUnit.assertFalse("Nonlethal damage is not a forced emergency target",
-                    defense.getTargets().getTargetSpells().contains(pendingBolt));
+                    defense.getTargets().contains(pendingBolt));
             ai.setLife(3, null);
             final forge.ai.AiAbilityDecision decision = (forge.ai.AiAbilityDecision) choose.invoke(policy, ai, defense);
             AssertJUnit.assertTrue("Phase 3 elects to counter the lethal spell", decision.willingToPlay());
             AssertJUnit.assertTrue("The legal lower spell, not Opt, must be chosen",
-                    defense.getTargets().getTargetSpells().contains(pendingBolt));
+                    defense.getTargets().contains(pendingBolt));
 
             final GameSimulator rollout = GameSimulator.forRollout(game, ai, true);
             AssertJUnit.assertTrue("Pay for and resolve the actual chosen Counterspell", rollout.applySpellAbility(defense));

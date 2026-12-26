@@ -43,7 +43,7 @@ HELPER = """    /**
                     && isFixedLethalToAi(ai, threat)
                     && above.stream().noneMatch(other -> other.getApi() == ApiType.Counter
                             && !other.hasParam("UnlessCost") && other.usesTargeting()
-                            && other.getTargets().getTargetSpells().contains(threat)
+                            && other.getTargets().contains(threat)
                             && threat.isCounterableBy(other))) {
                 return threat;
             }
@@ -54,7 +54,7 @@ HELPER = """    /**
 
     private static boolean isFixedLethalToAi(final Player ai, final SpellAbility spell) {
         if (!spell.usesTargeting() || spell.getSubAbility() != null || spell.isDividedAsYouChoose()
-                || spell.getTargets().size() != 1 || !spell.getTargets().getTargetPlayers().contains(ai)) {
+                || spell.getTargets().size() != 1 || !spell.getTargets().contains(ai)) {
             return false;
         }
         final ApiType api = spell.getApi();
