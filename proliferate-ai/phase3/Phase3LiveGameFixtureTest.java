@@ -1153,4 +1153,94 @@ public class Phase3LiveGameFixtureTest extends SimulationTest {
         return maps;
     }
 
+    @Test
+    public void covetedJewelTransfersOncePerAttackAndCopiesAreIsolated() throws Exception {
+        final Game game = initMultiplayerGame(3);
+        final Player owner = game.getPlayers().get(0);
+        final Player attacker = game.getPlayers().get(1);
+        final Player third = game.getPlayers().get(2);
+        game.getPhaseHandler().devModeSet(PhaseType.MAIN1, attacker);
+        for (Player seat : game.getPlayers()) {
+            fillLibrary(seat, 12);
+        }
+        final Card jewel = addCard("Coveted Jewel", owner);
+        jewel.setTapped(true);
+        addCards("Runeclaw Bear", 2, attacker).forEach(card -> card.setSickness(false));
+        addCard("Runeclaw Bear", third).setSickness(false);
+        game.getAction().checkStateEffects(true);
+        final int id = jewel.getId();
+        final int ownerId = owner.getId();
+        final int attackerId = attacker.getId();
+        final int thirdId = third.getId();
+
+        assertJewelPlacement(game, id, ownerId, ownerId, true);
+        final Game simulation = new GameCopier(game).makeCopy();
+        assertJewelPlacement(simulation, id, ownerId, ownerId, true);
+        attackJewelControllerUnblocked(simulation, attackerId, ownerId, 2);
+        assertJewelPlacement(simulation, id, ownerId, attackerId, false);
+        // A rollout can transfer the Jewel but must not affect the live game's
+        // controller, tapped state, hand count, or zone membership.
+        assertJewelPlacement(game, id, ownerId, ownerId, true);
+        AssertJUnit.assertEquals("The simulated three-card draw must not leak to the live game",
+                0, attacker.getCardsIn(forge.game.zone.ZoneType.Hand).size());
+
+        attackJewelControllerUnblocked(game, attackerId, ownerId, 2);
+        assertJewelPlacement(game, id, ownerId, attackerId, false);
+        // Copy a permanent already controlled by a non-owner. Ownership and
+        // controller battlefield placement must survive the copy.
+        final Game transferred = new GameCopier(game).makeCopy();
+        assertJewelPlacement(transferred, id, ownerId, attackerId, false);
+        transferred.findById(id).setTapped(true);
+        attackJewelControllerUnblocked(transferred, thirdId, attackerId, 1);
+        assertJewelPlacement(transferred, id, ownerId, thirdId, false);
+        assertJewelPlacement(game, id, ownerId, attackerId, false);
+        AssertJUnit.assertEquals("The second simulated transfer cannot draw in the live game",
+                0, third.getCardsIn(forge.game.zone.ZoneType.Hand).size());
+    }
+
+    private static void attackJewelControllerUnblocked(Game game, int attackerId, int defenderId,
+            int attackerCount) {
+        final Player attacker = game.getPlayer(attackerId);
+        final Player defender = game.getPlayer(defenderId);
+        final int cardsBefore = attacker.getCardsIn(forge.game.zone.ZoneType.Hand).size();
+        game.getPhaseHandler().devModeSet(PhaseType.COMBAT_DECLARE_BLOCKERS, attacker);
+        final forge.game.combat.Combat combat = new forge.game.combat.Combat(attacker);
+        game.getPhaseHandler().setCombat(combat);
+        for (Card creature : attacker.getCreaturesInPlay()) {
+            combat.addAttacker(creature, defender);
+        }
+        AssertJUnit.assertEquals(attackerCount, combat.getAttackers().size());
+        game.getAction().checkStateEffects(true);
+        // Use the actual rules engine's unblocked-attacker trigger aggregation.
+        combat.fireTriggersForUnblockedAttackers(game);
+        GameSimulator.resolveStack(game, defender);
+        AssertJUnit.assertEquals("One or more unblocked attackers yield exactly three cards, once",
+                cardsBefore + 3, attacker.getCardsIn(forge.game.zone.ZoneType.Hand).size());
+        // Repeated state checks may not draw again or duplicate the permanent.
+        for (int i = 0; i < 3; i++) {
+            game.getAction().checkStateEffects(true);
+        }
+        AssertJUnit.assertEquals(cardsBefore + 3,
+                attacker.getCardsIn(forge.game.zone.ZoneType.Hand).size());
+    }
+
+    private static void assertJewelPlacement(Game game, int id, int ownerId, int controllerId,
+            boolean tapped) {
+        final Card jewel = game.findById(id);
+        AssertJUnit.assertNotNull(jewel);
+        AssertJUnit.assertEquals("Ownership never changes", ownerId, jewel.getOwner().getId());
+        AssertJUnit.assertEquals("Controller", controllerId, jewel.getController().getId());
+        AssertJUnit.assertEquals("Tapped state", tapped, jewel.isTapped());
+        AssertJUnit.assertTrue(jewel.isInZone(forge.game.zone.ZoneType.Battlefield));
+        int occurrences = 0;
+        for (Player seat : game.getPlayers()) {
+            final long here = seat.getCardsIn(forge.game.zone.ZoneType.Battlefield).stream()
+                    .filter(card -> card.getId() == id).count();
+            AssertJUnit.assertEquals("Only the current controller's battlefield contains the Jewel",
+                    seat.getId() == controllerId ? 1L : 0L, here);
+            occurrences += (int) here;
+        }
+        AssertJUnit.assertEquals("Exactly one physical Jewel", 1, occurrences);
+    }
+
 }
