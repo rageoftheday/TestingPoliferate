@@ -8,6 +8,7 @@ on:
       - diagnostics/phase3-attack-tax
       - integration/phase3-zone-correction
       - integration/phase3-stack-mayplay
+      - integration/phase3-cost-reducer-regression
     paths:
       - 'proliferate-ai/phase2-smiles/FORGE-INCLUDED-FILES-SHA256.csv'
       - 'proliferate-ai/phase2-smiles/exclude_steed_revolt_combo.py'
