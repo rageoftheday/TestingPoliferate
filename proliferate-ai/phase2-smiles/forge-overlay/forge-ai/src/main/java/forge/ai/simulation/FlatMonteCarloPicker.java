@@ -2021,6 +2021,20 @@ public final class FlatMonteCarloPicker {
             return own;
         }
 
+        // A pending spell or trigger cannot cross a phase boundary. Resolve the
+        // copied game's stack before advancing, rather than relying only on
+        // the phase-transition callback (which runs after the boundary check).
+        if (!simGame.getStack().isEmpty()) {
+            GameSimulator.resolveStack(simGame, expectedNext);
+            if (!simGame.isGameOver() && !simGame.getStack().isEmpty()) {
+                throw new IllegalStateException("Phase 3 opponent horizon: unresolved stack before "
+                        + "turn advance; phase=" + ph.getPhase() + " turn=" + ph.getTurn());
+            }
+        }
+        if (simGame.isGameOver() || !simAi.isInGame()) {
+            return own;
+        }
+
         final boolean reached = ph.devAdvanceThroughTurnEnd(PhaseType.MAIN1, () -> {
             // End-of-turn triggers can eliminate or change the expected seat.
             final Player active = ph.getPlayerTurn();
