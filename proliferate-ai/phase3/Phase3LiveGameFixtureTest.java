@@ -1603,4 +1603,100 @@ public class Phase3LiveGameFixtureTest extends SimulationTest {
                     forge.game.combat.CombatUtil.checkPropagandaEffects(game, second, combat, java.util.List.of()));
         }
     }
+
+    @Test
+    public void liveLkiTargetMapsToExactCopiedPermanent() {
+        final Game game = initMultiplayerGame(3);
+        final Player ai = game.getPlayers().get(0);
+        final Player rival = game.getPlayers().get(1);
+        game.getPhaseHandler().devModeSet(PhaseType.MAIN1, ai);
+        for (Player seat : game.getPlayers()) {
+            fillLibrary(seat, 12);
+        }
+        addCards("Swamp", 2, ai);
+        final Card bear = addCard("Runeclaw Bear", rival);
+        final Card removal = addCardToZone("Doom Blade", ai, forge.game.zone.ZoneType.Hand);
+        game.getAction().checkStateEffects(true);
+        final forge.game.spellability.SpellAbility spell = removal.getAllPossibleAbilities(ai, true).stream()
+                .filter(sa -> sa.isSpell() && sa.getApi() == forge.game.ability.ApiType.Destroy)
+                .findFirst().orElseThrow();
+        spell.setActivatingPlayer(ai);
+        final Card lki = forge.game.card.CardCopyService.getLKICopy(bear);
+        AssertJUnit.assertNotSame(bear, lki);
+        AssertJUnit.assertTrue(bear.equalsWithGameTimestamp(lki));
+        lki.setLastKnownZone(bear.getZone());
+        lki.setZone(null);
+        spell.resetTargets();
+        spell.getTargets().add(lki);
+        final GameSimulator rollout = GameSimulator.forRollout(game, ai, false);
+        AssertJUnit.assertTrue("A current LKI target resolves to the exact copied permanent",
+                rollout.applySpellAbility(spell));
+        AssertJUnit.assertTrue(rollout.getSimulatedGameState().findById(bear.getId())
+                .isInZone(forge.game.zone.ZoneType.Graveyard));
+        AssertJUnit.assertTrue(bear.isInPlay());
+        AssertJUnit.assertTrue(removal.isInZone(forge.game.zone.ZoneType.Hand));
+    }
+
+    @Test
+    public void staleTargetRejectedBeforeRolloutPayment() {
+        final Game game = initMultiplayerGame(3);
+        final Player ai = game.getPlayers().get(0);
+        final Player rival = game.getPlayers().get(1);
+        game.getPhaseHandler().devModeSet(PhaseType.MAIN1, ai);
+        for (Player seat : game.getPlayers()) {
+            fillLibrary(seat, 12);
+        }
+        final Card swampOne = addCard("Swamp", ai);
+        final Card swampTwo = addCard("Swamp", ai);
+        final Card bear = addCard("Runeclaw Bear", rival);
+        final Card removal = addCardToZone("Doom Blade", ai, forge.game.zone.ZoneType.Hand);
+        game.getAction().checkStateEffects(true);
+        final forge.game.spellability.SpellAbility spell = removal.getAllPossibleAbilities(ai, true).stream()
+                .filter(sa -> sa.isSpell() && sa.getApi() == forge.game.ability.ApiType.Destroy)
+                .findFirst().orElseThrow();
+        spell.setActivatingPlayer(ai);
+        final Card lki = forge.game.card.CardCopyService.getLKICopy(bear);
+        spell.resetTargets();
+        spell.getTargets().add(lki);
+        game.getAction().moveToGraveyard(bear, null);
+        game.getAction().checkStateEffects(true);
+        AssertJUnit.assertFalse("Zone change creates a distinct rules object",
+                game.findById(bear.getId()).equalsWithGameTimestamp(lki));
+        final GameSimulator rollout = GameSimulator.forRollout(game, ai, false);
+        AssertJUnit.assertFalse("Stale target must not cast or spend mana", rollout.applySpellAbility(spell));
+        final Game copy = rollout.getSimulatedGameState();
+        AssertJUnit.assertFalse(copy.findById(swampOne.getId()).isTapped());
+        AssertJUnit.assertFalse(copy.findById(swampTwo.getId()).isTapped());
+        AssertJUnit.assertTrue(copy.findById(removal.getId()).isInZone(forge.game.zone.ZoneType.Hand));
+        AssertJUnit.assertTrue(copy.getStack().isEmpty());
+    }
+
+    @Test
+    public void copiedPendingSpellHasCastMetadataDuringPlayerElimination() {
+        final Game game = initMultiplayerGame(3);
+        final Player ai = game.getPlayers().get(0);
+        game.getPhaseHandler().devModeSet(PhaseType.MAIN1, ai);
+        for (Player seat : game.getPlayers()) {
+            fillLibrary(seat, 12);
+        }
+        addCard("Island", ai);
+        final Card opt = addCardToZone("Opt", ai, forge.game.zone.ZoneType.Hand);
+        game.getAction().checkStateEffects(true);
+        final forge.game.spellability.SpellAbility spell = opt.getAllPossibleAbilities(ai, true).stream()
+                .filter(forge.game.spellability.SpellAbility::isSpell).findFirst().orElseThrow();
+        final GameSimulator rollout = GameSimulator.forRollout(game, ai, false);
+        AssertJUnit.assertTrue(rollout.applySpellAbility(spell, false));
+        final Game first = rollout.getSimulatedGameState();
+        final Game copy = new GameCopier(first).withStack(true).makeCopy();
+        final forge.game.spellability.SpellAbility stacked = copy.getStack().peekAbility();
+        AssertJUnit.assertNotNull(stacked);
+        AssertJUnit.assertNotNull("Copied spell retains its own cast ability", stacked.getHostCard().getCastSA());
+        AssertJUnit.assertNotNull("Cast ability ID identifies the copied stack instance",
+                copy.getStack().getInstanceMatchingSpellAbilityID(stacked.getHostCard().getCastSA()));
+        AssertJUnit.assertNull("Absent cast ID has no matching stack instance",
+                copy.getStack().getInstanceMatchingSpellAbilityID(null));
+        copy.onPlayerLost(copy.getPlayers().get(2));
+        AssertJUnit.assertNotNull("Another player's pending spell survives elimination", copy.getStack().peekAbility());
+        AssertJUnit.assertEquals(3, first.getPlayers().size());
+    }
 }
