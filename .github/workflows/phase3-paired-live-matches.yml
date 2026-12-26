@@ -1,4 +1,4 @@
-name: Phase 3 paired live AI matches - seed 50007 repair
+name: Phase 3 paired live AI matches - target legality repair
 
 on:
   workflow_dispatch:
@@ -10,7 +10,7 @@ on:
         default: 4
   push:
     branches:
-      - diagnostics/phase3-seed50007-repair
+      - diagnostics/phase3-target-legality
     paths:
       - 'proliferate-ai/phase2-smiles/reconstruct_forge_overlay.py'
       - 'proliferate-ai/phase2-smiles/FORGE-INCLUDED-FILES-SHA256.csv'
