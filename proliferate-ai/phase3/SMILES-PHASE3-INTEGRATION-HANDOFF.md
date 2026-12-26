@@ -1,6 +1,6 @@
-# Phase 3 — Smiles integration handoff (December 25, 2026)
+# Phase 3 — Smiles integration handoff
 
-**Target:** Proliferate AI 0.3.4. **Status:** default-enabled integration preview; latest previously verified production commit `43d5ee98ddc7fed00a7252c3edaaf94010386f0d` includes pinned source recovery. The multiplayer opponent-preference change in the current branch is a candidate awaiting Forge CI. Neither the entire Phase 3 checklist nor unmodified full-suite certification is complete.
+**Target:** Proliferate AI 0.3.4. **Current verified source:** production `3c8f10b` and fixture checkpoint `3ab7f55` (see the checkpoint appended below). Phase 3 is default enabled; the entire acceptance checklist and Smiles target application build remain open.
 
 ## Current production source map
 
@@ -112,3 +112,10 @@ With the new AiController source overlay, the Phase 2 guard scripts must run **a
 - [Guarded regression 51868854889](https://github.com/rageoftheday/TestingPoliferate/actions/runs/51868854889) failed twice per attempt: `ensureAllLandsArePlayable` (Midgar's independently cast Reactor Raid adventure scored 555 vs baseline 560; its actual land play scored 666), and `esikaAndBridgeRemainSeparateLegalSpellCandidates` (no legal command-zone candidate before fixture static-effect refresh). The last Maven summary was 2,660 tests / 2 failures / 0 errors / 11 skipped; three Untap tests separately excluded. The prior 2,656-test green checkpoint remains historical, not current certification.
 - [Untap rules isolation 51869232453](https://github.com/rageoftheday/TestingPoliferate/actions/runs/51869232453) ran all three: non-active player's case passed, two failed at the Steam Vents exile assertion. The scripted controller previously intercepted static trigger resolution rather than the normal simultaneous-stack trigger path. The repair scripts legal targeting at the actual stack hook, verifies the scripted choice was consumed, and retains the original untap/priority assertions. No human rules or AI-only restrictions changed.
 - Candidate fixes: land-play regression now evaluates actual land abilities, not unrelated spell modes, and a new exact Midgar test independently verifies the land and Adventure modes in copied state. Esika setup refreshes the actual Commander permission effect before requiring both spell faces. These test changes do not exclude a test or change its gameplay acceptance condition. **Await fresh CI before marking acceptance boxes.**
+
+
+## Latest verified checkpoint — source audit delivery candidate
+
+- [Paired 51905172365](https://github.com/rageoftheday/TestingPoliferate/actions/runs/51905172365) on `3c8f10b`: 16 natural matches, 48 rows, 1,320 gameplay events, zero classified critical or simulation/event warnings; Commander 5W/11L Phase 3 vs 3W/13L Phase 2, Constructed 4W/4L each. Exploratory only.
+- [Combined 51906917746](https://github.com/rageoftheday/TestingPoliferate/actions/runs/51906917746) on `3ab7f55`: 2,667 tests, zero failures/errors, 11 skipped; all three Untap cases included and passed. Coveted Jewel transfer, draw and simulation isolation regression passed. This supersedes historical exclusion claims for the combined suite only.
+- Use `.github/workflows/phase3-forge-combined.yml` for the complete guarded reconstruction, including all runtime patches. Its new `phase3-tested-source-audit` artifact (pending new CI) exports actual Git-visible source changes against the pinned upstream before build and checks all 185 archived file paths, with original/updated SHA-256 values, new files, deletion notices and a Windows verification launcher. It is a **source audit**, not an installer. Do not apply it to an unverified base. Obtain the matching combined test report artifact, build and test in Smiles' own isolated target application.

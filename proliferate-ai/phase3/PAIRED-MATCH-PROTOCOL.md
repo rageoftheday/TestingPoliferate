@@ -8,7 +8,7 @@ Run GitHub Actions `phase3-paired-live-matches.yml` on the Phase 3 branch. It re
 
 - Forge pin: `50b6a8fa93451e515a292cabe90690a4a1dbe299`.
 - Java 17, Maven and virtual display.
-- Default: one pair per format (four real games); manual input `pairs` accepts 1–4 pairs per format.
+- Default: four pairs per format (16 real games); manual input `pairs` accepts 1–4 pairs per format.
 - Four-player Commander: pinned Draconic Destruction, First Flight, Grave Danger, Chaos Incarnate starter precons.
 - Two-player Constructed: pinned Abzan Siege and Arcane Tempo precons.
 - Both games in each pair use identical decks, deck checksums, seat order and seed (`50000 + pair index`); the Phase 3 seats are complemented. Every seat/deck runs both policies. All other SmartAi defaults and strong-AI settings stay the same. No legacy global SmartAi.test mutation.
@@ -26,3 +26,8 @@ The workflow validates complementary assignments and identical seeds/decks/check
 ## Reconstruction inputs
 
 The backup archive is pinned to commit `f0a17b17e636f29c034947b3b3be4730ab8ce2e8`, Git blob `ed8d99d14688c786440d3bd35b8479796c794097`, archive SHA-256 `31b4515c4d05f89278ddeb40d384d95d1e627aad174d92e82269b482c2adec2f`. The manifest is checked out with the candidate branch. Explicit local `--archive` mode fails closed on an invalid entry and makes no raw HTTP requests. All source guards, production overlays and test criteria are unchanged.
+
+
+## Latest clean exploratory checkpoint
+
+[51905172365](https://github.com/rageoftheday/TestingPoliferate/actions/runs/51905172365): all 16 games terminated naturally, 48 per-seat rows and 1,320 gameplay events. Zero classified critical warnings and zero simulation/event diagnostics. Commander observed Phase 3 31.25% (5/16 seats) vs Phase 2 18.75% (3/16); both Constructed 50% (4/8). Repeat seed families are not independent evidence and the small paired sample does not prove superiority. Missed-lethal and exhaustive decision explanations are still missing.
