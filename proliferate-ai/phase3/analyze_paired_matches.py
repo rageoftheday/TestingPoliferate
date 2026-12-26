@@ -1,0 +1,71 @@
+#!/usr/bin/env python3
+"""Summarize paired live AI games without treating seats as independent matches."""
+import argparse
+import csv
+import json
+from collections import defaultdict
+from pathlib import Path
+
+METRICS = ("own_turns", "last_surviving_turn", "max_mana_sources",
+           "combat_damage_taken", "spells_cast")
+RESULTS = {"WIN", "LOSS", "DRAW", "CENSORED"}
+
+def analyze(rows):
+    grouped = defaultdict(list)
+    for row in rows:
+        if row["result"] not in RESULTS:
+            raise ValueError("Unknown outcome: " + str(row))
+        if row["termination"] not in {"NATURAL", "TURN_CAP"}:
+            raise ValueError("Invalid termination: " + str(row))
+        if row["termination"] == "TURN_CAP" and row["result"] != "CENSORED":
+            raise ValueError("Turn-capped result was not censored")
+        key = (row["format"], row["pair"], row["seat"])
+        grouped[key].append(row)
+    by_format = defaultdict(list)
+    for key, games in grouped.items():
+        if len(games) != 2 or {g["game"] for g in games} != {"0", "1"}:
+            raise ValueError("Expected two seat-swapped games for " + str(key))
+        if {g["phase3"] for g in games} != {"true", "false"}:
+            raise ValueError("Phase assignment not complementary: " + str(key))
+        for field in ("seed", "deck", "deck_sha256"):
+            if games[0][field] != games[1][field]:
+                raise ValueError("Unmatched " + field + ": " + str(key))
+        by_format[key[0]].extend(games)
+    report = {"warning": "Exploratory descriptive statistics only; seats in a multiplayer game are correlated. No superiority claim or significance test.", "formats": {}}
+    for fmt, games in sorted(by_format.items()):
+        policies = {}
+        for flag, label in (("false", "phase2"), ("true", "phase3")):
+            selected = [g for g in games if g["phase3"] == flag]
+            counts = {name: sum(g["result"] == name for g in selected) for name in sorted(RESULTS)}
+            natural = counts["WIN"] + counts["LOSS"] + counts["DRAW"]
+            metrics = {m: round(sum(float(g[m]) for g in selected) / len(selected), 3) for m in METRICS}
+            policies[label] = {"seats": len(selected), "outcomes": counts,
+                               "natural_win_rate": round(counts["WIN"] / natural, 4) if natural else None,
+                               "mean_metrics_all_seats": metrics}
+        report["formats"][fmt] = {
+            "pairs": len({g["pair"] for g in games}),
+            "games": len({(g["pair"], g["game"]) for g in games}),
+            "policies": policies,
+            "phase3_minus_phase2_natural_win_rate": (
+                round(policies["phase3"]["natural_win_rate"] - policies["phase2"]["natural_win_rate"], 4)
+                if policies["phase3"]["natural_win_rate"] is not None
+                and policies["phase2"]["natural_win_rate"] is not None else None),
+        }
+    return report
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("results", type=Path)
+    parser.add_argument("--output", type=Path, required=True)
+    args = parser.parse_args()
+    with args.results.open(newline="", encoding="utf-8") as handle:
+        rows = list(csv.DictReader(handle))
+    if not rows:
+        raise SystemExit("No match results to analyze")
+    report = analyze(rows)
+    args.output.parent.mkdir(parents=True, exist_ok=True)
+    args.output.write_text(json.dumps(report, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+    print(json.dumps(report, indent=2, sort_keys=True))
+
+if __name__ == "__main__":
+    main()
