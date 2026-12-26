@@ -35,7 +35,7 @@ def patch(source):
     start = source.index(METHOD)
     end = source.index("\n    // Temporarily disable", start)
     body = source[start:end]
-    if REPLACEMENT in body and OLD not in body:
+    if OLD not in body and body.count('System.out.println("Correcting zone for " + c.toString()') == 1 and "Report only genuine controller/zone mismatches" in body:
         return source
     if OLD not in body:
         # The reconstructed Phase 2 source may already omit the noisy print.
