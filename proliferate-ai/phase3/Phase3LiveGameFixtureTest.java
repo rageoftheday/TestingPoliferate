@@ -359,6 +359,64 @@ public class Phase3LiveGameFixtureTest extends SimulationTest {
     }
 
     @Test
+    public void transformPermissionIsNotAnAlternativeCastAndRequiresLegalActivation() {
+        final Game game = initMultiplayerGame(2);
+        final Player ai = game.getPlayers().get(0);
+        game.getPhaseHandler().devModeSet(PhaseType.MAIN1, ai);
+        for (Player seat : game.getPlayers()) {
+            fillLibrary(seat, 12);
+        }
+        for (int i = 0; i < 5; i++) {
+            addCard("Swamp", ai);
+        }
+        final Card inHand = addCardToZone("Bloodline Keeper", ai, forge.game.zone.ZoneType.Hand);
+        game.getAction().checkStateEffects(true);
+        final java.util.List<forge.game.spellability.SpellAbility> spells =
+                inHand.getAllPossibleAbilities(ai, true).stream()
+                        .filter(forge.game.spellability.SpellAbility::isSpell).toList();
+        AssertJUnit.assertFalse("The front face is legally castable", spells.isEmpty());
+        AssertJUnit.assertTrue("A transform-only back face is not another cast mode",
+                spells.stream().allMatch(sa -> sa.getCardStateName() == forge.card.CardStateName.Original));
+
+        final Card keeper = addCard("Bloodline Keeper", ai);
+        keeper.setSickness(false);
+        game.getAction().checkStateEffects(true);
+        final forge.game.spellability.SpellAbility transform = keeper.getSpellAbilities().stream()
+                .filter(sa -> sa.getApi() == forge.game.ability.ApiType.SetState)
+                .findFirst().orElseThrow();
+        transform.setActivatingPlayer(ai);
+        AssertJUnit.assertFalse("Without five Vampires, transformation is not legal", transform.canPlay());
+        AssertJUnit.assertTrue("Illegal transformation is absent from legal candidates",
+                keeper.getAllPossibleAbilities(ai, true).stream()
+                        .noneMatch(sa -> sa.getApi() == forge.game.ability.ApiType.SetState));
+        GameSimulator earlyRoll = GameSimulator.forRollout(game, ai, false);
+        AssertJUnit.assertFalse("Rollout may not bypass the activation restriction",
+                earlyRoll.applySpellAbility(transform));
+        AssertJUnit.assertEquals("Bloodline Keeper",
+                earlyRoll.getSimulatedGameState().findById(keeper.getId()).getName());
+
+        for (int i = 0; i < 4; i++) {
+            addCard("Child of Night", ai);
+        }
+        game.getAction().checkStateEffects(true);
+        final forge.game.spellability.SpellAbility legalTransform =
+                keeper.getAllPossibleAbilities(ai, true).stream()
+                        .filter(sa -> sa.getApi() == forge.game.ability.ApiType.SetState)
+                        .findFirst().orElseThrow();
+        AssertJUnit.assertTrue("Five Vampires permit the real activated ability", legalTransform.canPlay());
+        GameSimulator legalRoll = GameSimulator.forRollout(game, ai, false);
+        AssertJUnit.assertTrue("Legal transformation resolves through the copied rules engine",
+                legalRoll.applySpellAbility(legalTransform));
+        final Card transformed = legalRoll.getSimulatedGameState().findById(keeper.getId());
+        AssertJUnit.assertEquals("Lord of Lineage", transformed.getName());
+        AssertJUnit.assertTrue(transformed.isInPlay());
+        AssertJUnit.assertEquals("Rollout leaves the live permanent on its front face",
+                "Bloodline Keeper", keeper.getName());
+        AssertJUnit.assertFalse("The stale front-face transform ability is no longer legal in the copy",
+                legalRoll.applySpellAbility(legalTransform));
+    }
+
+    @Test
     public void commanderCopyAfterEliminationRetainsActiveSeatsAndDamage() {
         Game game = initMultiplayerGame(4);
         game.getRules().addAppliedVariant(forge.game.GameType.Commander);
