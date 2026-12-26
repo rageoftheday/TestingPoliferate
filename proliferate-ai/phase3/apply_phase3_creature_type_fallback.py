@@ -13,20 +13,16 @@ BEFORE = '''            if (!CardType.isACreatureType(chosen)) {
                 //chosen = "Sliver";
             }
 '''
-AFTER = '''            if (!CardType.isACreatureType(chosen) || !validTypes.contains(chosen)) {
-                chosen = validTypes.size() == 1 ? validTypes.iterator().next() :
-                        ComputerUtilCard.getMostProminentType(ai.getAllCards(), validTypes, false);
-            }
-            // A deck-wide lookup can return no type (e.g. land-only simulation
-            // fixtures). Prefer the AI's battlefield synergies before choosing a
-            // deterministic legal fallback. Never return an unoffered subtype.
-            if (!validTypes.contains(chosen)) {
-                chosen = ComputerUtilCard.getMostProminentType(
-                        ai.getCardsIn(ZoneType.Battlefield), validTypes, false);
-            }
-            if (!validTypes.contains(chosen)) {
-                chosen = validTypes.stream().filter(CardType::isACreatureType)
-                        .sorted().findFirst().orElse("");
+AFTER = BEFORE + '''            // Phase 3: generic tribal choices can benefit from tokens or token
+            // producers even when no printed creature subtype matches.
+            // Preserve scripted choices and the Phase 2 control group.
+            if (logic == null && SmartAi.on(ai, SmartAi.PHASE3)
+                    && !CardType.isACreatureType(chosen) && !validTypes.isEmpty()) {
+                final String withTokens = ComputerUtilCard.getMostProminentType(
+                        ai.getAllCards(), validTypes, true);
+                if (CardType.isACreatureType(withTokens) && validTypes.contains(withTokens)) {
+                    chosen = withTokens;
+                }
             }
 '''
 
