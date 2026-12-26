@@ -24,6 +24,10 @@ class ZoneLoggingPatchTests(unittest.TestCase):
         self.assertLess(patched.index("oldBattlefield == null"), patched.index('System.out.println("Correcting zone for'))
         self.assertEqual(module.patch(patched), patched)
 
+    def test_previously_silenced_reconstructed_source_is_preserved(self):
+        silenced = self.source.replace(module.OLD, module.NEW)
+        self.assertEqual(module.patch(silenced), silenced)
+
     def test_rejects_changed_source(self):
         with self.assertRaises(ValueError):
             module.patch(self.source.replace(module.ANCHOR, "other guard"))
