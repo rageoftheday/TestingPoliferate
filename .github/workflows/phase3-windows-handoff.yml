@@ -1,0 +1,70 @@
+name: Phase 3 Windows BAT source handoff verification
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - diagnostics/phase3-windows-handoff
+    paths:
+      - '.github/workflows/phase3-windows-handoff.yml'
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  windows-source-roundtrip:
+    runs-on: windows-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Download the verified attack-tax source snapshot
+        uses: actions/download-artifact@v4
+        with:
+          name: phase3-tested-source-audit
+          run-id: 51951121013
+          github-token: ${{ github.token }}
+          path: source-audit
+      - name: Verify actual package provenance and payload
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          py -3 --version
+          if ($LASTEXITCODE -ne 0) { throw 'Python launcher unavailable' }
+          $meta = Get-Content source-audit/SOURCE-INFO.json -Raw | ConvertFrom-Json
+          if ($meta.project_revision -ne 'e6c17747e31faa27f2461a0482e10eee3887638e') { throw 'Unexpected package revision' }
+          if ("$($meta.actions_run_id)" -ne '51951121013') { throw 'Unexpected producing run' }
+      - name: Verify package using the shipped Windows launcher
+        shell: cmd
+        run: |
+          call "%GITHUB_WORKSPACE%\source-audit\VERIFY-SOURCE.bat"
+          if errorlevel 1 exit /b 1
+      - name: Clone exact byte-preserving Forge baseline
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          git -c core.autocrlf=false -c core.longpaths=true clone --filter=blob:none --no-checkout https://github.com/Card-Forge/forge.git forge-source
+          if ($LASTEXITCODE -ne 0) { throw 'Clone failed' }
+          git -C forge-source config core.autocrlf false
+          git -C forge-source config core.longpaths true
+          git -C forge-source checkout --detach 50b6a8fa93451e515a292cabe90690a4a1dbe299
+          if ($LASTEXITCODE -ne 0) { throw 'Pinned checkout failed' }
+          if ((git -C forge-source rev-parse HEAD) -ne '50b6a8fa93451e515a292cabe90690a4a1dbe299') { throw 'Wrong pin' }
+      - name: Run Windows dry-run, apply and rollback
+        shell: cmd
+        run: |
+          call "%GITHUB_WORKSPACE%\source-audit\DRY-RUN-SOURCE.bat" "%GITHUB_WORKSPACE%\forge-source" "%GITHUB_WORKSPACE%\forge-backup"
+          if errorlevel 1 exit /b 1
+          call "%GITHUB_WORKSPACE%\source-audit\APPLY-SOURCE.bat" "%GITHUB_WORKSPACE%\forge-source" "%GITHUB_WORKSPACE%\forge-backup"
+          if errorlevel 1 exit /b 1
+          call "%GITHUB_WORKSPACE%\source-audit\ROLLBACK-SOURCE.bat" "%GITHUB_WORKSPACE%\forge-source" "%GITHUB_WORKSPACE%\forge-backup"
+          if errorlevel 1 exit /b 1
+      - name: Confirm complete rollback to the pinned checkout
+        shell: pwsh
+        run: |
+          $dirty = git -C forge-source status --porcelain --untracked-files=all
+          if ($LASTEXITCODE -ne 0 -or $dirty) { throw "Rollback left checkout dirty: $dirty" }
+          if ((git -C forge-source rev-parse HEAD) -ne '50b6a8fa93451e515a292cabe90690a4a1dbe299') { throw 'Wrong pin after rollback' }
+          Write-Output 'Verified all four shipped BAT launchers and pristine Windows rollback.'
