@@ -17,6 +17,8 @@ on:
       - 'proliferate-ai/phase2-smiles/forge-overlay/forge-ai/src/main/java/forge/ai/AiAttackController.java'
       - 'proliferate-ai/phase2-smiles/forge-overlay/forge-ai/src/main/java/forge/ai/AiController.java'
       - '.github/workflows/phase3-forge-integration.yml'
+      - '.github/workflows/phase3-forge-combined.yml'
+      - '.github/workflows/phase3-paired-live-matches.yml'
       - 'proliferate-ai/phase3/activator/**'
       - 'proliferate-ai/phase3/control-gain/**'
       - 'proliferate-ai/phase3/zone-correction/**'
@@ -42,6 +44,9 @@ jobs:
         with:
           persist-credentials: false
           sparse-checkout: |
+            .github/workflows/phase3-forge-integration.yml
+            .github/workflows/phase3-forge-combined.yml
+            .github/workflows/phase3-paired-live-matches.yml
             proliferate-ai/phase2-smiles/reconstruct_forge_overlay.py
             proliferate-ai/phase2-smiles/FORGE-INCLUDED-FILES-SHA256.csv
             proliferate-ai/phase2-smiles/exclude_steed_revolt_combo.py
@@ -79,6 +84,33 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - name: Verify runtime build recipe parity before compilation
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          import re
+          root = Path('.github/workflows')
+          names = ['phase3-forge-combined.yml', 'phase3-paired-live-matches.yml',
+                   'phase3-forge-integration.yml']
+          def recipe(name):
+              text = (root / name).read_text()
+              commands = []
+              for line in map(str.strip, text.splitlines()):
+                  if re.fullmatch(r'cp proliferate-ai/\S+ forge-source/forge-ai/src/main/java/\S+', line):
+                      commands.append(line)
+                  elif re.fullmatch(r'python proliferate-ai/\S*/(?:apply_|exclude_)\S+\.py forge-source(?: --apply)?', line):
+                      commands.append(line)
+              for pin in ['50b6a8fa93451e515a292cabe90690a4a1dbe299',
+                          'f0a17b17e636f29c034947b3b3be4730ab8ce2e8',
+                          '31b4515c4d05f89278ddeb40d384d95d1e627aad174d92e82269b482c2adec2f']:
+                  assert pin in text, f'{name}: missing pinned source {pin}'
+              assert len(commands) >= 25, f'{name}: runtime recipe unexpectedly incomplete'
+              return commands
+          expected = recipe(names[0])
+          for name in names[1:]:
+              assert recipe(name) == expected, f'{name}: runtime patch/copy recipe differs from combined workflow'
+          print(f'Runtime recipe parity verified: {len(expected)} ordered commands across three authoritative workflows')
+          PY
       - name: Clone pinned Forge source
         run: |
           for attempt in 1 2 3 4; do
