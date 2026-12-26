@@ -1,4 +1,4 @@
-name: Phase 3 isolated zone-correction diagnostics
+name: Phase 3 paired live AI matches
 
 on:
   workflow_dispatch:
@@ -10,6 +10,7 @@ on:
         default: 4
   push:
     branches:
+      - development/proliferate-ai-0.3.4
       - diagnostics/phase3-zone-correction
     paths:
       - 'proliferate-ai/phase2-smiles/reconstruct_forge_overlay.py'
