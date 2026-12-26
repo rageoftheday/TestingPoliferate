@@ -10,7 +10,7 @@ from pathlib import Path
 
 class SpellAbilityCopyContract(unittest.TestCase):
     def test_game_copier_requires_explicit_stack_mapping(self):
-        root = Path(__file__).resolve().parents[4]
+        root = Path(__file__).resolve().parents[3]
         source = root / "forge-source/forge-ai/src/main/java/forge/ai/simulation/GameCopier.java"
         if not source.exists():
             self.skipTest("Forge source checkout not available")
@@ -19,7 +19,7 @@ class SpellAbilityCopyContract(unittest.TestCase):
         self.assertIn("Couldn't map", body)
 
     def test_choice_copier_does_not_silently_drop_spell_targets(self):
-        root = Path(__file__).resolve().parents[4]
+        root = Path(__file__).resolve().parents[3]
         source = root / "forge-source/forge-ai/src/main/java/forge/ai/simulation/SpellAbilityChoiceCopier.java"
         if not source.exists():
             self.skipTest("Forge source checkout not available")
