@@ -19,12 +19,14 @@ on:
       - diagnostics/phase3-zone-correction
       - integration/phase3-stack-mayplay
       - integration/phase3-counter-priority-reconciled
+      - fix/phase3-creature-type-fallback
     paths:
       - 'proliferate-ai/phase2-smiles/reconstruct_forge_overlay.py'
       - 'proliferate-ai/phase2-smiles/FORGE-INCLUDED-FILES-SHA256.csv'
       - 'proliferate-ai/phase2-smiles/exclude_steed_revolt_combo.py'
       - 'proliferate-ai/phase2-smiles/apply_phantom_steed_ai_guard.py'
       - 'proliferate-ai/phase3/Phase3PairedDuelTest.java'
+      - 'proliferate-ai/phase3/*phase3_creature_type_fallback.py'
       - 'proliferate-ai/phase3/analyze_paired_matches.py'
       - 'proliferate-ai/phase3/test_analyze_paired_matches.py'
       - 'proliferate-ai/phase3/activator/**'
@@ -74,6 +76,8 @@ jobs:
             proliferate-ai/phase3/Phase3PlannerBudgetTest.java
             proliferate-ai/phase3/Phase3RampPolicyBenchmark.java
             proliferate-ai/phase3/Phase3PairedDuelTest.java
+            proliferate-ai/phase3/apply_phase3_creature_type_fallback.py
+            proliferate-ai/phase3/test_phase3_creature_type_fallback.py
             proliferate-ai/phase3/analyze_paired_matches.py
             proliferate-ai/phase3/test_analyze_paired_matches.py
             proliferate-ai/phase3/activator/
@@ -158,6 +162,13 @@ jobs:
           grep -Fq 'SVar:X:Targeted$CardPower' forge-source/forge-gui/res/cardsfolder/u/unleash_fury.txt
           ! grep -Fq 'Did not have activator set in SpellAbilityRestriction.canPlay()' forge-source/forge-game/src/main/java/forge/game/spellability/SpellAbilityRestriction.java
           ! grep -Fq 'Did not have activator set in SpellAbility_Condition.checkConditions()' forge-source/forge-game/src/main/java/forge/game/spellability/SpellAbilityCondition.java
+      - name: Apply guarded Phase 3 creature type choice heuristic
+        run: |
+          python proliferate-ai/phase3/test_phase3_creature_type_fallback.py -v
+          python proliferate-ai/phase3/apply_phase3_creature_type_fallback.py forge-source
+          python proliferate-ai/phase3/apply_phase3_creature_type_fallback.py forge-source --apply
+          python proliferate-ai/phase3/apply_phase3_creature_type_fallback.py forge-source --apply
+          rm forge-source/forge-ai/src/main/java/forge/ai/ComputerUtil.java.phase3-creature-type.bak
       - name: Install dedicated match fixture
         run: cp proliferate-ai/phase3/Phase3PairedDuelTest.java forge-source/forge-gui-desktop/src/test/java/forge/ai/simulation/Phase3PairedDuelTest.java
       - name: Install Xvfb
