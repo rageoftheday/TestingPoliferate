@@ -122,7 +122,8 @@ public final class SmartAi {
                     attackers++;
                     // Huge power and multiple attackers must never wrap an int
                     // and make a lethal board look safe for mana development.
-                    damage = Phase3Planner.saturatedAdd(damage, c.getNetCombatDamage());
+                    damage = Phase3Planner.saturatedAdd(damage, on(ai, PHASE3)
+                            ? Phase3Planner.projectedUnblockedCombatDamage(c) : c.getNetCombatDamage());
                 }
             }
             if (attackers >= 4 || damage >= Math.max(6, ai.getLife() / 2)) {

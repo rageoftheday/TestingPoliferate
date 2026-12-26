@@ -886,6 +886,40 @@ public class Phase3LiveGameFixtureTest extends SimulationTest {
     }
 
     @Test
+    public void doubleStrikePressureCountsBothDamageStepsWithoutChangingPhase2() throws Exception {
+        final Game game = initMultiplayerGame(3);
+        final Player ai = game.getPlayers().get(0);
+        final Player rival = game.getPlayers().get(1);
+        game.getPhaseHandler().devModeSet(PhaseType.MAIN1, ai);
+        ai.setLife(12, null);
+        final Card ace = addCard("Fencing Ace", rival);
+        ace.setSickness(false);
+        game.getAction().checkStateEffects(true);
+        AssertJUnit.assertTrue(ace.hasDoubleStrike());
+        AssertJUnit.assertEquals(1, ace.getNetCombatDamage());
+        AssertJUnit.assertTrue("Two potential damage is below the four-damage budget",
+                Phase3Planner.rampSafe(ai));
+        addCard("Fencing Ace", rival).setSickness(false);
+        game.getAction().checkStateEffects(true);
+        AssertJUnit.assertFalse("Two 1-power double strikers threaten four damage, not two",
+                Phase3Planner.rampSafe(ai));
+        addCard("Fencing Ace", rival).setSickness(false);
+        game.getAction().checkStateEffects(true);
+        final java.lang.reflect.Method urgency = SmartAi.class.getDeclaredMethod("bigAttackThreatens", Player.class);
+        urgency.setAccessible(true);
+        try {
+            SmartAi.setPhase3Enabled(ai, false);
+            AssertJUnit.assertFalse("Phase 2 retains its existing three-power threshold behavior",
+                    ((Boolean) urgency.invoke(null, ai)).booleanValue());
+            SmartAi.setPhase3Enabled(ai, true);
+            AssertJUnit.assertTrue("Phase 3 recognizes six potential damage and prioritizes attack taxes",
+                    ((Boolean) urgency.invoke(null, ai)).booleanValue());
+        } finally {
+            SmartAi.clearPhase3Override(ai);
+        }
+    }
+
+    @Test
     public void fourPlayerSingleSmallRivalStillAllowsDevelopment() throws Exception {
         Game game = initMultiplayerGame(4);
         Player ai = game.getPlayers().get(0);

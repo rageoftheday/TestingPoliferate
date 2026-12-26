@@ -42,7 +42,7 @@ public final class Phase3Planner {
             for (final Card creature : opponent.getCreaturesInPlay()) {
                 if (creature.getNetCombatDamage() > 0
                         && ComputerUtilCombat.canAttackNextTurn(creature, ai)) {
-                    potentialDamage = saturatedAdd(potentialDamage, creature.getNetCombatDamage());
+                    potentialDamage = saturatedAdd(potentialDamage, projectedUnblockedCombatDamage(creature));
                 }
             }
             combinedDamage = saturatedAdd(combinedDamage, potentialDamage);
@@ -87,8 +87,7 @@ public final class Phase3Planner {
                     continue;
                 }
                 final String id = Integer.toString(realCommander.getId());
-                final double unblockedDamage = (double) creature.getNetCombatDamage()
-                        * (creature.hasDoubleStrike() ? 2 : 1);
+                final double unblockedDamage = projectedUnblockedCombatDamage(creature);
                 damage.put(id, Math.max(0, ai.getCommanderDamage(realCommander)));
                 final CommanderThreatModel.Commander candidate = new CommanderThreatModel.Commander(
                         id, Integer.toString(opponent.getId()), unblockedDamage);
@@ -145,7 +144,7 @@ public final class Phase3Planner {
                         || ComputerUtilCombat.isCombatDamagePrevented(creature, ai, damage)) {
                     continue;
                 }
-                final long projected = (long) damage * (creature.hasDoubleStrike() ? 2L : 1L);
+                final long projected = projectedUnblockedCombatDamage(creature);
                 if (lifeDamageMatters && !creature.isInfectDamage(ai)) {
                     incoming = saturatedAdd(incoming, projected);
                 }
@@ -178,6 +177,12 @@ public final class Phase3Planner {
         final MultiplayerThreatModel.Threat best = MultiplayerThreatModel.highestThreat(
                 threats, ai.getLife(), priorCommanderDamage);
         return best == null ? null : players.get(best.id());
+    }
+
+    /** Conservative unblocked damage across both combat damage steps. */
+    static long projectedUnblockedCombatDamage(final Card creature) {
+        return Math.max(0L, (long) creature.getNetCombatDamage())
+                * (creature.hasDoubleStrike() ? 2L : 1L);
     }
 
     /** Saturating arithmetic avoids overflow when copied or doubled combat damage is huge. */
