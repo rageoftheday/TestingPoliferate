@@ -21,6 +21,7 @@ on:
       - 'proliferate-ai/phase3/test_analyze_paired_matches.py'
       - 'proliferate-ai/phase3/activator/**'
       - 'proliferate-ai/phase3/control-gain/**'
+      - 'proliferate-ai/phase3/zone-correction/**'
       - '.github/workflows/phase3-paired-live-matches.yml'
       - 'proliferate-ai/phase2-smiles/forge-overlay/forge-ai/src/main/java/forge/ai/SmartAi.java'
       - 'proliferate-ai/phase2-smiles/forge-overlay/forge-ai/src/main/java/forge/ai/Phase3Planner.java'
@@ -68,6 +69,7 @@ jobs:
             proliferate-ai/phase3/test_analyze_paired_matches.py
             proliferate-ai/phase3/activator/
             proliferate-ai/phase3/control-gain/
+            proliferate-ai/phase3/zone-correction/
       - name: Check out pinned verified Phase 2 archive
         uses: actions/checkout@v4
         with:
@@ -124,6 +126,8 @@ jobs:
         run: |
           python proliferate-ai/phase3/control-gain/test_apply_control_gain_choice.py -v
           python proliferate-ai/phase3/control-gain/apply_control_gain_choice.py forge-source
+          python proliferate-ai/phase3/zone-correction/test_apply_zone_correction_logging.py -v
+          python proliferate-ai/phase3/zone-correction/apply_zone_correction_logging.py forge-source
           grep -Fq 'getMostExpensivePermanentAI(candidates)' forge-source/forge-ai/src/main/java/forge/ai/ability/ControlGainAi.java
           python -m unittest discover -s proliferate-ai/phase3/activator -p 'test_*.py' -v
           python proliferate-ai/phase3/activator/apply_condition_preview_fix.py forge-source
