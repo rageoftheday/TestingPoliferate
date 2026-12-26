@@ -1863,6 +1863,15 @@ public final class FlatMonteCarloPicker {
         if (main == null) {
             main = player.getWeakestOpponent();
         }
+        final forge.game.combat.AttackConstraints constraints = combat.getAttackConstraints();
+        final int bestViolations = constraints.getLegalAttackers().getRight();
+        final int heuristicViolations = constraints.countViolations(heuristic);
+        // Keep the heuristic as candidate zero only if it is legal. The caller's
+        // normal combat repair handles an invalid heuristic; never compare an
+        // impossible attack (including declining required attackers) in rollouts.
+        if (heuristicViolations < 0 || heuristicViolations > bestViolations) {
+            return Collections.emptyList();
+        }
         final List<Candidate> cands = new ArrayList<>();
         final Set<String> seen = new HashSet<>();
         addAttackCandidate(cands, seen, heuristic); // index 0: what the heuristics would do
@@ -1910,6 +1919,13 @@ public final class FlatMonteCarloPicker {
                 added++;
             }
         }
+        // Match CombatUtil.validateAttackers: restrictions may not be violated,
+        // and the declaration must satisfy the maximum feasible requirements.
+        // Validate the complete map, not just each creature's individual target.
+        cands.removeIf(candidate -> {
+            final int violations = constraints.countViolations(candidate.attackers);
+            return violations < 0 || violations > bestViolations;
+        });
         while (cands.size() > MAX_ATTACK_CANDIDATES) {
             cands.remove(cands.size() - 1);
         }

@@ -1053,7 +1053,7 @@ public class Phase3LiveGameFixtureTest extends SimulationTest {
                 Phase3Planner.rampSafe(ai));
     }
     @Test(timeOut = 60000)
-    public void encoreSpecificDefenderOutranksGenericAttackHint() {
+    public void encoreSpecificDefenderOutranksGenericAttackHint() throws Exception {
         final Game game = initMultiplayerGame(3);
         final Player ai = game.getPlayers().get(0);
         game.AI_TIMEOUT = 20;
@@ -1104,6 +1104,53 @@ public class Phase3LiveGameFixtureTest extends SimulationTest {
         }
         AssertJUnit.assertTrue("Primary declaration must satisfy Forge combat constraints",
                 forge.game.combat.CombatUtil.validateAttackers(combat));
+
+        // Real Monte Carlo candidate generation must not offer an illegal pass,
+        // one-token attack, or a reassignment of the opponent-specific token.
+        final java.util.List<java.util.Map<?, ?>> candidates = attackCandidateMaps(ai, combat);
+        AssertJUnit.assertFalse("Preserve the legal heuristic candidate", candidates.isEmpty());
+        for (java.util.Map<?, ?> candidate : candidates) {
+            AssertJUnit.assertEquals("All offered attack sets must preserve the two required attacks",
+                    expected, candidate);
+        }
+        combat.clearAttackers();
+        AssertJUnit.assertTrue("Do not roll out an illegal heuristic that declines both attackers",
+                attackCandidateMaps(ai, combat).isEmpty());
+    }
+
+    @Test
+    public void monteCarloRetainsLegalVoluntaryNoAttackOption() throws Exception {
+        Game game = initMultiplayerGame(3);
+        Player ai = game.getPlayers().get(0);
+        Player rival = game.getPlayers().get(1);
+        game.getPhaseHandler().devModeSet(PhaseType.COMBAT_DECLARE_ATTACKERS, ai);
+        Card bear = addCard("Runeclaw Bear", ai);
+        bear.setSickness(false);
+        game.getAction().checkStateEffects(true);
+        forge.game.combat.Combat combat = new forge.game.combat.Combat(ai);
+        game.getPhaseHandler().setCombat(combat);
+        combat.addAttacker(bear, rival);
+        AssertJUnit.assertTrue(forge.game.combat.CombatUtil.validateAttackers(combat));
+        java.util.List<java.util.Map<?, ?>> candidates = attackCandidateMaps(ai, combat);
+        AssertJUnit.assertTrue("Voluntary no-attack remains available without a mandatory requirement",
+                candidates.stream().anyMatch(java.util.Map::isEmpty));
+        AssertJUnit.assertTrue("The original legal attack is retained",
+                candidates.stream().anyMatch(candidate -> rival.equals(candidate.get(bear))));
+    }
+
+    private static java.util.List<java.util.Map<?, ?>> attackCandidateMaps(Player ai,
+            forge.game.combat.Combat combat) throws Exception {
+        java.lang.reflect.Method build = FlatMonteCarloPicker.class.getDeclaredMethod(
+                "buildAttackCandidates", Player.class, forge.game.combat.Combat.class);
+        build.setAccessible(true);
+        java.util.List<?> candidates = (java.util.List<?>) build.invoke(null, ai, combat);
+        java.util.List<java.util.Map<?, ?>> maps = new java.util.ArrayList<>();
+        for (Object candidate : candidates) {
+            java.lang.reflect.Field attackers = candidate.getClass().getDeclaredField("attackers");
+            attackers.setAccessible(true);
+            maps.add((java.util.Map<?, ?>) attackers.get(candidate));
+        }
+        return maps;
     }
 
 }
