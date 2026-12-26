@@ -1,3 +1,10 @@
+## Latest verified checkpoint — 2026-12-26 UTC
+
+- [Combined Forge regression run 51918786570](https://github.com/rageoftheday/TestingPoliferate/actions/runs/51918786570): **PASS** with control-gain choice patch applied. Maven summary: 2,675 tests, 0 failures, 0 errors, 11 skipped (TestSuite reports 2,676 / 12 skipped). Three control-gain Python patch tests passed. Existing exclusions remain; this is not unmodified Forge certification.
+- [Paired live-match run 51918789763](https://github.com/rageoftheday/TestingPoliferate/actions/runs/51918789763): **PASS**, 16 natural terminations (8 Commander, 8 Constructed). These are seeded fixtures, not evidence of statistically significant win-rate gains.
+- **Outstanding diagnostic:** the paired run log contains **153** occurrences of `Correcting zone for Coveted Jewel (620)` (153 total `Correcting zone for` messages in this job log). See [issue #15](https://github.com/rageoftheday/TestingPoliferate/issues/15). This count is from the GitHub job log, not a per-game attribution; do not suppress the messages without determining the cause.
+- Next: reproduce zone reconciliation with a deterministic fixture, inspect card instance vs copied-game zone state, and compare before/after counts while keeping rules and control-change behavior intact.
+
 # Phase 3 verification status
 
 **Latest checkpoint:** commit `43d5ee98` verified archive reconstruction and Phase 3 Forge regression ([51866769344](https://github.com/rageoftheday/TestingPoliferate/actions/runs/51866769344)): 2,654 tests, 0 failures, 0 errors, 11 skipped (TestSuite 2,655 / 12 skipped; three separately excluded Untap cases). [Phase 2 targeted](https://github.com/rageoftheday/TestingPoliferate/actions/runs/51866769359), [Phase 3 compile](https://github.com/rageoftheday/TestingPoliferate/actions/runs/51866769408) and both reconstruction/integrity jobs passed. Phase 3 is enabled by default; the first live paired smoke completed (copy exceptions discovered); the new multiplayer threat candidate's Forge compile passed, full regression pending. Below are historical snapshots, not current activation or feature status.
