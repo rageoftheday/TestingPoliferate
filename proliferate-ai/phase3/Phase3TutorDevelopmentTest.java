@@ -105,6 +105,10 @@ public class Phase3TutorDevelopmentTest extends SimulationTest {
         }
     }
 
+    private static boolean produces(Card land, String color) {
+        return land.getManaAbilities().stream().anyMatch(ability -> ability.canProduce(color));
+    }
+
     @Test(timeOut = 60000)
     public void landTypeEffectsDoNotMakeLibraryNonbasicLandsBasic() {
         for (String landTypeEffect : new String[] {
@@ -117,8 +121,18 @@ public class Phase3TutorDevelopmentTest extends SimulationTest {
             try {
                 game.getPhaseHandler().devModeSet(PhaseType.UNTAP, ai);
                 addCard("Plains", ai);
+                final Card opposingIsland = addCard("Island", rival);
                 addCard("Island", rival);
-                addCard("Island", rival);
+                final Card passage = addCard("Fabled Passage", ai);
+                final Card wilds = addCard("Evolving Wilds", ai);
+                final Card field = addCard("Field of the Dead", ai);
+                game.getAction().checkStateEffects(true);
+                for (Card land : new Card[] {passage, wilds, field}) {
+                    AssertJUnit.assertFalse(land.getName() + " cannot produce green without a land-type effect",
+                            produces(land, "G"));
+                    AssertJUnit.assertFalse(land.getName() + " cannot produce black without a land-type effect",
+                            produces(land, "B"));
+                }
                 addCard(landTypeEffect, ai);
                 addCard("Land Tax", ai);
                 // A real basic ensures a useful optional trigger; nonbasics must remain ineligible.
@@ -135,6 +149,31 @@ public class Phase3TutorDevelopmentTest extends SimulationTest {
                 game.getAction().checkStateEffects(true);
                 AssertJUnit.assertEquals(1, ai.getCardsIn(ZoneType.Library).stream()
                         .filter(Card::isBasicLand).count());
+                // The same continuous effect grants battlefield mana abilities without
+                // turning these lands into basic lands or touching library cards.
+                final boolean globalForest = "Yavimaya, Cradle of Growth".equals(landTypeEffect);
+                final boolean globalSwamp = "Urborg, Tomb of Yawgmoth".equals(landTypeEffect);
+                final boolean allTypes = !globalForest && !globalSwamp;
+                for (Card land : new Card[] {passage, wilds, field}) {
+                    AssertJUnit.assertFalse(landTypeEffect + " must not grant basic supertype to " + land.getName(),
+                            land.isBasicLand());
+                    AssertJUnit.assertEquals(landTypeEffect + " green mana for " + land.getName(),
+                            allTypes || globalForest, produces(land, "G"));
+                    AssertJUnit.assertEquals(landTypeEffect + " black mana for " + land.getName(),
+                            allTypes || globalSwamp, produces(land, "B"));
+                    if (allTypes) {
+                        for (String color : new String[] {"W", "U", "R"}) {
+                            AssertJUnit.assertTrue(landTypeEffect + " must grant " + color + " to " + land.getName(),
+                                    produces(land, color));
+                        }
+                    }
+                }
+                AssertJUnit.assertEquals(landTypeEffect + " green mana for opponent",
+                        globalForest, produces(opposingIsland, "G"));
+                AssertJUnit.assertEquals(landTypeEffect + " black mana for opponent",
+                        globalSwamp, produces(opposingIsland, "B"));
+                AssertJUnit.assertTrue("Field of the Dead retains its original colorless mana ability",
+                        produces(field, "C"));
                 AssertJUnit.assertTrue(landTypeEffect + " must not make Fabled Passage basic",
                         ai.getCardsIn(ZoneType.Library).stream()
                                 .filter(c -> "Fabled Passage".equals(c.getName()))
