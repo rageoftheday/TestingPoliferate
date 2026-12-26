@@ -60,6 +60,7 @@ jobs:
             proliferate-ai/phase3/Phase3PlannerBudgetTest.java
             proliferate-ai/phase3/Phase3RampPolicyBenchmark.java
             proliferate-ai/phase3/activator/
+            proliferate-ai/phase3/control-gain/
             proliferate-ai/phase3/handoff/
             proliferate-ai/phase3/Phase3LiveGameFixtureTest.java
             proliferate-ai/phase3/regression/SpellAbilityPickerSimulationTest.java
