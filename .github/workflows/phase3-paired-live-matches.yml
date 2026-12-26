@@ -9,7 +9,7 @@ on:
         type: number
         default: 4
       seed_base:
-        description: "First seed for the matched block (50000 original, 50004 or 50012 independent)"
+        description: "First seed for a single manually dispatched matched block"
         required: true
         type: number
         default: 50000
@@ -54,9 +54,15 @@ jobs:
   paired-matches:
     runs-on: ubuntu-latest
     timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        # Every development push uses three non-overlapping four-pair blocks
+        # on the exact same source revision; manual dispatch remains single-block.
+        seed_base: ${{ fromJSON(github.event_name == 'workflow_dispatch' && format('[{0}]', inputs.seed_base) || github.ref_name == 'development/proliferate-ai-0.3.4' && '[50012,50016,50020]' || github.ref_name == 'integration/phase3-counter-priority-reconciled' && '[50004]' || '[50000]') }}
     env:
       PHASE3_PAIRS: ${{ inputs.pairs || 4 }}
-      PHASE3_SEED_BASE: ${{ inputs.seed_base || (github.ref_name == 'development/proliferate-ai-0.3.4' && 50012 || github.ref_name == 'integration/phase3-counter-priority-reconciled' && 50004 || 50000) }}
+      PHASE3_SEED_BASE: ${{ matrix.seed_base }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -290,13 +296,95 @@ jobs:
           if report["unclassified"]:
               raise SystemExit("Unclassified correction: investigate diagnostic coverage")
           PY
+      - name: Record immutable benchmark block metadata
+        if: always()
+        run: |
+          mkdir -p phase3-paired-output
+          python - <<'PY'
+          import json, os
+          from pathlib import Path
+          Path('phase3-paired-output/block-metadata.json').write_text(json.dumps({
+              'source_commit': os.environ['GITHUB_SHA'],
+              'workflow_run': os.environ['GITHUB_RUN_ID'],
+              'workflow_attempt': os.environ['GITHUB_RUN_ATTEMPT'],
+              'seed_base': int(os.environ['PHASE3_SEED_BASE']),
+              'pairs_per_format': int(os.environ['PHASE3_PAIRS']),
+              'forge_pin': '50b6a8fa93451e515a292cabe90690a4a1dbe299',
+          }, indent=2) + '\n')
+          PY
       - name: Upload raw matches and reports
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: phase3-paired-live-matches
+          name: phase3-paired-live-matches-seed-${{ matrix.seed_base }}
           path: |
             phase3-paired-output/
             forge-source/**/target/surefire-reports/
             phase2-overlay/PHASE2-VERIFICATION.json
           if-no-files-found: warn
+
+  aggregate-development-blocks:
+    if: github.event_name == 'push' && github.ref_name == 'development/proliferate-ai-0.3.4'
+    needs: paired-matches
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: proliferate-ai/phase3/analyze_paired_matches.py
+          sparse-checkout-cone-mode: false
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: phase3-paired-live-matches-seed-*
+          path: paired-blocks
+      - name: Join only complete distinct seed blocks from this source revision
+        run: |
+          python - <<'PY'
+          import csv, json, os
+          from pathlib import Path
+          from collections import Counter
+          expected = {50012, 50016, 50020}
+          actual = set()
+          results, events, blocks = [], [], []
+          out = Path('phase3-paired-aggregate')
+          out.mkdir()
+          for metadata in sorted(Path('paired-blocks').glob('**/block-metadata.json')):
+              meta = json.loads(metadata.read_text())
+              base = meta['seed_base']
+              assert base in expected and base not in actual, meta
+              assert meta['source_commit'] == os.environ['GITHUB_SHA'], meta
+              assert meta['workflow_run'] == os.environ['GITHUB_RUN_ID'], meta
+              assert meta['forge_pin'] == '50b6a8fa93451e515a292cabe90690a4a1dbe299', meta
+              assert meta['pairs_per_format'] == 4, meta
+              actual.add(base)
+              blocks.append(meta)
+              with (metadata.parent / 'results.csv').open(newline='') as source:
+                  rows = list(csv.DictReader(source))
+              with (metadata.parent / 'events.csv').open(newline='') as source:
+                  trace = list(csv.DictReader(source))
+              assert len(rows) == 48 and trace, meta
+              assert {int(row['seed']) for row in rows} == set(range(base, base + 4)), meta
+              assert Counter(row['format'] for row in rows) == {'Commander': 32, 'Constructed': 16}, meta
+              for row in rows + trace:
+                  assert 0 <= int(row['pair']) < 4, row
+                  assert int(row['seed']) == base + int(row['pair']), row
+                  # Seed is the global numeric pair ID; preserve seed itself.
+                  row['pair'] = row['seed']
+              results.extend(rows)
+              events.extend(trace)
+          assert actual == expected, (actual, expected)
+          assert len(results) == 144
+          for name, rows in [('results', results), ('events', events)]:
+              with (out / (name + '.csv')).open('w', newline='') as dest:
+                  writer = csv.DictWriter(dest, fieldnames=list(rows[0]))
+                  writer.writeheader()
+                  writer.writerows(rows)
+          (out / 'blocks.json').write_text(json.dumps(blocks, indent=2) + '\n')
+          print(f'Combined {len(actual)} blocks, {len(results)} seat rows, {len(events)} events')
+          PY
+          python proliferate-ai/phase3/analyze_paired_matches.py phase3-paired-aggregate/results.csv --events phase3-paired-aggregate/events.csv --output phase3-paired-aggregate/summary.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: phase3-paired-aggregate
+          path: phase3-paired-aggregate/
+          if-no-files-found: error
