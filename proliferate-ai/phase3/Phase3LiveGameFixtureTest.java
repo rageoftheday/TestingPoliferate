@@ -781,6 +781,40 @@ public class Phase3LiveGameFixtureTest extends SimulationTest {
             game.getAction().checkStateEffects(true);
             AssertJUnit.assertSame("Individually lethal combat keeps its existing priority category",
                     lethal, Phase3Planner.urgentThreatOpponent(ai, ai.getOpponents()));
+            spell.resetTargets();
+            AssertJUnit.assertSame("Naturalize cannot hit the lethal creatures; choose the actionable combo seat",
+                    combo, FlatMonteCarloPicker.urgentDestroyOpponent(ai, spell,
+                            spell.getTargetRestrictions().getAllCandidates(spell)));
+            final forge.game.GameObject second = FlatMonteCarloPicker.hostileTarget(ai, spell);
+            AssertJUnit.assertTrue(second instanceof Card);
+            AssertJUnit.assertTrue(Phase3Planner.isVisibleComboBreakingTarget(ai, (Card) second));
+            addCard("Swamp", ai);
+            addCard("Swamp", ai);
+            addCard("Swamp", ai);
+            final Card murder = addCardToZone("Murder", ai, forge.game.zone.ZoneType.Hand);
+            final forge.game.spellability.SpellAbility kill = murder.getAllPossibleAbilities(ai, true).stream()
+                    .filter(sa -> sa.isSpell() && sa.getApi() == forge.game.ability.ApiType.Destroy)
+                    .findFirst().orElseThrow();
+            kill.setActivatingPlayer(ai);
+            AssertJUnit.assertSame("Creature removal should instead prioritize the lethal seat",
+                    lethal, FlatMonteCarloPicker.urgentDestroyOpponent(ai, kill,
+                            kill.getTargetRestrictions().getAllCandidates(kill)));
+            final forge.game.GameObject selectedCreature = FlatMonteCarloPicker.hostileTarget(ai, kill);
+            AssertJUnit.assertTrue(selectedCreature instanceof Card);
+            AssertJUnit.assertSame(lethal, ((Card) selectedCreature).getController());
+            AssertJUnit.assertTrue(kill.canTarget((Card) selectedCreature));
+            kill.resetTargets();
+            final Card avacyn = addCard("Avacyn, Angel of Hope", lethal);
+            avacyn.setSickness(false);
+            game.getAction().checkStateEffects(true);
+            AssertJUnit.assertTrue(avacyn.hasKeyword(forge.game.keyword.Keyword.INDESTRUCTIBLE));
+            AssertJUnit.assertNull("Indestructible lethal seat provides no actionable destroy target",
+                    FlatMonteCarloPicker.urgentDestroyOpponent(ai, kill,
+                            kill.getTargetRestrictions().getAllCandidates(kill)));
+            SmartAi.setPhase3Enabled(ai, false);
+            AssertJUnit.assertNull("Phase 2 must not use the new urgent target preference",
+                    FlatMonteCarloPicker.urgentDestroyOpponent(ai, spell,
+                            spell.getTargetRestrictions().getAllCandidates(spell)));
         } finally {
             SmartAi.clearPhase3Override(ai);
         }

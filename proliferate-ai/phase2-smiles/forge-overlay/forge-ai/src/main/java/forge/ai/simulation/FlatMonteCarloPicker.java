@@ -1502,11 +1502,12 @@ public final class FlatMonteCarloPicker {
             return null;
         }
         sa.setActivatingPlayer(player);
-        final Player urgent = urgentDestroyOpponent(player, ts);
+        final List<GameEntity> candidates = tr.getAllCandidates(ts);
+        final Player urgent = urgentDestroyOpponent(player, ts, candidates);
         GameEntity best = null;
         int bestPriority = Integer.MIN_VALUE;
         int bestRank = Integer.MIN_VALUE;
-        for (final GameEntity e : tr.getAllCandidates(ts)) {
+        for (final GameEntity e : candidates) {
             if (!(e instanceof Card) || !Boolean.FALSE.equals(isOwnSide(player, e))) {
                 continue;
             }
@@ -1565,7 +1566,7 @@ public final class FlatMonteCarloPicker {
                 usable.add(e);
             }
         }
-        final Player urgent = Boolean.FALSE.equals(wantsOwn) ? urgentDestroyOpponent(player, ts) : null;
+        final Player urgent = Boolean.FALSE.equals(wantsOwn) ? urgentDestroyOpponent(player, ts, usable) : null;
         usable.sort((a, b) -> {
             final int urgency = Integer.compare(urgentDestroyPriority(player, b, urgent),
                     urgentDestroyPriority(player, a, urgent));
@@ -1613,32 +1614,42 @@ public final class FlatMonteCarloPicker {
 
     // Only reprioritize targeted destruction in multiplayer; the usual
     // targeting rules, alternative costs, legality and rollout scoring remain.
-    private static Player urgentDestroyOpponent(final Player player, final SpellAbility targeting) {
+    // A seat without any actionable legal target cannot monopolize this spell.
+    static Player urgentDestroyOpponent(final Player player, final SpellAbility targeting,
+                                         final Iterable<GameEntity> legalCandidates) {
         if (!SmartAi.on(player, SmartAi.PHASE3) || player.getOpponents().size() < 2
                 || targeting.getApi() != ApiType.Destroy) {
             return null;
         }
-        return forge.ai.Phase3Planner.urgentThreatOpponent(player, player.getOpponents());
+        final Set<Player> eligible = new LinkedHashSet<>();
+        for (final GameEntity candidate : legalCandidates) {
+            if (candidate instanceof Card card && actionableDestroyTarget(player, card)) {
+                eligible.add(card.getController());
+            }
+        }
+        return forge.ai.Phase3Planner.urgentThreatOpponent(player, eligible);
+    }
+
+    private static boolean actionableDestroyTarget(final Player player, final Card card) {
+        return card.getController() != null && card.getController().isOpponentOf(player)
+                && card.isInZone(ZoneType.Battlefield) && !card.isPhasedOut()
+                && !card.hasKeyword(Keyword.INDESTRUCTIBLE)
+                && ((card.isCreature() && card.getNetCombatDamage() > 0
+                        && ComputerUtilCombat.canAttackNextTurn(card, player)
+                        && !ComputerUtilCombat.isCombatDamagePrevented(card, player, card.getNetCombatDamage()))
+                    || forge.ai.Phase3Planner.isVisibleComboBreakingTarget(player, card));
     }
 
     private static int urgentDestroyPriority(final Player player, final GameEntity target, final Player urgent) {
-        if (urgent == null || !(target instanceof Card card)) {
+        if (urgent == null || !(target instanceof Card card) || card.hasKeyword(Keyword.INDESTRUCTIBLE)) {
             return 0;
         }
-        // A legal removal target that actually breaks the selected seat's visible
-        // combo outranks generic combo-piece recognition and unrelated permanents.
-        if (card.getController() == urgent && !card.hasKeyword(Keyword.INDESTRUCTIBLE)
-                && forge.ai.Phase3Planner.isVisibleComboBreakingTarget(player, card)) {
-            return 3;
+        // An actionable threat on the chosen seat outranks a generic piece
+        // elsewhere. Off-seat generic recognition remains a fallback only.
+        if (card.getController() == urgent && actionableDestroyTarget(player, card)) {
+            return forge.ai.Phase3Planner.isVisibleComboBreakingTarget(player, card) ? 3 : 2;
         }
-        // Preserve existing recognition of known enemy combo pieces.
-        if (AntiCombo.rank(player, card) > 0) {
-            return 2;
-        }
-        return card.getController() == urgent && card.isCreature() && card.getNetCombatDamage() > 0
-                && ComputerUtilCombat.canAttackNextTurn(card, player)
-                && !ComputerUtilCombat.isCombatDamagePrevented(card, player, card.getNetCombatDamage())
-                && !card.hasKeyword(Keyword.INDESTRUCTIBLE) ? 1 : 0;
+        return AntiCombo.rank(player, card) > 0 ? 1 : 0;
     }
 
     private static int targetRank(final Player player, final GameEntity e) {
