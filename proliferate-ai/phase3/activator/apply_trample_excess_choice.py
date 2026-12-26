@@ -10,8 +10,11 @@ BEFORE = '''                final int remainingDmg = dmgCanDeal - dmgToBlocker;
 AFTER = '''                // Aegar draws when a qualifying creature deals excess damage.
                 // Deathtouch makes two actual damage points excess. Spend one
                 // optional point only when it buys a draw and cannot displace
-                // a lethal face hit. Keep Phase 2 and other damage contexts.
+                // a lethal face hit. Restrict to one attacker total so we
+                // cannot sacrifice aggregate lethal from several attackers.
+                // Keep Phase 2 and other damage contexts.
                 if (SmartAi.on(self, SmartAi.PHASE3) && defender instanceof Player p
+                        && combat != null && combat.getAttackers().size() == 1
                         && combatant.getController() == self && combatant.isAttacking()
                         && combatant.hasKeyword(Keyword.DEATHTOUCH)
                         && !combatant.hasKeyword(Keyword.INFECT) && !combatant.isCommander()
