@@ -4,6 +4,7 @@
 This does not alter control-change behavior or suppress actual corrections.
 """
 import argparse
+import re
 from pathlib import Path
 
 RELATIVE = Path("forge-game/src/main/java/forge/game/GameAction.java")
@@ -36,9 +37,31 @@ def patch(source):
     body = source[start:end]
     if REPLACEMENT in body and OLD not in body:
         return source
-    if body.count(OLD) != 1 or body.count(ANCHOR) != 1:
-        raise ValueError("Pinned GameAction zone correction guards differ")
-    body = body.replace(OLD, NEW).replace(ANCHOR, REPLACEMENT)
+    if OLD not in body:
+        # The reconstructed Phase 2 source may already omit the noisy print.
+        # Preserve it rather than inventing a logging call or changing game logic.
+        if 'System.out.println("Correcting zone for "' in body:
+            raise ValueError("Unknown zone-correction diagnostic variant")
+        return source
+    if body.count(OLD) != 1:
+        raise ValueError("Pinned GameAction print statement differs")
+    guard = re.compile(
+        r"(        if \\(newBattlefield == null \\|\\| oldBattlefield\\.equals\\(newBattlefield\\)\\) \\{"
+        r"\\s*return;\\s*\\})"
+    )
+    matches = list(guard.finditer(body))
+    if len(matches) != 1:
+        raise ValueError("Pinned GameAction controller/zone guard differs")
+    body = body.replace(OLD, NEW)
+    match = guard.search(body)
+    diagnostic = """
+        // Report only genuine controller/zone mismatches; all no-op guards passed.
+        System.out.println("Correcting zone for " + c.toString()
+                + " from " + oldBattlefield.getZoneType()
+                + " (" + original + ") to " + newBattlefield.getZoneType()
+                + " (" + controller + ")");
+"""
+    body = body[:match.end()] + diagnostic + body[match.end():]
     return source[:start] + body + source[end:]
 
 def main():
