@@ -285,6 +285,13 @@ public class GameCopier {
             SpellAbility newSa = null;
             if (origSa.isSpell()) {
                 newSa = findSAInCard(origSa, newCard);
+                if (newSa == null && origSa.getMayPlayOption() != null) {
+                    newSa = copyPermissionSpell(origSa, newCard, map.map(origSa.getActivatingPlayer()));
+                    if (newSa == null) {
+                        throw new IllegalStateException("Cannot reconstruct permission-cast stack spell: "
+                                + origSa.getDescription());
+                    }
+                }
             }
             if (newSa != null) {
                 newSa.setActivatingPlayer(map.map(origSa.getActivatingPlayer()));
@@ -634,6 +641,57 @@ public class GameCopier {
         }
     }
 
+    /**
+     * MayPlay offers decorate the printed ability description with the granting
+     * permanent (e.g. "by Gisa and Geralf"). Once cast, the permission can be
+     * exhausted; asking the stack card for its current castable options cannot
+     * reconstruct the already-paid spell. Match its unique printed face/API
+     * and copy the cast decisions onto a fresh ability owned by the snapshot.
+     */
+    private static SpellAbility copyPermissionSpell(final SpellAbility source, final Card host,
+            final Player activator) {
+        SpellAbility base = null;
+        for (final SpellAbility candidate : host.getAllSpellAbilities()) {
+            if (!candidate.isSpell() || source.getCardStateName() != candidate.getCardStateName()
+                    || source.getApi() != candidate.getApi()) {
+                continue;
+            }
+            final String printed = candidate.getDescription();
+            if (printed.isEmpty() || !(source.getDescription().startsWith(printed + " by ")
+                    || source.getDescription().startsWith(printed + " ("))) {
+                continue;
+            }
+            if (base != null) {
+                throw new IllegalStateException("Ambiguous permission-cast stack spell: " + source.getDescription());
+            }
+            base = candidate;
+        }
+        if (base == null) {
+            return null;
+        }
+        SpellAbility result = SpellAbilityChoiceCopier.copyCastChoices(source, base.copy(activator), activator);
+        if (result == null) {
+            return null;
+        }
+        result.setDescription(source.getDescription());
+        result.setBasicSpell(source.isBasicSpell());
+        result.setAlternativeCost(source.getAlternativeCost());
+        // Preserve the rules parameters added by Forge's MayPlay offers.
+        // Do not retain the original game's CardPlayOption/static ability.
+        for (final String key : new String[]{"ValidAfterStack", "RaiseCost"}) {
+            if (source.hasParam(key)) {
+                result.putParam(key, source.getParam(key));
+            }
+        }
+        if (source.getHostCard().getCastFrom() != null
+                && source.getHostCard().getCastFrom().getPlayer() != null) {
+            final forge.game.zone.Zone old = source.getHostCard().getCastFrom();
+            final Player owner = host.getGame().getPlayer(old.getPlayer().getId());
+            host.setCastFrom(owner.getZone(old.getZoneType()));
+        }
+        return result;
+    }
+
     private static SpellAbility findSAInCard(SpellAbility sa, Card c) {
         String saDesc = sa.getDescription();
         for (SpellAbility cardSa : c.getAllSpellAbilities()) {
@@ -804,6 +862,13 @@ public class GameCopier {
                     + " timestamp=" + card.getGameTimestamp() + " class=" + card.getClass().getSimpleName()
                     + " copyHasId=" + (getCopiedGame() != null && getCopiedGame().findById(card.getId()) != null)
                     + " mappedEntries=" + cardMap.size() + details);
+        }
+        if (o instanceof SpellAbility) {
+            final SpellAbility spell = (SpellAbility) o;
+            throw new RuntimeException("Couldn't map stack ability " + spell + " id=" + spell.getId()
+                    + " spell=" + spell.isSpell() + " host=" + spell.getHostCard().getId()
+                    + " permission=" + (spell.getMayPlayOption() != null)
+                    + " mappedStackEntries=" + stackMap.size());
         }
         if (o != null)
             throw new RuntimeException("Couldn't map " + o + "/" + System.identityHashCode(o));
