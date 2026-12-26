@@ -1052,4 +1052,58 @@ public class Phase3LiveGameFixtureTest extends SimulationTest {
         AssertJUnit.assertTrue("Other opponent's walls remain unable to attack",
                 Phase3Planner.rampSafe(ai));
     }
+    @Test(timeOut = 60000)
+    public void encoreSpecificDefenderOutranksGenericAttackHint() {
+        final Game game = initMultiplayerGame(3);
+        final Player ai = game.getPlayers().get(0);
+        game.AI_TIMEOUT = 20;
+        game.getPhaseHandler().devModeSet(PhaseType.MAIN1, ai);
+        for (Player seat : game.getPlayers()) {
+            fillLibrary(seat, 10);
+        }
+        addCards("Plains", 6, ai);
+        final Card lieutenant = addCardToZone("Kangee's Lieutenant", ai,
+                forge.game.zone.ZoneType.Graveyard);
+        game.getAction().checkStateEffects(true);
+        final forge.game.spellability.SpellAbility encore = lieutenant.getSpellAbilities().stream()
+                .filter(sa -> sa.getApi() == forge.game.ability.ApiType.CopyPermanent && sa.hasParam("ForEach"))
+                .findFirst().orElseThrow();
+        encore.setActivatingPlayer(ai);
+        AssertJUnit.assertTrue("Pay the actual Encore cost and put the ability on the stack",
+                forge.ai.ComputerUtil.handlePlayingSpellAbility(ai, encore, null));
+        GameSimulator.resolveStack(game, game.getPlayers().get(1));
+        AssertJUnit.assertTrue("Encore exiles the original card as a cost",
+                ai.getCardsIn(forge.game.zone.ZoneType.Exile).stream()
+                        .anyMatch(card -> card.getId() == lieutenant.getId()));
+
+        final java.util.Map<Card, forge.game.GameEntity> expected = new java.util.LinkedHashMap<>();
+        for (Card token : ai.getCreaturesInPlay()) {
+            if (!token.isToken() || !token.getName().equals("Kangee's Lieutenant")) {
+                continue;
+            }
+            final java.util.List<forge.game.GameEntity> required =
+                    forge.game.staticability.StaticAbilityMustAttack.entitiesMustAttack(token);
+            AssertJUnit.assertEquals("Each real Encore token is assigned one specific opponent", 1, required.size());
+            expected.put(token, required.get(0));
+            // A generic AI-only attack hint must never override the real token's
+            // rule-generated, specific defender. No card rule is being changed.
+            token.setSVar("MustAttack", "True");
+        }
+        AssertJUnit.assertEquals("Three-player game creates two Encore tokens", 2, expected.size());
+        AssertJUnit.assertEquals("The tokens have distinct assigned opponents", 2,
+                new java.util.HashSet<>(expected.values()).size());
+
+        game.getPhaseHandler().devModeSet(PhaseType.COMBAT_DECLARE_ATTACKERS, ai);
+        final forge.game.combat.Combat combat = new forge.game.combat.Combat(ai);
+        game.getPhaseHandler().setCombat(combat);
+        // Test the primary AI declaration, before AiController's emergency legal fallback.
+        new forge.ai.AiAttackController(ai).declareAttackers(combat);
+        for (java.util.Map.Entry<Card, forge.game.GameEntity> e : expected.entrySet()) {
+            AssertJUnit.assertEquals("Encore token " + e.getKey() + " must attack its assigned opponent",
+                    e.getValue(), combat.getDefenderByAttacker(e.getKey()));
+        }
+        AssertJUnit.assertTrue("Primary declaration must satisfy Forge combat constraints",
+                forge.game.combat.CombatUtil.validateAttackers(combat));
+    }
+
 }
