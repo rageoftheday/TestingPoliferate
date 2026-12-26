@@ -24,6 +24,21 @@ The merged PR #32 combined suite [51989330819](https://github.com/rageoftheday/T
 
 The [post-Garruk paired run 51989458966](https://github.com/rageoftheday/TestingPoliferate/actions/runs/51989458966) produced 16 games (15 natural, 1 capped), 48 seat rows and 1,937 events, with zero classified critical or diagnostic lines. The narrow missed-lethal estimate only observes declined open-board attacks; it does not establish all missed wins. Repeated identical seed blocks are not independent observations. Broader paired seed blocks, decision traces and targeted intermittent-failure reproduction remain necessary for the acceptance gates, as does a built and tested Smiles target application. Do not infer performance superiority from small sample win counts.
 
+## Merged PR #34 paired evidence: original seed block
+
+[Run 51994304846](https://github.com/rageoftheday/TestingPoliferate/actions/runs/51994304846), [raw ZIP 17931120065](https://github.com/rageoftheday/TestingPoliferate/actions/runs/51994304846/artifacts/17931120065), SHA-256 `2abae247ae34c2f1dada6ae38d56780b64b07bb72a3f3f2f620e39c78915e4ae`. Runtime matches merged `5ef5c773`; four paired seeds 50000–50003 in each format, 16 fully natural games, 48 player-seat observations, no capped games. This is the same seed block as earlier smoke runs, so those runs must not be pooled as independent samples.
+
+| Format / arm | Seats | W/L/D | Mean own turns | Mean last surviving game turn | Mean max mana sources | Mean combat damage taken | Mean spells cast |
+|---|---:|---|---:|---:|---:|---:|---:|
+| Commander Phase 2 | 16 | 4/12/0 | 11.25 | 41.69 | 9.88 | 34.50 | 14.00 |
+| Commander Phase 3 | 16 | 4/12/0 | 10.62 | 39.88 | 9.31 | 35.50 | 12.31 |
+| Constructed Phase 2 | 8 | 4/4/0 | 8.12 | 16.25 | 7.12 | 11.50 | 9.38 |
+| Constructed Phase 3 | 8 | 4/4/0 | 8.12 | 16.25 | 7.12 | 10.25 | 9.75 |
+
+All 24 matched seat outcomes tied (16 Commander and 8 Constructed), even though some turn/mana/damage metrics differed. Phase 3's Commander survival and mana means were lower in this small sample; this warrants investigation, not a conclusion of inferiority or superiority. Seat measurements are correlated within games. The 1,955 event rows include Commander attack declarations 179/169 and block declarations 45/47 (Phase 2/3); Constructed attacks 64/65 and blocks 16/15; zero declined-open-board-lethal estimates in either arm. That limited proxy is not a general missed-lethal count. Zero classified critical warnings and zero matching diagnostic lines; 115 Coveted Jewel zone corrections (4 live, 111 simulation).
+
+**Fresh seed audit:** [commit acbaed88](https://github.com/rageoftheday/TestingPoliferate/commit/acbaed88774f1f4eda0d793b38ef267e6f371827) on `audit/phase3-independent-50008` is exactly one commit ahead of merged `5ef5c773`. Compared against that commit, only the paired workflow branch/seed configuration changed (two additions, one deletion), not runtime or inputs other than seed. [Run 51996580471](https://github.com/rageoftheday/TestingPoliferate/actions/runs/51996580471) is testing seeds 50008–50011. The required independent sample and broader decision analysis remain open until the artifact is verified; this audit branch is not a runtime merge candidate.
+
 ## Next work priority
 
 1. PR #34 merged after final validation; postmerge CI is running. Preserve individual and combined lethal damage in subsequent work.
