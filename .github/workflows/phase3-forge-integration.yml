@@ -6,6 +6,7 @@ on:
     branches:
       - development/proliferate-ai-0.3.4
       - integration/phase3-counter-priority-reconciled
+      - ci/phase3-runtime-parity
     paths:
       - 'proliferate-ai/phase2-smiles/reconstruct_forge_overlay.py'
       - 'proliferate-ai/phase2-smiles/FORGE-INCLUDED-FILES-SHA256.csv'
@@ -16,7 +17,12 @@ on:
       - 'proliferate-ai/phase2-smiles/forge-overlay/forge-ai/src/main/java/forge/ai/AiAttackController.java'
       - 'proliferate-ai/phase2-smiles/forge-overlay/forge-ai/src/main/java/forge/ai/AiController.java'
       - '.github/workflows/phase3-forge-integration.yml'
+      - '.github/workflows/phase3-forge-combined.yml'
+      - '.github/workflows/phase3-paired-live-matches.yml'
       - 'proliferate-ai/phase3/activator/**'
+      - 'proliferate-ai/phase3/control-gain/**'
+      - 'proliferate-ai/phase3/zone-correction/**'
+      - 'proliferate-ai/phase3/*phase3_creature_type_fallback.py'
       - 'proliferate-ai/phase2-smiles/forge-overlay/forge-ai/src/main/java/forge/ai/simulation/FlatMonteCarloPicker.java'
       - 'proliferate-ai/phase2-smiles/forge-overlay/forge-ai/src/main/java/forge/ai/simulation/GameCopier.java'
       - 'proliferate-ai/phase2-smiles/forge-overlay/forge-ai/src/main/java/forge/ai/simulation/GameSimulator.java'
@@ -38,6 +44,9 @@ jobs:
         with:
           persist-credentials: false
           sparse-checkout: |
+            .github/workflows/phase3-forge-integration.yml
+            .github/workflows/phase3-forge-combined.yml
+            .github/workflows/phase3-paired-live-matches.yml
             proliferate-ai/phase2-smiles/reconstruct_forge_overlay.py
             proliferate-ai/phase2-smiles/FORGE-INCLUDED-FILES-SHA256.csv
             proliferate-ai/phase2-smiles/exclude_steed_revolt_combo.py
@@ -55,6 +64,10 @@ jobs:
             proliferate-ai/phase3/Phase3PlannerBudgetTest.java
             proliferate-ai/phase3/Phase3RampPolicyBenchmark.java
             proliferate-ai/phase3/activator/
+            proliferate-ai/phase3/control-gain/
+            proliferate-ai/phase3/zone-correction/
+            proliferate-ai/phase3/apply_phase3_creature_type_fallback.py
+            proliferate-ai/phase3/test_phase3_creature_type_fallback.py
       - name: Check out pinned verified Phase 2 archive
         uses: actions/checkout@v4
         with:
@@ -71,6 +84,33 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - name: Verify runtime build recipe parity before compilation
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          import re
+          root = Path('.github/workflows')
+          names = ['phase3-forge-combined.yml', 'phase3-paired-live-matches.yml',
+                   'phase3-forge-integration.yml']
+          def recipe(name):
+              text = (root / name).read_text()
+              commands = []
+              for line in map(str.strip, text.splitlines()):
+                  if re.fullmatch(r'cp proliferate-ai/\S+ forge-source/forge-ai/src/main/java/\S+', line):
+                      commands.append(line)
+                  elif re.fullmatch(r'python proliferate-ai/\S*/(?:apply_|exclude_)\S+\.py forge-source(?: --apply)?', line):
+                      commands.append(line)
+              for pin in ['50b6a8fa93451e515a292cabe90690a4a1dbe299',
+                          'f0a17b17e636f29c034947b3b3be4730ab8ce2e8',
+                          '31b4515c4d05f89278ddeb40d384d95d1e627aad174d92e82269b482c2adec2f']:
+                  assert pin in text, f'{name}: missing pinned source {pin}'
+              assert len(commands) >= 25, f'{name}: runtime recipe unexpectedly incomplete'
+              return commands
+          expected = recipe(names[0])
+          for name in names[1:]:
+              assert recipe(name) == expected, f'{name}: runtime patch/copy recipe differs from combined workflow'
+          print(f'Runtime recipe parity verified: {len(expected)} ordered commands across three authoritative workflows')
+          PY
       - name: Clone pinned Forge source
         run: |
           for attempt in 1 2 3 4; do
@@ -107,6 +147,12 @@ jobs:
           grep -Fq 'excludedAiCombo' forge-source/forge-ai/src/main/java/forge/ai/simulation/ComboCatalog.java
       - name: Apply and verify the same Phase 3 runtime patches as paired matches
         run: |
+          python proliferate-ai/phase3/control-gain/test_apply_control_gain_choice.py -v
+          python proliferate-ai/phase3/control-gain/apply_control_gain_choice.py forge-source
+          python -m unittest discover -s proliferate-ai/phase3/zone-correction -v
+          python proliferate-ai/phase3/zone-correction/apply_zone_correction_logging.py forge-source
+          python proliferate-ai/phase3/zone-correction/apply_zone_correction_logging.py forge-source --check
+          grep -Fq 'getMostExpensivePermanentAI(candidates)' forge-source/forge-ai/src/main/java/forge/ai/ability/ControlGainAi.java
           python -m unittest discover -s proliferate-ai/phase3/activator -p 'test_*.py' -v
           python proliferate-ai/phase3/activator/apply_condition_preview_fix.py forge-source
           python proliferate-ai/phase3/activator/apply_condition_preview_fix.py forge-source --check
@@ -122,10 +168,19 @@ jobs:
           python proliferate-ai/phase3/activator/apply_stack_elimination_guard.py forge-source --check
           python proliferate-ai/phase3/activator/apply_phase3_counter_priority.py forge-source
           python proliferate-ai/phase3/activator/apply_phase3_counter_priority.py forge-source --check
+          python proliferate-ai/phase3/activator/apply_garruk_draw_preview.py forge-source
+          python proliferate-ai/phase3/activator/apply_garruk_draw_preview.py forge-source --check
           grep -Fq 'public boolean confirmAction(' forge-source/forge-ai/src/main/java/forge/ai/ability/PermanentCreatureAi.java
           grep -Fq 'SVar:X:Targeted$CardPower' forge-source/forge-gui/res/cardsfolder/u/unleash_fury.txt
           ! grep -Fq 'Did not have activator set in SpellAbilityRestriction.canPlay()' forge-source/forge-game/src/main/java/forge/game/spellability/SpellAbilityRestriction.java
           ! grep -Fq 'Did not have activator set in SpellAbility_Condition.checkConditions()' forge-source/forge-game/src/main/java/forge/game/spellability/SpellAbilityCondition.java
+      - name: Apply guarded Phase 3 creature type choice heuristic
+        run: |
+          python proliferate-ai/phase3/test_phase3_creature_type_fallback.py -v
+          python proliferate-ai/phase3/apply_phase3_creature_type_fallback.py forge-source
+          python proliferate-ai/phase3/apply_phase3_creature_type_fallback.py forge-source --apply
+          python proliferate-ai/phase3/apply_phase3_creature_type_fallback.py forge-source --apply
+          rm forge-source/forge-ai/src/main/java/forge/ai/ComputerUtil.java.phase3-creature-type.bak
       - name: Compile Forge AI with Phase 3 integration
         working-directory: forge-source
         run: mvn -B -ntp -pl forge-ai -am -DskipTests compile
