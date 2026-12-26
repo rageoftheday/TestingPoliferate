@@ -63,4 +63,50 @@ public class Phase3TutorDevelopmentTest extends SimulationTest {
         runTutor(false, false, true, true, true, "Llanowar Elves");
         runTutor(false, false, true, true, false, null);
     }
+
+    private void runLandTaxUpkeep(int basics, boolean opponentAhead, int expected) {
+        final Game game = initAndCreateGame();
+        final Player ai = game.getPlayers().get(0);
+        final Player rival = game.getPlayers().get(1);
+        SmartAi.setPhase3Enabled(ai, true);
+        try {
+            game.getPhaseHandler().devModeSet(PhaseType.UNTAP, ai);
+            addCard("Plains", ai);
+            addCard("Island", rival);
+            if (opponentAhead) addCard("Island", rival);
+            final Card tax = addCard("Land Tax", ai);
+            for (int i = 0; i < basics; i++) {
+                addCardToZone(i % 2 == 0 ? "Plains" : "Swamp", ai, ZoneType.Library);
+            }
+            for (int i = 0; i < 6; i++) {
+                addCardToZone("Runeclaw Bear", ai, ZoneType.Library);
+            }
+            fillLibrary(rival, 12);
+            game.getAction().checkStateEffects(true);
+            final int libraryBefore = ai.getCardsIn(ZoneType.Library).size();
+            AssertJUnit.assertTrue(game.getPhaseHandler().devAdvanceToPhase(
+                    PhaseType.UPKEEP, () -> GameSimulator.resolveStack(game, rival)));
+            game.getStack().addAllTriggeredAbilitiesToStack();
+            if (opponentAhead) {
+                AssertJUnit.assertFalse("Land Tax must really trigger", game.getStack().isEmpty());
+                AssertJUnit.assertEquals(tax.getId(), game.getStack().peekAbility().getHostCard().getId());
+            }
+            GameSimulator.resolveStack(game, rival);
+            AssertJUnit.assertEquals("Get three basics when possible; fewer only when fewer exist", expected,
+                    ai.getCardsIn(ZoneType.Hand).size());
+            AssertJUnit.assertTrue(ai.getCardsIn(ZoneType.Hand).stream().allMatch(Card::isBasicLand));
+            AssertJUnit.assertEquals(libraryBefore - expected, ai.getCardsIn(ZoneType.Library).size());
+            AssertJUnit.assertTrue(game.getStack().isEmpty());
+        } finally {
+            SmartAi.clearPhase3Override(ai);
+        }
+    }
+
+    @Test(timeOut = 60000)
+    public void landTaxResolvesLegalBasicLandQuantityAtUpkeep() {
+        runLandTaxUpkeep(4, true, 3);
+        runLandTaxUpkeep(2, true, 2);
+        runLandTaxUpkeep(0, true, 0);
+        runLandTaxUpkeep(4, false, 0);
+    }
 }
