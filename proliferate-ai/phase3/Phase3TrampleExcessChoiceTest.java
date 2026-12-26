@@ -58,8 +58,8 @@ public class Phase3TrampleExcessChoiceTest extends SimulationTest {
             combat.dealAssignedDamage();
             GameSimulator.resolveStack(game, rival);
             AssertJUnit.assertEquals(defenderLife - faceDamage, rival.getLife());
-            AssertJUnit.assertEquals("Bear dies under either legal allocation",
-                    ZoneType.Graveyard, bear.getZone().getZoneType());
+            AssertJUnit.assertTrue("Bear dies under either legal allocation",
+                    rival.getCardsIn(ZoneType.Graveyard).stream().anyMatch(card -> card.getId() == bear.getId()));
             AssertJUnit.assertEquals("Actual additional Aegar draw, only when excess damage is dealt",
                     blockerDamage == 2 && payoff ? 1 : 0, ai.getCardsIn(ZoneType.Hand).size());
         }
