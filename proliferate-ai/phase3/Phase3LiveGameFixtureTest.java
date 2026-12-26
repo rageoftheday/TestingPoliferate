@@ -17,6 +17,107 @@ import org.testng.annotations.Test;
  */
 public class Phase3LiveGameFixtureTest extends SimulationTest {
     @Test
+    public void spellReducersAndTaxAgreeWithActualAiPayment() throws Exception {
+        final Game game = initAndCreateGame();
+        final Player ai = game.getPlayers().get(0);
+        final Player rival = game.getPlayers().get(1);
+        game.getPhaseHandler().devModeSet(PhaseType.MAIN1, ai);
+        final Card first = addCard("Swamp", ai);
+        final Card second = addCard("Swamp", ai);
+        final Card sangromancer = addCardToZone("Sangromancer", ai, forge.game.zone.ZoneType.Hand);
+        final forge.game.spellability.SpellAbility spell = sangromancer.getAllPossibleAbilities(ai, true)
+                .stream().filter(forge.game.spellability.SpellAbility::isSpell).findFirst().orElseThrow();
+        spell.setActivatingPlayer(ai);
+        addCard("Jet Medallion", rival);
+        addCard("Training Grounds", ai);
+        game.getAction().checkStateEffects(true);
+        AssertJUnit.assertEquals("Opponent discounts and ability discounts never reduce this spell",
+                4, forge.ai.ComputerUtilMana.calculateManaCost(spell.getPayCosts(), spell, ai, true, 0, false).getConvertedManaCost());
+        AssertJUnit.assertFalse(forge.ai.ComputerUtilMana.canPayManaCost(spell, ai, 0, false));
+
+        addCard("Jet Medallion", ai);
+        game.getAction().checkStateEffects(true);
+        AssertJUnit.assertEquals(3, forge.ai.ComputerUtilMana.calculateManaCost(spell.getPayCosts(), spell, ai, true, 0, false).getConvertedManaCost());
+        AssertJUnit.assertFalse(forge.ai.ComputerUtilMana.canPayManaCost(spell, ai, 0, false));
+
+        addCard("Bontu's Monument", ai);
+        game.getAction().checkStateEffects(true);
+        AssertJUnit.assertEquals(2, forge.ai.ComputerUtilMana.calculateManaCost(spell.getPayCosts(), spell, ai, true, 0, false).getConvertedManaCost());
+        AssertJUnit.assertTrue("Both generic discounts stack; BB is payable",
+                forge.ai.ComputerUtilMana.canPayManaCost(spell, ai, 0, false));
+
+        addCard("Sphere of Resistance", rival);
+        game.getAction().checkStateEffects(true);
+        AssertJUnit.assertEquals(3, forge.ai.ComputerUtilMana.calculateManaCost(spell.getPayCosts(), spell, ai, true, 0, false).getConvertedManaCost());
+        AssertJUnit.assertFalse("A tax restores the missing generic mana requirement",
+                forge.ai.ComputerUtilMana.canPayManaCost(spell, ai, 0, false));
+        final Card third = addCard("Swamp", ai);
+        game.getAction().checkStateEffects(true);
+        AssertJUnit.assertTrue(forge.ai.ComputerUtilMana.canPayManaCost(spell, ai, 0, false));
+        AssertJUnit.assertFalse(first.isTapped());
+        AssertJUnit.assertFalse(second.isTapped());
+        AssertJUnit.assertFalse(third.isTapped());
+        AssertJUnit.assertTrue("The actual AI payment must agree with the final prediction",
+                forge.ai.ComputerUtil.handlePlayingSpellAbility(ai, spell, null));
+        AssertJUnit.assertTrue(first.isTapped());
+        AssertJUnit.assertTrue(second.isTapped());
+        AssertJUnit.assertTrue(third.isTapped());
+        AssertJUnit.assertTrue(game.getStack().peekAbility().getHostCard().getId() == sangromancer.getId()
+                || sangromancer.isInZone(forge.game.zone.ZoneType.Stack));
+    }
+
+    @Test
+    public void creatureAbilityReducersRespectColorAndOneManaFloor() throws Exception {
+        final Game game = initAndCreateGame();
+        final Player ai = game.getPlayers().get(0);
+        final Player rival = game.getPlayers().get(1);
+        game.getPhaseHandler().devModeSet(PhaseType.MAIN1, ai);
+        fillLibrary(ai, 12);
+        final Card mage = addCard("Azure Mage", ai);
+        final Card gingerbrute = addCard("Gingerbrute", ai);
+        final forge.game.spellability.SpellAbility draw = mage.getSpellAbilities().stream()
+                .filter(sa -> sa.isActivatedAbility() && sa.getApi() == forge.game.ability.ApiType.Draw)
+                .findFirst().orElseThrow();
+        final forge.game.spellability.SpellAbility evade = gingerbrute.getSpellAbilities().stream()
+                .filter(sa -> sa.isActivatedAbility() && sa.getApi() == forge.game.ability.ApiType.Effect)
+                .findFirst().orElseThrow();
+        draw.setActivatingPlayer(ai);
+        evade.setActivatingPlayer(ai);
+        addCard("Training Grounds", rival);
+        addCard("Sapphire Medallion", ai);
+        addCard("Sphere of Resistance", rival);
+        game.getAction().checkStateEffects(true);
+        AssertJUnit.assertEquals("Spell-only discount and tax do not alter activated abilities",
+                4, forge.ai.ComputerUtilMana.calculateManaCost(draw.getPayCosts(), draw, ai, true, 0, false).getConvertedManaCost());
+
+        addCard("Training Grounds", ai);
+        game.getAction().checkStateEffects(true);
+        AssertJUnit.assertEquals(2, forge.ai.ComputerUtilMana.calculateManaCost(draw.getPayCosts(), draw, ai, true, 0, false).getConvertedManaCost());
+        addCard("Biomancer's Familiar", ai);
+        game.getAction().checkStateEffects(true);
+        AssertJUnit.assertEquals(1, forge.ai.ComputerUtilMana.calculateManaCost(draw.getPayCosts(), draw, ai, true, 0, false).getConvertedManaCost());
+        AssertJUnit.assertEquals("A generic-only ability cannot become free",
+                1, forge.ai.ComputerUtilMana.calculateManaCost(evade.getPayCosts(), evade, ai, true, 0, false).getConvertedManaCost());
+        AssertJUnit.assertFalse(forge.ai.ComputerUtilMana.canPayManaCost(evade, ai, 0, false));
+
+        final Card swamp = addCard("Swamp", ai);
+        game.getAction().checkStateEffects(true);
+        AssertJUnit.assertFalse("Discounts cannot remove Azure Mage's blue pip",
+                forge.ai.ComputerUtilMana.canPayManaCost(draw, ai, 0, false));
+        AssertJUnit.assertTrue(forge.ai.ComputerUtilMana.canPayManaCost(evade, ai, 0, false));
+        final Card island = addCard("Island", ai);
+        game.getAction().checkStateEffects(true);
+        AssertJUnit.assertTrue(forge.ai.ComputerUtilMana.canPayManaCost(draw, ai, 0, false));
+        AssertJUnit.assertFalse(island.isTapped());
+        AssertJUnit.assertFalse(swamp.isTapped());
+        AssertJUnit.assertTrue("Actually activate the reduced-cost draw ability",
+                forge.ai.ComputerUtil.handlePlayingSpellAbility(ai, draw, null));
+        AssertJUnit.assertTrue(island.isTapped());
+        AssertJUnit.assertFalse("No extra generic mana should be paid", swamp.isTapped());
+        AssertJUnit.assertEquals(mage.getId(), game.getStack().peekAbility().getHostCard().getId());
+    }
+
+    @Test
     public void phase3SeatAssignmentsAreIsolatedAcrossMatchesAndCopies() throws Exception {
         Game first = initAndCreateGame();
         Game second = initAndCreateGame();
