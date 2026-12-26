@@ -18,6 +18,11 @@ import org.testng.annotations.Test;
 public class Phase3TrampleExcessChoiceTest extends SimulationTest {
     private void runCombat(boolean phase3, boolean payoff, int defenderLife,
                            int blockerDamage, int faceDamage, boolean resolve) {
+        runCombat(phase3, payoff, defenderLife, blockerDamage, faceDamage, resolve, false);
+    }
+
+    private void runCombat(boolean phase3, boolean payoff, int defenderLife,
+                           int blockerDamage, int faceDamage, boolean resolve, boolean aggregateLethal) {
         final Game game = initAndCreateGame();
         final Player ai = game.getPlayers().get(0);
         final Player rival = game.getPlayers().get(1);
@@ -32,11 +37,18 @@ public class Phase3TrampleExcessChoiceTest extends SimulationTest {
         if (payoff) {
             addCard("Aegar, the Freezing Flame", ai);
         }
+        final Card secondAttacker = aggregateLethal ? addCard("Runeclaw Bear", ai) : null;
+        if (secondAttacker != null) {
+            secondAttacker.setSickness(false);
+        }
         final Card bear = addCard("Runeclaw Bear", rival);
         game.getAction().checkStateEffects(true);
         final Combat combat = new Combat(ai);
         game.getPhaseHandler().setCombat(combat);
         combat.addAttacker(titan, rival);
+        if (secondAttacker != null) {
+            combat.addAttacker(secondAttacker, rival);
+        }
         AssertJUnit.assertTrue(CombatUtil.validateAttackers(combat));
         game.getPhaseHandler().devModeSet(PhaseType.COMBAT_DECLARE_BLOCKERS, ai, false, 1);
         combat.addBlocker(titan, bear);
@@ -72,5 +84,7 @@ public class Phase3TrampleExcessChoiceTest extends SimulationTest {
         runCombat(true, false, 20, 1, 5, true);
         // Verify assignment only, since this face damage ends the match.
         runCombat(true, true, 5, 1, 5, false);
+        // Five trample plus two unblocked damage is lethal together; don't spend one on a draw.
+        runCombat(true, true, 7, 1, 5, false, true);
     }
 }
