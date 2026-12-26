@@ -46,8 +46,8 @@ def patch(source):
     if body.count(OLD) != 1:
         raise ValueError("Pinned GameAction print statement differs")
     guard = re.compile(
-        r"(        if \\(newBattlefield == null \\|\\| oldBattlefield\\.equals\\(newBattlefield\\)\\) \\{"
-        r"\\s*return;\\s*\\})"
+        r"(        if \(newBattlefield == null \|\| oldBattlefield\.equals\(newBattlefield\)\) \{"
+        r"\s*return;\s*\})"
     )
     matches = list(guard.finditer(body))
     if len(matches) != 1:
