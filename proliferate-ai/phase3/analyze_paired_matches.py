@@ -68,6 +68,13 @@ def analyze(rows):
         report["formats"][fmt] = {
             "paired_seats": {
                 "natural_both": sum(p["natural_both"] for p in paired_by_format[fmt]),
+                "mean_metric_deltas_natural_pairs": {
+                    metric: (round(sum(p["metric_deltas"][metric] for p in paired_by_format[fmt]
+                                       if p["natural_both"]) /
+                                   sum(p["natural_both"] for p in paired_by_format[fmt]), 3)
+                             if any(p["natural_both"] for p in paired_by_format[fmt]) else None)
+                    for metric in METRICS
+                },
                 "phase3_better": sum(p["win_delta"] == 1 for p in paired_by_format[fmt]),
                 "phase2_better": sum(p["win_delta"] == -1 for p in paired_by_format[fmt]),
                 "tied": sum(p["win_delta"] == 0 for p in paired_by_format[fmt]),
