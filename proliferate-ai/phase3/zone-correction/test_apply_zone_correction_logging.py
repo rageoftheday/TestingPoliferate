@@ -20,7 +20,8 @@ class ZoneLoggingPatchTests(unittest.TestCase):
     def test_logging_after_guards_only(self):
         patched = module.patch(self.source)
         self.assertNotIn(module.OLD, patched)
-        self.assertIn(module.REPLACEMENT, patched)
+        self.assertIn("Report only genuine controller/zone mismatches", patched)
+        self.assertIn('" from " + oldBattlefield.getZoneType()', patched)
         self.assertLess(patched.index("oldBattlefield == null"), patched.index('System.out.println("Correcting zone for'))
         self.assertEqual(module.patch(patched), patched)
 
