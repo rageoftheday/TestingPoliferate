@@ -122,8 +122,6 @@ jobs:
         run: |
           python proliferate-ai/phase3/control-gain/test_apply_control_gain_choice.py -v
           python proliferate-ai/phase3/control-gain/apply_control_gain_choice.py forge-source
-          python proliferate-ai/phase3/zone-correction/test_apply_zone_correction_logging.py -v
-          python proliferate-ai/phase3/zone-correction/apply_zone_correction_logging.py forge-source
           grep -q 'getMostExpensivePermanentAI(candidates)' forge-source/forge-ai/src/main/java/forge/ai/ability/ControlGainAi.java
 
       - name: Apply and verify the same Phase 3 runtime patches as paired matches
