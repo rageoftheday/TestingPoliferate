@@ -27,6 +27,9 @@ public class Phase3TutorDevelopmentTest extends SimulationTest {
                 addCard("Island", rival);
             }
             fillLibrary(ai, 12);
+            // The Phase 3 Land Tax preference requires a basic land in the legal tutor pool.
+            // Explicitly supply one so this fixture tests an eligible Tax, not a dry library.
+            addCardToZone("Plains", ai, ZoneType.Library);
             fillLibrary(rival, 12);
             if (tax) addCardToZone("Land Tax", ai, ZoneType.Library);
             if (rock) addCardToZone("Sol Ring", ai, ZoneType.Library);
