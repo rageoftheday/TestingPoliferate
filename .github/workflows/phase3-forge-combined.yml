@@ -194,14 +194,15 @@ jobs:
                       'removingArcadesRestoresDefenderAttackRestriction',
                       'removingHighAlertRestoresDefenderAttackRestriction',
                       'arcadesDefenderDealsToughnessCombatDamage',
-                      'highAlertDefenderDealsToughnessCombatDamage'}
+                      'highAlertDefenderDealsToughnessCombatDamage',
+                      'defenderPermissionAndToughnessEffectsAreIndependent'}
           verified = {}
           for report in pathlib.Path('forge-source').glob('**/target/surefire-reports/TEST-*.xml'):
               for case in ET.parse(report).getroot().iter('testcase'):
                   if case.attrib.get('classname','').endswith('.Phase3LiveGameFixtureTest') and case.attrib.get('name') in required:
                       verified.setdefault(case.attrib['name'], []).extend(c.tag for c in case if c.tag in ('failure','error','skipped'))
           assert set(verified) == required and not any(verified.values()), f'Phase 3 fixture gate failed: {verified}'
-          print('Combined suite included and passed all twelve mandatory Phase 3 named cases')
+          print('Combined suite included and passed all thirteen mandatory Phase 3 named cases')
           PY
       - name: Verify live Phase 3 budget and feature gate after regression
         run: |
@@ -211,6 +212,31 @@ jobs:
           javac -cp "$FORGE_CLASSES" -d phase3-test-classes proliferate-ai/phase3/Phase3PlannerBudgetTest.java proliferate-ai/phase3/Phase3RampPolicyBenchmark.java
           java -cp "phase3-test-classes:$FORGE_CLASSES" forge.ai.Phase3PlannerBudgetTest
           java -cp "phase3-test-classes:$FORGE_CLASSES" forge.ai.Phase3RampPolicyBenchmark | tee phase3-policy-scenarios.csv
+      - name: Inventory all skipped test identities and declared reasons
+        if: always()
+        run: |
+          python - <<'PY'
+          import json, pathlib, xml.etree.ElementTree as ET
+          root = pathlib.Path('forge-source')
+          rows = {}
+          for report in sorted(root.glob('**/target/surefire-reports/TEST-*.xml')):
+              for case in ET.parse(report).getroot().iter('testcase'):
+                  skipped = case.find('skipped')
+                  if skipped is None:
+                      continue
+                  key = (case.get('classname', ''), case.get('name', ''))
+                  row = rows.setdefault(key, {'class': key[0], 'test': key[1],
+                                             'reasons': [], 'reports': []})
+                  reason = (skipped.get('message') or skipped.text or '').strip()
+                  if reason and reason not in row['reasons']:
+                      row['reasons'].append(reason)
+                  row['reports'].append(str(report.relative_to(root)))
+          inventory = list(rows.values())
+          pathlib.Path('phase3-skipped-tests.json').write_text(json.dumps(inventory, indent=2) + '\n')
+          print(f'Skipped identities (deduplicated across XML reports): {len(inventory)}')
+          for row in inventory:
+              print(f"{row['class']}.{row['test']} — {row['reasons'] or ['No reason supplied by Surefire']}")
+          PY
       - name: Upload test reports
         if: always()
         uses: actions/upload-artifact@v4
@@ -220,6 +246,7 @@ jobs:
             forge-source/**/target/surefire-reports/
             phase2-overlay/PHASE2-VERIFICATION.json
             phase3-policy-scenarios.csv
+            phase3-skipped-tests.json
           if-no-files-found: warn
       - name: Verify and publish tested source snapshot
         run: python proliferate-ai/phase3/handoff/export_phase3_source.py verify phase3-source-audit

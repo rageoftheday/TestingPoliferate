@@ -1,6 +1,6 @@
 # Phase 3 — Smiles integration handoff
 
-**Target:** Proliferate AI 0.3.4. **Current verified source:** production `3c8f10b` and fixture checkpoint `3ab7f55` (see the checkpoint appended below). Phase 3 is default enabled; the entire acceptance checklist and Smiles target application build remain open.
+**Target:** Proliferate AI 0.3.4. **Current verified source:** production `3c8f10b` and tested source/fixture checkpoint `9c78a6a4` (see the checkpoint appended below). Phase 3 is default enabled; the entire acceptance checklist and Smiles target application build remain open.
 
 ## Current production source map
 
@@ -19,7 +19,7 @@ Copy these shared sources from `proliferate-ai/phase3/` into `forge-ai/src/main/
 ## Reproduce in an isolated checkout
 
 - Java 17, Maven 3.9.x, Python 3.10+; Forge pin `50b6a8fa93451e515a292cabe90690a4a1dbe299`.
-- Follow `.github/workflows/phase3-forge-regression.yml` for pinned archive checkout and verification, source copies, compatibility guards, live test fixture, Xvfb and Maven tests. The archive checkout at `f0a17b17e636f29c034947b3b3be4730ab8ce2e8` avoids raw HTTP availability; do not alter the verified 185-file manifest or skip `apply_phantom_steed_ai_guard.py` / `exclude_steed_revolt_combo.py`.
+- Follow `.github/workflows/phase3-forge-combined.yml` for pinned archive checkout and verification, source copies, compatibility guards, live test fixture, Xvfb and Maven tests. The archive checkout at `f0a17b17e636f29c034947b3b3be4730ab8ce2e8` avoids raw HTTP availability; do not alter the verified 185-file manifest or skip `apply_phantom_steed_ai_guard.py` / `exclude_steed_revolt_combo.py`.
 - Follow `.github/workflows/phase3-paired-live-matches.yml` for the live paired-match fixture and raw output checks. Compare per-seat `SmartAi.setPhase3Enabled(Player, boolean)` on identical decks and seeds; do not globally mutate `SmartAi.test`.
 - Do not overwrite an installed application. A Windows patch ZIP must include a BAT with DRY-RUN/APPLY/ROLLBACK, backups and checksums; this is currently a source handoff.
 
@@ -118,4 +118,10 @@ With the new AiController source overlay, the Phase 2 guard scripts must run **a
 
 - [Paired 51905172365](https://github.com/rageoftheday/TestingPoliferate/actions/runs/51905172365) on `3c8f10b`: 16 natural matches, 48 rows, 1,320 gameplay events, zero classified critical or simulation/event warnings; Commander 5W/11L Phase 3 vs 3W/13L Phase 2, Constructed 4W/4L each. Exploratory only.
 - [Combined 51906917746](https://github.com/rageoftheday/TestingPoliferate/actions/runs/51906917746) on `3ab7f55`: 2,667 tests, zero failures/errors, 11 skipped; all three Untap cases included and passed. Coveted Jewel transfer, draw and simulation isolation regression passed. This supersedes historical exclusion claims for the combined suite only.
-- Use `.github/workflows/phase3-forge-combined.yml` for the complete guarded reconstruction, including all runtime patches. Its new `phase3-tested-source-audit` artifact (pending new CI) exports actual Git-visible source changes against the pinned upstream before build and checks all 185 archived file paths, with original/updated SHA-256 values, new files, deletion notices and a Windows verification launcher. It is a **source audit**, not an installer. Do not apply it to an unverified base. Obtain the matching combined test report artifact, build and test in Smiles' own isolated target application.
+- Use `.github/workflows/phase3-forge-combined.yml` for the complete guarded reconstruction, including all runtime patches. Its new `phase3-tested-source-audit` artifact (published in run 51908372180) exports actual Git-visible source changes against the pinned upstream before build and checks all 185 archived file paths, with original/updated SHA-256 values, new files, deletion notices and a Windows verification launcher. It is a **source audit**, not an installer. Do not apply it to an unverified base. Obtain the matching combined test report artifact below, build and test in Smiles' own isolated target application.
+
+## Verified defender combat and source publication checkpoint
+
+- [Combined run 51908372180](https://github.com/rageoftheday/TestingPoliferate/actions/runs/51908372180) on `9c78a6a4` passed: Maven final summary 2,669 tests, zero failures/errors, 11 skipped (TestSuite 2,670/12 skipped). All three Untap, Encore and twelve named Phase 3 fixtures explicitly passed, including Arcades and High Alert actual legal unblocked attacks dealing four damage from Wall of Omens and restoration of normal restrictions.
+- The tested source audit reported **200 verified source files, zero deletion entries**, [artifact 17896901435](https://github.com/rageoftheday/TestingPoliferate/actions/runs/51908372180/artifacts/17896901435), ZIP SHA-256 `886920eb01afe216aef8a9006185f2a236b2b224fd6e714ae0a84a92aa0da921`. [Combined raw reports 17896284809](https://github.com/rageoftheday/TestingPoliferate/actions/runs/51908372180/artifacts/17896284809). The workflow starts from the pinned Forge commit and checks the immutable Phase 2 source manifest; it publishes the verified changed files plus checksums and verification instructions.
+- Acceptance is **11/21**: source publication is verified for this checkpoint. A further fixture independently checks Rolling Stones attack permission versus Doran toughness damage, and a new Surefire skip-identity inventory records reasons and report origins. These are pending CI; the broader defender and pinned-baseline gates remain open. The source audit is not a Windows installer or proof of Smiles' target build.

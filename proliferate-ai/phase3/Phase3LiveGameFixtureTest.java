@@ -923,6 +923,51 @@ public class Phase3LiveGameFixtureTest extends SimulationTest {
         assertDefenderCombatDamage("High Alert");
     }
 
+    @Test
+    public void defenderPermissionAndToughnessEffectsAreIndependent() {
+        final Game game = initMultiplayerGame(3);
+        final Player attacker = game.getPlayers().get(0);
+        final Player defender = game.getPlayers().get(1);
+        game.getPhaseHandler().devModeSet(PhaseType.COMBAT_DECLARE_ATTACKERS, attacker);
+        for (Player seat : game.getPlayers()) {
+            fillLibrary(seat, 12);
+        }
+        final Card wall = addCard("Wall of Omens", attacker);
+        wall.setSickness(false);
+        final Card doran = addCard("Doran, the Siege Tower", attacker);
+        game.getAction().checkStateEffects(true);
+        AssertJUnit.assertEquals(4, wall.getNetCombatDamage());
+        AssertJUnit.assertFalse("Toughness damage alone is not permission to attack",
+                forge.game.combat.CombatUtil.canAttack(wall, defender));
+        final Card stones = addCard("Rolling Stones", attacker);
+        game.getAction().checkStateEffects(true);
+        AssertJUnit.assertTrue("Rolling Stones grants walls attack permission",
+                forge.game.combat.CombatUtil.canAttack(wall, defender));
+        attacker.getZone(forge.game.zone.ZoneType.Battlefield).remove(doran);
+        game.getAction().checkStateEffects(true);
+        AssertJUnit.assertTrue("Permission persists independently from toughness damage",
+                forge.game.combat.CombatUtil.canAttack(wall, defender));
+        AssertJUnit.assertEquals("Rolling Stones alone does not change damage assignment",
+                0, wall.getNetCombatDamage());
+        final forge.game.combat.Combat combat = new forge.game.combat.Combat(attacker);
+        game.getPhaseHandler().setCombat(combat);
+        combat.addAttacker(wall, defender);
+        AssertJUnit.assertTrue(forge.game.combat.CombatUtil.validateAttackers(combat));
+        final int lifeBefore = defender.getLife();
+        game.getPhaseHandler().devModeSet(PhaseType.COMBAT_DECLARE_BLOCKERS, attacker, false, 1);
+        combat.fireTriggersForUnblockedAttackers(game);
+        game.getPhaseHandler().devModeSet(PhaseType.COMBAT_DAMAGE, attacker, false, 1);
+        AssertJUnit.assertFalse("Zero power means no combat damage is assigned",
+                combat.assignCombatDamage(false));
+        // PhaseHandler skips damage dealing when no damage was assigned.
+        AssertJUnit.assertEquals(lifeBefore, defender.getLife());
+        game.getPhaseHandler().devModeSet(PhaseType.COMBAT_DECLARE_ATTACKERS, attacker);
+        wall.setTapped(false);
+        attacker.getZone(forge.game.zone.ZoneType.Battlefield).remove(stones);
+        game.getAction().checkStateEffects(true);
+        AssertJUnit.assertFalse(forge.game.combat.CombatUtil.canAttack(wall, defender));
+    }
+
     private void assertDefenderCombatDamage(String permissionCard) {
         final Game game = initMultiplayerGame(3);
         final Player attacker = game.getPlayers().get(0);
