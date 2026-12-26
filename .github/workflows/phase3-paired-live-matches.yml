@@ -11,6 +11,7 @@ on:
   push:
     branches:
       - development/proliferate-ai-0.3.4
+      - diagnostics/phase3-zone-correction
     paths:
       - 'proliferate-ai/phase2-smiles/reconstruct_forge_overlay.py'
       - 'proliferate-ai/phase2-smiles/FORGE-INCLUDED-FILES-SHA256.csv'
@@ -126,6 +127,9 @@ jobs:
         run: |
           python proliferate-ai/phase3/control-gain/test_apply_control_gain_choice.py -v
           python proliferate-ai/phase3/control-gain/apply_control_gain_choice.py forge-source
+          python -m unittest discover -s proliferate-ai/phase3/zone-correction -v
+          python proliferate-ai/phase3/zone-correction/apply_zone_correction_logging.py forge-source
+          python proliferate-ai/phase3/zone-correction/apply_zone_correction_logging.py forge-source --check
           grep -Fq 'getMostExpensivePermanentAI(candidates)' forge-source/forge-ai/src/main/java/forge/ai/ability/ControlGainAi.java
           python -m unittest discover -s proliferate-ai/phase3/activator -p 'test_*.py' -v
           python proliferate-ai/phase3/activator/apply_condition_preview_fix.py forge-source
@@ -228,6 +232,28 @@ jobs:
             cat phase3-paired-output/warning-summary.json
             python proliferate-ai/phase3/activator/classify_runtime_warnings.py phase3-paired-output/maven.log --fail-on-activator
           fi
+      - name: Separate live-game and simulation zone corrections
+        if: always()
+        run: |
+          python - <<'PY'
+          import collections, json, re
+          from pathlib import Path
+          output = Path("phase3-paired-output")
+          log = output / "maven.log"
+          if not log.is_file():
+              raise SystemExit("Missing gameplay log")
+          counts = collections.Counter()
+          for line in log.read_text(errors="replace").splitlines():
+              if not line.startswith("Correcting zone for "):
+                  continue
+              match = re.search(r" scope=(live|simulation) from=", line)
+              counts[match.group(1) if match else "unclassified"] += 1
+          report = {key: counts[key] for key in ("live", "simulation", "unclassified")}
+          (output / "zone-scope-summary.json").write_text(json.dumps(report, indent=2) + "\n")
+          print(json.dumps(report, indent=2))
+          if report["unclassified"]:
+              raise SystemExit("Unclassified correction: investigate diagnostic coverage")
+          PY
       - name: Upload raw matches and reports
         if: always()
         uses: actions/upload-artifact@v4
