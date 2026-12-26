@@ -1,0 +1,201 @@
+package forge.ai.simulation;
+
+import forge.ai.SmartAi;
+import forge.game.Game;
+import forge.game.card.Card;
+import forge.game.phase.PhaseType;
+import forge.game.player.Player;
+import forge.game.spellability.SpellAbility;
+import forge.game.zone.ZoneType;
+import org.testng.AssertJUnit;
+import org.testng.annotations.Test;
+
+/** Resolve actual Demonic Tutor searches in copied games through the AI selection controller. */
+public class Phase3TutorDevelopmentTest extends SimulationTest {
+    private void runTutor(boolean tax, boolean rock, boolean dork, boolean moreOpponentLands,
+                          boolean greenMana, String expected) {
+        final Game game = initAndCreateGame();
+        final Player ai = game.getPlayers().get(0);
+        final Player rival = game.getPlayers().get(1);
+        SmartAi.setPhase3Enabled(ai, true);
+        try {
+            game.getPhaseHandler().devModeSet(PhaseType.MAIN1, ai);
+            addCard("Swamp", ai);
+            addCard("Plains", ai);
+            addCard(greenMana ? "Forest" : "Swamp", ai);
+            for (int i = 0; i < (moreOpponentLands ? 4 : 3); i++) {
+                addCard("Island", rival);
+            }
+            fillLibrary(ai, 12);
+            // The Phase 3 Land Tax preference requires a basic land in the legal tutor pool.
+            // Explicitly supply one so this fixture tests an eligible Tax, not a dry library.
+            addCardToZone("Plains", ai, ZoneType.Library);
+            fillLibrary(rival, 12);
+            if (tax) addCardToZone("Land Tax", ai, ZoneType.Library);
+            if (rock) addCardToZone("Sol Ring", ai, ZoneType.Library);
+            if (dork) addCardToZone("Llanowar Elves", ai, ZoneType.Library);
+            final Card tutor = addCardToZone("Demonic Tutor", ai, ZoneType.Hand);
+            game.getAction().checkStateEffects(true);
+            final SpellAbility spell = tutor.getAllPossibleAbilities(ai, true).stream()
+                    .filter(SpellAbility::isSpell).findFirst().orElseThrow();
+            spell.setActivatingPlayer(ai);
+            final int libraryBefore = ai.getCardsIn(ZoneType.Library).size();
+            final GameSimulator rollout = GameSimulator.forRollout(game, ai, false);
+            AssertJUnit.assertTrue("Actual tutor must be paid for and resolve", rollout.applySpellAbility(spell));
+            final Player copiedAi = rollout.getSimulatedAiPlayer();
+            AssertJUnit.assertEquals(1, copiedAi.getCardsIn(ZoneType.Hand).size());
+            final Card selected = copiedAi.getCardsIn(ZoneType.Hand).getFirst();
+            if (expected == null) {
+                AssertJUnit.assertTrue("No affordable development card; recover the land drop", selected.isLand());
+            } else {
+                AssertJUnit.assertEquals(expected, selected.getName());
+            }
+            AssertJUnit.assertEquals(libraryBefore - 1, copiedAi.getCardsIn(ZoneType.Library).size());
+            AssertJUnit.assertEquals(libraryBefore, ai.getCardsIn(ZoneType.Library).size());
+            AssertJUnit.assertTrue(tutor.isInZone(ZoneType.Hand));
+        } finally {
+            SmartAi.clearPhase3Override(ai);
+        }
+    }
+
+    @Test(timeOut = 60000)
+    public void liveTutorDevelopmentPreferenceRespectsAvailabilityAndColor() {
+        runTutor(true, true, true, true, true, "Land Tax");
+        runTutor(true, true, true, false, true, "Sol Ring");
+        runTutor(false, true, true, true, true, "Sol Ring");
+        runTutor(false, false, true, true, true, "Llanowar Elves");
+        runTutor(false, false, true, true, false, null);
+    }
+
+    private void runLandTaxUpkeep(int basics, boolean opponentAhead, int expected) {
+        final Game game = initAndCreateGame();
+        final Player ai = game.getPlayers().get(0);
+        final Player rival = game.getPlayers().get(1);
+        SmartAi.setPhase3Enabled(ai, true);
+        try {
+            game.getPhaseHandler().devModeSet(PhaseType.UNTAP, ai);
+            addCard("Plains", ai);
+            addCard("Island", rival);
+            if (opponentAhead) addCard("Island", rival);
+            final Card tax = addCard("Land Tax", ai);
+            for (int i = 0; i < basics; i++) {
+                addCardToZone(i % 2 == 0 ? "Plains" : "Swamp", ai, ZoneType.Library);
+            }
+            for (int i = 0; i < 6; i++) {
+                addCardToZone("Runeclaw Bear", ai, ZoneType.Library);
+            }
+            fillLibrary(rival, 12);
+            game.getAction().checkStateEffects(true);
+            final int libraryBefore = ai.getCardsIn(ZoneType.Library).size();
+            AssertJUnit.assertTrue(game.getPhaseHandler().devAdvanceToPhase(
+                    PhaseType.UPKEEP, () -> GameSimulator.resolveStack(game, rival)));
+            game.getStack().addAllTriggeredAbilitiesToStack();
+            if (opponentAhead) {
+                AssertJUnit.assertFalse("Land Tax must really trigger", game.getStack().isEmpty());
+                AssertJUnit.assertEquals(tax.getId(), game.getStack().peekAbility().getHostCard().getId());
+            }
+            GameSimulator.resolveStack(game, rival);
+            AssertJUnit.assertEquals("Get three basics when possible; fewer only when fewer exist", expected,
+                    ai.getCardsIn(ZoneType.Hand).size());
+            AssertJUnit.assertTrue(ai.getCardsIn(ZoneType.Hand).stream().allMatch(Card::isBasicLand));
+            AssertJUnit.assertEquals(libraryBefore - expected, ai.getCardsIn(ZoneType.Library).size());
+            AssertJUnit.assertTrue(game.getStack().isEmpty());
+        } finally {
+            SmartAi.clearPhase3Override(ai);
+        }
+    }
+
+    @Test(timeOut = 60000)
+    public void landTypeEffectsDoNotMakeLibraryNonbasicLandsBasic() {
+        for (String landTypeEffect : new String[] {
+                "Prismatic Omen", "Dryad of the Ilysian Grove",
+                "Yavimaya, Cradle of Growth", "Urborg, Tomb of Yawgmoth"}) {
+            final Game game = initAndCreateGame();
+            final Player ai = game.getPlayers().get(0);
+            final Player rival = game.getPlayers().get(1);
+            SmartAi.setPhase3Enabled(ai, true);
+            try {
+                game.getPhaseHandler().devModeSet(PhaseType.UNTAP, ai);
+                addCard("Plains", ai);
+                addCard("Island", rival);
+                addCard("Island", rival);
+                addCard(landTypeEffect, ai);
+                addCard("Land Tax", ai);
+                // A real basic ensures a useful optional trigger; nonbasics must remain ineligible.
+                addCardToZone("Plains", ai, ZoneType.Library);
+                addCardToZone("Fabled Passage", ai, ZoneType.Library);
+                addCardToZone("Evolving Wilds", ai, ZoneType.Library);
+                addCardToZone("Field of the Dead", ai, ZoneType.Library);
+                for (int i = 0; i < 6; i++) {
+                    addCardToZone("Runeclaw Bear", ai, ZoneType.Library);
+                }
+                // This negative fixture verifies the live library-zone type state directly.
+                // The separate positive upkeep fixture proves Land Tax searches and resolves.
+                // An optional upkeep trigger is not guaranteed to be put on the stack by AI.
+                game.getAction().checkStateEffects(true);
+                AssertJUnit.assertEquals(1, ai.getCardsIn(ZoneType.Library).stream()
+                        .filter(Card::isBasicLand).count());
+                AssertJUnit.assertTrue(landTypeEffect + " must not make Fabled Passage basic",
+                        ai.getCardsIn(ZoneType.Library).stream()
+                                .filter(c -> "Fabled Passage".equals(c.getName()))
+                                .noneMatch(Card::isBasicLand));
+                AssertJUnit.assertTrue(landTypeEffect + " must not make Evolving Wilds basic",
+                        ai.getCardsIn(ZoneType.Library).stream()
+                                .filter(c -> "Evolving Wilds".equals(c.getName()))
+                                .noneMatch(Card::isBasicLand));
+                AssertJUnit.assertTrue(landTypeEffect + " must not make Field of the Dead basic",
+                        ai.getCardsIn(ZoneType.Library).stream()
+                                .filter(c -> "Field of the Dead".equals(c.getName()))
+                                .noneMatch(Card::isBasicLand));
+            } finally {
+                SmartAi.clearPhase3Override(ai);
+            }
+        }
+    }
+
+    @Test(timeOut = 60000)
+    public void rootpathPurifierMakesLibraryNonbasicLandsEligibleForLandTax() {
+        final Game game = initAndCreateGame();
+        final Player ai = game.getPlayers().get(0);
+        final Player rival = game.getPlayers().get(1);
+        SmartAi.setPhase3Enabled(ai, true);
+        try {
+            game.getPhaseHandler().devModeSet(PhaseType.UNTAP, ai);
+            addCard("Plains", ai);
+            addCard("Island", rival);
+            addCard("Island", rival);
+            addCard("Rootpath Purifier", ai);
+            final Card tax = addCard("Land Tax", ai);
+            addCardToZone("Fabled Passage", ai, ZoneType.Library);
+            addCardToZone("Evolving Wilds", ai, ZoneType.Library);
+            addCardToZone("Field of the Dead", ai, ZoneType.Library);
+            for (int i = 0; i < 6; i++) {
+                addCardToZone("Runeclaw Bear", ai, ZoneType.Library);
+            }
+            fillLibrary(rival, 12);
+            game.getAction().checkStateEffects(true);
+            AssertJUnit.assertTrue(game.getPhaseHandler().devAdvanceToPhase(
+                    PhaseType.UPKEEP, () -> GameSimulator.resolveStack(game, rival)));
+            game.getStack().addAllTriggeredAbilitiesToStack();
+            AssertJUnit.assertFalse("Land Tax should trigger with opponent ahead", game.getStack().isEmpty());
+            AssertJUnit.assertEquals(tax.getId(), game.getStack().peekAbility().getHostCard().getId());
+            GameSimulator.resolveStack(game, rival);
+            AssertJUnit.assertEquals("Rootpath Purifier should make three nonbasic land cards searchable",
+                    3, ai.getCardsIn(ZoneType.Hand).size());
+            AssertJUnit.assertTrue("Only land cards should be found",
+                    ai.getCardsIn(ZoneType.Hand).stream().allMatch(Card::isLand));
+            AssertJUnit.assertTrue(game.getStack().isEmpty());
+        } finally {
+            SmartAi.clearPhase3Override(ai);
+        }
+    }
+
+    @Test(timeOut = 60000)
+    public void landTaxResolvesLegalBasicLandQuantityAtUpkeep() {
+        runLandTaxUpkeep(4, true, 3);
+        runLandTaxUpkeep(2, true, 2);
+        runLandTaxUpkeep(1, true, 1);
+        runLandTaxUpkeep(0, true, 0);
+        runLandTaxUpkeep(4, false, 0);
+    }
+}
