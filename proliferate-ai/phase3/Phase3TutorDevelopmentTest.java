@@ -69,16 +69,25 @@ public class Phase3TutorDevelopmentTest extends SimulationTest {
     }
 
     private void runLandTaxUpkeep(int basics, boolean opponentAhead, int expected) {
+        runLandTaxUpkeep(basics, opponentAhead, expected, 0, false, null, true);
+    }
+
+    private void runLandTaxUpkeep(int basics, boolean opponentAhead, int expected,
+                                  int initialHand, boolean handHasLand, String effect, boolean phase3) {
         final Game game = initAndCreateGame();
         final Player ai = game.getPlayers().get(0);
         final Player rival = game.getPlayers().get(1);
-        SmartAi.setPhase3Enabled(ai, true);
+        SmartAi.setPhase3Enabled(ai, phase3);
         try {
             game.getPhaseHandler().devModeSet(PhaseType.UNTAP, ai);
             addCard("Plains", ai);
             addCard("Island", rival);
             if (opponentAhead) addCard("Island", rival);
+            if (effect != null) addCard(effect, ai);
             final Card tax = addCard("Land Tax", ai);
+            for (int i = 0; i < initialHand; i++) {
+                addCardToZone(i == 0 && handHasLand ? "Plains" : "Runeclaw Bear", ai, ZoneType.Hand);
+            }
             for (int i = 0; i < basics; i++) {
                 addCardToZone(i % 2 == 0 ? "Plains" : "Swamp", ai, ZoneType.Library);
             }
@@ -96,9 +105,10 @@ public class Phase3TutorDevelopmentTest extends SimulationTest {
                 AssertJUnit.assertEquals(tax.getId(), game.getStack().peekAbility().getHostCard().getId());
             }
             GameSimulator.resolveStack(game, rival);
-            AssertJUnit.assertEquals("Get three basics when possible; fewer only when fewer exist", expected,
+            AssertJUnit.assertEquals("Actual optional search quantity", initialHand + expected,
                     ai.getCardsIn(ZoneType.Hand).size());
-            AssertJUnit.assertTrue(ai.getCardsIn(ZoneType.Hand).stream().allMatch(Card::isBasicLand));
+            AssertJUnit.assertEquals("Search must only add legal basic lands", expected + (handHasLand ? 1L : 0L),
+                    ai.getCardsIn(ZoneType.Hand).stream().filter(Card::isBasicLand).count());
             AssertJUnit.assertEquals(libraryBefore - expected, ai.getCardsIn(ZoneType.Library).size());
             AssertJUnit.assertTrue(game.getStack().isEmpty());
         } finally {
@@ -289,5 +299,13 @@ public class Phase3TutorDevelopmentTest extends SimulationTest {
         runLandTaxUpkeep(1, true, 1);
         runLandTaxUpkeep(0, true, 0);
         runLandTaxUpkeep(4, false, 0);
+        // Six nonland cards, normal draw, one land play: only one additional land fits.
+        runLandTaxUpkeep(4, true, 1, 6, false, null, true);
+        // Dryad allows two land plays, both of which should be stocked.
+        runLandTaxUpkeep(4, true, 2, 6, false, "Dryad of the Ilysian Grove", true);
+        // Spellbook removes the hand limit; the AI can freely search for three.
+        runLandTaxUpkeep(4, true, 3, 6, false, "Spellbook", true);
+        // The Phase 2 policy remains unchanged.
+        runLandTaxUpkeep(4, true, 3, 6, false, null, false);
     }
 }
