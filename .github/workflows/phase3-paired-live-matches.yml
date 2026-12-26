@@ -9,7 +9,7 @@ on:
         type: number
         default: 4
       seed_base:
-        description: "First seed for the matched block (50000 original, 50004 independent)"
+        description: "First seed for the matched block (50000 original, 50004 or 50012 independent)"
         required: true
         type: number
         default: 50000
@@ -56,7 +56,7 @@ jobs:
     timeout-minutes: 120
     env:
       PHASE3_PAIRS: ${{ inputs.pairs || 4 }}
-      PHASE3_SEED_BASE: ${{ inputs.seed_base || (github.ref_name == 'integration/phase3-counter-priority-reconciled' && 50004 || 50000) }}
+      PHASE3_SEED_BASE: ${{ inputs.seed_base || (github.ref_name == 'development/proliferate-ai-0.3.4' && 50012 || github.ref_name == 'integration/phase3-counter-priority-reconciled' && 50004 || 50000) }}
     steps:
       - uses: actions/checkout@v4
         with:
