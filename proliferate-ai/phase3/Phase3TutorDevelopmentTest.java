@@ -106,6 +106,43 @@ public class Phase3TutorDevelopmentTest extends SimulationTest {
     }
 
     @Test(timeOut = 60000)
+    public void rootpathPurifierMakesLibraryNonbasicLandsEligibleForLandTax() {
+        final Game game = initAndCreateGame();
+        final Player ai = game.getPlayers().get(0);
+        final Player rival = game.getPlayers().get(1);
+        SmartAi.setPhase3Enabled(ai, true);
+        try {
+            game.getPhaseHandler().devModeSet(PhaseType.UNTAP, ai);
+            addCard("Plains", ai);
+            addCard("Island", rival);
+            addCard("Island", rival);
+            addCard("Rootpath Purifier", ai);
+            final Card tax = addCard("Land Tax", ai);
+            addCardToZone("Fabled Passage", ai, ZoneType.Library);
+            addCardToZone("Evolving Wilds", ai, ZoneType.Library);
+            addCardToZone("Field of the Dead", ai, ZoneType.Library);
+            for (int i = 0; i < 6; i++) {
+                addCardToZone("Runeclaw Bear", ai, ZoneType.Library);
+            }
+            fillLibrary(rival, 12);
+            game.getAction().checkStateEffects(true);
+            AssertJUnit.assertTrue(game.getPhaseHandler().devAdvanceToPhase(
+                    PhaseType.UPKEEP, () -> GameSimulator.resolveStack(game, rival)));
+            game.getStack().addAllTriggeredAbilitiesToStack();
+            AssertJUnit.assertFalse("Land Tax should trigger with opponent ahead", game.getStack().isEmpty());
+            AssertJUnit.assertEquals(tax.getId(), game.getStack().peekAbility().getHostCard().getId());
+            GameSimulator.resolveStack(game, rival);
+            AssertJUnit.assertEquals("Rootpath Purifier should make three nonbasic land cards searchable",
+                    3, ai.getCardsIn(ZoneType.Hand).size());
+            AssertJUnit.assertTrue("Only land cards should be found",
+                    ai.getCardsIn(ZoneType.Hand).stream().allMatch(Card::isLand));
+            AssertJUnit.assertTrue(game.getStack().isEmpty());
+        } finally {
+            SmartAi.clearPhase3Override(ai);
+        }
+    }
+
+    @Test(timeOut = 60000)
     public void landTaxResolvesLegalBasicLandQuantityAtUpkeep() {
         runLandTaxUpkeep(4, true, 3);
         runLandTaxUpkeep(2, true, 2);
