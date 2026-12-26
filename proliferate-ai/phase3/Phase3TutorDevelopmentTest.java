@@ -109,6 +109,7 @@ public class Phase3TutorDevelopmentTest extends SimulationTest {
     public void landTaxResolvesLegalBasicLandQuantityAtUpkeep() {
         runLandTaxUpkeep(4, true, 3);
         runLandTaxUpkeep(2, true, 2);
+        runLandTaxUpkeep(1, true, 1);
         runLandTaxUpkeep(0, true, 0);
         runLandTaxUpkeep(4, false, 0);
     }
