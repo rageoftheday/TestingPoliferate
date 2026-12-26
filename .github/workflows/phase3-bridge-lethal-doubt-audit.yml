@@ -1,0 +1,119 @@
+name: Phase 3 archived bridge lethal doubt audit
+on:
+  push:
+    branches:
+      - audit/phase3-bridge-lethal-doubt
+    paths:
+      - '.github/workflows/phase3-bridge-lethal-doubt-audit.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  bridge-lethal-doubt:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - name: Check out only archived bridge harness and synthetic decks
+        uses: actions/checkout@v4
+        with:
+          ref: f0a17b17e636f29c034947b3b3be4730ab8ce2e8
+          path: desktop-snapshot
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            Poliferate-Patches/0.3.4/ai-survival-20261223-132011-f66e4bd5/Proliferate-main/bridge/Launcher.java
+            Poliferate-Patches/0.3.4/ai-survival-20261223-132011-f66e4bd5/Proliferate-main/bridge/src/
+            Poliferate-Patches/0.3.4/ai-survival-20261223-132011-f66e4bd5/Proliferate-main/bridge/test/
+            Poliferate-Patches/0.3.4/ai-survival-20261223-132011-f66e4bd5/Proliferate-main/bridge/scenarios/
+            Poliferate-Patches/0.3.4/ai-survival-20261223-132011-f66e4bd5/Proliferate-main/bridge/web/
+            Poliferate-Patches/0.3.4/ai-survival-20261223-132011-f66e4bd5/Proliferate-main/engine/decks/
+            Poliferate-Patches/0.3.4/ai-survival-20261223-132011-f66e4bd5/Proliferate-main/release.properties
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Download exact postmerge tested source payload
+        uses: actions/download-artifact@v4
+        with:
+          name: phase3-tested-source-audit
+          run-id: 51996057960
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: source-audit
+      - name: Verify archived harness and tested source manifest
+        shell: bash
+        run: |
+          set -euo pipefail
+          archived=desktop-snapshot/Poliferate-Patches/0.3.4/ai-survival-20261223-132011-f66e4bd5/Proliferate-main
+          mkdir -p bridge-audit/bridge bridge-audit/engine audit-output
+          for pair in \
+            '2602d9b27ad5fa5a1feac61792c0edb13be6d622 bridge/Launcher.java' \
+            'cb6dea673777d423aed41f97f308e9e267ee8f71 bridge/test/mtgar/bridge/LiveTests.java' \
+            '8f4196701e2f1d82111321ff59a2498c96a992e7 bridge/test/mtgar/bridge/LethalDoubtTests.java' \
+            'b6048958103951a9dd82242ea6a351c9039afc92 bridge/src/mtgar/bridge/Lethal.java'; do
+            read -r want file <<< "$pair"
+            test "$(git hash-object "$archived/$file")" = "$want"
+            printf '%s  %s\n' "$want" "$file" | tee -a audit-output/bridge-blob-pins.txt
+          done
+          cp "$archived/bridge/Launcher.java" bridge-audit/bridge/
+          for directory in src test scenarios web; do
+            test -d "$archived/bridge/$directory"
+            cp -a "$archived/bridge/$directory" bridge-audit/bridge/
+          done
+          cp -a "$archived/engine/decks" bridge-audit/engine/
+          cp "$archived/release.properties" bridge-audit/
+          test ! -e bridge-audit/my-decks
+          printf '%s  %s\n' 9416ce059e6856354247b712f2065a1ac9e8c01cb712cec8c1112c54ecf7aed1 source-audit/SHA256.csv | sha256sum -c -
+          python source-audit/export_phase3_source.py verify source-audit
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          meta = json.loads(Path('source-audit/SOURCE-INFO.json').read_text())
+          assert meta['project_revision'] == '5ef5c773a0d0a98d611c541d790f639dd82a4a41'
+          assert meta['forge_pin'] == '50b6a8fa93451e515a292cabe90690a4a1dbe299'
+          assert meta['file_count'] == 204 and meta['phase2_manifest_entries_checked'] == 185
+          PY
+          cp source-audit/SOURCE-INFO.json audit-output/
+      - name: Build exact pinned Forge with the verified overlay
+        shell: bash
+        run: |
+          set -euo pipefail
+          for attempt in 1 2 3; do
+            rm -rf bridge-audit/engine/forge
+            if git -c core.autocrlf=false -c core.eol=lf -c http.version=HTTP/1.1 clone --filter=blob:none --no-checkout https://github.com/Card-Forge/forge.git bridge-audit/engine/forge && git -C bridge-audit/engine/forge -c core.autocrlf=false -c core.eol=lf checkout 50b6a8fa93451e515a292cabe90690a4a1dbe299; then
+              break
+            fi
+            sleep 10
+          done
+          test "$(git -C bridge-audit/engine/forge rev-parse HEAD)" = 50b6a8fa93451e515a292cabe90690a4a1dbe299
+          python source-audit/apply_phase3_source.py dry-run bridge-audit/engine/forge source-backup
+          python source-audit/apply_phase3_source.py apply bridge-audit/engine/forge source-backup
+          (cd bridge-audit/engine/forge && mvn -B -pl forge-gui-desktop -am -DskipTests package) 2>&1 | tee audit-output/forge-package.log
+          find bridge-audit/engine/forge/forge-gui-desktop/target -maxdepth 1 -name '*-jar-with-dependencies.jar' -print -quit | grep .
+      - name: Run all four archived lethal doubt bridge tests
+        shell: bash
+        run: |
+          set -euo pipefail
+          command -v xvfb-run
+          cd bridge-audit
+          timeout 40m xvfb-run -a java bridge/Launcher.java test lethalDoubt lethalDoubtFirst lethalDoubtStolen lethalDoubtCost 2>&1 | tee ../audit-output/bridge-live-tests.log
+          for case in lethalDoubt lethalDoubtFirst lethalDoubtStolen lethalDoubtCost; do
+            grep -F "PASS $case (" ../audit-output/bridge-live-tests.log
+          done
+          grep -F 'SKIPPED TESTS: 0 ' ../audit-output/bridge-live-tests.log
+          grep -F 'ALL EXECUTED LIVE TESTS PASSED' ../audit-output/bridge-live-tests.log
+          ! grep -E '^FAIL |^FAILED TESTS:|^THE TEST PROCESS ENDED DURING' ../audit-output/bridge-live-tests.log
+      - name: Upload bridge audit evidence even on failure
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: phase3-archived-bridge-lethal-doubt
+          path: |
+            audit-output/
+            bridge-audit/bridge/out/test-live-forge.log
+          if-no-files-found: warn
