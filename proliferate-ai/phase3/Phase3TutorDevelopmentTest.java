@@ -121,6 +121,8 @@ public class Phase3TutorDevelopmentTest extends SimulationTest {
                 addCard("Island", rival);
                 addCard(landTypeEffect, ai);
                 final Card tax = addCard("Land Tax", ai);
+                // A real basic ensures a useful optional trigger; nonbasics must remain ineligible.
+                addCardToZone("Plains", ai, ZoneType.Library);
                 addCardToZone("Fabled Passage", ai, ZoneType.Library);
                 addCardToZone("Evolving Wilds", ai, ZoneType.Library);
                 addCardToZone("Field of the Dead", ai, ZoneType.Library);
@@ -137,7 +139,8 @@ public class Phase3TutorDevelopmentTest extends SimulationTest {
                 AssertJUnit.assertEquals(tax.getId(), game.getStack().peekAbility().getHostCard().getId());
                 GameSimulator.resolveStack(game, rival);
                 AssertJUnit.assertEquals(landTypeEffect + " must not make library nonbasics searchable",
-                        0, ai.getCardsIn(ZoneType.Hand).size());
+                        1, ai.getCardsIn(ZoneType.Hand).size());
+                AssertJUnit.assertEquals("Plains", ai.getCardsIn(ZoneType.Hand).getFirst().getName());
                 AssertJUnit.assertTrue(game.getStack().isEmpty());
             } finally {
                 SmartAi.clearPhase3Override(ai);
