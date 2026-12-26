@@ -1699,4 +1699,72 @@ public class Phase3LiveGameFixtureTest extends SimulationTest {
         AssertJUnit.assertNotNull("Another player's pending spell survives elimination", copy.getStack().peekAbility());
         AssertJUnit.assertEquals(3, first.getPlayers().size());
     }
+
+    @Test
+    public void phasedOutCurrentTargetRejectedBeforeRolloutPayment() {
+        final Game game = initMultiplayerGame(3);
+        final Player ai = game.getPlayers().get(0);
+        final Player rival = game.getPlayers().get(1);
+        game.getPhaseHandler().devModeSet(PhaseType.MAIN1, ai);
+        for (Player seat : game.getPlayers()) {
+            fillLibrary(seat, 12);
+        }
+        final Card swampOne = addCard("Swamp", ai);
+        final Card swampTwo = addCard("Swamp", ai);
+        final Card bear = addCard("Runeclaw Bear", rival);
+        final Card removal = addCardToZone("Doom Blade", ai, forge.game.zone.ZoneType.Hand);
+        game.getAction().checkStateEffects(true);
+        final forge.game.spellability.SpellAbility spell = removal.getAllPossibleAbilities(ai, true).stream()
+                .filter(sa -> sa.isSpell() && sa.getApi() == forge.game.ability.ApiType.Destroy)
+                .findFirst().orElseThrow();
+        spell.setActivatingPlayer(ai);
+        AssertJUnit.assertTrue(spell.canTarget(bear));
+        spell.resetTargets();
+        spell.getTargets().add(bear);
+        final long timestamp = bear.getGameTimestamp();
+        bear.phase(false);
+        AssertJUnit.assertTrue(bear.isPhasedOut());
+        AssertJUnit.assertEquals(timestamp, bear.getGameTimestamp());
+        AssertJUnit.assertNotNull("Phased-out object still exists by ID", game.findById(bear.getId()));
+        AssertJUnit.assertFalse("Phased-out object cannot be targeted", bear.canBeTargetedBy(spell));
+        final GameSimulator rollout = GameSimulator.forRollout(game, ai, false);
+        AssertJUnit.assertFalse("The previously selected target is no longer legal",
+                rollout.applySpellAbility(spell));
+        final Game copy = rollout.getSimulatedGameState();
+        AssertJUnit.assertFalse(copy.findById(swampOne.getId()).isTapped());
+        AssertJUnit.assertFalse(copy.findById(swampTwo.getId()).isTapped());
+        AssertJUnit.assertTrue(copy.findById(removal.getId()).isInZone(forge.game.zone.ZoneType.Hand));
+        AssertJUnit.assertTrue(copy.getStack().isEmpty());
+    }
+
+    @Test
+    public void wrongZoneTargetRejectedBeforeRolloutPayment() {
+        final Game game = initMultiplayerGame(3);
+        final Player ai = game.getPlayers().get(0);
+        final Player rival = game.getPlayers().get(1);
+        game.getPhaseHandler().devModeSet(PhaseType.MAIN1, ai);
+        for (Player seat : game.getPlayers()) {
+            fillLibrary(seat, 12);
+        }
+        final Card swampOne = addCard("Swamp", ai);
+        final Card swampTwo = addCard("Swamp", ai);
+        final Card bear = addCardToZone("Runeclaw Bear", rival, forge.game.zone.ZoneType.Hand);
+        final Card removal = addCardToZone("Doom Blade", ai, forge.game.zone.ZoneType.Hand);
+        game.getAction().checkStateEffects(true);
+        final forge.game.spellability.SpellAbility spell = removal.getAllPossibleAbilities(ai, true).stream()
+                .filter(sa -> sa.isSpell() && sa.getApi() == forge.game.ability.ApiType.Destroy)
+                .findFirst().orElseThrow();
+        spell.setActivatingPlayer(ai);
+        AssertJUnit.assertFalse(spell.canTarget(bear));
+        spell.resetTargets();
+        spell.getTargets().add(bear);
+        final GameSimulator rollout = GameSimulator.forRollout(game, ai, false);
+        AssertJUnit.assertFalse("Matching ID is not sufficient for a legal target",
+                rollout.applySpellAbility(spell));
+        final Game copy = rollout.getSimulatedGameState();
+        AssertJUnit.assertFalse(copy.findById(swampOne.getId()).isTapped());
+        AssertJUnit.assertFalse(copy.findById(swampTwo.getId()).isTapped());
+        AssertJUnit.assertTrue(copy.findById(removal.getId()).isInZone(forge.game.zone.ZoneType.Hand));
+        AssertJUnit.assertTrue(copy.getStack().isEmpty());
+    }
 }
