@@ -1,10 +1,40 @@
 # Phase 3 — Smiles integration handoff
 
-**Target:** Proliferate AI 0.3.4. **Current verified source:** merged runtime `5ef5c773a0d0a98d611c541d790f639dd82a4a41` (PR #34). Phase 3 is default enabled; 15/21 acceptance gates verified. Smiles target-application build remains open.
+**Target:** Proliferate AI 0.3.4. **Current independently verified source:** `478a2c8c33967b1da8bbbc5e4da0799e3f264193` (development branch). Phase 3 default enabled; 15/21 acceptance gates verified. Smiles target-app build remains open.
 
 ## Current integration delivery — December 26
 
-Use the **post-merge tested source snapshot**, not earlier checkpoint files or a mixture of versions.
+Use this complete source snapshot, not a mixture of older files. The newer `dbdad761` fetch-tempo policy is deliberately excluded until its gameplay certification completes.
+
+| Item | Verified reference |
+|---|---|
+| Tested source revision | [478a2c8](https://github.com/rageoftheday/TestingPoliferate/commit/478a2c8c33967b1da8bbbc5e4da0799e3f264193) |
+| Source archive | [17941345983](https://github.com/rageoftheday/TestingPoliferate/actions/runs/52022253482/artifacts/17941345983) |
+| Source ZIP SHA-256 | `b6623faa9702f8e25718df49d7fe91f04bc9aea6668a9cc26b83f32e5f5dceef` |
+| Payload manifest SHA-256 | `240d7f5441ee54661edcee3aa26232b60163d7038dba1b00d2a4ae4018708e6c` |
+| Inventory | 210 files (184 modified, 26 added, zero deleted), 185 archived Phase 2 paths checked |
+| Raw regression reports | [17939984687](https://github.com/rageoftheday/TestingPoliferate/actions/runs/52022253482/artifacts/17939984687) · SHA-256 `c63adef4c03d9623e36a330c011d2fc47b7ab97cea0fb41609892935435b9560` |
+| Runtime compile / parity | [52022529484](https://github.com/rageoftheday/TestingPoliferate/actions/runs/52022529484), 27 commands matched; no runtime edits in parity repair |
+| Runtime paired | [52021808878](https://github.com/rageoftheday/TestingPoliferate/actions/runs/52021808878) passed on Land Tax source `a383fcb4`; later Oracle revision changes GUI test metadata only |
+
+Downloaded source and reports; ZIP hashes, all 210 manifest-listed files' SHA-256 and lengths, exact payload/manifest path equality, and raw XML were independently checked. Module counts: forge-ai 53, forge-game 57, forge-core 5, forge-gui 81, forge-gui-desktop 14. Compared to verified 204-file `5ef5c773` snapshot, there are six new payload paths and two updated paths; **no removed paths**. New to the cumulative manifest (not necessarily new upstream files):
+
+- `forge-game/src/main/java/forge/game/ability/effects/ChangeZoneEffect.java`
+- `forge-game/src/main/java/forge/game/player/PlayerController.java`
+- `forge-gui-desktop/src/test/java/forge/ai/simulation/Phase3RepeatableBlinkTest.java`
+- `forge-gui-desktop/src/test/java/forge/ai/simulation/Phase3TutorDevelopmentTest.java`
+- `forge-gui/src/test/java/forge/player/HumanControlledGame.java`
+- `forge-gui/src/test/java/forge/player/PlayerControllerHumanShould.java`
+
+Updated payloads: `forge-ai/src/main/java/forge/ai/PlayerControllerAi.java` and `forge-ai/src/main/java/forge/ai/ability/ChangeZoneAi.java`. The archive contains all earlier verified changes too, with a complete SHA256.csv manifest and source metadata.
+
+**Additions since the older archive:** actual guarded tutor-to-hand development preference; Land Tax hand-cap/extra-land-play/unlimited-hand-size selection, Rootpath Purifier library basic-supertype fixture, battlefield land-type and Lantern/Orrery production/spending fixtures, repeatable Closet/Roon blink regressions, and explicit synthetic GUI Oracle metadata correction. The full combined regression produced 2,701 desktop XML entries, zero failures/errors, 12 skips; game 23 and GUI 28, zero failures/errors/skips. All targeted named gates passed. Paired Land Tax run completed 16 natural games with zero critical or simulation/event diagnostic lines; outcomes were mixed and do not establish general superiority.
+
+**Apply safely:** Java 17, Maven, Python 3, Git. Extract the source ZIP separately. Use exactly Forge pin `50b6a8fa93451e515a292cabe90690a4a1dbe299`, clean checkout with `core.autocrlf=false` and `core.eol=lf` before checkout. Run `VERIFY-SOURCE.bat`, then `DRY-RUN-SOURCE.bat <clean checkout> <new external backup directory>`, then `APPLY-SOURCE.bat` with the same arguments only if dry run passes. On rollback use `ROLLBACK-SOURCE.bat`; it refuses unexpected source changes. Linux combined CI ran the actual 210-file source round-trip. Prior Windows verification was for a 200-file archive, not this archive. No overwriting installed games or already-overlaid trees. Match the tested revision's combined workflow for the Maven/Xvfb build. Smiles must independently build and verify target-app behavior, including bridge/Firesong legacy scope. See the [acceptance checklist](PHASE3-100-PERCENT-ACCEPTANCE.md) and [gameplay evidence](PHASE3-BEHAVIOR-EVIDENCE.md).
+
+## Historical PR #34 delivery (superseded — retain for rollback/reference)
+
+This was the earlier post-merge tested source snapshot. Use the current delivery above for new integration work.
 
 | Item | Verified reference |
 |---|---|
@@ -27,7 +57,7 @@ Downloaded both postmerge artifacts and independently verified ZIP hashes and so
 
 ## Historical production overlay map (earlier checkpoint; use the complete verified archive above)
 
-For manually reconstructing the earlier checkpoint, use the matching pinned workflow and archive. The current delivery above is the authoritative complete inventory. Reconstruct the immutable Phase 2 archive first, then copy these overlay files from `proliferate-ai/phase2-smiles/forge-overlay/` to the identical paths in the isolated Forge checkout:
+For manually reconstructing the earlier checkpoint, use the matching pinned workflow and archive. The current 210-file delivery above is the authoritative complete inventory. Reconstruct the immutable Phase 2 archive first, then copy these overlay files from `proliferate-ai/phase2-smiles/forge-overlay/` to the identical paths in the isolated Forge checkout:
 
 - `forge-ai/src/main/java/forge/ai/SmartAi.java` — default-enabled Phase 3, seat-local comparison, survival/ramp and tax urgency.
 - `forge-ai/src/main/java/forge/ai/Phase3Planner.java` — eligible combined attack pressure and individual commander damage; candidate individual lethal opponent preference.

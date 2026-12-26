@@ -2,7 +2,15 @@
 
 Last audited: 2026-12-26. This is a companion to [the authoritative acceptance checklist](PHASE3-100-PERCENT-ACCEPTANCE.md), not another percentage or a certification.
 
-## Reproducible evidence
+## Current scope update — verified through December 26
+
+- [Combined 52022253482](https://github.com/rageoftheday/TestingPoliferate/actions/runs/52022253482), independently inspected [raw reports 17939984687](https://github.com/rageoftheday/TestingPoliferate/actions/runs/52022253482/artifacts/17939984687): 2,701 desktop entries, zero failures/errors, 12 skips; GUI 28 and game 23 pass. Full source delivery is the [current Smiles handoff](SMILES-PHASE3-INTEGRATION-HANDOFF.md).
+- **Tutor and repeatable blink**: PR #37 merged earlier drafts #35/#36 and actual tutor, Closet and Roon regressions passed. Actual guarded Land Tax quantity policy subsequently passed [52021808870](https://github.com/rageoftheday/TestingPoliferate/actions/runs/52021808870): one land at six nonland hand cards, two with Dryad, three with Spellbook, Phase 2 unchanged. Rootpath Purifier, library-zone negative tests, continuous battlefield mana types, Lantern actual production and Orrery spending permission all verified. Broader tutor/combo/land sequencing and cost choices remain open; fetch-tempo policy still pending gameplay tests.
+- **Paired Land Tax run 52021808878:** 16 natural games, zero critical/simulation diagnostic lines; Commander 2 P3-better/2 P2-better/12 tied, Constructed 0 P3-better/2 P2-better/6 tied. Reused seed 50012–50015; these mixed results do not certify no regression.
+- **Diagnostics:** original synthetic Oracle warning lines resolved in the GUI harness with 0 remaining on the verified run; negative-target logs retained. Converted ability and network stress opt-ins and the animated-manland pump skip remain to be addressed or explicitly scoped.
+- The historical table below is retained for prior evidence; its references to drafts #35/#36 and pending Land Tax scope are superseded by this update.
+
+## Reproducible evidence (historical baseline)
 
 The merged PR #32 combined suite [51989330819](https://github.com/rageoftheday/TestingPoliferate/actions/runs/51989330819) is the baseline for this table. Independently inspected raw JUnit XML in [reports 17928251637](https://github.com/rageoftheday/TestingPoliferate/actions/runs/51989330819/artifacts/17928251637), ZIP SHA-256 `b27a64faa151ae52919486e223e6b19f7e3ca5d01a992eb4390989f79e456828`. Desktop: 2,694 case entries, zero failures/errors, 12 skip entries (11 distinct identities). All 62 cases in `Phase3LiveGameFixtureTest`, 8 `BasicBlockTests`, 7 `TutorPlanTest`, 14 `FlatMonteCarloStormTest`, 2 `Phase3XCostReducerTest` and 3 `UntapStepCastTest` passed without skips. These are representative verified cases, not universal strategic coverage.
 
