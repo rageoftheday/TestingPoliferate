@@ -6,6 +6,7 @@ on:
     branches:
       - development/proliferate-ai-0.3.4
       - fix/phase3-trample-excess-choice
+      - fix/phase3-live-tutor-development
       - integration/phase3-counter-priority-reconciled
       - ci/phase3-runtime-parity
     paths:
@@ -173,6 +174,8 @@ jobs:
           python proliferate-ai/phase3/activator/apply_garruk_draw_preview.py forge-source --check
           python proliferate-ai/phase3/activator/apply_trample_excess_choice.py forge-source
           python proliferate-ai/phase3/activator/apply_trample_excess_choice.py forge-source --check
+          python proliferate-ai/phase3/activator/apply_phase3_tutor_development.py forge-source
+          python proliferate-ai/phase3/activator/apply_phase3_tutor_development.py forge-source --check
           grep -Fq 'public boolean confirmAction(' forge-source/forge-ai/src/main/java/forge/ai/ability/PermanentCreatureAi.java
           grep -Fq 'SVar:X:Targeted$CardPower' forge-source/forge-gui/res/cardsfolder/u/unleash_fury.txt
           ! grep -Fq 'Did not have activator set in SpellAbilityRestriction.canPlay()' forge-source/forge-game/src/main/java/forge/game/spellability/SpellAbilityRestriction.java
