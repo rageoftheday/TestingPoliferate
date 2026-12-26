@@ -123,6 +123,9 @@ jobs:
           python -m unittest discover -s proliferate-ai/phase3/activator -p 'test_*.py' -v
           python proliferate-ai/phase3/activator/apply_condition_preview_fix.py forge-source
           python proliferate-ai/phase3/activator/apply_condition_preview_fix.py forge-source --check
+          python proliferate-ai/phase3/activator/apply_restriction_warning_fix.py forge-source
+          python proliferate-ai/phase3/activator/apply_restriction_warning_fix.py forge-source --check
+          ! grep -Fq 'Did not have activator set in SpellAbilityRestriction.canPlay()' forge-source/forge-game/src/main/java/forge/game/spellability/SpellAbilityRestriction.java
           ! grep -Fq 'Did not have activator set in SpellAbility_Condition.checkConditions()' forge-source/forge-game/src/main/java/forge/game/spellability/SpellAbilityCondition.java
       - name: Install dedicated match fixture
         run: cp proliferate-ai/phase3/Phase3PairedDuelTest.java forge-source/forge-gui-desktop/src/test/java/forge/ai/simulation/Phase3PairedDuelTest.java
