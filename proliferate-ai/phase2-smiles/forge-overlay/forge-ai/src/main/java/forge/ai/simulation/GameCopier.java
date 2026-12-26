@@ -720,8 +720,31 @@ public class GameCopier {
             result = (T) cardMap.get(o);
             if (result != null) {
                 return result;
-            } else {
-                System.out.println("Couldn't map " + o + "/" + System.identityHashCode(o));
+            }
+            // Forge may hand the picker a different Java Card instance representing
+            // the same zone object (for example an LKI reference to a creature).
+            // Only recover when the original card ID is unique among copied cards,
+            // and its owner and zone agree. Never guess across zone changes.
+            final Card requested = (Card) o;
+            if (requested.getZone() != null) {
+                Card recovered = null;
+                for (final Map.Entry<Card, Card> entry : cardMap.entrySet()) {
+                    final Card source = entry.getKey();
+                    if (source.getId() != requested.getId()
+                            || source.getZone() != requested.getZone()
+                            || source.getOwner() != requested.getOwner()) {
+                        continue;
+                    }
+                    if (recovered != null) {
+                        // Ambiguous identities must remain an explicit simulation error.
+                        throw new IllegalStateException("Ambiguous copied card identity: "
+                                + requested.getName() + " id=" + requested.getId());
+                    }
+                    recovered = entry.getValue();
+                }
+                if (recovered != null) {
+                    return (T) recovered;
+                }
             }
         } else if (o instanceof Player) {
             result = (T) playerMap.get(o);
