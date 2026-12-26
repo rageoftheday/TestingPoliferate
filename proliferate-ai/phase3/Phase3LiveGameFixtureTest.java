@@ -914,6 +914,66 @@ public class Phase3LiveGameFixtureTest extends SimulationTest {
                 Phase3Planner.rampSafe(ai));
     }
     @Test
+    public void arcadesDefenderDealsToughnessCombatDamage() {
+        assertDefenderCombatDamage("Arcades, the Strategist");
+    }
+
+    @Test
+    public void highAlertDefenderDealsToughnessCombatDamage() {
+        assertDefenderCombatDamage("High Alert");
+    }
+
+    private void assertDefenderCombatDamage(String permissionCard) {
+        final Game game = initMultiplayerGame(3);
+        final Player attacker = game.getPlayers().get(0);
+        final Player defender = game.getPlayers().get(1);
+        game.getPhaseHandler().devModeSet(PhaseType.COMBAT_DECLARE_ATTACKERS, attacker);
+        for (Player seat : game.getPlayers()) {
+            fillLibrary(seat, 12);
+        }
+        final Card wall = addCard("Wall of Omens", attacker);
+        wall.setSickness(false);
+        game.getAction().checkStateEffects(true);
+        AssertJUnit.assertFalse("Defender alone cannot attack",
+                forge.game.combat.CombatUtil.canAttack(wall, defender));
+        AssertJUnit.assertEquals("Wall normally assigns zero combat damage",
+                0, wall.getNetCombatDamage());
+
+        final Card permission = addCard(permissionCard, attacker);
+        game.getAction().checkStateEffects(true);
+        AssertJUnit.assertTrue("The continuous effect permits a defender to attack",
+                forge.game.combat.CombatUtil.canAttack(wall, defender));
+        AssertJUnit.assertEquals("The continuous effect uses toughness for damage",
+                4, wall.getNetCombatDamage());
+
+        final forge.game.combat.Combat combat = new forge.game.combat.Combat(attacker);
+        game.getPhaseHandler().setCombat(combat);
+        combat.addAttacker(wall, defender);
+        AssertJUnit.assertTrue("The declared attack is legal under Forge constraints",
+                forge.game.combat.CombatUtil.validateAttackers(combat));
+        final int lifeBefore = defender.getLife();
+        game.getPhaseHandler().devModeSet(PhaseType.COMBAT_DECLARE_BLOCKERS, attacker, false, 1);
+        combat.fireTriggersForUnblockedAttackers(game);
+        AssertJUnit.assertTrue("The wall is unblocked", combat.isUnblocked(wall));
+        game.getPhaseHandler().devModeSet(PhaseType.COMBAT_DAMAGE, attacker, false, 1);
+        AssertJUnit.assertTrue("Forge assigned regular combat damage", combat.assignCombatDamage(false));
+        combat.dealAssignedDamage();
+        AssertJUnit.assertEquals("Actual combat reduces defending player's life by toughness",
+                lifeBefore - 4, defender.getLife());
+
+        // Re-establish a declaration context so the result cannot be explained
+        // by the ordinary restriction on attacking after declare attackers.
+        game.getPhaseHandler().devModeSet(PhaseType.COMBAT_DECLARE_ATTACKERS, attacker);
+        wall.setTapped(false);
+        attacker.getZone(forge.game.zone.ZoneType.Battlefield).remove(permission);
+        game.getAction().checkStateEffects(true);
+        AssertJUnit.assertFalse("Removing permission restores defender restriction",
+                forge.game.combat.CombatUtil.canAttack(wall, defender));
+        AssertJUnit.assertEquals("Removing permission restores power-based damage",
+                0, wall.getNetCombatDamage());
+    }
+
+    @Test
     public void multiplayerDefendersDoNotInflateOtherRivalsThreat() {
         Game game = initMultiplayerGame(4);
         Player ai = game.getPlayers().get(0);
