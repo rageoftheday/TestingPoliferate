@@ -70,9 +70,11 @@ public final class MultiplayerThreatModel {
                     + 90 * Math.max(0, Math.min(1, o.comboUrgency()))
                     + 7 * damage / ourLife
                     + 5 * Math.min(1, (already + commander) / 21)
-                    + 0.7 * Math.max(0, o.availableMana())
-                    + 0.5 * Math.max(0, o.cardsInHand())
-                    - 0.25 * Math.max(0, o.vulnerability());
+                    // Resource pressure is bounded: a very large mana pool or hand
+                    // cannot drown out a near-certain publicly observed combo.
+                    + 0.7 * Math.min(20, Math.max(0, o.availableMana()))
+                    + 0.5 * Math.min(20, Math.max(0, o.cardsInHand()))
+                    - 0.25 * Math.min(20, Math.max(0, o.vulnerability()));
             if (!Double.isFinite(score)) {
                 throw new IllegalArgumentException("Non-finite threat score for " + o.id());
             }
