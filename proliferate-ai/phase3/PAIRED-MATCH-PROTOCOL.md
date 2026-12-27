@@ -56,3 +56,22 @@ The verifier checks all seed blocks, source and workflow provenance, exact forma
 | Constructed | Phase 3 | 254 | 170 | 0 | 657 |
 
 Coverage: **1,556 attack declarations, 1,002 empty declarations**; absence of narrow lethal-estimate events is not proof that no lethal was missed. Broader legal attack/stack alternatives and response options are not exhaustively recorded. No acceptance scope was reduced.
+
+## December 27 independent seed comparison
+
+Downloaded and counted results.csv and events.csv from [50012–50023](https://github.com/rageoftheday/TestingPoliferate/actions/runs/52081213022/artifacts/17965358345) and [50024–50035](https://github.com/rageoftheday/TestingPoliferate/actions/runs/52150674933/artifacts/17993491078). Between revisions 19e5814 and 5a2a726 only documentation, regression fixture ordering and workflow configuration changed. The paired runtime was unchanged. Each sample contains 48 games, 144 seat records and 432 verified counter comparisons. Seat observations within one game are dependent.
+
+| Seeds | Format | Phase | W/L/D | Censored | Mean last surviving turn | Mean peak mana sources | Mean combat damage taken | Mean spells |
+|---|---|---|---|---|---|---|---|---|
+| 50012–23 | Commander | 2 | 13/33/0 | 2 | 39.40 | 9.35 | 28.12 | 11.92 |
+| 50012–23 | Commander | 3 | 10/36/0 | 2 | 39.44 | 9.21 | 31.52 | 11.73 |
+| 50012–23 | Constructed | 2 | 12/12/0 | 0 | 21.42 | 8.54 | 15.46 | 13.88 |
+| 50012–23 | Constructed | 3 | 12/12/0 | 0 | 21.42 | 8.54 | 15.25 | 13.88 |
+| 50024–35 | Commander | 2 | 12/36/0 | 0 | 39.69 | 9.77 | 37.19 | 13.31 |
+| 50024–35 | Commander | 3 | 12/36/0 | 0 | 40.52 | 10.23 | 31.71 | 13.73 |
+| 50024–35 | Constructed | 2 | 11/13/0 | 0 | 17.12 | 7.00 | 14.17 | 9.75 |
+| 50024–35 | Constructed | 3 | 13/11/0 | 0 | 17.12 | 6.92 | 12.46 | 9.83 |
+
+Means include observed censored rows. Across both samples, natural seat wins were 22/94 vs 25/94 in Commander and 25/48 vs 23/48 in Constructed (Phase 3 first). Results vary by seed block. Keep format preservation open.
+
+The traces contain 22,596 events including 7,947 Monte Carlo decisions, 656 response decisions within those, 2,982 attack declarations and 1,936 empty declarations. Zero open-board estimates were flagged. This cannot rule out missed wins from partial attacks, blockers, stack interactions or commander damage. Retain the broader decision-analysis gate.
