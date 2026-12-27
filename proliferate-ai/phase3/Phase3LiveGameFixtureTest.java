@@ -2270,4 +2270,34 @@ public class Phase3LiveGameFixtureTest extends SimulationTest {
             SmartAi.clearPhase3Override(ai);
         }
     }
+
+    @Test
+    public void enterTheGodEternalsRequiresBothCreatureAndPlayerTargets() {
+        final Game game = initAndCreateGame();
+        final Player ai = game.getPlayers().get(0);
+        final Player opponent = game.getPlayers().get(1);
+        game.getPhaseHandler().devModeSet(PhaseType.MAIN1, ai);
+        fillLibrary(ai, 12);
+        fillLibrary(opponent, 12);
+        final Card atarka = addCard("Atarka, World Render", opponent);
+        final Card card = addCardToZone("Enter the God-Eternals", ai, forge.game.zone.ZoneType.Hand);
+        final forge.game.spellability.SpellAbility spell = card.getAllPossibleAbilities(ai, true)
+                .stream().filter(forge.game.spellability.SpellAbility::isSpell).findFirst().orElseThrow();
+        spell.setActivatingPlayer(ai);
+        AssertJUnit.assertTrue("Creature target must be legal", spell.canTarget(atarka));
+        // Target restrictions for the mill effect belong to the chained sub-ability.
+        // A creature-only target is insufficient to put this spell on the stack.
+        final forge.game.spellability.SpellAbility mill = spell.getSubAbility();
+        AssertJUnit.assertNotNull("The mill effect requires its own target player", mill);
+        AssertJUnit.assertTrue("Player target must be legal", mill.canTarget(opponent));
+        spell.resetTargets();
+        mill.resetTargets();
+        spell.getTargets().add(atarka);
+        AssertJUnit.assertFalse("Creature-only selection must not be accepted as fully targeted",
+                mill.isTargetNumberValid());
+        mill.getTargets().add(opponent);
+        AssertJUnit.assertTrue("Creature target valid", spell.isTargetNumberValid());
+        AssertJUnit.assertTrue("Mill target valid", mill.isTargetNumberValid());
+    }
+
 }
