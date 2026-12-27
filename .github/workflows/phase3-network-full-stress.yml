@@ -1,0 +1,18 @@
+name: Phase 3 full network stress and log analysis
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - development/proliferate-ai-0.3.4
+    paths:
+      - '.github/workflows/phase3-network-full-stress.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  full-audit:
+    uses: ./.github/workflows/phase3-forge-combined.yml
+    with:
+      network_full: true

@@ -7,9 +7,16 @@ on:
         description: "Also run bounded opt-in network stress tests after the ordinary regression"
         type: boolean
         default: false
+      network_full:
+        description: "Run the fixed 10-game, full 100-game and real-log analysis audit"
+        type: boolean
+        default: false
   workflow_call:
     inputs:
       network_stress:
+        type: boolean
+        default: false
+      network_full:
         type: boolean
         default: false
   # Run the combined certification for integration PRs as well as branch pushes.
@@ -69,7 +76,7 @@ permissions:
 jobs:
   regression:
     runs-on: ubuntu-latest
-    timeout-minutes: 120
+    timeout-minutes: ${{ inputs.network_full && 180 || 120 }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -496,4 +503,82 @@ jobs:
           path: |
             phase3-network-stress/
             forge-source/forge-gui-desktop/target/surefire-reports/
+          if-no-files-found: warn
+
+      - name: Run fixed quick and full comprehensive network stress tests
+        id: network_full
+        if: inputs.network_full
+        working-directory: forge-source
+        run: |
+          set -o pipefail
+          out="$GITHUB_WORKSPACE/phase3-network-full"
+          mkdir -p "$out"
+          touch "$out/start-marker"
+          # Keep the upstream fixed 10-game and default 100-game sample sizes
+          # and original assertions. Only bound the comprehensive concurrency.
+          for method in runQuickDeltaSyncTest runComprehensiveDeltaSyncTest; do
+            rm -rf forge-gui-desktop/target/surefire-reports
+            status=0
+            xvfb-run -a -s '-screen 0 1920x1080x24' mvn -B -ntp -pl forge-gui-desktop -am test \
+              "-Dtest=NetworkPlayIntegrationTest#$method" -DfailIfNoTests=false \
+              -Dsurefire.failIfNoSpecifiedTests=false -Drun.stress.tests=true \
+              -Dtest.batchSize=4 2>&1 | tee "$out/$method.log" || status=$?
+            if [ -d forge-gui-desktop/target/surefire-reports ]; then
+              cp -a forge-gui-desktop/target/surefire-reports "$out/$method-reports"
+            fi
+            if [ "$status" -ne 0 ]; then exit "$status"; fi
+          done
+      - name: Analyze an actual network delta log from this audit
+        id: network_analysis
+        if: inputs.network_full
+        working-directory: forge-source
+        run: |
+          set -o pipefail
+          out="$GITHUB_WORKSPACE/phase3-network-full"
+          test -d "$HOME/.forge/networklogs"
+          while IFS= read -r -d '' log; do
+            if grep -q 'DeltaSync' "$log"; then
+              cp "$log" "$out/analysis-input.log"
+              printf '%s\n' "$log" > "$out/analysis-input-path.txt"
+              break
+            fi
+          done < <(find "$HOME/.forge/networklogs" -type f \( -name '*.log' -o -name '*.txt' \) -newer "$out/start-marker" -print0)
+          test -s "$out/analysis-input.log"
+          rm -rf forge-gui-desktop/target/surefire-reports
+          status=0
+          xvfb-run -a -s '-screen 0 1920x1080x24' mvn -B -ntp -pl forge-gui-desktop -am test \
+            '-Dtest=NetworkPlayIntegrationTest#analyzeLog' -DfailIfNoTests=false \
+            -Dsurefire.failIfNoSpecifiedTests=false -Drun.stress.tests=true \
+            "-Dlog.input=$out/analysis-input.log" "-Dlog.output=$out/network-log-analysis.md" \
+            2>&1 | tee "$out/analyzeLog.log" || status=$?
+          if [ -d forge-gui-desktop/target/surefire-reports ]; then
+            cp -a forge-gui-desktop/target/surefire-reports "$out/analyzeLog-reports"
+          fi
+          if [ "$status" -ne 0 ]; then exit "$status"; fi
+          test -s "$out/network-log-analysis.md"
+      - name: Verify all three remaining opt-in network test identities
+        if: inputs.network_full
+        run: |
+          python - <<'PY'
+          import pathlib, xml.etree.ElementTree as ET
+          root = pathlib.Path('phase3-network-full')
+          required = {'runQuickDeltaSyncTest', 'runComprehensiveDeltaSyncTest', 'analyzeLog'}
+          for name in required:
+              matches = []
+              for report in (root / (name + '-reports')).glob('TEST-*.xml'):
+                  for case in ET.parse(report).getroot().iter('testcase'):
+                      if case.get('classname', '').endswith('.NetworkPlayIntegrationTest') and case.get('name') == name:
+                          matches.append([c.tag for c in case if c.tag in ('failure', 'error', 'skipped')])
+              assert matches and not any(matches), (name, matches)
+          print('All three remaining opt-in network identities ran and passed')
+          PY
+      - name: Upload full network stress logs and independent reports
+        if: always() && inputs.network_full && (steps.network_full.outcome == 'success' || steps.network_full.outcome == 'failure' || steps.network_full.outcome == 'cancelled')
+        uses: actions/upload-artifact@v4
+        with:
+          name: phase3-network-stress-full
+          path: |
+            phase3-network-full/
+            ~/.forge/networklogs/
+          include-hidden-files: true
           if-no-files-found: warn
