@@ -2346,4 +2346,54 @@ public class Phase3LiveGameFixtureTest extends SimulationTest {
     }
 
 
+    @Test
+    public void landlessVintageBaubleReceivesNormalHeuristicDevelopment() {
+        final Game game = initAndCreateGame();
+        final Player ai = game.getPlayers().get(1);
+        final Player opponent = game.getPlayers().get(0);
+        game.getPhaseHandler().devModeSet(PhaseType.MAIN2, ai);
+        fillLibrary(ai, 12);
+        fillLibrary(opponent, 12);
+        // Exact seven-card Red Prison hand recorded in failed historical run 51742383075.
+        final Card bauble = addCardToZone("Urza's Bauble", ai, forge.game.zone.ZoneType.Hand);
+        for (String name : java.util.List.of("Unholy Heat", "Sunset Saboteur", "Price of Progress",
+                "Orcish Bowmasters", "Unearth", "Moonshadow")) {
+            addCardToZone(name, ai, forge.game.zone.ZoneType.Hand);
+        }
+        game.AI_FLAT_MONTE_CARLO = true;
+        game.AI_TIMEOUT = 10;
+        game.getAction().checkStateEffects(true);
+        final forge.ai.AiController brain = ((forge.ai.PlayerControllerAi) ai.getController()).getAi();
+        brain.setUseSimulation(null);
+        final forge.game.spellability.SpellAbility free = bauble.getAllPossibleAbilities(ai, true)
+                .stream().filter(forge.game.spellability.SpellAbility::isSpell).findFirst().orElseThrow();
+        free.setActivatingPlayer(ai);
+        AssertJUnit.assertTrue("Exercise the actual Flat Monte Carlo decision path", brain.flatMonteCarloActive());
+        try {
+            SmartAi.setPhase3Enabled(ai, false);
+            AssertJUnit.assertTrue("Phase 2 keeps its discovery-only policy", brain.isFlatMcOnlyPlay(free));
+            SmartAi.setPhase3Enabled(ai, true);
+            AssertJUnit.assertFalse("Phase 3 can approve obvious zero-mana development without discovery",
+                    brain.isFlatMcOnlyPlay(free));
+            final java.util.List<forge.game.spellability.SpellAbility> choice = brain.chooseSpellAbilityToPlay();
+            AssertJUnit.assertNotNull("Do not pass a landless turn with the legal free artifact", choice);
+            AssertJUnit.assertFalse(choice.isEmpty());
+            AssertJUnit.assertEquals(bauble.getId(), choice.get(0).getHostCard().getId());
+            final GameSimulator rollout = GameSimulator.forRollout(game, ai, false);
+            AssertJUnit.assertTrue("Actually play the chosen free spell", rollout.applySpellAbility(choice.get(0)));
+            AssertJUnit.assertTrue(rollout.getSimulatedGameState().findById(bauble.getId()).isInPlay());
+            AssertJUnit.assertTrue(bauble.isInZone(forge.game.zone.ZoneType.Hand));
+
+            // A real tax must still prevent the zero-mana player from casting.
+            addCard("Sphere of Resistance", opponent);
+            game.getAction().checkStateEffects(true);
+            AssertJUnit.assertFalse(forge.ai.ComputerUtilMana.canPayManaCost(free, ai, 0, false));
+            final java.util.List<forge.game.spellability.SpellAbility> taxed = brain.chooseSpellAbilityToPlay();
+            AssertJUnit.assertTrue("No free cast through an unaffordable tax",
+                    taxed == null || taxed.stream().noneMatch(sa -> sa.getHostCard().getId() == bauble.getId()));
+        } finally {
+            SmartAi.clearPhase3Override(ai);
+        }
+    }
+
 }

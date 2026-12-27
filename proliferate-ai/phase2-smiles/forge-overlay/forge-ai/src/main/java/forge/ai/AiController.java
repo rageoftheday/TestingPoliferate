@@ -3039,7 +3039,31 @@ public class AiController {
         final Card h = sa == null ? null : sa.getHostCard();
         return h != null && ComputerUtilCard.isCardRemAIDeck(h) && flatMonteCarloActive()
                 && !deckPlan(player).combos.isKeyCard(h) && !TutorPlan.hasPlanTarget(player, sa)
+                && !landlessBaubleDevelopment(sa)
                 && !ComputerUtilAbility.isCommanderCastFromCommandZone(sa); // Proliferate: the commander is always a real play
+    }
+
+    /**
+     * A landless opening hand with no board can stall if its only free
+     * development is a bauble marked AI:RemoveDeck:All. In the second main
+     * phase let the normal heuristic approve these two free slowtrips, rather
+     * than leaving them exclusively to optional discovery/rollout scoring.
+     * The regular decision loop still checks timing, costs, taxes, cast
+     * penalties, combo reservations and the final legality guard.
+     */
+    private boolean landlessBaubleDevelopment(final SpellAbility sa) {
+        final Card host = sa.getHostCard();
+        return SmartAi.on(player, SmartAi.PHASE3)
+                && sa.isSpell() && host.isInZone(ZoneType.Hand)
+                && ("Urza's Bauble".equals(host.getName()) || "Mishra's Bauble".equals(host.getName()))
+                && sa.getPayCosts() != null && sa.getPayCosts().isFree()
+                && !sa.usesTargeting()
+                && game.getPhaseHandler().is(PhaseType.MAIN2)
+                && game.getPhaseHandler().isPlayerTurn(player) && game.getStack().isEmpty()
+                && player.getCardsIn(ZoneType.Battlefield).isEmpty()
+                && !player.getCardsIn(ZoneType.Hand).anyMatch(CardPredicates.LANDS)
+                && player.getCardsIn(ZoneType.Library).size() > 1
+                && ComputerUtilMana.getAvailableManaEstimate(player) == 0;
     }
 
     /**
