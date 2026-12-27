@@ -2,6 +2,16 @@ name: Phase 3 Forge combined regression (Untap included)
 
 on:
   workflow_dispatch:
+    inputs:
+      network_stress:
+        description: "Also run bounded opt-in network stress tests after the ordinary regression"
+        type: boolean
+        default: false
+  workflow_call:
+    inputs:
+      network_stress:
+        type: boolean
+        default: false
   # Run the combined certification for integration PRs as well as branch pushes.
   pull_request:
     branches:
@@ -446,3 +456,42 @@ jobs:
           path: phase3-source-audit/
           include-hidden-files: true
           if-no-files-found: error
+
+      - name: Run bounded opt-in multiplayer network stress audit
+        id: network_stress
+        if: inputs.network_stress
+        working-directory: forge-source
+        run: |
+          # The ordinary regression and immutable source artifacts have already
+          # been uploaded. These reports are a separate audit, never replacements.
+          mkdir -p "$GITHUB_WORKSPACE/phase3-network-stress"
+          rm -rf forge-gui-desktop/target/surefire-reports
+          set -o pipefail
+          xvfb-run -a -s '-screen 0 1920x1080x24' mvn -B -ntp -pl forge-gui-desktop -am test \
+            '-Dtest=NetworkPlayIntegrationTest#testUnifiedHarnessLocalMode+testConfigurableSequential+testConfigurableParallel' \
+            -DfailIfNoTests=false -Dsurefire.failIfNoSpecifiedTests=false -Drun.stress.tests=true \
+            -Dtest.2pGames=1 -Dtest.3pGames=1 -Dtest.4pGames=1 -Dtest.batchSize=2 -Dtest.timeoutMs=180000 \
+            2>&1 | tee "$GITHUB_WORKSPACE/phase3-network-stress/maven.log"
+      - name: Verify bounded network stress identities
+        if: inputs.network_stress
+        run: |
+          python - <<'PY'
+          import pathlib, xml.etree.ElementTree as ET
+          required = {'testUnifiedHarnessLocalMode', 'testConfigurableSequential', 'testConfigurableParallel'}
+          seen = {}
+          for path in pathlib.Path('forge-source/forge-gui-desktop/target/surefire-reports').glob('TEST-*.xml'):
+              for case in ET.parse(path).getroot().iter('testcase'):
+                  if case.get('classname', '').endswith('.NetworkPlayIntegrationTest') and case.get('name') in required:
+                      seen.setdefault(case.get('name'), []).extend(c.tag for c in case if c.tag in ('failure','error','skipped'))
+          assert set(seen) == required and not any(seen.values()), seen
+          print('All three bounded opt-in network stress identities passed')
+          PY
+      - name: Upload separate bounded network stress reports
+        if: always() && inputs.network_stress && (steps.network_stress.outcome == 'success' || steps.network_stress.outcome == 'failure')
+        uses: actions/upload-artifact@v4
+        with:
+          name: phase3-network-stress-bounded
+          path: |
+            phase3-network-stress/
+            forge-source/forge-gui-desktop/target/surefire-reports/
+          if-no-files-found: warn
