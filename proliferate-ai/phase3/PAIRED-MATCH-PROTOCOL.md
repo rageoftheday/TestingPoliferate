@@ -75,3 +75,20 @@ Downloaded and counted results.csv and events.csv from [50012–50023](https://g
 Means include observed censored rows. Across both samples, natural seat wins were 22/94 vs 25/94 in Commander and 25/48 vs 23/48 in Constructed (Phase 3 first). Results vary by seed block. Keep format preservation open.
 
 The traces contain 22,596 events including 7,947 Monte Carlo decisions, 656 response decisions within those, 2,982 attack declarations and 1,936 empty declarations. Zero open-board estimates were flagged. This cannot rule out missed wins from partial attacks, blockers, stack interactions or commander damage. Retain the broader decision-analysis gate.
+
+## Held attacker review, December 27
+
+[Run 52153851969](https://github.com/rageoftheday/TestingPoliferate/actions/runs/52153851969) on e5fe921 passed all three blocks and reconciliation. [Raw artifact 17994523253](https://github.com/rageoftheday/TestingPoliferate/actions/runs/52153851969/artifacts/17994523253) repeats seeds 50024–50035. Do not count these as additional independent seeds.
+
+HELD_ATTACK_LETHAL_ESTIMATE keeps every chosen attack and tests adding one untaxed creature against a player. It checks attack constraints, excludes damage with a potential blocker or known prevention, and separately compares projected damage against life or the original commander's accumulated damage. The life check supplements the prior empty-declaration check. Commander checks include empty declarations.
+
+The 48 games yielded 144 seats, 10,748 events, 3,719 picker decisions and 1,457 attack declarations (964 empty and 493 nonempty). Neither detector flagged a candidate. Synthetic verifier checks accepted 17 plus 4 and rejected 17 plus 3 at the commander threshold. A positive in-engine fixture is still needed. Joint changes to multiple attackers, attack taxes, spells and responses can change outcomes outside this measurement.
+
+| Format | Policy | W/L/D | Mean last surviving turn | Mean peak mana sources |
+|---|---|---|---|---|
+| Commander | Phase 2 | 11/37/0 | 39.98 | 9.67 |
+| Commander | Phase 3 | 13/35/0 | 40.85 | 10.25 |
+| Constructed | Phase 2 | 13/11/0 | 17.38 | 6.92 |
+| Constructed | Phase 3 | 11/13/0 | 17.38 | 6.96 |
+
+No seats were censored. The Constructed result reversed from the prior run on these seeds. Preserve both results and keep format non-regression open.
