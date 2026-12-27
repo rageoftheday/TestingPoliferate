@@ -25,9 +25,10 @@ public final class Phase3Planner {
     /**
      * Avoid investing in mana acceleration if opponents collectively threaten
      * a third of life or one can deal lethal creature damage next turn.
-     * Uses Forge's next-turn attack eligibility check, but deliberately does
-     * not model blockers, combat tricks, noncombat damage or opponents choosing
-     * to attack each other. This can overestimate danger in multiplayer games.
+     * Uses Forge's next-turn attack eligibility check. In a duel only, credit
+     * distinct, untapped, non-mana blockers that can safely absorb a simple
+     * nontrampling attack. Multiplayer retains the conservative unblocked
+     * budget; combat tricks, noncombat damage and attack choices remain uncertain.
      * The existing Forge AI remains responsible for legality and combat.
      */
     public static boolean rampSafe(final Player ai) {
@@ -38,14 +39,18 @@ public final class Phase3Planner {
             return false;
         }
         long combinedDamage = 0;
+        final boolean duel = ai.getOpponents().size() == 1 && ai.getGame().getRegisteredPlayers().size() == 2;
         for (final Player opponent : ai.getOpponents()) {
-            long potentialDamage = 0;
+            final List<Card> attackers = new ArrayList<>();
             for (final Card creature : opponent.getCreaturesInPlay()) {
                 if (creature.getNetCombatDamage() > 0
                         && ComputerUtilCombat.canAttackNextTurn(creature, ai)) {
-                    potentialDamage = saturatedAdd(potentialDamage, projectedUnblockedCombatDamage(creature));
+                    attackers.add(creature);
                 }
             }
+            final long potentialDamage = duel ? duelPressureWithStableBlockers(ai, attackers)
+                    : attackers.stream().mapToLong(Phase3Planner::projectedUnblockedCombatDamage)
+                        .reduce(0L, Phase3Planner::saturatedAdd);
             combinedDamage = saturatedAdd(combinedDamage, potentialDamage);
             if (!damageBudgetSafe(ai.getLife(), combinedDamage)) {
                 return false;
@@ -54,6 +59,53 @@ public final class Phase3Planner {
         // Multiplayer: several individually nonlethal attacks can collectively
         // threaten survival. Reserve ramp for boards with a safer damage budget.
         return damageBudgetSafe(ai.getLife(), combinedDamage);
+    }
+
+    /**
+     * Limited duel-only survival estimate. Each existing blocker is credited at
+     * most once. Do not assume a mana creature stays untapped after paying for
+     * development, or that a trade, chump, menace block or trample is harmless.
+     * This screens ramp only; actual blocking/assignment stays with Forge.
+     */
+    private static long duelPressureWithStableBlockers(final Player ai, final List<Card> attackers) {
+        final List<Card> blockers = new ArrayList<>();
+        for (final Card card : ai.getCreaturesInPlay()) {
+            if (!card.isTapped() && !card.isPhasedOut() && card.getManaAbilities().isEmpty()
+                    && card.getMustBlockCards().isEmpty()
+                    && forge.game.combat.CombatUtil.canBlock(card)) {
+                blockers.add(card);
+            }
+        }
+        attackers.sort(java.util.Comparator.comparingLong(Phase3Planner::projectedUnblockedCombatDamage)
+                .reversed().thenComparingInt(Card::getId));
+        blockers.sort(java.util.Comparator.comparingInt(Card::getNetToughness).thenComparingInt(Card::getId));
+        long damage = 0;
+        for (final Card attacker : attackers) {
+            final long projected = projectedUnblockedCombatDamage(attacker);
+            Card shield = null;
+            if (!attacker.hasKeyword(forge.game.keyword.Keyword.TRAMPLE)
+                    && !attacker.hasKeyword(forge.game.keyword.Keyword.DEATHTOUCH)
+                    && !attacker.hasKeyword(forge.game.keyword.Keyword.INFECT)
+                    && !attacker.hasKeyword(forge.game.keyword.Keyword.WITHER)
+                    && !forge.game.staticability.StaticAbilityAssignCombatDamageAsUnblocked.assignCombatDamageAsUnblocked(attacker)
+                    && !forge.game.staticability.StaticAbilityAssignCombatDamageAsUnblocked.assignCombatDamageAsUnblocked(attacker, false)
+                    && forge.game.combat.CombatUtil.canAttackerBeBlockedWithAmount(attacker, 1, ai)) {
+                for (final Card blocker : blockers) {
+                    if ((long) blocker.getNetToughness() - blocker.getDamage() > projected
+                            && forge.game.combat.CombatUtil.canBlock(attacker, blocker)
+                            && forge.game.combat.CombatUtil.getBlockCost(ai.getGame(), blocker, attacker) == null) {
+                        shield = blocker;
+                        break;
+                    }
+                }
+            }
+            if (shield == null) {
+                damage = saturatedAdd(damage, projected);
+            } else {
+                blockers.remove(shield);
+            }
+        }
+        return damage;
     }
 
     /**

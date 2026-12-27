@@ -871,6 +871,62 @@ public class Phase3LiveGameFixtureTest extends SimulationTest {
     }
 
     @Test
+    public void duelRampCreditsDistinctStableNonManaBlockersOnly() throws Exception {
+        final Game game = initAndCreateGame();
+        final Player ai = game.getPlayers().get(1);
+        final Player rival = game.getPlayers().get(0);
+        game.getPhaseHandler().devModeSet(PhaseType.MAIN1, ai);
+        final Card rock = addCard("Sol Ring", ai);
+        addCardToZone("Colossal Dreadmaw", ai, forge.game.zone.ZoneType.Hand);
+        for (int i = 0; i < 3; i++) {
+            addCard("Runeclaw Bear", rival).setSickness(false);
+        }
+        final java.lang.reflect.Method ramp = SmartAi.class.getDeclaredMethod("rampsNow", Player.class, Card.class);
+        ramp.setAccessible(true);
+        AssertJUnit.assertFalse(Phase3Planner.rampSafe(ai));
+        final Card wall = addCard("Wall of Omens", ai);
+        game.getAction().checkStateEffects(true);
+        AssertJUnit.assertTrue("One stable blocker absorbs one two-power attack, not all three", Phase3Planner.rampSafe(ai));
+        AssertJUnit.assertTrue("Actual Phase 3 development no longer rejects this safe board", (Boolean) ramp.invoke(null, ai, rock));
+        final Card fourth = addCard("Runeclaw Bear", rival);
+        fourth.setSickness(false);
+        game.getAction().checkStateEffects(true);
+        AssertJUnit.assertFalse("A blocker cannot be reused against additional attackers", Phase3Planner.rampSafe(ai));
+        rival.getZone(forge.game.zone.ZoneType.Battlefield).remove(fourth);
+        wall.setTapped(true);
+        addCard("Sylvan Caryatid", ai);
+        game.getAction().checkStateEffects(true);
+        AssertJUnit.assertFalse("Tapped blockers and mana sources cannot be assumed available after ramp", Phase3Planner.rampSafe(ai));
+        SmartAi.setPhase3Enabled(ai, false);
+        try {
+            AssertJUnit.assertTrue("Phase 2 development remains unchanged", (Boolean) ramp.invoke(null, ai, rock));
+        } finally {
+            SmartAi.clearPhase3Override(ai);
+        }
+
+        final Game special = initAndCreateGame();
+        final Player defending = special.getPlayers().get(1);
+        final Player attacking = special.getPlayers().get(0);
+        special.getPhaseHandler().devModeSet(PhaseType.MAIN1, defending);
+        addCard("Garruk's Companion", attacking).setSickness(false);
+        addCard("Boggart Brute", attacking).setSickness(false);
+        addCard("Wall of Omens", defending);
+        special.getAction().checkStateEffects(true);
+        AssertJUnit.assertFalse("Single ordinary blocker cannot fully discount trample or menace",
+                Phase3Planner.rampSafe(defending));
+
+        final Game pod = initMultiplayerGame(3);
+        final Player seat = pod.getPlayers().get(0);
+        pod.getPhaseHandler().devModeSet(PhaseType.MAIN1, seat);
+        addCard("Wall of Omens", seat);
+        addCard("Runeclaw Bear", pod.getPlayers().get(1)).setSickness(false);
+        addCard("Runeclaw Bear", pod.getPlayers().get(1)).setSickness(false);
+        addCard("Runeclaw Bear", pod.getPlayers().get(2)).setSickness(false);
+        pod.getAction().checkStateEffects(true);
+        AssertJUnit.assertFalse("Multiplayer keeps the conservative shared-danger budget", Phase3Planner.rampSafe(seat));
+    }
+
+    @Test
     public void thresholdPressureVetoesRampBeforeLethal() {
         Game game = initAndCreateGame();
         Player ai = game.getPlayers().get(1);
