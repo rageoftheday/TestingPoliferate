@@ -92,5 +92,21 @@ class PairedReportTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             summarize_decisions(rows, [dict(event, seed="99999")])
 
+    def test_monte_carlo_decision_join_and_counts(self):
+        rows = [seat(0, True, "WIN"), seat(1, False, "LOSS")]
+        event = dict(format="Constructed", pair="0", game="0", seed="50000", seat="0",
+                     turn="7", event="FLAT_MC_DECISION",
+                     detail="context=RESPOND;reason=hold;candidates=3;rollouts=6;pruned=1;decided=true;hold=true")
+        report = summarize_decisions(rows, [event])["formats"]["Constructed"]
+        self.assertEqual(report["phase3"]["FLAT_MC_DECISION"], 1)
+        self.assertEqual(report["phase3"]["flat_mc"]["reasons"], {"hold": 1})
+        self.assertEqual(report["phase3"]["flat_mc"]["rollouts"], 6)
+        self.assertEqual(report["phase3"]["flat_mc"]["hold"], 1)
+        self.assertEqual(report["phase2"]["FLAT_MC_DECISION"], 0)
+        with self.assertRaises(ValueError):
+            summarize_decisions(rows, [dict(event, detail=event["detail"].replace("rollouts=6", "rollouts=-1"))])
+        with self.assertRaises(ValueError):
+            summarize_decisions(rows, [dict(event, detail="context=RESPOND")])
+
 if __name__ == "__main__":
     unittest.main()

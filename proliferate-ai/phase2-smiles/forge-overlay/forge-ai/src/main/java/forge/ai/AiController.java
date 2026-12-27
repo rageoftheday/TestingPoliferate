@@ -101,6 +101,32 @@ public class AiController {
     private int flatMcTurn = -1;
     private long flatMcTurnSpentNanos;
     private FlatMonteCarloPicker.Result lastFlatMcResult;
+    /**
+     * Opt-in, game-identity-scoped benchmark observer. It is unset in normal games.
+     * Copied rollout games are distinct keys and never inherit the observer.
+     */
+    @FunctionalInterface
+    public interface FlatMcDecisionObserver {
+        void record(Player player, String context, FlatMonteCarloPicker.Result result);
+    }
+    private static final Map<Game, FlatMcDecisionObserver> FLAT_MC_OBSERVERS =
+            Collections.synchronizedMap(new IdentityHashMap<>());
+
+    public static void setFlatMcDecisionObserver(final Game observedGame, final FlatMcDecisionObserver observer) {
+        if (observer == null) {
+            FLAT_MC_OBSERVERS.remove(observedGame);
+        } else {
+            FLAT_MC_OBSERVERS.put(observedGame, observer);
+        }
+    }
+
+    private void recordFlatMcDecision(final String context, final FlatMonteCarloPicker.Result result) {
+        final FlatMcDecisionObserver observer = FLAT_MC_OBSERVERS.get(game);
+        if (observer != null) {
+            observer.record(player, context, result);
+        }
+    }
+
     /** Circuit breaker: Monte Carlo switches itself off for this player after repeated errors or hopeless slowness. */
     private int flatMcErrors;
     private int flatMcSlowStreak;
@@ -1641,6 +1667,7 @@ public class AiController {
         }
         final FlatMonteCarloPicker.Result result = FlatMonteCarloPicker.chooseAttack(player, combat, cfg);
         lastFlatMcResult = result;
+        recordFlatMcDecision("ATTACK", result);
         FlatMonteCarloStats.record(result);
         flatMcTurnSpentNanos += result.elapsedNanos;
         noteFlatMcOutcome(result.reason);
@@ -1892,6 +1919,7 @@ public class AiController {
             final FlatMonteCarloPicker.Result result = FlatMonteCarloPicker.choose(player, candidates, Collections.emptyList(), cfg, null,
                     FlatMonteCarloPicker.Mode.MAIN);
             lastFlatMcResult = result;
+            recordFlatMcDecision("LAND", result);
             FlatMonteCarloStats.record(result);
             FlatMonteCarloStats.noteLandChoice(result.decidedByRollouts, result.choice != candidates.get(0));
             flatMcTurnSpentNanos += result.elapsedNanos;
@@ -2757,6 +2785,7 @@ public class AiController {
         final FlatMonteCarloPicker.Result result = FlatMonteCarloPicker.choose(player, approved, extras, cfg,
                 sa -> playDecisionStable(sa) == AiPlayDecision.WillPlay && guardProblem(sa, null, saveCantrips) == null, mode);
         lastFlatMcResult = result;
+        recordFlatMcDecision(mode.name(), result);
         FlatMonteCarloStats.record(result);
         flatMcTurnSpentNanos += result.elapsedNanos;
         noteFlatMcOutcome(result.reason);

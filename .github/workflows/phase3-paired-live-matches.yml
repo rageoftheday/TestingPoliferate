@@ -231,6 +231,11 @@ jobs:
           assert events, 'No gameplay events recorded'
           assert any(e['event'] == 'ATTACK_DECLARATION' for e in events), 'No attack decisions recorded'
           assert any(e['event'] == 'BLOCK_DECLARATION' for e in events), 'No block decisions recorded'
+          identity = {(r['format'], r['pair'], r['game'], r['seed'], r['seat']): r['phase3'] for r in rows}
+          decisions = [e for e in events if e['event'] == 'FLAT_MC_DECISION']
+          observed = {(e['format'], identity[(e['format'], e['pair'], e['game'], e['seed'], e['seat'])]) for e in decisions}
+          assert observed == {(fmt, flag) for fmt in ('Commander', 'Constructed') for flag in ('true', 'false')}, observed
+          print(f'Monte Carlo decision trace entries: {len(decisions)}')
           print(f'Paired input integrity verified: {len(rows)} seat rows, {len(events)} gameplay events')
           for format in sorted({r['format'] for r in rows}):
               for policy in ('false', 'true'):

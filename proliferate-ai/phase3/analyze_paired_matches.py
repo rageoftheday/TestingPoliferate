@@ -103,11 +103,15 @@ def summarize_decisions(rows, events):
     """Join recorded public gameplay decisions to the exact seat and seed."""
     keys = ("format", "pair", "game", "seed", "seat")
     identity = {tuple(row[k] for k in keys): row["phase3"] for row in rows}
-    kinds = ("ATTACK_DECLARATION", "BLOCK_DECLARATION", "DECLINED_OPEN_BOARD_LETHAL_ESTIMATE")
+    kinds = ("ATTACK_DECLARATION", "BLOCK_DECLARATION", "DECLINED_OPEN_BOARD_LETHAL_ESTIMATE", "FLAT_MC_DECISION")
     totals = {fmt: {policy: {kind: 0 for kind in kinds}
                     for policy in ("phase2", "phase3")}
               for fmt in sorted({row["format"] for row in rows})}
     estimated_turns = set()
+    rollout = {fmt: {policy: {"reasons": {}, "contexts": {}, "candidates": 0,
+                             "rollouts": 0, "pruned": 0, "decided": 0, "hold": 0}
+                     for policy in ("phase2", "phase3")}
+               for fmt in totals}
     for event in events:
         if event["event"] not in kinds:
             continue
@@ -118,13 +122,32 @@ def summarize_decisions(rows, events):
         totals[event["format"]][policy][event["event"]] += 1
         if event["event"] == kinds[2]:
             estimated_turns.add((event["format"], policy, key, event["turn"]))
+        elif event["event"] == "FLAT_MC_DECISION":
+            fields = dict(part.split("=", 1) for part in event["detail"].split(";"))
+            if set(fields) != {"context", "reason", "candidates", "rollouts", "pruned", "decided", "hold"}:
+                raise ValueError("Incomplete Monte Carlo decision: " + str(event))
+            if not fields["reason"] or not fields["context"] or any(fields[k] not in {"true", "false"} for k in ("decided", "hold")):
+                raise ValueError("Invalid Monte Carlo decision: " + str(event))
+            target = rollout[event["format"]][policy]
+            for key_name, field in (("reasons", "reason"), ("contexts", "context")):
+                counter = target[key_name]
+                counter[fields[field]] = counter.get(fields[field], 0) + 1
+            for field in ("candidates", "rollouts", "pruned"):
+                value = int(fields[field])
+                if value < 0:
+                    raise ValueError("Negative Monte Carlo decision counter: " + str(event))
+                target[field] += value
+            for field in ("decided", "hold"):
+                target[field] += int(fields[field] == "true")
     for fmt, policies in totals.items():
         for policy, counts in policies.items():
             counts["distinct_turns_with_estimate"] = sum(
                 entry[0] == fmt and entry[1] == policy for entry in estimated_turns)
+            counts["flat_mc"] = rollout[fmt][policy]
     return {
         "warning": ("Only observed empty attacks with a legal tax-free open-board lethal damage estimate. "
-                    "Not confirmed missed wins; excludes blockers, other damage paths, responses and many decisions."),
+                    "Not confirmed missed wins; excludes blockers, other damage paths, responses and many decisions. "
+                    "Flat MC entries are picker decisions, not proof of actions or strategic quality."),
         "formats": totals,
     }
 

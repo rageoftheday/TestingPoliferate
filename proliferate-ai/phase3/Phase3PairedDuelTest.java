@@ -136,10 +136,13 @@ public class Phase3PairedDuelTest extends AITest {
             final Thread worker = new Thread(null, () -> {
                 try {
                     MyRandom.setRandom(new Random(seed));
+                    forge.ai.AiController.setFlatMcDecisionObserver(game, recorder::recordFlatMcDecision);
                     match.startGame(game);
                     done.complete(null);
                 } catch (Throwable problem) {
                     done.completeExceptionally(problem);
+                } finally {
+                    forge.ai.AiController.setFlatMcDecisionObserver(game, null);
                 }
             }, "Game-phase3-paired-" + format + "-" + pair + "-" + gameIndex, 32L << 20);
             worker.setDaemon(true);
@@ -207,6 +210,22 @@ public class Phase3PairedDuelTest extends AITest {
             for (Player player : game.getRegisteredPlayers()) {
                 metrics.put(player.getId(), new Metrics());
             }
+        }
+
+        // Ignore any decision not belonging to this actual benchmark game.
+        // Deliberately omit candidate names, hidden information and simulation
+        // state. This is the picker result, not proof that a spell was cast.
+        void recordFlatMcDecision(final Player player, final String context,
+                                  final FlatMonteCarloPicker.Result result) {
+            if (player.getGame() != game || !metrics.containsKey(player.getId())) {
+                return;
+            }
+            row(trace, format, pair, gameIndex, seed, game.getPhaseHandler().getTurn(),
+                    player.getId(), "FLAT_MC_DECISION",
+                    "context=" + context + ";reason=" + result.reason
+                            + ";candidates=" + result.candidatesEvaluated + ";rollouts=" + result.rollouts
+                            + ";pruned=" + result.pruned + ";decided=" + result.decidedByRollouts
+                            + ";hold=" + result.hold);
         }
 
         @Subscribe
@@ -301,7 +320,7 @@ public class Phase3PairedDuelTest extends AITest {
         }
     }
 
-    private static void row(final PrintWriter out, final Object... values) {
+    private static synchronized void row(final PrintWriter out, final Object... values) {
         for (int i = 0; i < values.length; i++) {
             if (i > 0) out.print(',');
             final String value = String.valueOf(values[i]);
