@@ -24,3 +24,8 @@ jobs:
           java -ea -cp /tmp/phase3-classes phase3.TurnHorizonScorerTest
           java -ea -cp /tmp/phase3-classes phase3.MultiplayerThreatModelTest
           java -ea -cp /tmp/phase3-classes phase3.CommanderThreatModelTest
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Verify independent paired-evidence audit safeguards
+        run: python -m unittest discover -s proliferate-ai/phase3 -p 'test_verify_paired_evidence.py' -v
