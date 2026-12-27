@@ -1,0 +1,148 @@
+name: Phase 3 Proliferate application integration
+on:
+  push:
+    branches:
+      - audit/phase3-shared-blocker-budget
+    paths:
+      - '.github/workflows/phase3-app-integration.yml'
+      - 'proliferate-ai/phase3/bridge/Lethal.java'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  application:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - name: Check out candidate bridge source only
+        uses: actions/checkout@v4
+        with:
+          path: bridge-candidate
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            proliferate-ai/phase3/bridge/Lethal.java
+      - name: Check out only archived bridge harness and synthetic decks
+        uses: actions/checkout@v4
+        with:
+          ref: f0a17b17e636f29c034947b3b3be4730ab8ce2e8
+          path: desktop-snapshot
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            Poliferate-Patches/0.3.4/ai-survival-20261223-132011-f66e4bd5/Proliferate-main/bridge/Launcher.java
+            Poliferate-Patches/0.3.4/ai-survival-20261223-132011-f66e4bd5/Proliferate-main/bridge/src/
+            Poliferate-Patches/0.3.4/ai-survival-20261223-132011-f66e4bd5/Proliferate-main/bridge/test/
+            Poliferate-Patches/0.3.4/ai-survival-20261223-132011-f66e4bd5/Proliferate-main/bridge/scenarios/
+            Poliferate-Patches/0.3.4/ai-survival-20261223-132011-f66e4bd5/Proliferate-main/bridge/web/
+            Poliferate-Patches/0.3.4/ai-survival-20261223-132011-f66e4bd5/Proliferate-main/engine/decks/
+            Poliferate-Patches/0.3.4/ai-survival-20261223-132011-f66e4bd5/Proliferate-main/release.properties
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Download exact postmerge tested source payload
+        uses: actions/download-artifact@v4
+        with:
+          name: phase3-tested-source-audit
+          run-id: 52163879108
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: source-audit
+      - name: Verify archived harness and tested source manifest
+        shell: bash
+        run: |
+          set -euo pipefail
+          archived=desktop-snapshot/Poliferate-Patches/0.3.4/ai-survival-20261223-132011-f66e4bd5/Proliferate-main
+          mkdir -p bridge-audit/bridge bridge-audit/engine audit-output
+          for pair in \
+            '2602d9b27ad5fa5a1feac61792c0edb13be6d622 bridge/Launcher.java' \
+            'cb6dea673777d423aed41f97f308e9e267ee8f71 bridge/test/mtgar/bridge/LiveTests.java' \
+            '8f4196701e2f1d82111321ff59a2498c96a992e7 bridge/test/mtgar/bridge/LethalDoubtTests.java' \
+            'b6048958103951a9dd82242ea6a351c9039afc92 bridge/src/mtgar/bridge/Lethal.java'; do
+            read -r want file <<< "$pair"
+            test "$(git hash-object "$archived/$file")" = "$want"
+            printf '%s  %s\n' "$want" "$file" | tee -a audit-output/bridge-blob-pins.txt
+          done
+          cp "$archived/bridge/Launcher.java" bridge-audit/bridge/
+          for directory in src test scenarios web; do
+            test -d "$archived/bridge/$directory"
+            cp -a "$archived/bridge/$directory" bridge-audit/bridge/
+          done
+          cp -a "$archived/engine/decks" bridge-audit/engine/
+          cp "$archived/release.properties" bridge-audit/
+          # The original archive and all four original test identities/limits are
+          # still pinned. Only the copied bridge runtime source is replaced.
+          test -f bridge-candidate/proliferate-ai/phase3/bridge/Lethal.java
+          cp bridge-candidate/proliferate-ai/phase3/bridge/Lethal.java bridge-audit/bridge/src/mtgar/bridge/Lethal.java
+          git hash-object bridge-audit/bridge/src/mtgar/bridge/Lethal.java | tee audit-output/candidate-lethal-blob.txt
+          test ! -e bridge-audit/my-decks
+          printf '%s  %s\n' 0177612f2aa560e83311f56329f478a6a49fd385aa6ed0069c8bb1b6901f41cf source-audit/SHA256.csv | sha256sum -c -
+          python source-audit/export_phase3_source.py verify source-audit
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          meta = json.loads(Path('source-audit/SOURCE-INFO.json').read_text())
+          assert meta['project_revision'] == '0298c9478b310ce20a461282c1883090722999d7'
+          assert meta['forge_pin'] == '50b6a8fa93451e515a292cabe90690a4a1dbe299'
+          assert meta['file_count'] == 213 and meta['phase2_manifest_entries_checked'] == 185
+          PY
+          cp source-audit/SOURCE-INFO.json audit-output/
+      - name: Build exact pinned Forge with the verified overlay
+        shell: bash
+        run: |
+          set -euo pipefail
+          for attempt in 1 2 3; do
+            rm -rf bridge-audit/engine/forge
+            if git -c core.autocrlf=false -c core.eol=lf -c http.version=HTTP/1.1 clone --filter=blob:none --no-checkout https://github.com/Card-Forge/forge.git bridge-audit/engine/forge && git -C bridge-audit/engine/forge -c core.autocrlf=false -c core.eol=lf checkout 50b6a8fa93451e515a292cabe90690a4a1dbe299; then
+              break
+            fi
+            sleep 10
+          done
+          test "$(git -C bridge-audit/engine/forge rev-parse HEAD)" = 50b6a8fa93451e515a292cabe90690a4a1dbe299
+          python source-audit/apply_phase3_source.py dry-run bridge-audit/engine/forge source-backup
+          python source-audit/apply_phase3_source.py apply bridge-audit/engine/forge source-backup
+          (cd bridge-audit/engine/forge && mvn -B -pl forge-gui-desktop -am -DskipTests package) 2>&1 | tee audit-output/forge-package.log
+          find bridge-audit/engine/forge/forge-gui-desktop/target -maxdepth 1 -name '*-jar-with-dependencies.jar' -print -quit | grep .
+      - name: Start the archived application and check the UI and Forge deck catalog
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd bridge-audit
+          java bridge/Launcher.java build
+          setsid xvfb-run -a java bridge/Launcher.java app --open-window false --quiet true --port 17778 > ../audit-output/application.log 2>&1 &
+          pid=$!
+          trap 'kill -TERM -- "-$pid" 2>/dev/null || true' EXIT
+          for i in {1..120}; do
+            kill -0 "$pid"
+            if curl -fsS --max-time 5 http://127.0.0.1:17778/api/decks -o /tmp/decks.json && jq -e '.ready == true' /tmp/decks.json >/dev/null; then break; fi
+            sleep 2
+          done
+          jq -e '.ready == true and (.precons | length > 0)' /tmp/decks.json
+          curl -fsS http://127.0.0.1:17778/tester -o /tmp/tester.html
+          grep -qi '<html' /tmp/tester.html
+          curl -fsS http://127.0.0.1:17778/api/status | jq -e 'has("platform") and has("os")'
+          echo "Application page, status and preconstructed decks verified"
+      - name: Run complete archived live test suite without name filters
+        if: always() && !cancelled()
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd bridge-audit
+          timeout 55m xvfb-run -a java bridge/Launcher.java test 2>&1 | tee ../audit-output/full-suite.log
+          grep -E 'ALL (EXECUTED )?LIVE TESTS PASSED' ../audit-output/full-suite.log
+          if grep -E '^FAIL |^FAILED TESTS:|^THE TEST PROCESS ENDED DURING' ../audit-output/full-suite.log; then exit 1; fi
+      - name: Upload bridge audit evidence even on failure
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: phase3-application-integration
+          path: |
+            audit-output/
+            bridge-audit/bridge/out/test-live-forge.log
+          if-no-files-found: warn
