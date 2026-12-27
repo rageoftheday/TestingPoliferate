@@ -50,6 +50,66 @@ public class Phase3PairedDuelTest extends AITest {
     };
     private static final String[] CONSTRUCTED = {"Abzan Siege.dck", "Arcane Tempo.dck"};
 
+    // Private trace keeps synthetic controls out of measured games.
+    private static final class AttackControls extends SimulationTest {
+        private Game initMultiplayerGame(final int playerCount) {
+            java.util.List<forge.game.player.RegisteredPlayer> players = new java.util.ArrayList<>();
+            for (int i = 0; i < playerCount; i++) {
+                players.add(new forge.game.player.RegisteredPlayer(new forge.deck.Deck())
+                        .setPlayer(new forge.ai.LobbyPlayerAi("phase3-player-" + i, null)));
+            }
+            forge.game.GameRules rules = new forge.game.GameRules(forge.game.GameType.Constructed);
+            forge.game.Match match = new forge.game.Match(rules, players, "Phase 3 multiplayer fixture");
+            Game game = new Game(players, rules, match);
+            game.setAge(forge.game.GameStage.Play);
+            game.EXPERIMENTAL_RESTORE_SNAPSHOT = false;
+            return game;
+        }
+
+        void verify(boolean commander) {
+            final Game game = initMultiplayerGame(2);
+            if (commander) game.getRules().addAppliedVariant(GameType.Commander);
+            final Player attacker = game.getPlayers().get(0);
+            final Player defender = game.getPlayers().get(1);
+            game.getPhaseHandler().devModeSet(forge.game.phase.PhaseType.MAIN1, attacker);
+            final forge.game.card.Card held = addCard("Isamaru, Hound of Konda", attacker);
+            held.setSickness(false);
+            final forge.game.card.Card bear = addCard("Runeclaw Bear", attacker);
+            bear.setSickness(false);
+            if (commander) {
+                attacker.addCommander(held);
+                defender.addCommanderDamage(held, 18);
+            }
+            defender.setLife(commander ? 101 : 5, null);
+            game.getAction().checkStateEffects(true);
+            game.getPhaseHandler().devModeSet(forge.game.phase.PhaseType.COMBAT_DECLARE_ATTACKERS, attacker);
+            final forge.game.combat.Combat combat = new forge.game.combat.Combat(attacker);
+            game.getPhaseHandler().setCombat(combat);
+            if (!commander) combat.addAttacker(bear, defender);
+            final java.io.StringWriter buffer = new java.io.StringWriter();
+            final Recorder recorder = new Recorder(game, commander ? GameType.Commander : GameType.Constructed,
+                    0, 0, 0L, 100, new PrintWriter(buffer));
+            recorder.recordHeldAttack(attacker);
+            Assert.assertEquals(buffer.toString(), "", "One damage short must not flag");
+            if (commander) defender.addCommanderDamage(held, 1);
+            else defender.setLife(4, null);
+            recorder.recordHeldAttack(attacker);
+            final String expected = commander ? "route=commander;threshold=21;committed=19;held=2"
+                    : "route=life;threshold=4;committed=2;held=2";
+            Assert.assertTrue(buffer.toString().contains(expected + ";source=" + held.getId()), buffer.toString());
+            Assert.assertEquals(buffer.toString().lines().count(), 1L);
+            Assert.assertEquals(combat.getAttackers().size(), commander ? 0 : 1);
+            Assert.assertFalse(combat.getAttackers().contains(held));
+        }
+    }
+
+    @Test
+    public void heldAttackThresholds() {
+        new AttackControls().verify(false);
+        new AttackControls().verify(true);
+        System.out.println("HELD_ATTACK_CONTROLS passed life 4/5 vs 4/4 and commander 20/21 vs 21/21");
+    }
+
     @Test
     public void seededSeatSwappedMatches() throws Exception {
         final Path quest = Path.of(System.getProperty("phase3.quest", "../forge-gui/res/quest"));
