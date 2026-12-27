@@ -2271,6 +2271,124 @@ public class Phase3LiveGameFixtureTest extends SimulationTest {
         }
     }
 
+
+    @Test
+    public void phase3HardCounterStopsNewSameSeatWinningComboBelowHarmlessTop() throws Exception {
+        final Game game = initMultiplayerGame(3);
+        final Player caster = game.getPlayers().get(0);
+        final Player ai = game.getPlayers().get(1);
+        final Player other = game.getPlayers().get(2);
+        game.getPhaseHandler().devModeSet(PhaseType.MAIN1, caster);
+        for (Player seat : game.getPlayers()) {
+            fillLibrary(seat, 12);
+        }
+        ai.setLife(20, null);
+        addCards("Swamp", 5, caster);
+        addCards("Island", 2, ai);
+        addCard("Island", other);
+        addCard("Mountain", other);
+        addCard("Exquisite Blood", other);
+        addCardToZone("Exquisite Blood", caster, forge.game.zone.ZoneType.Hand);
+        final Card bolt = addCardToZone("Lightning Bolt", other, forge.game.zone.ZoneType.Hand);
+        final Card bond = addCardToZone("Sanguine Bond", caster, forge.game.zone.ZoneType.Hand);
+        final Card opt = addCardToZone("Opt", other, forge.game.zone.ZoneType.Hand);
+        final Card counter = addCardToZone("Counterspell", ai, forge.game.zone.ZoneType.Hand);
+        game.getAction().checkStateEffects(true);
+
+        final forge.game.spellability.SpellAbility burn = bolt.getAllPossibleAbilities(other, true)
+                .stream().filter(forge.game.spellability.SpellAbility::isSpell).findFirst().orElseThrow();
+        burn.setActivatingPlayer(other);
+        AssertJUnit.assertTrue(burn.canTarget(ai));
+        burn.getTargets().add(ai);
+        AssertJUnit.assertTrue(forge.ai.ComputerUtil.handlePlayingSpellAbility(other, burn, null));
+        final forge.game.spellability.SpellAbility pendingBolt = game.getStack().peekAbility();
+
+        final forge.game.spellability.SpellAbility completion = bond.getAllPossibleAbilities(caster, true)
+                .stream().filter(forge.game.spellability.SpellAbility::isSpell).findFirst().orElseThrow();
+        completion.setActivatingPlayer(caster);
+        AssertJUnit.assertTrue(forge.ai.ComputerUtil.handlePlayingSpellAbility(caster, completion, null));
+        final forge.game.spellability.SpellAbility pendingBond = game.getStack().peekAbility();
+        AssertJUnit.assertEquals(bond.getId(), pendingBond.getHostCard().getId());
+
+        final forge.game.spellability.SpellAbility harmless = opt.getAllPossibleAbilities(other, true)
+                .stream().filter(forge.game.spellability.SpellAbility::isSpell).findFirst().orElseThrow();
+        harmless.setActivatingPlayer(other);
+        AssertJUnit.assertTrue(forge.ai.ComputerUtil.handlePlayingSpellAbility(other, harmless, null));
+        AssertJUnit.assertEquals(opt.getId(), game.getStack().peekAbility().getHostCard().getId());
+
+        final forge.game.spellability.SpellAbility defense = counter.getAllPossibleAbilities(ai, true)
+                .stream().filter(forge.game.spellability.SpellAbility::isSpell).findFirst().orElseThrow();
+        defense.setActivatingPlayer(ai);
+        final forge.ai.ability.CounterAi policy = new forge.ai.ability.CounterAi();
+        final java.lang.reflect.Method choose = forge.ai.ability.CounterAi.class.getDeclaredMethod(
+                "checkApiLogic", Player.class, forge.game.spellability.SpellAbility.class);
+        choose.setAccessible(true);
+        try {
+            SmartAi.setPhase3Enabled(ai, true);
+            AssertJUnit.assertFalse("Neither split opponent pieces nor a hidden hand card complete a public combo",
+                    Phase3Planner.wouldCompleteVisibleWinningCombo(ai, pendingBond));
+            choose.invoke(policy, ai, defense);
+            AssertJUnit.assertFalse("Do not override for split/hidden pieces", defense.getTargets().contains(pendingBond));
+
+            addCard("Exquisite Blood", caster);
+            game.getAction().checkStateEffects(true);
+            AssertJUnit.assertTrue("Only now is the winning pair publicly one spell from completion",
+                    Phase3Planner.wouldCompleteVisibleWinningCombo(ai, pendingBond));
+            final Card already = addCard("Sanguine Bond", caster);
+            game.getAction().checkStateEffects(true);
+            AssertJUnit.assertFalse("A redundant copy does not newly complete an already visible pair",
+                    Phase3Planner.wouldCompleteVisibleWinningCombo(ai, pendingBond));
+            caster.getZone(forge.game.zone.ZoneType.Battlefield).remove(already);
+            game.getAction().checkStateEffects(true);
+            AssertJUnit.assertTrue(Phase3Planner.wouldCompleteVisibleWinningCombo(ai, pendingBond));
+
+            SmartAi.setPhase3Enabled(ai, false);
+            choose.invoke(policy, ai, defense);
+            AssertJUnit.assertFalse("Phase 2 retains the original top-of-stack preference",
+                    defense.getTargets().contains(pendingBond));
+            SmartAi.setPhase3Enabled(ai, true);
+            final forge.ai.AiAbilityDecision decision = (forge.ai.AiAbilityDecision) choose.invoke(policy, ai, defense);
+            AssertJUnit.assertTrue("Phase 3 will pay to counter a newly completing public WIN entry",
+                    decision.willingToPlay());
+            AssertJUnit.assertTrue("Choose the actual opposing combo spell, not Opt or nonlethal Bolt",
+                    defense.getTargets().contains(pendingBond));
+            AssertJUnit.assertTrue(defense.canTargetSpellAbility(pendingBond));
+
+            final GameSimulator rollout = GameSimulator.forRollout(game, ai, true);
+            AssertJUnit.assertTrue("Pay for and resolve the actual chosen Counterspell",
+                    rollout.applySpellAbility(defense));
+            final Game copy = rollout.getSimulatedGameState();
+            AssertJUnit.assertTrue(copy.findById(bond.getId()).isInZone(forge.game.zone.ZoneType.Graveyard));
+            AssertJUnit.assertEquals(0.0, Phase3Planner.visibleSeatComboUrgency(
+                    rollout.getSimulatedAiPlayer(), copy.getPlayer(caster.getId())), 0.0);
+            AssertJUnit.assertEquals("Nonlethal lower Bolt still resolves normally", 17,
+                    copy.getPlayer(ai.getId()).getLife());
+            AssertJUnit.assertEquals("Original stack remains intact", 3, game.getStack().size());
+            AssertJUnit.assertTrue(counter.isInZone(forge.game.zone.ZoneType.Hand));
+
+            final Card dispel = addCardToZone("Dispel", ai, forge.game.zone.ZoneType.Hand);
+            final forge.game.spellability.SpellAbility restricted = dispel.getAllPossibleAbilities(ai, true)
+                    .stream().filter(forge.game.spellability.SpellAbility::isSpell).findFirst().orElseThrow();
+            restricted.setActivatingPlayer(ai);
+            AssertJUnit.assertFalse("Instant-only counter cannot target the enchantment",
+                    restricted.canTargetSpellAbility(pendingBond));
+            choose.invoke(policy, ai, restricted);
+            AssertJUnit.assertFalse("Never invent an illegal combo counter target",
+                    restricted.getTargets().contains(pendingBond));
+
+            // Bolt lies below the combo spell. Even after seeing the combo
+            // candidate first, the hard counter must prioritize immediate death.
+            ai.setLife(3, null);
+            final forge.ai.AiAbilityDecision lethalDecision =
+                    (forge.ai.AiAbilityDecision) choose.invoke(policy, ai, defense);
+            AssertJUnit.assertTrue(lethalDecision.willingToPlay());
+            AssertJUnit.assertTrue("Immediate lethal outranks public catalog completion",
+                    defense.getTargets().contains(pendingBolt));
+        } finally {
+            SmartAi.clearPhase3Override(ai);
+        }
+    }
+
     @Test
     public void enterTheGodEternalsRequiresBothCreatureAndPlayerTargets() {
         final Game game = initAndCreateGame();
