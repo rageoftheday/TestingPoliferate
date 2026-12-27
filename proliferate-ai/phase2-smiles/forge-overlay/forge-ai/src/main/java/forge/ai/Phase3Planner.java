@@ -25,10 +25,10 @@ public final class Phase3Planner {
     /**
      * Avoid investing in mana acceleration if opponents collectively threaten
      * a third of life or one can deal lethal creature damage next turn.
-     * Uses Forge's next-turn attack eligibility check. In a duel only, credit
+     * Uses Forge's next-turn attack eligibility check. Across opponents, credit
      * distinct, untapped, non-mana blockers that can safely absorb a simple
-     * nontrampling attack. Multiplayer retains the conservative unblocked
-     * budget; combat tricks, noncombat damage and attack choices remain uncertain.
+     * nontrampling attack. Each blocker is credited once across the entire pod;
+     * combat tricks, noncombat damage and attack choices remain uncertain.
      * The existing Forge AI remains responsible for legality and combat.
      */
     public static boolean rampSafe(final Player ai) {
@@ -38,36 +38,26 @@ public final class Phase3Planner {
         if (commanderLethalThreat(ai)) {
             return false;
         }
-        long combinedDamage = 0;
-        final boolean duel = ai.getOpponents().size() == 1 && ai.getGame().getRegisteredPlayers().size() == 2;
+        final List<Card> attackers = new ArrayList<>();
         for (final Player opponent : ai.getOpponents()) {
-            final List<Card> attackers = new ArrayList<>();
             for (final Card creature : opponent.getCreaturesInPlay()) {
                 if (creature.getNetCombatDamage() > 0
                         && ComputerUtilCombat.canAttackNextTurn(creature, ai)) {
                     attackers.add(creature);
                 }
             }
-            final long potentialDamage = duel ? duelPressureWithStableBlockers(ai, attackers)
-                    : attackers.stream().mapToLong(Phase3Planner::projectedUnblockedCombatDamage)
-                        .reduce(0L, Phase3Planner::saturatedAdd);
-            combinedDamage = saturatedAdd(combinedDamage, potentialDamage);
-            if (!damageBudgetSafe(ai.getLife(), combinedDamage)) {
-                return false;
-            }
         }
-        // Multiplayer: several individually nonlethal attacks can collectively
-        // threaten survival. Reserve ramp for boards with a safer damage budget.
-        return damageBudgetSafe(ai.getLife(), combinedDamage);
+        // Across the entire pod, credit each existing stable blocker only once.
+        return damageBudgetSafe(ai.getLife(), pressureWithStableBlockers(ai, attackers));
     }
 
     /**
-     * Limited duel-only survival estimate. Each existing blocker is credited at
+     * Limited shared survival estimate. Each existing blocker is credited at
      * most once. Do not assume a mana creature stays untapped after paying for
      * development, or that a trade, chump, menace block or trample is harmless.
      * This screens ramp only; actual blocking/assignment stays with Forge.
      */
-    private static long duelPressureWithStableBlockers(final Player ai, final List<Card> attackers) {
+    private static long pressureWithStableBlockers(final Player ai, final List<Card> attackers) {
         final List<Card> blockers = new ArrayList<>();
         for (final Card card : ai.getCreaturesInPlay()) {
             if (!card.isTapped() && !card.isPhasedOut() && card.getManaAbilities().isEmpty()
