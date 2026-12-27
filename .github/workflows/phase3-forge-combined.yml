@@ -376,6 +376,7 @@ jobs:
                       'permissionCastZombieSpellRemainsCounterableInRollout',
                       'freeCastWithoutPermissionRemainsCounterableInRollout',
                       'phase3CounterPrioritizesLegalLethalSpellBelowHarmlessTop',
+                      'phase3HardCounterStopsNewSameSeatWinningComboBelowHarmlessTop',
                       'enterTheGodEternalsRequiresBothCreatureAndPlayerTargets',
                       'landlessVintageBaubleReceivesNormalHeuristicDevelopment'}
           verified = {}

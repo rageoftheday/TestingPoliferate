@@ -260,6 +260,37 @@ public final class Phase3Planner {
         return urgency;
     }
 
+    /**
+     * A face-up normal permanent spell would add the last missing slot of a
+     * catalogued WIN entry to its caster's own already-visible battlefield.
+     * Do not combine hands, graveyards, other stack objects, opposing seats,
+     * or even an already assembled combo. This is not proof of execution.
+     * The caller separately verifies legal counter targeting and payment.
+     */
+    public static boolean wouldCompleteVisibleWinningCombo(
+            final Player ai, final forge.game.spellability.SpellAbility spell) {
+        if (ai == null || spell == null || !spell.isSpell() || spell.isCopied()
+                || spell.isCastFaceDown() || spell.usesTargeting()
+                || (spell.getApi() != forge.game.ability.ApiType.PermanentCreature
+                    && spell.getApi() != forge.game.ability.ApiType.PermanentNoncreature)) {
+            return false;
+        }
+        final Player caster = spell.getActivatingPlayer();
+        final Card card = spell.getHostCard();
+        if (caster == null || !caster.isInGame() || !caster.isOpponentOf(ai)
+                || card == null || card.isFaceDown() || !ComboCatalog.isWinComboPiece(card)) {
+            return false;
+        }
+        final List<Card> board = visibleSeatBattlefield(ai, caster);
+        if (board.isEmpty() || board.contains(card)) {
+            return false;
+        }
+        final List<ComboCatalog.Entry> before = ComboCatalog.assembledBy(board);
+        board.add(card);
+        return ComboCatalog.assembledBy(board).stream().anyMatch(entry ->
+                entry.type == ComboCatalog.Type.WIN && !before.contains(entry));
+    }
+
     /** True only if removing this visible card would break a complete same-seat catalog entry. */
     public static boolean isVisibleComboBreakingTarget(final Player ai, final Card card) {
         if (card == null || card.getController() == null) {

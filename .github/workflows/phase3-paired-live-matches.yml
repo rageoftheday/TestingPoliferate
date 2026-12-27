@@ -338,7 +338,9 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-          sparse-checkout: proliferate-ai/phase3/analyze_paired_matches.py
+          sparse-checkout: |
+            proliferate-ai/phase3/analyze_paired_matches.py
+            proliferate-ai/phase3/verify_paired_evidence.py
           sparse-checkout-cone-mode: false
       - uses: actions/download-artifact@v4
         with:
@@ -390,6 +392,19 @@ jobs:
           print(f'Combined {len(actual)} blocks, {len(results)} seat rows, {len(events)} events')
           PY
           python proliferate-ai/phase3/analyze_paired_matches.py phase3-paired-aggregate/results.csv --events phase3-paired-aggregate/events.csv --output phase3-paired-aggregate/summary.json
+      - name: Independently reconcile all aggregate seats and telemetry
+        run: |
+          set -o pipefail
+          python - <<'PY'
+          from zipfile import ZipFile
+          from pathlib import Path
+          with ZipFile('phase3-paired-aggregate-integrity.zip', 'w') as z:
+              for name in ('blocks.json', 'results.csv', 'events.csv'):
+                  z.write(Path('phase3-paired-aggregate') / name, name)
+          PY
+          python proliferate-ai/phase3/verify_paired_evidence.py phase3-paired-aggregate-integrity.zip \
+            --source "$GITHUB_SHA" --run "$GITHUB_RUN_ID" | tee phase3-paired-aggregate/integrity.json
+        shell: bash
       - uses: actions/upload-artifact@v4
         with:
           name: phase3-paired-aggregate
