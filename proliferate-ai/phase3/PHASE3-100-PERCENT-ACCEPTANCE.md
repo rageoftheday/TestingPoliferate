@@ -391,3 +391,14 @@ Corrective source/test commit [`9de0304`](https://github.com/rageoftheday/Testin
 - [Paired live AI matches 52031567624](https://github.com/rageoftheday/TestingPoliferate/actions/runs/52031567624), from `2882e732`, remain **in progress** for all three seeded jobs. Do **not** infer win-rate nonregression or mark raw-results acceptance complete before results and artifacts are inspected.
 - The current Phase 3 emergency counterspell override only handles a narrow class of immediately lethal fixed damage/life-loss spells. Publicly visible combo-completion responses remain unverified and the broader multiplayer threat/response acceptance item stays open.
 - **Gate count unchanged: 15/21 (71.4%).** This checkpoint records CI evidence, not Smiles target-app certification or final handoff approval.
+
+
+### Open targeting regression: Enter the God-Eternals
+
+User gameplay log repeated ten times: `Enter the God-Eternals (418): A spell - [Couldn't add to stack, failed to target][[Atarka, World Render (100)], []]`.
+
+**Hypothesis, not verified:** Atarka is selected as creature target but a required target player for the milling effect is missing. Alternatively, targeting legality changed between selection and stack insertion. Investigate root and sub-ability target restrictions, AI target selection, and retry behavior before modifying Forge legality.
+
+**Required regression:** real Forge Game with this spell in AI hand, a legal Atarka creature and player target, sufficient mana, and an assertion that all required targets are chosen before stack insertion. Include no-legal-player and protection cases; assert failures do not repeat unchanged actions indefinitely. Record selected target groups and legal candidate sets. Never invent dummy targets or bypass legality.
+
+**Status: OPEN, NOT FIXED, NOT TESTED.** Acceptance remains 15/21 pending evidence.
