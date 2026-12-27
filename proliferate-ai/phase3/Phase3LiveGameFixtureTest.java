@@ -192,6 +192,30 @@ public class Phase3LiveGameFixtureTest extends SimulationTest {
 
     @Test
     public void realCommanderLedgerChangesLiveRampAndTaxUrgency() throws Exception {
+        // Seed 50022: untapped ground creatures do not stop a flying commander.
+        // Use printed power and test both sides of the source-specific threshold.
+        {
+            final Game pod = initMultiplayerGame(4);
+            pod.getRules().addAppliedVariant(forge.game.GameType.Commander);
+            final Player defender = pod.getPlayers().get(0);
+            final Player opponent = pod.getPlayers().get(1);
+            defender.setLife(101, null);
+            pod.getPhaseHandler().devModeSet(PhaseType.MAIN1, defender);
+            final Card flyer = addCard("Isperia, Supreme Judge", opponent);
+            opponent.addCommander(flyer);
+            flyer.setSickness(false);
+            for (int i = 0; i < 4; i++) {
+                addCard("Runeclaw Bear", defender);
+            }
+            pod.getAction().checkStateEffects(true);
+            defender.addCommanderDamage(flyer, 14);
+            AssertJUnit.assertFalse(Phase3Planner.commanderLethalThreat(defender));
+            defender.addCommanderDamage(flyer, 1);
+            AssertJUnit.assertTrue("Six flying damage reaches 21 despite high life",
+                    Phase3Planner.commanderLethalThreat(defender));
+            AssertJUnit.assertFalse("Do not ramp into lethal commander damage",
+                    Phase3Planner.rampSafe(defender));
+        }
         Game game = initMultiplayerGame(4);
         game.getRules().addAppliedVariant(forge.game.GameType.Commander);
         Player ai = game.getPlayers().get(0);
