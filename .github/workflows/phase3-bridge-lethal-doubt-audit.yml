@@ -16,6 +16,14 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 90
     steps:
+      - name: Check out candidate bridge source only
+        uses: actions/checkout@v4
+        with:
+          path: bridge-candidate
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            proliferate-ai/phase3/bridge/Lethal.java
       - name: Check out only archived bridge harness and synthetic decks
         uses: actions/checkout@v4
         with:
@@ -67,6 +75,11 @@ jobs:
           done
           cp -a "$archived/engine/decks" bridge-audit/engine/
           cp "$archived/release.properties" bridge-audit/
+          # The original archive and all four original test identities/limits are
+          # still pinned. Only the copied bridge runtime source is replaced.
+          test -f bridge-candidate/proliferate-ai/phase3/bridge/Lethal.java
+          cp bridge-candidate/proliferate-ai/phase3/bridge/Lethal.java bridge-audit/bridge/src/mtgar/bridge/Lethal.java
+          git hash-object bridge-audit/bridge/src/mtgar/bridge/Lethal.java | tee audit-output/candidate-lethal-blob.txt
           test ! -e bridge-audit/my-decks
           printf '%s  %s\n' 9416ce059e6856354247b712f2065a1ac9e8c01cb712cec8c1112c54ecf7aed1 source-audit/SHA256.csv | sha256sum -c -
           python source-audit/export_phase3_source.py verify source-audit
