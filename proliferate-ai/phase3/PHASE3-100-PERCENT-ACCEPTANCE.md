@@ -7,7 +7,7 @@ Target: integration for Smiles, Proliferate AI 0.3.4. This is a **checklist**, n
 
 ## Current verified checkpoint — December 27, 2026
 
-**18/21 acceptance items checked (85.7%). Three remain open on the isolated branch.**
+**19/21 acceptance items checked (90.5%). Two remain open on the isolated branch.**
 
 [Combined run 52081239802](https://github.com/rageoftheday/TestingPoliferate/actions/runs/52081239802) at 2cd3e0b includes five distinct passing Forge tests in report artifact 17964138425. XML review found no failures, errors or skips for the five names below. Duplicate report formats count once.
 
@@ -19,7 +19,7 @@ Target: integration for Smiles, Proliferate AI 0.3.4. This is a **checklist**, n
 
 Direct and alternative hostile destroy targets use FlatMonteCarloPicker.urgentDestroyOpponent, which delegates eligible opponents to Phase3Planner.urgentThreatOpponent and MultiplayerThreatModel.highestThreat. The model receives incoming damage, commander exposure and visible combo urgency per opponent. The separate stack tests verify legal counter responses. This closes multiplayer integration only. Forge still controls legality.
 
-[Paired run 52081213022](https://github.com/rageoftheday/TestingPoliferate/actions/runs/52081213022) on runtime 19e5814 passed three seed blocks and 432 counter reconciliations. Natural Commander seat win rates were 28.26% for Phase 2 and 21.74% for Phase 3. Constructed was 50% for both. These observations do not establish non-regression. Keep proactive strategy, format preservation and target integration open. The [failure audit](PHASE3-FAILED-RUN-AUDIT.md) now reconciles all 18 push runs through 01b5ada and the previously pending integrated jobs. Release hold continues.
+[Paired run 52081213022](https://github.com/rageoftheday/TestingPoliferate/actions/runs/52081213022) on runtime 19e5814 passed three seed blocks and 432 counter reconciliations. Natural Commander seat win rates were 28.26% for Phase 2 and 21.74% for Phase 3. Constructed was 50% for both. These observations do not establish non-regression. Keep format preservation and target integration open. The [failure audit](PHASE3-FAILED-RUN-AUDIT.md) now reconciles all 18 push runs through 01b5ada and the previously pending integrated jobs. Release hold continues.
 
 ## Historical checkpoint — December 26, 2026
 
@@ -67,7 +67,7 @@ Post-merge paired [51989458966](https://github.com/rageoftheday/TestingPoliferat
 - [x] Connect `MultiplayerThreatModel` to real multiplayer opponent targeting, threat, and response decisions. Verified in the December 27 checkpoint above, including public combo threats and legal response targets.
 - [x] Connect `CommanderThreatModel` to **per-source** commander damage and multiplayer Commander ramp/tax urgency. Commit `82fb5c70` passed [Forge regression 51864526684](https://github.com/rageoftheday/TestingPoliferate/actions/runs/51864526684): 2,653 tests, 0 failures, 0 errors, 11 skipped (TestSuite: 2,654 / 12 skipped; three known separate Untap exclusions). This is a conservative eligible unblocked-attack warning, not full Commander target selection or win-rate evidence.
 - [x] Verify double-faced/MDFC face selection (including Esika // The Prismatic Bridge), land/spell modes, and transform permissions. [Combined 51909617158](https://github.com/rageoftheday/TestingPoliferate/actions/runs/51909617158) explicitly passed the Pathway, spell-land, Adventure, Esika/Bridge, and Bloodline Keeper transform legality and copy-isolation fixtures. This verifies representative legal face selection, not universal strategic optimality.
-- [ ] Verify proactive survival blocking, attack taxes, counterspells, blink/ETB, tutoring, ramp and combo choices without rules regressions.
+- [x] Verify proactive survival blocking, attack taxes, counterspells, blink/ETB, tutoring, ramp and combo choices without rules regressions. See the 18 required Forge tests below.
 - [x] Preserve legal attack permission and toughness-based combat damage from Arcades, High Alert and other card effects. [Run 51909115726](https://github.com/rageoftheday/TestingPoliferate/actions/runs/51909115726) verifies actual damage and removal of permission for Arcades/High Alert, plus independent Rolling Stones and Doran effects; zero failures/errors. This covers representative effects, not every card in the catalog.
 - [ ] Confirm no detrimental changes to Phase 2 features or existing formats.
 
@@ -585,3 +585,19 @@ High-life threat detection passed run 52080429705. [Before the fix](https://gith
 | Constructed | 3 | 11/13/0 | 0 | 17.46 | 7.04 |
 
 Constructed preservation remains unresolved. Repeated seeds do not increase independent sample size. Release hold continues.
+
+## Proactive strategy verification — December 27
+
+Revision 0298c947 passed [compilation](https://github.com/rageoftheday/TestingPoliferate/actions/runs/52163879149) and [combined Forge regression including Untap](https://github.com/rageoftheday/TestingPoliferate/actions/runs/52163879108). The desktop suite reported 2,707 entries, zero failures or errors and six opt-in skips. All 18 mandatory strategy identities ran and passed. The check rejects any missing, skipped, failed or errored required case. Local negative controls using report artifact 17964138425 confirmed omission and skip detection.
+
+| Area | Required tests | Coverage |
+|---|---:|---|
+| Survival blocking | 3 | Multiple attackers, trample, menace and lethal return attacks |
+| Attack taxes | 4 | Prison, Propaganda, Muse and domain cost affordability |
+| Counters | 2 | Lethal spell and visible combo completion below a harmless spell |
+| Blink | 1 | Useful ETB choice and copied-game resolution |
+| Tutors | 3 | Availability, color, basic land quantity and Rootpath Purifier |
+| Ramp | 3 | Early pressure, blocker budget and commander ledger |
+| Combo | 2 | Same-seat disruption and tutoring the completing piece |
+
+This verifies the stated scenarios. It does not establish general format parity. In Constructed, 11 of 12 seed pairs each split one win per policy across all three samples. Seed 50024 alone moved the total. Phase 3 won both games in 52150674933 and lost both in 52153851969 and 52157589855. Early spell sequencing differed across runs. Investigate reproducibility before attributing the result to a policy change. Full target integration remains open. Release hold continues.
