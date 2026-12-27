@@ -254,6 +254,7 @@ public class Phase3PairedDuelTest extends AITest {
                 final int id = declaration.player().getId();
                 row(trace, format, pair, gameIndex, seed, game.getPhaseHandler().getTurn(),
                         id, "ATTACK_DECLARATION", declaration.attackersMap().toString());
+                recordHeldAttack(game.getPlayer(id));
                 if (declaration.attackersMap().isEmpty()) {
                     recordDeclinedOpenBoardLethal(game.getPlayer(id));
                 }
@@ -315,6 +316,59 @@ public class Phase3PairedDuelTest extends AITest {
          * whose current unblocked non-infect damage reaches that opponent's life.
          * Never change the actual declaration or look at hidden information.
          */
+        // Preserve every actual attack. Test adding one untaxed attacker only.
+        // Ignore blockable damage and do not simulate spells or triggered effects.
+        private void recordHeldAttack(final Player attacker) {
+            final forge.game.combat.Combat combat = game.getCombat();
+            if (attacker == null || combat == null) return;
+            final Map<forge.game.card.Card, forge.game.GameEntity> chosen = new LinkedHashMap<>();
+            for (final forge.game.card.Card c : combat.getAttackers()) {
+                chosen.put(c, combat.getDefenderByAttacker(c));
+            }
+            for (final Player defender : attacker.getOpponents()) {
+                if (!defender.isInGame() || defender.cantLose() || defender.getLife() <= 0) continue;
+                long committed = 0;
+                for (final forge.game.card.Card c : chosen.keySet()) {
+                    if (chosen.get(c) == defender && !c.isInfectDamage(defender)) {
+                        committed += clearDamage(c, defender);
+                    }
+                }
+                for (final forge.game.card.Card c : attacker.getCreaturesInPlay()) {
+                    if (chosen.containsKey(c) || !forge.game.combat.CombatUtil.canAttack(c, defender)) continue;
+                    final long held = clearDamage(c, defender);
+                    if (held <= 0) continue;
+                    final boolean life = !chosen.isEmpty() && !c.isInfectDamage(defender)
+                            && defender.canLoseLife() && !defender.cantLoseForZeroOrLessLife()
+                            && committed < defender.getLife() && committed + held >= defender.getLife();
+                    final forge.game.card.Card source = format == GameType.Commander && c.isCommander()
+                            ? c.getRealCommander() : null;
+                    final int prior = source == null ? 0 : defender.getCommanderDamage(source);
+                    final boolean commander = source != null && prior < 21 && prior + held >= 21;
+                    if ((!life && !commander) || forge.game.combat.CombatUtil.getAttackCost(game, c, defender) != null) continue;
+                    final Map<forge.game.card.Card, forge.game.GameEntity> alternative = new LinkedHashMap<>(chosen);
+                    alternative.put(c, defender);
+                    final forge.game.combat.AttackConstraints constraints = combat.getAttackConstraints();
+                    final int violations = constraints.countViolations(alternative);
+                    if (violations < 0 || violations > constraints.getLegalAttackers().getRight()) continue;
+                    row(trace, format, pair, gameIndex, seed, game.getPhaseHandler().getTurn(),
+                            attacker.getId(), "HELD_ATTACK_LETHAL_ESTIMATE",
+                            "defender=" + defender.getId() + ";route=" + (commander ? "commander" : "life")
+                            + ";threshold=" + (commander ? 21 : defender.getLife())
+                            + ";committed=" + (commander ? prior : committed) + ";held=" + held
+                            + ";source=" + (commander ? source.getId() : c.getId()));
+                }
+            }
+        }
+
+        private long clearDamage(final forge.game.card.Card card, final Player defender) {
+            final int power = card.getNetCombatDamage();
+            if (power <= 0 || forge.ai.ComputerUtilCombat.isCombatDamagePrevented(card, defender, power)) return 0;
+            for (final forge.game.card.Card blocker : defender.getCreaturesInPlay()) {
+                if (forge.game.combat.CombatUtil.canBlock(card, blocker)) return 0;
+            }
+            return (long) power * (card.hasDoubleStrike() ? 2L : 1L);
+        }
+
         private void recordDeclinedOpenBoardLethal(final Player attacker) {
             final forge.game.combat.Combat combat = game.getCombat();
             if (attacker == null || combat == null || !combat.getAttackers().isEmpty()) {

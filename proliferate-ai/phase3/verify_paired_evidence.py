@@ -18,7 +18,7 @@ SEATS = {"Commander": 4, "Constructed": 2}
 KEY = ("format", "pair", "game", "seed", "seat")
 GAME = KEY[:-1]
 KINDS = {"TURN", "SPELL", "COMBAT_DAMAGE_TAKEN", "ATTACK_DECLARATION",
-         "BLOCK_DECLARATION", "BLOCK_OPTIONS_SNAPSHOT", "FLAT_MC_DECISION", "DECLINED_OPEN_BOARD_LETHAL_ESTIMATE"}
+         "BLOCK_DECLARATION", "BLOCK_OPTIONS_SNAPSHOT", "HELD_ATTACK_LETHAL_ESTIMATE", "FLAT_MC_DECISION", "DECLINED_OPEN_BOARD_LETHAL_ESTIMATE"}
 NONNEGATIVE = ("game_turns", "own_turns", "last_surviving_turn",
                "max_mana_sources", "combat_damage_taken", "spells_cast", "elapsed_ms")
 
@@ -88,6 +88,7 @@ def verify(rows, events, blocks, source, run, bases, pairs=4):
                 "Invalid game outcome: " + str(game))
     counts, amounts, turn_events, last_event_turn = Counter(), Counter(), defaultdict(list), {}
     empty_declarations = set()
+    declarations = set()
     observations = {fmt: {policy: Counter() for policy in ("phase2", "phase3")} for fmt in SEATS}
     for event in events:
         ident = key(event, KEY)
@@ -115,9 +116,20 @@ def verify(rows, events, blocks, source, run, bases, pairs=4):
         elif kind == "COMBAT_DAMAGE_TAKEN":
             amounts[ident] += integer(event["detail"], "damage")
         elif kind == "ATTACK_DECLARATION":
+            declarations.add((ident, turn))
             if event["detail"] == "{}":
                 counter["empty_attack_declarations"] += 1
                 empty_declarations.add((ident, turn))
+        elif kind == "HELD_ATTACK_LETHAL_ESTIMATE":
+            m = re.fullmatch(r"defender=(\d+);route=(life|commander);threshold=(\d+);committed=(\d+);held=(\d+);source=(\d+)", event["detail"])
+            require(m is not None and (ident, turn) in declarations, "Missing declaration or malformed held attack")
+            defender, route, threshold, committed, held, source = m.groups()
+            require(0 <= int(defender) < SEATS[row["format"]] and defender != row["seat"],
+                    "Invalid held attack defender")
+            require(int(committed) < int(threshold) <= int(committed) + int(held), "Invalid held damage")
+            if route == "commander":
+                require(row["format"] == "Commander" and int(threshold) == 21 and int(source) > 0,
+                        "Invalid commander estimate")
         elif kind == "DECLINED_OPEN_BOARD_LETHAL_ESTIMATE":
             match = re.fullmatch(r"defender=(\d+);life=(\d+);unblocked_damage=(\d+);attackers=\[(.+)\]",
                                  event["detail"])
