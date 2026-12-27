@@ -564,3 +564,9 @@ Phase 3 Grave Danger on 50022 game 0 faced Isperia with 17 prior damage on turn 
 ## Lethal commander removal targeting
 
 High-life threat detection passed run 52080429705. [Before the fix](https://github.com/rageoftheday/TestingPoliferate/actions/runs/52081195173), Doom Blade targeted Colossal Dreadmaw over a lethal Isamaru controlled by the same opponent. Revision 19e5814 prioritizes the specific projected lethal commander among actionable destroy targets on the selected urgent seat. It does not force casting. [Compilation](https://github.com/rageoftheday/TestingPoliferate/actions/runs/52081213034) and [combined regression](https://github.com/rageoftheday/TestingPoliferate/actions/runs/52081239802) passed with the corrected fixture order in 2cd3e0b. The fixture checks the decoy at projected 20 and both alternative and direct commander selection at 21. Paired run 52081213022 pending. Remain at 15/21.
+
+## December 27 application candidate and fresh matches
+
+[Archived 0.3.4 bridge run](https://github.com/rageoftheday/TestingPoliferate/actions/runs/52150785034) passed all four lethal doubt cases three times with original limits. Source artifact 17963809707 verified all 213 files at 2cd3e0b. This tests the archived bridge with the candidate Forge build. Full Smiles application integration remains open.
+
+[Fresh compile](https://github.com/rageoftheday/TestingPoliferate/actions/runs/52150674993) and [fresh gameplay](https://github.com/rageoftheday/TestingPoliferate/actions/runs/52150674933) passed. See the [96-game comparison](PAIRED-MATCH-PROTOCOL.md#december-27-independent-seed-comparison) for both samples and the scope of missed-lethal detection. Four items remain open at 17/21. Release hold continues.
