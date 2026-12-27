@@ -706,6 +706,37 @@ public class Phase3LiveGameFixtureTest extends SimulationTest {
 
     @Test
     public void lethalMultiplayerThreatGetsLegalRemovalTargetPriority() {
+        // A dangerous seat can control a more valuable but nonlethal decoy.
+        {
+            final Game pod = initMultiplayerGame(3);
+            pod.getRules().addAppliedVariant(forge.game.GameType.Commander);
+            final Player defender = pod.getPlayers().get(0);
+            final Player rival = pod.getPlayers().get(1);
+            pod.getPhaseHandler().devModeSet(PhaseType.MAIN1, defender);
+            defender.setLife(101, null);
+            final Card commander = addCard("Isamaru, Hound of Konda", rival);
+            rival.addCommander(commander);
+            commander.setSickness(false);
+            final Card decoy = addCard("Colossal Dreadmaw", rival);
+            decoy.setSickness(false);
+            addCard("Swamp", defender);
+            addCard("Swamp", defender);
+            final Card blade = addCardToZone("Doom Blade", defender, forge.game.zone.ZoneType.Hand);
+            pod.getAction().checkStateEffects(true);
+            final forge.game.spellability.SpellAbility destroy = blade.getAllPossibleAbilities(defender, true).stream()
+                    .filter(sa -> sa.isSpell() && sa.getApi() == forge.game.ability.ApiType.Destroy)
+                    .findFirst().orElseThrow();
+            try {
+                SmartAi.setPhase3Enabled(defender, true);
+                defender.addCommanderDamage(commander, 18);
+                AssertJUnit.assertSame(decoy, FlatMonteCarloPicker.hostileTarget(defender, destroy));
+                defender.addCommanderDamage(commander, 1);
+                AssertJUnit.assertSame(commander, FlatMonteCarloPicker.hostileTarget(defender, destroy));
+                AssertJUnit.assertSame(commander, FlatMonteCarloPicker.alternativeTargets(defender, destroy, 1).get(0));
+            } finally {
+                SmartAi.setPhase3Enabled(defender, false);
+            }
+        }
         final Game game = initMultiplayerGame(3);
         final Player ai = game.getPlayers().get(0);
         final Player lethal = game.getPlayers().get(1);
