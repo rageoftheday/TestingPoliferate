@@ -44,6 +44,7 @@ jobs:
             Poliferate-Patches/0.3.4/ai-survival-20261223-132011-f66e4bd5/Proliferate-main/tools/relay/Relay.java
             Poliferate-Patches/0.3.4/ai-survival-20261223-132011-f66e4bd5/Proliferate-main/docs/release-notes/0.3.4.md
             Poliferate-Patches/0.3.4/ai-survival-20261223-132011-f66e4bd5/Proliferate-main/tools/release/card-files-before.txt
+            Poliferate-Patches/0.3.4/ai-survival-20261223-132011-f66e4bd5/Proliferate-main/engine/FORGE_COMMIT
             Poliferate-Patches/0.3.4/ai-survival-20261223-132011-f66e4bd5/Proliferate-main/version.txt
             Poliferate-Patches/0.3.4/ai-survival-20261223-132011-f66e4bd5/Proliferate-main/release.properties
       - uses: actions/setup-java@v4
@@ -87,7 +88,7 @@ jobs:
           test -f bridge-candidate/proliferate-ai/phase3/bridge/Lethal.java
           cp bridge-candidate/proliferate-ai/phase3/bridge/Lethal.java bridge-audit/bridge/src/mtgar/bridge/Lethal.java
           git hash-object bridge-audit/bridge/src/mtgar/bridge/Lethal.java | tee audit-output/candidate-lethal-blob.txt
-          for item in my-decks/example-mutant-menace.txt engine/patches/forge-gui/res/ tools/relay/Relay.java docs/release-notes/0.3.4.md tools/release/card-files-before.txt version.txt; do
+          for item in my-decks/example-mutant-menace.txt engine/patches/forge-gui/res/ tools/relay/Relay.java docs/release-notes/0.3.4.md tools/release/card-files-before.txt engine/FORGE_COMMIT version.txt; do
             mkdir -p "bridge-audit/$(dirname "${item%/}")"
             cp -a "$archived/${item%/}" "bridge-audit/${item%/}"
           done
@@ -149,6 +150,18 @@ jobs:
           timeout 90m xvfb-run -a java bridge/Launcher.java test 2>&1 | tee ../audit-output/full-suite.log
           grep -E 'ALL (EXECUTED )?LIVE TESTS PASSED' ../audit-output/full-suite.log
           if grep -E '^FAIL |^FAILED TESTS:|^THE TEST PROCESS ENDED DURING' ../audit-output/full-suite.log; then exit 1; fi
+      - name: Repeat revision and HTTP recovery cases independently
+        if: always() && !cancelled()
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd bridge-audit
+          for attempt in 1 2 3; do
+            log="../audit-output/recovery-$attempt.log"
+            timeout 10m xvfb-run -a java bridge/Launcher.java test cardNewerEngineNotCounted releaseBodyCap 2>&1 | tee "$log"
+            grep -F "PASS cardNewerEngineNotCounted (" "$log"
+            grep -F "PASS releaseBodyCap (" "$log"
+          done
       - name: Upload bridge audit evidence even on failure
         if: always()
         uses: actions/upload-artifact@v4
