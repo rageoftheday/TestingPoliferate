@@ -172,6 +172,10 @@ public class Phase3PairedDuelTest extends AITest {
                 final Metrics m = recorder.metrics.get(player.getId());
                 final String result = !"NATURAL".equals(termination) ? "CENSORED"
                         : naturalDraw ? "DRAW" : winner.equals(player.getName()) ? "WIN" : "LOSS";
+                if ("LOSS".equals(result)) {
+                    System.out.println("PHASE3_LOSS " + format + " seed=" + seed + " game=" + gameIndex
+                            + " seat=" + i + " life=" + player.getLife() + " outcome=" + player.getOutcome());
+                }
                 row(out, format, pair, gameIndex, seed, i, ((i + pair) % 2 == gameIndex),
                         names[i], hashes.get(i), termination, result, game.getPhaseHandler().getTurn(),
                         m.ownTurns, m.lastSurvivingTurn, player.getLife(), m.maxManaSources,
@@ -264,6 +268,13 @@ public class Phase3PairedDuelTest extends AITest {
                     for (final forge.game.card.Card attacker : combat.getAttackers()) {
                         if (combat.getDefenderByAttacker(attacker) != defender) {
                             continue;
+                        }
+                        if (attacker.isCommander()) {
+                            System.out.println("PHASE3_COMMANDER_ATTACK " + format + " seed=" + seed
+                                    + " game=" + gameIndex + " turn=" + game.getPhaseHandler().getTurn()
+                                    + " defender=" + defender.getId() + " attacker=" + attacker
+                                    + " priorDamage=" + defender.getCommanderDamage(attacker)
+                                    + " assigned=" + combat.getBlockers(attacker));
                         }
                         final StringBuilder detail = new StringBuilder("life=").append(defender.getLife())
                                 .append(";attacker=").append(attacker.getId())
