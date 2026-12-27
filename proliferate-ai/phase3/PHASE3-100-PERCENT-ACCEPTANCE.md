@@ -505,3 +505,8 @@ Reviewed actual aggregate job 160931021777 logs for run 52045430148 on `4b9f7280
 ### Independent integrated artifact audit
 
 Downloaded artifact 17950603134; computed SHA-256 matches runner digest `0166c6fc923b8d8206a3ef10f51f29fdf695d7ca9a331ad62947973dfa610c15`. Independently parsed CSVs, verified unique 144 seat keys and all 10,857 event joins, three blocks with exact source and Forge pin. Commander P2/P3 wins 12/11, losses 34/35, censored 2/2 (one game pair 50016 game 0 turn cap); mean combat damage 28.458/37.104, survival turn 40.229/40.104, peak mana sources 9.458/9.833. Constructed wins 12/12, losses 12/12, damage 16.667/16.375, survival 21.083/21.083, peak mana 8.333/8.292. 4,130 flat decision observations, 1,884 spells, 1,553 turns, 1,547 attacks, 1,181 damage records, 562 blocks. Commander damage signal requires investigation; no noninferiority or exhaustive missed-lethal claim. Documentation horizon 52048261250 passed; network 52044584400 still running at last check. 15/21 unchanged.
+
+
+### Commander damage stratification
+
+Independent results.csv stratification of artifact 17950603134: 12 observations per mode per deck. Mean P2/P3 combat damage: Grave Danger 25.083/42.000; Chaos Incarnate 33.000/40.500; Draconic Destruction 24.333/29.917; First Flight 31.417/36.000. P3 total damage higher in 9/12 paired seed groups. Largest absolute seed delta 50017 (+137). This is descriptive, not causal; investigate Grave Danger and seed 50017 first. Existing block telemetry does not establish all legal alternatives. Horizon 52048356615 passed; network 52044584400 remains at step 28. No runtime change or gate promotion.
