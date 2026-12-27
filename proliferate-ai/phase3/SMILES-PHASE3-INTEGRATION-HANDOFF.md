@@ -1,12 +1,30 @@
 # Phase 3 — Smiles integration handoff
 
-**Target:** Proliferate AI 0.3.4. **Current independently verified source:** `478a2c8c33967b1da8bbbc5e4da0799e3f264193` (development branch). Phase 3 default enabled; 15/21 acceptance gates verified. Smiles target-app build remains open.
+**Target:** Proliferate AI 0.3.4. **Latest fully paired Forge checkpoint:** `13a54a2af12e3c25229dd71dbb338b734f12e371`; latest combined Forge checkpoint: `197235413cd8abef9dc953d8210515bfccf6e98b` (development branch). Phase 3 default enabled; 15/21 acceptance gates verified. Smiles target-app build remains open.
 
 **INTERNAL CHECKPOINT — RELEASE HOLD.** User requires 100% (21/21) acceptance before final handoff. The archival references below are for internal verification and rollback only; no final release or delivery is authorized yet.
 
 ## Current internal integration checkpoint — December 26
 
-Use this complete source snapshot, not a mixture of older files. The newer `dbdad761` fetch-tempo policy is deliberately excluded until its gameplay certification completes.
+Latest complete same-revision Forge regression + paired gameplay source: `13a54a2af12e3c25229dd71dbb338b734f12e371` (211 files). The later integrated network revision `197235413cd8abef9dc953d8210515bfccf6e98b` (213 files) has passed combined Forge regression, but its own paired run and current-source bridge/network stress verification must finish before that becomes the fully paired checkpoint. Neither is a final release.
+
+| Item | Verified reference |
+|---|---|
+| 211-file source | [17948299968](https://github.com/rageoftheday/TestingPoliferate/actions/runs/52041646612/artifacts/17948299968) · ZIP SHA-256 `5108d27dd9580306960f12a6aab026d80679f25ed3db57ce7ac85c4f88e2ccaa` · manifest SHA-256 `1fbb2ad154e78a6ee84e398f80c74787cf23beb5e4983d2cacbdcd680befba5c` |
+| Inventory | 211 paths (185 modified, 26 added, zero deleted); all 185 inherited paths verified. Modules: AI 53, game 57, core 5, GUI 81, desktop 15. |
+| 211 combined raw regression | [17948637447](https://github.com/rageoftheday/TestingPoliferate/actions/runs/52041646612/artifacts/17948637447) · SHA-256 `7e108080743f014ccdb7c164c82ad37dbf9b0a584e8c6c5de2e3fef414a7fc68`; desktop 2,705 entries, 6 opted-out network skips; game 23, GUI 28; zero failures/errors. |
+| 211 paired raw | [17949317163](https://github.com/rageoftheday/TestingPoliferate/actions/runs/52041646564/artifacts/17949317163) · SHA-256 `c48bed906f72f5ccff637fc40c2d8040b557db1657e15b76b99b1b10ac968395`; 48 natural games, 144 distinct seat rows, 10,833 events, 4,170 MC decisions. Commander P3 15/48 wins vs P2 9/48; constructed P3 11/24 vs P2 13/24. Mixed results, not general superiority; reused seeds across revisions are not independent samples. |
+| 213 integrated source | [17949855890](https://github.com/rageoftheday/TestingPoliferate/actions/runs/52043488687/artifacts/17949855890) · ZIP SHA-256 `99237f836efcfa5fc26b3c72bc53d7e8c34fdb606092443418326de65c0e6aa5` · manifest SHA-256 `5b7d5de3cd75b358afd359a1471d986250af5515db07b6946f30f3bb72bcdddb`; 187 modified, 26 added, zero deleted, 185 inherited. |
+| 213 combined raw regression | [17949179367](https://github.com/rageoftheday/TestingPoliferate/actions/runs/52043488687/artifacts/17949179367) · SHA-256 `087e3fc46cfdbc7af9351c4517e57988dc2881022062ca39cc0c58cb343bc1ad`; desktop 2,706 entries / 6 opted-out network skips, game 23, GUI 28; zero failures/errors. All 3 Untap and all 4 reconnect cases, original Vintage smoke, Bauble and God-Eternals fixtures pass. Compile [52043488599](https://github.com/rageoftheday/TestingPoliferate/actions/runs/52043488599) and horizon [52043488627](https://github.com/rageoftheday/TestingPoliferate/actions/runs/52043488627) green; paired [52043488592](https://github.com/rageoftheday/TestingPoliferate/actions/runs/52043488592) pending at this update. |
+| Separate bridge | [bridge/README.md](bridge/README.md), candidate blob `ae5667437915404a2cb7da26a0cbcb38ea86e60a`, not included in Forge-only ZIP. [Integrated bridge workflow 52043488597](https://github.com/rageoftheday/TestingPoliferate/actions/runs/52043488597) tested 211 payload, 12/12 original test executions, zero skips; raw [17948549356](https://github.com/rageoftheday/TestingPoliferate/actions/runs/52043488597/artifacts/17948549356), SHA-256 `e45b03ff39fe02d23963b88654467f4e2f6868f03d44d9b998baf5074c9a34ec`, lethal cost timings 2.640/2.609/1.998 ms (original 3 ms ceiling). Retest pinned to verified 213 payload. |
+
+Both manifests, hashes and raw reports independently checked; the two added 213 payload paths are the exact validated network runtime/reconnect test blobs. See [failure ledger](PHASE3-FAILED-RUN-AUDIT.md) for the 123 historical failed workflow investigations. 
+
+**Safe reproduction:** extract one complete matching Forge source ZIP to a separate location. Use clean Forge pin `50b6a8fa93451e515a292cabe90690a4a1dbe299`, Git LF checkout, Java 17, Maven and Python 3. Run `VERIFY-SOURCE.bat`, then `DRY-RUN-SOURCE.bat <clean checkout> <new external backup directory>`, then `APPLY-SOURCE.bat` with the same arguments; `ROLLBACK-SOURCE.bat` refuses unexpected changes. Do not apply to installed games or mix checkpoint files. Use matching CI build recipe. Bridge is a separate source replacement with its own archived preimage and backup instructions. No current Windows validation or Smiles target-app build claimed. All 21 acceptance gates must pass before delivery.
+
+## Historical 210-file checkpoint (superseded; retain for rollback only)
+
+Historical checkpoint only. At the time, the newer `dbdad761` fetch-tempo policy was excluded until its gameplay certification completed.
 
 | Item | Verified reference |
 |---|---|
@@ -59,7 +77,7 @@ Downloaded both postmerge artifacts and independently verified ZIP hashes and so
 
 ## Historical production overlay map (earlier checkpoint; use the complete verified archive above)
 
-For manually reconstructing the earlier checkpoint, use the matching pinned workflow and archive. The current 210-file delivery above is the authoritative complete inventory. Reconstruct the immutable Phase 2 archive first, then copy these overlay files from `proliferate-ai/phase2-smiles/forge-overlay/` to the identical paths in the isolated Forge checkout:
+For manually reconstructing the earlier checkpoint, use the matching pinned workflow and archive. Use the current matching checkpoint manifest above for the authoritative complete inventory. Reconstruct the immutable Phase 2 archive first, then copy these overlay files from `proliferate-ai/phase2-smiles/forge-overlay/` to the identical paths in the isolated Forge checkout:
 
 - `forge-ai/src/main/java/forge/ai/SmartAi.java` — default-enabled Phase 3, seat-local comparison, survival/ramp and tax urgency.
 - `forge-ai/src/main/java/forge/ai/Phase3Planner.java` — eligible combined attack pressure and individual commander damage; candidate individual lethal opponent preference.
