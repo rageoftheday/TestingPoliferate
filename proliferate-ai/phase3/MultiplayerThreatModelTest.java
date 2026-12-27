@@ -29,6 +29,9 @@ public final class MultiplayerThreatModelTest {
         var hugeMana = new MultiplayerThreatModel.Opponent("rich", 0, 0, 0, 1_000_000, 0, 0);
         assert MultiplayerThreatModel.highestThreat(List.of(hugeMana, attacker), 20, Map.of()).id().equals("attacker")
                 : "No amount of nonlethal resource value may eclipse lethal";
+        var resourceRich = new MultiplayerThreatModel.Opponent("resource-rich", 0, 0, 0, 1_000_000, 1_000_000, 0);
+        assert MultiplayerThreatModel.highestThreat(List.of(combo, resourceRich), 40, Map.of()).id().equals("combo")
+                : "Extreme resource estimates must not hide an imminent combo threat";
         var equalA = new MultiplayerThreatModel.Opponent("a", 20, 0, 0, 2, 1, 0);
         var equalB = new MultiplayerThreatModel.Opponent("b", 20, 0, 0, 2, 1, 0);
         assert MultiplayerThreatModel.highestThreat(List.of(equalB, equalA), 20, Map.of()).id().equals("a");
