@@ -1647,6 +1647,22 @@ public final class FlatMonteCarloPicker {
         // An actionable threat on the chosen seat outranks a generic piece
         // elsewhere. Off-seat generic recognition remains a fallback only.
         if (card.getController() == urgent && actionableDestroyTarget(player, card)) {
+            // Restrict the bonus to the specific lethal source, never its partners.
+            // Legality and the Phase 3 opponent selection have already run.
+            if (card.isCommander() && card.isCreature() && card.getNetCombatDamage() > 0
+                    && ComputerUtilCombat.canAttackNextTurn(card, player)
+                    && !ComputerUtilCombat.isCombatDamagePrevented(card, player, card.getNetCombatDamage())) {
+                final forge.game.GameRules rules = player.getGame().getRules();
+                final Card source = card.getRealCommander();
+                if (source != null && rules.hasAppliedVariant(forge.game.GameType.Commander)
+                        && !rules.hasAppliedVariant(forge.game.GameType.Oathbreaker)
+                        && !rules.hasAppliedVariant(forge.game.GameType.TinyLeaders)
+                        && !rules.hasAppliedVariant(forge.game.GameType.Brawl)
+                        && player.getCommanderDamage(source)
+                            + (long) card.getNetCombatDamage() * (card.hasDoubleStrike() ? 2L : 1L) >= 21L) {
+                    return 4;
+                }
+            }
             return forge.ai.Phase3Planner.isVisibleComboBreakingTarget(player, card) ? 3 : 2;
         }
         return AntiCombo.rank(player, card) > 0 ? 1 : 0;
