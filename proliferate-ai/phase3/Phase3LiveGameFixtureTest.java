@@ -2276,28 +2276,74 @@ public class Phase3LiveGameFixtureTest extends SimulationTest {
         final Game game = initAndCreateGame();
         final Player ai = game.getPlayers().get(0);
         final Player opponent = game.getPlayers().get(1);
-        game.getPhaseHandler().devModeSet(PhaseType.MAIN1, ai);
+        game.getPhaseHandler().devModeSet(PhaseType.MAIN2, ai);
         fillLibrary(ai, 12);
         fillLibrary(opponent, 12);
+        final Card first = addCard("Island", ai);
+        addCards("Island", 3, ai);
+        addCard("Swamp", ai);
         final Card atarka = addCard("Atarka, World Render", opponent);
         final Card card = addCardToZone("Enter the God-Eternals", ai, forge.game.zone.ZoneType.Hand);
+        game.getAction().checkStateEffects(true);
         final forge.game.spellability.SpellAbility spell = card.getAllPossibleAbilities(ai, true)
                 .stream().filter(forge.game.spellability.SpellAbility::isSpell).findFirst().orElseThrow();
         spell.setActivatingPlayer(ai);
         AssertJUnit.assertTrue("Creature target must be legal", spell.canTarget(atarka));
-        // Target restrictions for the mill effect belong to the chained sub-ability.
-        // A creature-only target is insufficient to put this spell on the stack.
-        final forge.game.spellability.SpellAbility mill = spell.getSubAbility();
+        // The first sub-ability gains life; the targeted mill is deeper.
+        forge.game.spellability.SpellAbility mill = spell.getSubAbility();
+        while (mill != null && mill.getApi() != forge.game.ability.ApiType.Mill) {
+            mill = mill.getSubAbility();
+        }
         AssertJUnit.assertNotNull("The mill effect requires its own target player", mill);
+        AssertJUnit.assertTrue(mill.usesTargeting());
         AssertJUnit.assertTrue("Player target must be legal", mill.canTarget(opponent));
         spell.resetTargets();
         mill.resetTargets();
         spell.getTargets().add(atarka);
-        AssertJUnit.assertFalse("Creature-only selection must not be accepted as fully targeted",
-                mill.isTargetNumberValid());
-        mill.getTargets().add(opponent);
-        AssertJUnit.assertTrue("Creature target valid", spell.isTargetNumberValid());
-        AssertJUnit.assertTrue("Mill target valid", mill.isTargetNumberValid());
+        AssertJUnit.assertFalse("Creature-only selection is incomplete", mill.isTargetNumberValid());
+        AssertJUnit.assertFalse(game.getStack().hasLegalTargeting(spell));
+        final GameSimulator incomplete = GameSimulator.forRollout(game, ai, false);
+        AssertJUnit.assertFalse("Do not pay or stack a partially targeted spell", incomplete.applySpellAbility(spell));
+        final Game rejected = incomplete.getSimulatedGameState();
+        AssertJUnit.assertTrue(rejected.getStack().isEmpty());
+        AssertJUnit.assertTrue(rejected.findById(card.getId()).isInZone(forge.game.zone.ZoneType.Hand));
+        AssertJUnit.assertFalse(rejected.findById(first.getId()).isTapped());
+
+        // Real AI selection, not manually supplying the missing mill target.
+        spell.resetTargets();
+        mill.resetTargets();
+        final forge.ai.AiController brain = ((forge.ai.PlayerControllerAi) ai.getController()).getAi();
+        SmartAi.setPhase3Enabled(ai, true);
+        try {
+            AssertJUnit.assertEquals("AI must approve the useful removal and complete both target groups",
+                    forge.ai.AiPlayDecision.WillPlay, brain.canPlaySa(spell));
+            AssertJUnit.assertTrue(spell.getTargets().contains(atarka));
+            AssertJUnit.assertTrue(mill.getTargets().contains(opponent));
+            AssertJUnit.assertTrue(game.getStack().hasLegalTargeting(spell));
+            final GameSimulator complete = GameSimulator.forRollout(game, ai, false);
+            AssertJUnit.assertTrue("Pay for and resolve both targeted effects", complete.applySpellAbility(spell));
+            final Game copied = complete.getSimulatedGameState();
+            AssertJUnit.assertTrue(copied.findById(atarka.getId()).isInZone(forge.game.zone.ZoneType.Graveyard));
+            AssertJUnit.assertEquals(8, copied.getPlayer(opponent.getId()).getCardsIn(forge.game.zone.ZoneType.Library).size());
+            AssertJUnit.assertTrue(copied.findById(card.getId()).isInZone(forge.game.zone.ZoneType.Graveyard));
+            AssertJUnit.assertTrue(atarka.isInPlay());
+            AssertJUnit.assertEquals(12, opponent.getCardsIn(forge.game.zone.ZoneType.Library).size());
+            AssertJUnit.assertFalse(first.isTapped());
+
+            // No legal player target: neither player may be targeted through shroud.
+            addCard("Ivory Mask", ai);
+            addCard("Ivory Mask", opponent);
+            game.getAction().checkStateEffects(true);
+            spell.resetTargets();
+            mill.resetTargets();
+            AssertJUnit.assertFalse(mill.canTarget(ai));
+            AssertJUnit.assertFalse(mill.canTarget(opponent));
+            AssertJUnit.assertFalse("The AI cannot approve this spell without a legal player target",
+                    brain.canPlaySa(spell) == forge.ai.AiPlayDecision.WillPlay);
+        } finally {
+            SmartAi.clearPhase3Override(ai);
+        }
     }
+
 
 }

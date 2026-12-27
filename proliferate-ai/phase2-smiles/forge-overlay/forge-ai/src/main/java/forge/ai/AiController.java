@@ -1159,6 +1159,27 @@ public class AiController {
             if (!canPlay) {
                 return AiPlayDecision.CantPlayAi;
             }
+            // A smart removal decision can approve the root without running the
+            // ordinary sub-ability AI. A chained, targeted mill effect still
+            // needs its own legal player (e.g. Enter the God-Eternals).
+            for (SpellAbility part = sa.getSubAbility(); part != null; part = part.getSubAbility()) {
+                if (part.getApi() != ApiType.Mill || !part.usesTargeting()) {
+                    continue;
+                }
+                boolean valid = part.isTargetNumberValid();
+                for (GameObject target : part.getTargets()) {
+                    if (!part.canTarget(target, true)) {
+                        valid = false;
+                    }
+                }
+                if (!valid) {
+                    part.resetTargets();
+                    if (!SpellApiToAi.Converter.get(part).chkDrawback(player, part).willingToPlay()
+                            || !part.isTargetNumberValid()) {
+                        return AiPlayDecision.TargetingFailed;
+                    }
+                }
+            }
             if (sa.isActivatedAbility() && !sa.isSpell() && !sa.isManaAbility() && sa.costHasManaX()) {
                 // An activated "{X}: ..." ability whose AI did not size X would be paid with X=0: the effect resolves for
                 // nothing (a 0/0 animate, a 0-point pump) and the AI repeats it at every priority pass. Size X to the mana

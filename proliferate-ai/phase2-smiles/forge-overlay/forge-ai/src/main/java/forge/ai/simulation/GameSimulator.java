@@ -418,6 +418,12 @@ public class GameSimulator {
      *                     put there should resolve before it gets priority again (see {@link #resolveOwnTop})
      */
     public boolean applySpellAbility(SpellAbility origSa, boolean resolveStack) {
+        // All targeting groups must be complete before a rollout copies them.
+        // The payment callback in ComputerUtil checks only the root count;
+        // an empty required sub-ability would otherwise reach stack insertion.
+        if (!origSa.getHostCard().getGame().getStack().hasLegalTargeting(origSa)) {
+            return false;
+        }
         if (!hasCurrentRolloutTargets(origSa)) {
             if (Boolean.getBoolean("flatmc.trace")) {
                 System.err.println("[sim] rejected stale card target before payment: " + origSa);
