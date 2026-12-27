@@ -517,3 +517,16 @@ Independent results.csv stratification of artifact 17950603134: 12 observations 
 On `audit/phase3-shared-blocker-budget`, bounded network stress [run 52055436523](https://github.com/rageoftheday/TestingPoliferate/actions/runs/52055436523) at `0e786eda10fb366e2a519454ebdbdf60f5e33abf` **passed**. All three opt-in identities (`testUnifiedHarnessLocalMode`, `testConfigurableSequential`, `testConfigurableParallel`) ran with zero failures, errors, or skips. The log's local harness report showed zero checksum mismatches, send errors, errors and warnings; bounded reports uploaded as artifact `17955265833` (runner SHA-256 `e9feb7dec460840396583b0a050590de08f86406295f37c331465d2986787d26`, not independently downloaded).
 
 Full network stress [run 52057412246](https://github.com/rageoftheday/TestingPoliferate/actions/runs/52057412246) at `94cbe393d3318ccd8c26c80e9a808c8b26a70033` **completed successfully**: combined Forge regression, all three Untap checks, targeted strategy checks, full quick/comprehensive network stress, real delta-log analysis, all three remaining opt-in test-identity checks and report upload succeeded. This is evidence of six opt-in network test identities across two separate runs, **not** a single six-test execution or exhaustive multiplayer gameplay correctness. The six broad Phase 3 acceptance gates remain unchecked; **15/21 (71.4%) unchanged**. Do not release as final Smiles integration solely on this evidence.
+
+## Shared-blocker replay across development seeds 50012–50023
+
+Revision 204104cfef36fbb6a65cf0030a14e9e97fb7322a passed [Forge compilation](https://github.com/rageoftheday/TestingPoliferate/actions/runs/52070498487) and [three paired blocks and aggregation](https://github.com/rageoftheday/TestingPoliferate/actions/runs/52070498508/job/161010709057). The existing required duelRampCreditsDistinctStableNonManaBlockersOnly test includes the multiplayer assertions.
+
+| Format | Phase 2 natural seat wins | Phase 3 natural seat wins | Phase 3 minus Phase 2 combat damage taken across matched seats |
+| --- | --- | --- | --- |
+| Commander | 11/46 | 12/46 | +173 over 48 comparisons including censored observations |
+| Constructed | 14/24 | 10/24 | +22 over 24 comparisons |
+
+Excluding all four Commander comparisons with a censored side on 50023 leaves +255 damage over 44 fully observed comparisons. Seed 50017 still shows +61 across the pod, including +69 for Grave Danger (both losses). First Flight on 50014 took 89 more damage and changed from a win to a loss. Constructed Arcane Tempo on 50013 took 22 more damage and cast five fewer spells in a loss replacing a win. Prior runs cannot isolate the blocker change from game variation. Review legal blocks and spell choices at those divergences before promotion. Zero open-board lethal flags cover only the narrow estimator.
+
+Keep format non-regression and decision analysis open. Certification remains 15/21 (71.4%).
