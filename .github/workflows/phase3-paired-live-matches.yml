@@ -60,7 +60,7 @@ jobs:
       matrix:
         # Every development push uses three non-overlapping four-pair blocks
         # on the exact same source revision; manual dispatch remains single-block.
-        seed_base: ${{ fromJSON(github.event_name == 'workflow_dispatch' && format('[{0}]', inputs.seed_base) || github.ref_name == 'development/proliferate-ai-0.3.4' && '[50012,50016,50020]' || github.ref_name == 'integration/phase3-counter-priority-reconciled' && '[50004]' || '[50000]') }}
+        seed_base: ${{ fromJSON(github.event_name == 'workflow_dispatch' && format('[{0}]', inputs.seed_base) || (github.ref_name == 'development/proliferate-ai-0.3.4' || github.ref_name == 'audit/phase3-shared-blocker-budget') && '[50012,50016,50020]' || github.ref_name == 'integration/phase3-counter-priority-reconciled' && '[50004]' || '[50000]') }}
     env:
       PHASE3_PAIRS: ${{ inputs.pairs || 4 }}
       PHASE3_SEED_BASE: ${{ matrix.seed_base }}
@@ -332,7 +332,7 @@ jobs:
           if-no-files-found: warn
 
   aggregate-development-blocks:
-    if: github.event_name == 'push' && github.ref_name == 'development/proliferate-ai-0.3.4'
+    if: github.event_name == 'push' && (github.ref_name == 'development/proliferate-ai-0.3.4' || github.ref_name == 'audit/phase3-shared-blocker-budget')
     needs: paired-matches
     runs-on: ubuntu-latest
     steps:
