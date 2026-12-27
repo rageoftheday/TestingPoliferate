@@ -43,6 +43,7 @@ jobs:
             Poliferate-Patches/0.3.4/ai-survival-20261223-132011-f66e4bd5/Proliferate-main/engine/patches/forge-gui/res/
             Poliferate-Patches/0.3.4/ai-survival-20261223-132011-f66e4bd5/Proliferate-main/tools/relay/Relay.java
             Poliferate-Patches/0.3.4/ai-survival-20261223-132011-f66e4bd5/Proliferate-main/docs/release-notes/0.3.4.md
+            Poliferate-Patches/0.3.4/ai-survival-20261223-132011-f66e4bd5/Proliferate-main/tools/release/card-files-before.txt
             Poliferate-Patches/0.3.4/ai-survival-20261223-132011-f66e4bd5/Proliferate-main/version.txt
             Poliferate-Patches/0.3.4/ai-survival-20261223-132011-f66e4bd5/Proliferate-main/release.properties
       - uses: actions/setup-java@v4
@@ -86,12 +87,13 @@ jobs:
           test -f bridge-candidate/proliferate-ai/phase3/bridge/Lethal.java
           cp bridge-candidate/proliferate-ai/phase3/bridge/Lethal.java bridge-audit/bridge/src/mtgar/bridge/Lethal.java
           git hash-object bridge-audit/bridge/src/mtgar/bridge/Lethal.java | tee audit-output/candidate-lethal-blob.txt
-          for item in my-decks/example-mutant-menace.txt engine/patches/forge-gui/res/ tools/relay/Relay.java docs/release-notes/0.3.4.md version.txt; do
+          for item in my-decks/example-mutant-menace.txt engine/patches/forge-gui/res/ tools/relay/Relay.java docs/release-notes/0.3.4.md tools/release/card-files-before.txt version.txt; do
             mkdir -p "bridge-audit/$(dirname "${item%/}")"
             cp -a "$archived/${item%/}" "bridge-audit/${item%/}"
           done
           grep -Fx '0.3.4' bridge-audit/version.txt
           test -s bridge-audit/tools/relay/Relay.java
+          test -s bridge-audit/tools/release/card-files-before.txt
           printf '%s  %s\n' 0177612f2aa560e83311f56329f478a6a49fd385aa6ed0069c8bb1b6901f41cf source-audit/SHA256.csv | sha256sum -c -
           python source-audit/export_phase3_source.py verify source-audit
           python - <<'PY'
