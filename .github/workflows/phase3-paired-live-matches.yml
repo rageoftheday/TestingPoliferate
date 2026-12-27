@@ -61,7 +61,7 @@ jobs:
       matrix:
         # Every development push uses three non-overlapping four-pair blocks
         # on the exact same source revision; manual dispatch remains single-block.
-        seed_base: ${{ fromJSON(github.event_name == 'workflow_dispatch' && format('[{0}]', inputs.seed_base) || (github.ref_name == 'development/proliferate-ai-0.3.4' || github.ref_name == 'audit/phase3-shared-blocker-budget') && '[50012,50016,50020]' || github.ref_name == 'integration/phase3-counter-priority-reconciled' && '[50004]' || '[50000]') }}
+        seed_base: ${{ fromJSON(github.event_name == 'workflow_dispatch' && format('[{0}]', inputs.seed_base) || github.ref_name == 'audit/phase3-shared-blocker-budget' && '[50024,50028,50032]' || github.ref_name == 'development/proliferate-ai-0.3.4' && '[50012,50016,50020]' || github.ref_name == 'integration/phase3-counter-priority-reconciled' && '[50004]' || '[50000]') }}
     env:
       PHASE3_PAIRS: ${{ inputs.pairs || 4 }}
       PHASE3_SEED_BASE: ${{ matrix.seed_base }}
@@ -354,7 +354,7 @@ jobs:
           import csv, json, os
           from pathlib import Path
           from collections import Counter
-          expected = {50012, 50016, 50020}
+          expected = {50024, 50028, 50032} if os.environ['GITHUB_REF_NAME'] == 'audit/phase3-shared-blocker-budget' else {50012, 50016, 50020}
           actual = set()
           results, events, blocks = [], [], []
           out = Path('phase3-paired-aggregate')
@@ -404,7 +404,11 @@ jobs:
               for name in ('blocks.json', 'results.csv', 'events.csv'):
                   z.write(Path('phase3-paired-aggregate') / name, name)
           PY
-          python proliferate-ai/phase3/verify_paired_evidence.py phase3-paired-aggregate-integrity.zip \
+          bases=(50012 50016 50020)
+          if [[ "$GITHUB_REF_NAME" == "audit/phase3-shared-blocker-budget" ]]; then
+            bases=(50024 50028 50032)
+          fi
+          python proliferate-ai/phase3/verify_paired_evidence.py phase3-paired-aggregate-integrity.zip --bases "${bases[@]}" \
             --source "$GITHUB_SHA" --run "$GITHUB_RUN_ID" | tee phase3-paired-aggregate/integrity.json
         shell: bash
       - uses: actions/upload-artifact@v4
