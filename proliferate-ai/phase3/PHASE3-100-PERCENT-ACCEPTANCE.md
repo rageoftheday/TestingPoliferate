@@ -510,3 +510,10 @@ Downloaded artifact 17950603134; computed SHA-256 matches runner digest `0166c6f
 ### Commander damage stratification
 
 Independent results.csv stratification of artifact 17950603134: 12 observations per mode per deck. Mean P2/P3 combat damage: Grave Danger 25.083/42.000; Chaos Incarnate 33.000/40.500; Draconic Destruction 24.333/29.917; First Flight 31.417/36.000. P3 total damage higher in 9/12 paired seed groups. Largest absolute seed delta 50017 (+137). This is descriptive, not causal; investigate Grave Danger and seed 50017 first. Existing block telemetry does not establish all legal alternatives. Horizon 52048356615 passed; network 52044584400 remains at step 28. No runtime change or gate promotion.
+
+
+### December 27 — isolated network stress certification (audit branch)
+
+On `audit/phase3-shared-blocker-budget`, bounded network stress [run 52055436523](https://github.com/rageoftheday/TestingPoliferate/actions/runs/52055436523) at `0e786eda10fb366e2a519454ebdbdf60f5e33abf` **passed**. All three opt-in identities (`testUnifiedHarnessLocalMode`, `testConfigurableSequential`, `testConfigurableParallel`) ran with zero failures, errors, or skips. The log's local harness report showed zero checksum mismatches, send errors, errors and warnings; bounded reports uploaded as artifact `17955265833` (runner SHA-256 `e9feb7dec460840396583b0a050590de08f86406295f37c331465d2986787d26`, not independently downloaded).
+
+Full network stress [run 52057412246](https://github.com/rageoftheday/TestingPoliferate/actions/runs/52057412246) at `94cbe393d3318ccd8c26c80e9a808c8b26a70033` **completed successfully**: combined Forge regression, all three Untap checks, targeted strategy checks, full quick/comprehensive network stress, real delta-log analysis, all three remaining opt-in test-identity checks and report upload succeeded. This is evidence of six opt-in network test identities across two separate runs, **not** a single six-test execution or exhaustive multiplayer gameplay correctness. The six broad Phase 3 acceptance gates remain unchecked; **15/21 (71.4%) unchanged**. Do not release as final Smiles integration solely on this evidence.
