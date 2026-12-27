@@ -7,7 +7,7 @@ Target: integration for Smiles, Proliferate AI 0.3.4. This is a **checklist**, n
 
 ## Current verified checkpoint — December 27, 2026
 
-**16/21 acceptance items checked (76.2%). Five remain open on the isolated branch.**
+**17/21 acceptance items checked (81.0%). Four remain open on the isolated branch.**
 
 [Combined run 52081239802](https://github.com/rageoftheday/TestingPoliferate/actions/runs/52081239802) at 2cd3e0b includes five distinct passing Forge tests in report artifact 17964138425. XML review found no failures, errors or skips for the five names below. Duplicate report formats count once.
 
@@ -19,7 +19,7 @@ Target: integration for Smiles, Proliferate AI 0.3.4. This is a **checklist**, n
 
 Direct and alternative hostile destroy targets use FlatMonteCarloPicker.urgentDestroyOpponent, which delegates eligible opponents to Phase3Planner.urgentThreatOpponent and MultiplayerThreatModel.highestThreat. The model receives incoming damage, commander exposure and visible combo urgency per opponent. The separate stack tests verify legal counter responses. This closes multiplayer integration only. Forge still controls legality.
 
-[Paired run 52081213022](https://github.com/rageoftheday/TestingPoliferate/actions/runs/52081213022) on runtime 19e5814 passed three seed blocks and 432 counter reconciliations. Natural Commander seat win rates were 28.26% for Phase 2 and 21.74% for Phase 3. Constructed was 50% for both. These observations do not establish non-regression. Keep proactive strategy, format preservation, match analysis, failure investigation and target integration open. Release hold continues.
+[Paired run 52081213022](https://github.com/rageoftheday/TestingPoliferate/actions/runs/52081213022) on runtime 19e5814 passed three seed blocks and 432 counter reconciliations. Natural Commander seat win rates were 28.26% for Phase 2 and 21.74% for Phase 3. Constructed was 50% for both. These observations do not establish non-regression. Keep proactive strategy, format preservation, match analysis and target integration open. The [failure audit](PHASE3-FAILED-RUN-AUDIT.md) now reconciles all 18 push runs through 01b5ada and the previously pending integrated jobs. Release hold continues.
 
 ## Historical checkpoint — December 26, 2026
 
@@ -76,7 +76,7 @@ Post-merge paired [51989458966](https://github.com/rageoftheday/TestingPoliferat
 - [ ] Record raw results: win/loss/draw, turns survived, mana development, missed lethal, decision traces and sample size. First live paired artifact includes raw results and gameplay events, but sample is too small and simulation diagnostics require repair.
   - Merged PR #34's verified seed block 50000–50003 had 16 natural games, 48 seat rows, all 24 matched seat outcomes tied, zero censored results. Both arms Commander 4W/12L and Constructed 4W/4L. Detailed mean survival/mana/damage/spell metrics are in [the behavior evidence matrix](PHASE3-BEHAVIOR-EVIDENCE.md); Phase 3 Commander survival/mana means were lower, so no superiority or non-inferiority claim. Fresh independent audit [51996580471](https://github.com/rageoftheday/TestingPoliferate/actions/runs/51996580471), seeds 50008–50011, launched on [`acbaed88`](https://github.com/rageoftheday/TestingPoliferate/commit/acbaed88774f1f4eda0d793b38ef267e6f371827), exactly one CI-only workflow change from merged `5ef5c773` (verified compare, no runtime changes). Await artifact; repeated prior seeds not treated as independent samples.
 - [x] Run multiplayer Commander and representative other formats; quantify observed improvement and regressions. [Run 51905172365](https://github.com/rageoftheday/TestingPoliferate/actions/runs/51905172365) completed 16 seeded games and measured Commander 5W/11L vs Phase 2 3W/13L, Constructed both 4W/4L. Earlier negative Commander signals remain documented. This is exploratory evidence, not population-level superiority.
-- [ ] Investigate all failed or flaky tests; no unexplained failures hidden behind a green summary.
+- [x] Investigate all failed or flaky tests; no unexplained failures hidden behind a green summary. See the [December 27 follow-up](PHASE3-FAILED-RUN-AUDIT.md) for scope, causes, retests and residual timing risk.
 
 ## Smiles delivery
 - [x] Early integration handoff: `SMILES-PHASE3-INTEGRATION-HANDOFF.md`.
