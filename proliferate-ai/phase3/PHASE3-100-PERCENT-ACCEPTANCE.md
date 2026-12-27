@@ -538,3 +538,9 @@ Keep format non-regression and decision analysis open. Certification remains 15/
 First Flight 50014 game 1 lost with 103 life. On turn 34 the only untapped pairwise candidate against Atarka was a 6/4. Atarka went unblocked for two hits of six. On turn 37 that creature was tapped and no creature qualified against Atarka. Another two hits of six are consistent with a commander damage loss. Confirm the engine outcome before changing attack or block policy. Earlier run 52073065751 had only one untapped 1/1 candidate on turns 28 and 29, not three untapped creatures. Pairwise eligibility alone does not establish avoidable damage.
 
 15/21 remains unchanged. Keep format and decision gates open.
+
+## Commander loss attribution on revision 814dec8
+
+[Run 52077889435](https://github.com/rageoftheday/TestingPoliferate/actions/runs/52077889435) passed three blocks and reconciliation. Joining engine outcomes to results by format, seed, game and seat identifies six Phase 2 commander-damage losses and one Phase 3 loss. On 50014 the 96-life First Flight loss was Phase 2. Phase 3 won its game. Results vary and this cannot establish the cause of the earlier 103-life loss.
+
+Phase 3 Grave Danger on 50022 game 0 faced Isperia with 17 prior damage on turn 24. All four creatures were untapped and none passed pairwise eligibility. Review removal and attack prevention before combat. Regression d6d3bb4 checks projected 20 versus 21 at high life using printed power. Execution pending. Keep 15/21.
