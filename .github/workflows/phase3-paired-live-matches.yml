@@ -15,6 +15,7 @@ on:
         default: 50000
   push:
     branches:
+      - audit/phase3-shared-blocker-budget
       - development/proliferate-ai-0.3.4
       - fix/phase3-trample-excess-choice
       - integration/phase3-tutor-blink-rebased
