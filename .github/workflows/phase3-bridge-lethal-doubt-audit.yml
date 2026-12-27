@@ -2,6 +2,7 @@ name: Phase 3 archived bridge lethal doubt audit
 on:
   push:
     branches:
+      - audit/phase3-shared-blocker-budget
       - audit/phase3-bridge-lethal-doubt
       - development/proliferate-ai-0.3.4
     paths:
@@ -52,7 +53,7 @@ jobs:
         uses: actions/download-artifact@v4
         with:
           name: phase3-tested-source-audit
-          run-id: 52043488687
+          run-id: 52081239802
           github-token: ${{ secrets.GITHUB_TOKEN }}
           path: source-audit
       - name: Verify archived harness and tested source manifest
@@ -83,13 +84,13 @@ jobs:
           cp bridge-candidate/proliferate-ai/phase3/bridge/Lethal.java bridge-audit/bridge/src/mtgar/bridge/Lethal.java
           git hash-object bridge-audit/bridge/src/mtgar/bridge/Lethal.java | tee audit-output/candidate-lethal-blob.txt
           test ! -e bridge-audit/my-decks
-          printf '%s  %s\n' 5b7d5de3cd75b358afd359a1471d986250af5515db07b6946f30f3bb72bcdddb source-audit/SHA256.csv | sha256sum -c -
+          printf '%s  %s\n' 0177612f2aa560e83311f56329f478a6a49fd385aa6ed0069c8bb1b6901f41cf source-audit/SHA256.csv | sha256sum -c -
           python source-audit/export_phase3_source.py verify source-audit
           python - <<'PY'
           import json
           from pathlib import Path
           meta = json.loads(Path('source-audit/SOURCE-INFO.json').read_text())
-          assert meta['project_revision'] == '197235413cd8abef9dc953d8210515bfccf6e98b'
+          assert meta['project_revision'] == '2cd3e0b4e23994cb2b6e00cf7768bd565fd089eb'
           assert meta['forge_pin'] == '50b6a8fa93451e515a292cabe90690a4a1dbe299'
           assert meta['file_count'] == 213 and meta['phase2_manifest_entries_checked'] == 185
           PY
