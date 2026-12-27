@@ -5,6 +5,7 @@ on:
   push:
     branches:
       - development/proliferate-ai-0.3.4
+      - audit/phase3-shared-blocker-budget
     paths:
       - '.github/workflows/phase3-network-stress.yml'
 
