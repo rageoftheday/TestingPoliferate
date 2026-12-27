@@ -18,7 +18,7 @@ SEATS = {"Commander": 4, "Constructed": 2}
 KEY = ("format", "pair", "game", "seed", "seat")
 GAME = KEY[:-1]
 KINDS = {"TURN", "SPELL", "COMBAT_DAMAGE_TAKEN", "ATTACK_DECLARATION",
-         "BLOCK_DECLARATION", "FLAT_MC_DECISION", "DECLINED_OPEN_BOARD_LETHAL_ESTIMATE"}
+         "BLOCK_DECLARATION", "BLOCK_OPTIONS_SNAPSHOT", "FLAT_MC_DECISION", "DECLINED_OPEN_BOARD_LETHAL_ESTIMATE"}
 NONNEGATIVE = ("game_turns", "own_turns", "last_surviving_turn",
                "max_mana_sources", "combat_damage_taken", "spells_cast", "elapsed_ms")
 
@@ -104,7 +104,13 @@ def verify(rows, events, blocks, source, run, bases, pairs=4):
         policy = "phase3" if row["phase3"] == "true" else "phase2"
         counter = observations[row["format"]][policy]
         counter[kind] += 1
-        if kind == "TURN":
+        if kind == "BLOCK_OPTIONS_SNAPSHOT":
+            require(re.fullmatch(
+                r"life=-?\d+;attacker=\d+;power=-?\d+;assigned=\[.*\];"
+                r"creatures=id:tapped:pairwise:power:toughness"
+                r"(?:\|\d+:(?:true|false):(?:true|false):-?\d+:-?\d+)*",
+                event["detail"]), "Invalid block options snapshot")
+        elif kind == "TURN":
             turn_events[game].append(turn)
         elif kind == "COMBAT_DAMAGE_TAKEN":
             amounts[ident] += integer(event["detail"], "damage")
