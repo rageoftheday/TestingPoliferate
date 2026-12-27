@@ -193,3 +193,36 @@ The original 123-workflow snapshot audit remains 123/123. New candidate run [520
 [213-file bridge repeat 52044584371](https://github.com/rageoftheday/TestingPoliferate/actions/runs/52044584371) passed 12/12 original test executions, zero skips; [raw artifact 17950520604](https://github.com/rageoftheday/TestingPoliferate/actions/runs/52044584371/artifacts/17950520604) independently verified SHA-256 `abeb82b5e4eee5c5db673019605c89fdcd0d414295fbaf986ad481d5e67b5572`. Source-info confirms exact integrated `197235413cd8abef9dc953d8210515bfccf6e98b` / 213 files, unchanged bridge blob `ae5667437915404a2cb7da26a0cbcb38ea86e60a`; 3 ms original cost threshold passed 1.950, 2.915 and 2.107 ms, respectively. Near-limit second sample means no universal timing guarantee.
 
 Current integrated paired and full networking stress remain open; do not mark historical failed/flaky acceptance before they finish. This new candidate run is outside the historical fixed 123-workflow snapshot.
+
+## December 27 follow-up through 01b5ada
+
+The original 123-run investigation above is supplemented by a first-parent check from development e94059a (exclusive) through 01b5ada (inclusive). GitHub returned 18 push runs across 22 commits, 15 successful and three failed. No failure was suppressed or reclassified.
+
+| Failed run | Cause | Verified follow-up |
+| --- | --- | --- |
+| [52073065751](https://github.com/rageoftheday/TestingPoliferate/actions/runs/52073065751) | Three match jobs passed. Aggregate verifier rejected BLOCK_OPTIONS_SNAPSHOT as unknown. | e439d3d validates the new schema. [52075307657](https://github.com/rageoftheday/TestingPoliferate/actions/runs/52075307657) passed all four jobs. |
+| [52081195173](https://github.com/rageoftheday/TestingPoliferate/actions/runs/52081195173) | Line 734 reproduced the original targeting defect. Doom Blade chose Dreadmaw instead of lethal Isamaru. | 19e5814 prioritizes the lethal commander. The direct assertion passed in the next run. |
+| [52081213019](https://github.com/rageoftheday/TestingPoliferate/actions/runs/52081213019) | Line 735 requested an alternative after selecting Isamaru. Alternatives exclude the current target. | 2cd3e0b keeps the decoy selected for the alternative check and resets for direct targeting. [52081239802](https://github.com/rageoftheday/TestingPoliferate/actions/runs/52081239802) passed both assertions. |
+
+Rechecked the earlier integrated combined 52043488687, bridge repeat 52044584371, paired 52043488592 and full network 52044584400. All jobs passed. Single-block candidate 52043594780 passed its gameplay job and skipped the multi-block aggregate. Both isolated network runs 52055436523 and 52057412246 passed. The timing sensitivity and historical archive limitations described above remain relevant. This completes investigation for the recorded scope, without guaranteeing future stability.
+
+### Push run inventory
+
+- a55e2aba [52050338207](https://github.com/rageoftheday/TestingPoliferate/actions/runs/52050338207) success
+- 774ad80b [52050342444](https://github.com/rageoftheday/TestingPoliferate/actions/runs/52050342444) success
+- f9dae602 [52050347380](https://github.com/rageoftheday/TestingPoliferate/actions/runs/52050347380) success
+- f9dae602 [52050347388](https://github.com/rageoftheday/TestingPoliferate/actions/runs/52050347388) success
+- 0e786eda [52055436523](https://github.com/rageoftheday/TestingPoliferate/actions/runs/52055436523) success
+- 94cbe393 [52057412246](https://github.com/rageoftheday/TestingPoliferate/actions/runs/52057412246) success
+- 204104cf [52070498508](https://github.com/rageoftheday/TestingPoliferate/actions/runs/52070498508) success
+- 204104cf [52070498487](https://github.com/rageoftheday/TestingPoliferate/actions/runs/52070498487) success
+- 74e82ae3 [52073065751](https://github.com/rageoftheday/TestingPoliferate/actions/runs/52073065751) failure
+- b46102e7 [52075307561](https://github.com/rageoftheday/TestingPoliferate/actions/runs/52075307561) success
+- b46102e7 [52075307657](https://github.com/rageoftheday/TestingPoliferate/actions/runs/52075307657) success
+- 814dec86 [52077889435](https://github.com/rageoftheday/TestingPoliferate/actions/runs/52077889435) success
+- d6d3bb48 [52080429705](https://github.com/rageoftheday/TestingPoliferate/actions/runs/52080429705) success
+- 74017637 [52081195173](https://github.com/rageoftheday/TestingPoliferate/actions/runs/52081195173) failure
+- 19e58141 [52081213019](https://github.com/rageoftheday/TestingPoliferate/actions/runs/52081213019) failure
+- 19e58141 [52081213022](https://github.com/rageoftheday/TestingPoliferate/actions/runs/52081213022) success
+- 19e58141 [52081213034](https://github.com/rageoftheday/TestingPoliferate/actions/runs/52081213034) success
+- 2cd3e0b4 [52081239802](https://github.com/rageoftheday/TestingPoliferate/actions/runs/52081239802) success
