@@ -530,3 +530,11 @@ Revision 204104cfef36fbb6a65cf0030a14e9e97fb7322a passed [Forge compilation](htt
 Excluding all four Commander comparisons with a censored side on 50023 leaves +255 damage over 44 fully observed comparisons. Seed 50017 still shows +61 across the pod, including +69 for Grave Danger (both losses). First Flight on 50014 took 89 more damage and changed from a win to a loss. Constructed Arcane Tempo on 50013 took 22 more damage and cast five fewer spells in a loss replacing a win. Prior runs cannot isolate the blocker change from game variation. Review legal blocks and spell choices at those divergences before promotion. Zero open-board lethal flags cover only the narrow estimator.
 
 Keep format non-regression and decision analysis open. Certification remains 15/21 (71.4%).
+
+## Block snapshot verification and First Flight follow-up
+
+[Compilation](https://github.com/rageoftheday/TestingPoliferate/actions/runs/52075307561) and [all three paired blocks and independent reconciliation](https://github.com/rageoftheday/TestingPoliferate/actions/runs/52075307657) passed on b46102e. Artifact 17963451228 contains 1,039 block snapshots. Commander seat wins were 9/48 for Phase 3 and 15/48 for Phase 2. Constructed was 12/24 each. Results vary across replays.
+
+First Flight 50014 game 1 lost with 103 life. On turn 34 the only untapped pairwise candidate against Atarka was a 6/4. Atarka went unblocked for two hits of six. On turn 37 that creature was tapped and no creature qualified against Atarka. Another two hits of six are consistent with a commander damage loss. Confirm the engine outcome before changing attack or block policy. Earlier run 52073065751 had only one untapped 1/1 candidate on turns 28 and 29, not three untapped creatures. Pairwise eligibility alone does not establish avoidable damage.
+
+15/21 remains unchanged. Keep format and decision gates open.
