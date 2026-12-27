@@ -731,8 +731,9 @@ public class Phase3LiveGameFixtureTest extends SimulationTest {
                 defender.addCommanderDamage(commander, 18);
                 AssertJUnit.assertSame(decoy, FlatMonteCarloPicker.hostileTarget(defender, destroy));
                 defender.addCommanderDamage(commander, 1);
-                AssertJUnit.assertSame(commander, FlatMonteCarloPicker.hostileTarget(defender, destroy));
                 AssertJUnit.assertSame(commander, FlatMonteCarloPicker.alternativeTargets(defender, destroy, 1).get(0));
+                destroy.resetTargets();
+                AssertJUnit.assertSame(commander, FlatMonteCarloPicker.hostileTarget(defender, destroy));
             } finally {
                 SmartAi.setPhase3Enabled(defender, false);
             }
