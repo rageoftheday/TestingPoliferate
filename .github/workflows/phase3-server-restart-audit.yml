@@ -1,0 +1,88 @@
+name: Phase 3 pinned server restart flake audit
+on:
+  push:
+    branches: [audit/phase3-server-restart]
+    paths:
+      - 'proliferate-ai/phase3/network/**'
+      - '.github/workflows/phase3-server-restart-audit.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  reconnect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: proliferate-ai/phase3/network/
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Download exact tested source
+        uses: actions/download-artifact@v4
+        with:
+          name: phase3-tested-source-audit
+          run-id: 52041646612
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: source-audit
+      - name: Verify exact tested source and prepare working tree
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p audit-output
+          printf '%s  %s\n' 1fbb2ad154e78a6ee84e398f80c74787cf23beb5e4983d2cacbdcd680befba5c source-audit/SHA256.csv | sha256sum -c -
+          python source-audit/export_phase3_source.py verify source-audit
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          s = json.loads(Path('source-audit/SOURCE-INFO.json').read_text())
+          assert s['project_revision'] == '13a54a2af12e3c25229dd71dbb338b734f12e371'
+          assert s['file_count'] == 211 and s['phase2_manifest_entries_checked'] == 185
+          assert s['forge_pin'] == '50b6a8fa93451e515a292cabe90690a4a1dbe299'
+          PY
+          cp source-audit/SOURCE-INFO.json audit-output/
+          git -c core.autocrlf=false -c http.version=HTTP/1.1 clone --filter=blob:none --no-checkout https://github.com/Card-Forge/forge.git forge-source
+          git -C forge-source -c core.autocrlf=false checkout 50b6a8fa93451e515a292cabe90690a4a1dbe299
+          test "$(git -C forge-source rev-parse HEAD)" = 50b6a8fa93451e515a292cabe90690a4a1dbe299
+          python source-audit/apply_phase3_source.py dry-run forge-source source-backup
+          python source-audit/apply_phase3_source.py apply forge-source source-backup
+          python proliferate-ai/phase3/network/apply_server_restart_candidate.py forge-source 
+          git -C forge-source diff -- forge-gui/src/main/java/forge/gamemodes/net/server/FServerManager.java forge-gui-desktop/src/test/java/forge/net/ClientReconnectTest.java > audit-output/restart-candidate.diff
+      - name: Run all original reconnect cases and stale callback fixture three times
+        shell: bash
+        run: |
+          set -euo pipefail
+          sudo apt-get update
+          sudo apt-get install -y xvfb libgtk-3-0 libasound2t64
+          for i in 1 2 3; do
+            cd forge-source
+            xvfb-run -a -s '-screen 0 1920x1080x24' mvn -B -ntp -pl forge-gui-desktop -am test -Dtest=ClientReconnectTest -Dsurefire.failIfNoSpecifiedTests=false -DfailIfNoTests=false 2>&1 | tee "../audit-output/reconnect-$i.log"
+            cd ..
+            mkdir -p "audit-output/reports-$i"
+            cp forge-source/forge-gui-desktop/target/surefire-reports/TEST-forge.net.ClientReconnectTest.xml "audit-output/reports-$i/"
+            REPORT="audit-output/reports-$i/TEST-forge.net.ClientReconnectTest.xml" python - <<'PY'
+          import os
+          import xml.etree.ElementTree as ET
+          root = ET.parse(os.environ['REPORT']).getroot()
+          required = {'aRefusedClientDoesNotReconnect', 'aSeatedClientReconnectsWhenItsConnectionDrops',
+                      'aClosedClientDoesNotReconnect', 'staleCloseCallbackDoesNotStopReplacementServer'}
+          cases = {t.get('name'): t for t in root.iter('testcase')}
+          assert required <= cases.keys(), cases.keys()
+          for name in required:
+              assert not any(c.tag in ('failure','error','skipped') for c in cases[name]), name
+          print('All four named reconnect cases passed')
+          PY
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: phase3-server-restart-audit
+          path: audit-output/
+          if-no-files-found: warn
