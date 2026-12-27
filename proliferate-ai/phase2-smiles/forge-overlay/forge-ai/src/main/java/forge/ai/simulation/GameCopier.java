@@ -285,10 +285,10 @@ public class GameCopier {
             SpellAbility newSa = null;
             if (origSa.isSpell()) {
                 newSa = findSAInCard(origSa, newCard);
-                if (newSa == null && origSa.getMayPlayOption() != null) {
-                    newSa = copyPermissionSpell(origSa, newCard, map.map(origSa.getActivatingPlayer()));
+                if (newSa == null && (origSa.getMayPlayOption() != null || origSa.hasParam("WithoutManaCost"))) {
+                    newSa = copyDecoratedStackSpell(origSa, newCard, map.map(origSa.getActivatingPlayer()));
                     if (newSa == null) {
-                        throw new IllegalStateException("Cannot reconstruct permission-cast stack spell: "
+                        throw new IllegalStateException("Cannot reconstruct alternative-cast stack spell: "
                                 + origSa.getDescription());
                     }
                 }
@@ -642,13 +642,12 @@ public class GameCopier {
     }
 
     /**
-     * MayPlay offers decorate the printed ability description with the granting
-     * permanent (e.g. "by Gisa and Geralf"). Once cast, the permission can be
-     * exhausted; asking the stack card for its current castable options cannot
-     * reconstruct the already-paid spell. Match its unique printed face/API
-     * and copy the cast decisions onto a fresh ability owned by the snapshot.
+     * MayPlay offers and play effects decorate printed spell descriptions.
+     * Once cast, a permission can be exhausted and a free cast need not have
+     * any MayPlay option at all. Match the unique printed face/API/description
+     * and copy the actual cast decisions onto a fresh snapshot-owned ability.
      */
-    private static SpellAbility copyPermissionSpell(final SpellAbility source, final Card host,
+    private static SpellAbility copyDecoratedStackSpell(final SpellAbility source, final Card host,
             final Player activator) {
         SpellAbility base = null;
         for (final SpellAbility candidate : host.getAllSpellAbilities()) {
@@ -657,12 +656,18 @@ public class GameCopier {
                 continue;
             }
             final String printed = candidate.getDescription();
-            if (printed.isEmpty() || !(source.getDescription().startsWith(printed + " by ")
-                    || source.getDescription().startsWith(printed + " ("))) {
+            // With no permission, require the exact Forge free-cast suffix;
+            // a merely similar printed description is not a valid match.
+            final boolean permissionMatch = source.getMayPlayOption() != null
+                    && (source.getDescription().startsWith(printed + " by ")
+                        || source.getDescription().startsWith(printed + " ("));
+            final boolean freeCastMatch = source.hasParam("WithoutManaCost")
+                    && source.getDescription().strip().equals((printed + " (without paying its mana cost)").strip());
+            if (printed.isBlank() || !(permissionMatch || freeCastMatch)) {
                 continue;
             }
             if (base != null) {
-                throw new IllegalStateException("Ambiguous permission-cast stack spell: " + source.getDescription());
+                throw new IllegalStateException("Ambiguous alternative-cast stack spell: " + source.getDescription());
             }
             base = candidate;
         }

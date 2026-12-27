@@ -344,6 +344,7 @@ jobs:
                       'phasedOutCurrentTargetRejectedBeforeRolloutPayment',
                       'wrongZoneTargetRejectedBeforeRolloutPayment',
                       'permissionCastZombieSpellRemainsCounterableInRollout',
+                      'freeCastWithoutPermissionRemainsCounterableInRollout',
                       'phase3CounterPrioritizesLegalLethalSpellBelowHarmlessTop'}
           verified = {}
           for report in pathlib.Path('forge-source').glob('**/target/surefire-reports/TEST-*.xml'):

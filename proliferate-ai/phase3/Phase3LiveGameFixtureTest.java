@@ -1969,6 +1969,70 @@ public class Phase3LiveGameFixtureTest extends SimulationTest {
     }
 
     @Test
+    public void freeCastWithoutPermissionRemainsCounterableInRollout() {
+        for (String name : java.util.List.of("Breath of Malfegor", "Unlicensed Disintegration", "Scythe Specter")) {
+            final Game game = initMultiplayerGame(3);
+            final Player caster = game.getPlayers().get(0);
+            final Player responder = game.getPlayers().get(1);
+            final Player other = game.getPlayers().get(2);
+            game.getPhaseHandler().devModeSet(PhaseType.MAIN1, caster);
+            for (Player seat : game.getPlayers()) {
+                fillLibrary(seat, 12);
+            }
+            addCards("Island", 2, responder);
+            final Card victim = addCard("Runeclaw Bear", other);
+            final Card freeCard = addCardToZone(name, caster, forge.game.zone.ZoneType.Hand);
+            final Card counter = addCardToZone("Counterspell", responder, forge.game.zone.ZoneType.Hand);
+            game.getAction().checkStateEffects(true);
+            final forge.game.spellability.SpellAbility printed = freeCard.getAllSpellAbilities().stream()
+                    .filter(forge.game.spellability.SpellAbility::isSpell).findFirst().orElseThrow();
+            final forge.game.spellability.SpellAbility free = printed.copyWithNoManaCost(caster);
+            AssertJUnit.assertNotNull(free);
+            free.setActivatingPlayer(caster);
+            free.setCastFromPlayEffect(true);
+            if (free.usesTargeting()) {
+                AssertJUnit.assertTrue(free.canTarget(victim));
+                free.getTargets().add(victim);
+            }
+            AssertJUnit.assertTrue("Actual free cast without mana sources: " + name,
+                    forge.ai.ComputerUtil.handlePlayingSpellAbility(caster, free, null));
+            final forge.game.spellability.SpellAbility pending = game.getStack().peekAbility();
+            AssertJUnit.assertNotNull(pending);
+            AssertJUnit.assertEquals(freeCard.getId(), pending.getHostCard().getId());
+            AssertJUnit.assertTrue(pending.hasParam("WithoutManaCost"));
+            AssertJUnit.assertNull("No MayPlay permission on this free cast", pending.getMayPlayOption());
+
+            final forge.game.spellability.SpellAbility response = counter.getAllPossibleAbilities(responder, true)
+                    .stream().filter(forge.game.spellability.SpellAbility::isSpell).findFirst().orElseThrow();
+            response.setActivatingPlayer(responder);
+            AssertJUnit.assertTrue(response.canTarget(pending));
+            response.getTargets().add(pending);
+            final GameSimulator rollout = GameSimulator.forRollout(game, responder, true);
+            final Game copy = rollout.getSimulatedGameState();
+            final forge.game.spellability.SpellAbility copied = copy.getStack().peekAbility();
+            AssertJUnit.assertNotNull("Free stack spell is preserved: " + name, copied);
+            AssertJUnit.assertNotSame(pending, copied);
+            AssertJUnit.assertSame(copy, copied.getHostCard().getGame());
+            AssertJUnit.assertSame(copy.getPlayer(caster.getId()), copied.getActivatingPlayer());
+            AssertJUnit.assertEquals(pending.getDescription(), copied.getDescription());
+            AssertJUnit.assertTrue(copied.hasParam("WithoutManaCost"));
+            AssertJUnit.assertTrue(copied.isCastFromPlayEffect());
+            AssertJUnit.assertNull(copied.getMayPlayOption());
+            AssertJUnit.assertSame(copied, rollout.getGameCopier().find(pending));
+            if (pending.usesTargeting()) {
+                AssertJUnit.assertTrue(copied.getTargets().contains(copy.findById(victim.getId())));
+            }
+            AssertJUnit.assertTrue("Counterspell pays and resolves: " + name, rollout.applySpellAbility(response));
+            AssertJUnit.assertTrue(copy.findById(freeCard.getId()).isInZone(forge.game.zone.ZoneType.Graveyard));
+            AssertJUnit.assertTrue(copy.findById(counter.getId()).isInZone(forge.game.zone.ZoneType.Graveyard));
+            AssertJUnit.assertTrue(copy.findById(victim.getId()).isInZone(forge.game.zone.ZoneType.Battlefield));
+            AssertJUnit.assertTrue(copy.getStack().isEmpty());
+            AssertJUnit.assertSame(pending, game.getStack().peekAbility());
+            AssertJUnit.assertTrue(counter.isInZone(forge.game.zone.ZoneType.Hand));
+        }
+    }
+
+    @Test
     public void permissionCastZombieSpellRemainsCounterableInRollout() {
         final Game game = initMultiplayerGame(3);
         final Player caster = game.getPlayers().get(0);
