@@ -1313,6 +1313,64 @@ public class Phase3LiveGameFixtureTest extends SimulationTest {
                 Phase3Planner.rampSafe(ai));
     }
     @Test
+    public void survivalBlocksLethalTrampleAndMenaceInBothPolicies() {
+        for (boolean phase3 : new boolean[]{false, true}) {
+            for (boolean menace : new boolean[]{false, true}) {
+                final Game game = initMultiplayerGame(3);
+                final Player attacker = game.getPlayers().get(0);
+                final Player defender = game.getPlayers().get(1);
+                game.getPhaseHandler().devModeSet(PhaseType.COMBAT_DECLARE_ATTACKERS, attacker);
+                for (Player seat : game.getPlayers()) {
+                    fillLibrary(seat, 12);
+                }
+                final int startingLife = menace ? 3 : 5;
+                defender.setLife(startingLife, null);
+                final Card threat = addCard(menace ? "Boggart Brute" : "Colossal Dreadmaw", attacker);
+                threat.setSickness(false);
+                final Card blocker1 = addCard(menace ? "Llanowar Elves" : "Runeclaw Bear", defender);
+                final Card blocker2 = menace ? addCard("Elvish Mystic", defender) : null;
+                game.getAction().checkStateEffects(true);
+                AssertJUnit.assertTrue(forge.game.combat.CombatUtil.canAttack(threat, defender));
+                AssertJUnit.assertTrue(threat.getNetCombatDamage() >= startingLife);
+                final forge.game.combat.Combat combat = new forge.game.combat.Combat(attacker);
+                game.getPhaseHandler().setCombat(combat);
+                combat.addAttacker(threat, defender);
+                AssertJUnit.assertTrue(forge.game.combat.CombatUtil.validateAttackers(combat));
+                game.getPhaseHandler().devModeSet(PhaseType.COMBAT_DECLARE_BLOCKERS, attacker, false, 1);
+                final forge.ai.AiController brain = ((forge.ai.PlayerControllerAi) defender.getController()).getAi();
+                try {
+                    SmartAi.setPhase3Enabled(defender, phase3);
+                    brain.declareBlockersFor(defender, combat);
+                    AssertJUnit.assertNull("Blocks must be legal in Forge", forge.game.combat.CombatUtil.validateBlocks(combat, defender));
+                    AssertJUnit.assertTrue("Survival requires the available blocker in mode " + phase3,
+                            combat.getBlockers(threat).contains(blocker1));
+                    if (menace) {
+                        AssertJUnit.assertEquals("Menace requires both mana dorks, not one illegal blocker", 2,
+                                combat.getBlockers(threat).size());
+                        AssertJUnit.assertTrue(combat.getBlockers(threat).contains(blocker2));
+                    }
+                    combat.orderBlockersForDamageAssignment();
+                    combat.orderAttackersForDamageAssignment();
+                    combat.fireTriggersForUnblockedAttackers(game);
+                    game.getPhaseHandler().devModeSet(PhaseType.COMBAT_DAMAGE, attacker, false, 1);
+                    AssertJUnit.assertTrue(combat.assignCombatDamage(false));
+                    combat.dealAssignedDamage();
+                    AssertJUnit.assertTrue("The defending player must actually survive damage, mode " + phase3,
+                            defender.getLife() > 0);
+                    if (menace) {
+                        AssertJUnit.assertEquals(startingLife, defender.getLife());
+                    } else {
+                        // The attacker may legally assign more than lethal to the blocker.
+                        AssertJUnit.assertTrue(defender.getLife() <= startingLife);
+                    }
+                } finally {
+                    SmartAi.clearPhase3Override(defender);
+                }
+            }
+        }
+    }
+
+    @Test
     public void arcadesDefenderDealsToughnessCombatDamage() {
         assertDefenderCombatDamage("Arcades, the Strategist");
     }

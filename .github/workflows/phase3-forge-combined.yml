@@ -336,6 +336,7 @@ jobs:
                       'removingArcadesRestoresDefenderAttackRestriction',
                       'removingHighAlertRestoresDefenderAttackRestriction',
                       'arcadesDefenderDealsToughnessCombatDamage',
+                      'survivalBlocksLethalTrampleAndMenaceInBothPolicies',
                       'highAlertDefenderDealsToughnessCombatDamage',
                       'defenderPermissionAndToughnessEffectsAreIndependent',
                       'transformPermissionIsNotAnAlternativeCastAndRequiresLegalActivation',
