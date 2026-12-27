@@ -5,7 +5,23 @@ Target: integration for Smiles, Proliferate AI 0.3.4. This is a **checklist**, n
 
 **RELEASE HOLD (user directive):** Phase 3 must meet all 21 acceptance gates before final handoff to Smiles. All current source artifacts and handoff documentation are internal verification checkpoints, not permission to release or distribute a final integration package. Do not reduce the gate count or silently scope out unresolved criteria. If the Smiles target-application build environment or exact revision is unavailable, that gate stays open until the authorized target source and build/test evidence are available.
 
-## Current verified checkpoint — December 26, 2026
+## Current verified checkpoint — December 27, 2026
+
+**16/21 acceptance items checked (76.2%). Five remain open on the isolated branch.**
+
+[Combined run 52081239802](https://github.com/rageoftheday/TestingPoliferate/actions/runs/52081239802) at 2cd3e0b includes five distinct passing Forge tests in report artifact 17964138425. XML review found no failures, errors or skips for the five names below. Duplicate report formats count once.
+
+- liveOpponentPreferenceIdentifiesIndividualLethalThreat
+- lethalMultiplayerThreatGetsLegalRemovalTargetPriority
+- sameSeatPublicComboGetsLegalRemovalPriorityWithoutPoolingOpponents
+- phase3CounterPrioritizesLegalLethalSpellBelowHarmlessTop
+- phase3HardCounterStopsNewSameSeatWinningComboBelowHarmlessTop
+
+Direct and alternative hostile destroy targets use FlatMonteCarloPicker.urgentDestroyOpponent, which delegates eligible opponents to Phase3Planner.urgentThreatOpponent and MultiplayerThreatModel.highestThreat. The model receives incoming damage, commander exposure and visible combo urgency per opponent. The separate stack tests verify legal counter responses. This closes multiplayer integration only. Forge still controls legality.
+
+[Paired run 52081213022](https://github.com/rageoftheday/TestingPoliferate/actions/runs/52081213022) on runtime 19e5814 passed three seed blocks and 432 counter reconciliations. Natural Commander seat win rates were 28.26% for Phase 2 and 21.74% for Phase 3. Constructed was 50% for both. These observations do not establish non-regression. Keep proactive strategy, format preservation, match analysis, failure investigation and target integration open. Release hold continues.
+
+## Historical checkpoint — December 26, 2026
 
 **15/21 acceptance items checked (71.4%); six remain open.** Latest fully paired Forge checkpoint [13a54a2a](https://github.com/rageoftheday/TestingPoliferate/commit/13a54a2af12e3c25229dd71dbb338b734f12e371) (211 files, combined [52041646612](https://github.com/rageoftheday/TestingPoliferate/actions/runs/52041646612), paired [52041646564](https://github.com/rageoftheday/TestingPoliferate/actions/runs/52041646564), both green). Latest integrated combined checkpoint [19723541](https://github.com/rageoftheday/TestingPoliferate/commit/197235413cd8abef9dc953d8210515bfccf6e98b) (213 files, combined [52043488687](https://github.com/rageoftheday/TestingPoliferate/actions/runs/52043488687), compile [52043488599](https://github.com/rageoftheday/TestingPoliferate/actions/runs/52043488599), horizon [52043488627](https://github.com/rageoftheday/TestingPoliferate/actions/runs/52043488627) green; paired [52043488592](https://github.com/rageoftheday/TestingPoliferate/actions/runs/52043488592) pending at this update). All 123 historical failed workflows from the original snapshot investigated in [failure ledger](PHASE3-FAILED-RUN-AUDIT.md); new isolated candidate failure recorded below. Leave the failed/flaky gate open until current integrated verification finishes.
 
@@ -48,7 +64,7 @@ Post-merge paired [51989458966](https://github.com/rageoftheday/TestingPoliferat
 
 ## Live gameplay strategy
 - [x] Connect `TurnHorizonScorer`'s **sampled-rollout blend** to legal Forge spell/action candidates on state copies. `FlatMonteCarloPicker` applies it after Forge successfully plays and simulates the candidate, and looks at the actual next opposing seat. Commit `1fdc5bdf` passed [Forge compile 51865720667](https://github.com/rageoftheday/TestingPoliferate/actions/runs/51865720667) and [Forge regression 51865720507](https://github.com/rageoftheday/TestingPoliferate/actions/runs/51865720507), 2,654 tests / 0 failures / 0 errors / 11 skipped (TestSuite 2,655 / 12 skipped; known three separate Untap exclusions). The generic Position/Candidate ranking API and full-cycle multiplayer search are not implemented as separate production selectors.
-- [ ] Connect `MultiplayerThreatModel` to real multiplayer opponent targeting, threat, and response decisions. Live public individual-lethal opponent preference via `AiAttackController.choosePreferredDefenderPlayer` is verified ([51867429563](https://github.com/rageoftheday/TestingPoliferate/actions/runs/51867429563)); broader response decisions and combo threat integration remain pending. Actual spell/attack legality stays with Forge.
+- [x] Connect `MultiplayerThreatModel` to real multiplayer opponent targeting, threat, and response decisions. Verified in the December 27 checkpoint above, including public combo threats and legal response targets.
 - [x] Connect `CommanderThreatModel` to **per-source** commander damage and multiplayer Commander ramp/tax urgency. Commit `82fb5c70` passed [Forge regression 51864526684](https://github.com/rageoftheday/TestingPoliferate/actions/runs/51864526684): 2,653 tests, 0 failures, 0 errors, 11 skipped (TestSuite: 2,654 / 12 skipped; three known separate Untap exclusions). This is a conservative eligible unblocked-attack warning, not full Commander target selection or win-rate evidence.
 - [x] Verify double-faced/MDFC face selection (including Esika // The Prismatic Bridge), land/spell modes, and transform permissions. [Combined 51909617158](https://github.com/rageoftheday/TestingPoliferate/actions/runs/51909617158) explicitly passed the Pathway, spell-land, Adventure, Esika/Bridge, and Bloodline Keeper transform legality and copy-isolation fixtures. This verifies representative legal face selection, not universal strategic optimality.
 - [ ] Verify proactive survival blocking, attack taxes, counterspells, blink/ETB, tutoring, ramp and combo choices without rules regressions.
