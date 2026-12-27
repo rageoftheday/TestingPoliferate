@@ -923,7 +923,10 @@ public class Phase3LiveGameFixtureTest extends SimulationTest {
         addCard("Runeclaw Bear", pod.getPlayers().get(1)).setSickness(false);
         addCard("Runeclaw Bear", pod.getPlayers().get(2)).setSickness(false);
         pod.getAction().checkStateEffects(true);
-        AssertJUnit.assertFalse("Multiplayer keeps the conservative shared-danger budget", Phase3Planner.rampSafe(seat));
+        AssertJUnit.assertTrue("One stable blocker can absorb one attack across the pod", Phase3Planner.rampSafe(seat));
+        addCard("Runeclaw Bear", pod.getPlayers().get(2)).setSickness(false);
+        pod.getAction().checkStateEffects(true);
+        AssertJUnit.assertFalse("The same blocker cannot be credited twice across opponents", Phase3Planner.rampSafe(seat));
     }
 
     @Test
