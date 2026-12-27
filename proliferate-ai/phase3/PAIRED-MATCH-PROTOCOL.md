@@ -92,3 +92,15 @@ The 48 games yielded 144 seats, 10,748 events, 3,719 picker decisions and 1,457 
 | Constructed | Phase 3 | 11/13/0 | 17.38 | 6.96 |
 
 No seats were censored. The Constructed result reversed from the prior run on these seeds. Preserve both results and keep format non-regression open.
+
+## Seed 50024 policy controls
+
+[Run 52165398301](https://github.com/rageoftheday/TestingPoliferate/actions/runs/52165398301) used four repetitions of each two-game setup. Only the disposable fixture changed. All games ended naturally. Each policy assignment and deck identity was checked.
+
+| Policies | Arcane Tempo wins | Abzan Siege wins |
+|---|---:|---:|
+| Both Phase 2 | 4 | 4 |
+| Both Phase 3 | 8 | 0 |
+| Swapped | 8 | 0 |
+
+The swapped arm split policy wins 4–4. Baseline-only winner variation proves the seed alone does not reproduce the result. It does not explain why Abzan failed to win in the other two arms. Earlier traces first diverged in turn-three MAIN rollout counts (8–24). FlatMonteCarloPicker uses wall-clock deadlines, so rollout counts can vary even with a fixed random seed. This is a possible contributor, not a confirmed cause. These 24 games represent one seed. Do not pool them as independent samples or mark preservation complete.
