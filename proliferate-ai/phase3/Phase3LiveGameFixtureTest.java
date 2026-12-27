@@ -2284,6 +2284,9 @@ public class Phase3LiveGameFixtureTest extends SimulationTest {
         }
         ai.setLife(20, null);
         addCards("Swamp", 5, caster);
+        // Grant actual flash permission: the normal enchantment must legally
+        // be cast in response to the lower Bolt, not bypass sorcery timing.
+        addCard("Vedalken Orrery", caster);
         addCards("Island", 2, ai);
         addCard("Island", other);
         addCard("Mountain", other);
