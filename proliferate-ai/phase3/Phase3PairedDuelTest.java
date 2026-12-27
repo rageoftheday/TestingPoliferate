@@ -256,6 +256,30 @@ public class Phase3PairedDuelTest extends AITest {
             } else if (event instanceof forge.game.event.GameEventBlockersDeclared declaration) {
                 row(trace, format, pair, gameIndex, seed, game.getPhaseHandler().getTurn(),
                         declaration.defendingPlayer().getId(), "BLOCK_DECLARATION", declaration.blockers().toString());
+                // Snapshot after declaration. Pairwise eligibility alone cannot prove a legal
+                // alternative assignment (menace, costs and global requirements still apply).
+                final Player defender = game.getPlayer(declaration.defendingPlayer().getId());
+                final forge.game.combat.Combat combat = game.getCombat();
+                if (combat != null && defender != null) {
+                    for (final forge.game.card.Card attacker : combat.getAttackers()) {
+                        if (combat.getDefenderByAttacker(attacker) != defender) {
+                            continue;
+                        }
+                        final StringBuilder detail = new StringBuilder("life=").append(defender.getLife())
+                                .append(";attacker=").append(attacker.getId())
+                                .append(";power=").append(attacker.getNetCombatDamage())
+                                .append(";assigned=").append(combat.getBlockers(attacker))
+                                .append(";creatures=id:tapped:pairwise:power:toughness");
+                        for (final forge.game.card.Card creature : defender.getCreaturesInPlay()) {
+                            detail.append('|').append(creature.getId()).append(':').append(creature.isTapped())
+                                    .append(':').append(forge.game.combat.CombatUtil.canBlock(attacker, creature))
+                                    .append(':').append(creature.getNetCombatDamage())
+                                    .append(':').append(creature.getNetToughness());
+                        }
+                        row(trace, format, pair, gameIndex, seed, game.getPhaseHandler().getTurn(),
+                                defender.getId(), "BLOCK_OPTIONS_SNAPSHOT", detail.toString());
+                    }
+                }
             } else if (event instanceof GameEventSpellAbilityCast cast && cast.sa().isSpell()
                     && cast.si() != null && cast.si().getActivatingPlayer() != null
                     && cast.sa().getHostCard() != null) {
