@@ -23,6 +23,9 @@ jobs:
               s=sp.check_output(['git','ls-tree','-r','HEAD:Poliferate-Patches/'+root],text=True)
               return {p:t.split()[2] for t,p in (x.split('\t',1) for x in s.splitlines())}
           a,b,c=map(tree,["0.3.4/ai-survival-20261223-132011-f66e4bd5/Proliferate-main","0.3.7/Proliferate-0.3.7","0.3.7/Proliferate-main"])
+          for prefix in ['bridge/src/','bridge/test/','bridge/web/','engine/patches/','engine/patches/forge-ai/']:
+              paths={p for p in a.keys()|b.keys() if p.startswith(prefix)}
+              print('SOURCE',prefix,'added',sum(p not in a for p in paths),'removed',sum(p not in b for p in paths),'modified',sum(p in a and p in b and a[p]!=b[p] for p in paths))
           for x,y in [(a,b),(b,c)]:
               z={p for p in x.keys()|y.keys() if x.get(p)!=y.get(p)}
               print('COMPARE',len(x),len(y),len(y.keys()-x.keys()),len(x.keys()-y.keys()),len(z),collections.Counter('/'.join(p.split('/')[:2]) for p in z).most_common(12))
