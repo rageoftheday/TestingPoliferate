@@ -58,7 +58,7 @@ jobs:
         uses: actions/download-artifact@v4
         with:
           name: phase3-tested-source-audit
-          run-id: 52163879108
+          run-id: 52206915958
           github-token: ${{ secrets.GITHUB_TOKEN }}
           path: source-audit
       - name: Verify archived harness and tested source manifest
@@ -95,13 +95,13 @@ jobs:
           grep -Fx '0.3.4' bridge-audit/version.txt
           test -s bridge-audit/tools/relay/Relay.java
           test -s bridge-audit/tools/release/card-files-before.txt
-          printf '%s  %s\n' 0177612f2aa560e83311f56329f478a6a49fd385aa6ed0069c8bb1b6901f41cf source-audit/SHA256.csv | sha256sum -c -
+          printf '%s  %s\n' 6a6862dbf55e9c7efaf3eb47f69160b1efcb698743485ea7faae657babc8cedc source-audit/SHA256.csv | sha256sum -c -
           python source-audit/export_phase3_source.py verify source-audit
           python - <<'PY'
           import json
           from pathlib import Path
           meta = json.loads(Path('source-audit/SOURCE-INFO.json').read_text())
-          assert meta['project_revision'] == '0298c9478b310ce20a461282c1883090722999d7'
+          assert meta['project_revision'] == '590e53aa9820ea9263abc35b3f16ccf688bf89f2'
           assert meta['forge_pin'] == '50b6a8fa93451e515a292cabe90690a4a1dbe299'
           assert meta['file_count'] == 213 and meta['phase2_manifest_entries_checked'] == 185
           PY
