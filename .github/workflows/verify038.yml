@@ -1,7 +1,7 @@
 name: Verify 038
 on:
   push:
-    branches: [audit/phase3-038-source]
+    branches: [fix/038-stabilization]
     paths: ['038.b64','.github/workflows/verify038.yml']
 permissions:
   contents: read
@@ -37,5 +37,5 @@ jobs:
         working-directory: app
         run: |
           java bridge/Launcher.java build
-          xvfb-run -a java bridge/Launcher.java test lethalDoubt lethalDoubtFirst lethalDoubtStolen lethalDoubtCost aiSureKill aiBlocksTrampler21 aiFreesOwn aiBrightPalm
+          xvfb-run -a java bridge/Launcher.java test lethalDoubt lethalDoubtFirst lethalDoubtStolen lethalDoubtCost aiSureKill aiBlocksTrampler21 aiFreesOwn aiBrightPalm aiOpenPlayer aiWalkerOrPlayer aiRemovalSeesEngines aiCalm
 

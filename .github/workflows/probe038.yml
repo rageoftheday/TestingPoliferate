@@ -33,7 +33,6 @@ jobs:
           git -C engine/forge fetch --depth=1 https://github.com/Card-Forge/forge.git 59f88f8f8e79f15e79fb993e5833ef74e2a562d0
           git -C engine/forge checkout 59f88f8f8e79f15e79fb993e5833ef74e2a562d0
           cp -r engine/patches/. engine/forge/
-          sed -i '/wt.setTriggers(getActiveTrigger(wt));/a\            if (String.valueOf(wt.getParams().get(AbilityKey.Card)).contains("Dormant Sliver")) { System.out.println("SLIVER " + com.google.common.collect.Iterables.size(wt.getTriggers())); Thread.dumpStack(); }' engine/forge/forge-game/src/main/java/forge/game/trigger/TriggerHandler.java
 
 
       - name: Compare

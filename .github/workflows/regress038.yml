@@ -1,7 +1,7 @@
 name: Regression 038
 on:
   push:
-    branches: [audit/phase3-038-source]
+    branches: [fix/038-stabilization]
     paths: ['038.b64','.github/workflows/regress038.yml']
 permissions:
   contents: read
