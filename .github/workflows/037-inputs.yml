@@ -1,0 +1,42 @@
+name: Review 037 migration inputs
+on:
+  push:
+    branches: [audit/compare-034-037]
+    paths: [.github/workflows/037-inputs.yml]
+permissions:
+  contents: read
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 778fba64c971d0d019502f909213f0f7d3185804
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /Poliferate-Patches/0.3.7/Proliferate-0.3.7/engine/patches/
+            /Poliferate-Patches/0.3.4/ai-survival-20261223-132011-f66e4bd5/Proliferate-main/engine/patches/
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 52206915958
+          name: phase3-tested-source-audit
+          path: kit
+      - run: |
+          set -eu
+          for rev in 50b6a8fa93451e515a292cabe90690a4a1dbe299 59f88f8f8e79f15e79fb993e5833ef74e2a562d0; do
+            git init "$rev"
+            git -C "$rev" fetch --filter=blob:none --depth=1 https://github.com/Card-Forge/forge.git "$rev"
+            git -C "$rev" ls-tree -r --name-only FETCH_HEAD > names
+            (cd kit/files && find . -type f | sed 's|^./||') | grep -Fx -f names > paths
+            git -C "$rev" checkout FETCH_HEAD --pathspec-from-file=../paths
+            mkdir -p data/${rev:0:2}
+            cp -r "$rev"/forge-* data/${rev:0:2}/
+          done
+          cp -r Poliferate-Patches/0.3.7/Proliferate-0.3.7/engine/patches data/new
+          cp -r Poliferate-Patches/0.3.4/ai-survival-20261223-132011-f66e4bd5/Proliferate-main/engine/patches data/old
+      - uses: actions/upload-artifact@v4
+        with:
+          name: migration-inputs
+          path: data/
