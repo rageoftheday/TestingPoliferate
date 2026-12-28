@@ -5,7 +5,15 @@ Target: integration for Smiles, Proliferate AI 0.3.4. This is a **checklist**, n
 
 **RELEASE HOLD (user directive):** Phase 3 must meet all 21 acceptance gates before final handoff to Smiles. All current source artifacts and handoff documentation are internal verification checkpoints, not permission to release or distribute a final integration package. Do not reduce the gate count or silently scope out unresolved criteria. If the Smiles target-application build environment or exact revision is unavailable, that gate stays open until the authorized target source and build/test evidence are available.
 
-## Current verified checkpoint — December 27, 2026
+## Current verified checkpoint — multiplayer blocking
+
+**20/21 checked.** [Regression 52206073064](https://github.com/rageoftheday/TestingPoliferate/actions/runs/52206073064) reproduced a Phase 2 failure from seed 50072. A lethal commander sent the blocker search to the first listed defender instead of the actual seat. [Repair 590e53a](https://github.com/rageoftheday/TestingPoliferate/commit/590e53aa9820ea9263abc35b3f16ccf688bf89f2) preserves defended targets, prioritizes lethal commanders and guards against diverting their blockers. The controlled 40-damage scenario against 34 life now survives both damage steps in both modes.
+
+[Combined regression](https://github.com/rageoftheday/TestingPoliferate/actions/runs/52206915958) passed 35 inherited and 18 strategy checks. Desktop had 2707 entries, zero failures or errors and six optional skips. [Proliferate 0.3.4](https://github.com/rageoftheday/TestingPoliferate/actions/runs/52208514567) used this updated 213-file source, passed startup, 896 live tests and three repetitions of both recovery tests. Nine private deck cases skipped. Earlier application pins are historical.
+
+[Isolated First Flight](https://github.com/rageoftheday/TestingPoliferate/actions/runs/52206915909) used 24 seeds in two seat orders. Phase 3 had 8 wins, 38 losses and 2 capped games versus 10, 37 and 1. Mean combat damage taken was 34.77 versus 34.58. Of 45 completed pairs, 39 had the same outcome, 4 favored Phase 2 and 2 favored Phase 3. [Commander crossover](https://github.com/rageoftheday/TestingPoliferate/actions/runs/52206915985) favored Phase 3 by 26–21 with one capped game. [Other paired run](https://github.com/rageoftheday/TestingPoliferate/actions/runs/52206916050) favored Phase 2 by 15–9 in Commander and tied 12–12 in Constructed. [Constructed crossover](https://github.com/rageoftheday/TestingPoliferate/actions/runs/52206915928) favored Phase 3 by 25–23. Mixed outcomes do not establish either damage or parity. Retain the format review hold. Development baseline unchanged.
+
+## Historical checkpoint — December 27, 2026
 
 **20/21 acceptance items checked (95.2%). One remains open on the isolated branch.**
 
