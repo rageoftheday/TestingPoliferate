@@ -1,0 +1,43 @@
+name: Compare stock 038
+on:
+  push:
+    branches: [audit/phase3-038-source]
+    paths: ['038.b64','.github/workflows/compare038.yml']
+permissions:
+  contents: read
+jobs:
+  check:
+    strategy:
+      fail-fast: false
+      matrix:
+        suite: [stock, isolated]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            038.b64
+            proliferate-ai/phase3/Phase3PairedDuelTest.java
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+      - name: Prepare
+        run: |
+          mkdir app
+          curl -fsSL --retry 3 https://codeload.github.com/cmiles7888/Proliferate/tar.gz/5ead93c58ac355241f0713eb4bc16c6211904a64 | tar xz -C app --strip-components=1
+          cd app
+          if [ "${{ matrix.suite }}" = isolated ]; then base64 -d ../038.b64 | gzip -d | git apply --no-index --whitespace=nowarn -; fi
+          git init engine/forge
+          git -C engine/forge fetch --depth=1 https://github.com/Card-Forge/forge.git 59f88f8f8e79f15e79fb993e5833ef74e2a562d0
+          git -C engine/forge checkout 59f88f8f8e79f15e79fb993e5833ef74e2a562d0
+          cp -r engine/patches/. engine/forge/
+
+
+      - name: Compare
+        working-directory: app/engine/forge
+        run: |
+          extra=()
+          if [ "${{ matrix.suite }}" = isolated ]; then extra=(-Dtest=SimultaneousEntryTriggerTest,AiReportScenarioTest,EffectAiUnblockableTest,PreShuffleDeterminismTest,FlatMonteCarloRolloutRulesTest,LegalityGuardTest,BasicAttackTests,AttackLockRemovalTest -Dsurefire.failIfNoSpecifiedTests=false); fi
+          xvfb-run -a mvn -B -ntp -pl forge-gui-desktop -am test "${extra[@]}"
