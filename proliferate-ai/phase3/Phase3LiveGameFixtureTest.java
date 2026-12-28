@@ -1430,6 +1430,73 @@ public class Phase3LiveGameFixtureTest extends SimulationTest {
     @Test
     public void survivalBlocksLethalTrampleAndMenaceInBothPolicies() {
         for (boolean phase3 : new boolean[]{false, true}) {
+            verifyDragonDefense(phase3);
+        }
+        verifyOriginalSurvivalCases();
+    }
+
+    // Seed 50072, reverse seat order. Supply the resolved double strike
+    // directly so the test does not depend on ordering attack triggers.
+    private void verifyDragonDefense(boolean phase3) {
+        final Game game = initMultiplayerGame(4);
+        game.getRules().addAppliedVariant(forge.game.GameType.Commander);
+        final Player attacker = game.getPlayers().get(0);
+        final Player defender = game.getPlayers().get(2);
+        for (Player p : game.getPlayers()) fillLibrary(p, 16);
+        defender.setLife(34, null);
+        game.getPhaseHandler().devModeSet(PhaseType.COMBAT_DECLARE_ATTACKERS, attacker);
+        final Card leader = addCard("Atarka, World Render", attacker);
+        attacker.addCommander(leader);
+        final Card wing = addCard("Verix Bladewing", attacker);
+        final Card other = addCard("Dragon Whelp", attacker);
+        final Card isperia = addCard("Isperia, Supreme Judge", defender);
+        defender.addCommander(isperia);
+        addCard("Sphinx of Enlightenment", defender);
+        final long stamp = game.getNextTimestamp();
+        leader.addPTBoost(6, 6, stamp, 0);
+        other.addPTBoost(2, 1, stamp, 0);
+        final Card[] dragons = {leader, wing, other};
+        for (Card c : dragons) {
+            c.setSickness(false);
+            c.addChangedCardKeywords(java.util.Arrays.asList("Double strike"), null, false,
+                    game.getNextTimestamp(), null);
+        }
+        game.getAction().checkStateEffects(true);
+        final forge.game.combat.Combat combat = new forge.game.combat.Combat(attacker);
+        game.getPhaseHandler().setCombat(combat);
+        int incoming = 0;
+        for (Card c : dragons) {
+            AssertJUnit.assertTrue(c.hasDoubleStrike());
+            incoming += c.getNetCombatDamage() * 2;
+            combat.addAttacker(c, defender);
+        }
+        AssertJUnit.assertEquals(40, incoming);
+        AssertJUnit.assertTrue(forge.game.combat.CombatUtil.validateAttackers(combat));
+        game.getPhaseHandler().devModeSet(PhaseType.COMBAT_DECLARE_BLOCKERS, attacker, false, 1);
+        try {
+            SmartAi.setPhase3Enabled(defender, phase3);
+            ((forge.ai.PlayerControllerAi) defender.getController()).getAi().declareBlockersFor(defender, combat);
+            AssertJUnit.assertNull(forge.game.combat.CombatUtil.validateBlocks(combat, defender));
+            AssertJUnit.assertFalse("Lethal double strike went unblocked: " + phase3,
+                    combat.getBlockers(leader).isEmpty() && combat.getBlockers(wing).isEmpty()
+                    && combat.getBlockers(other).isEmpty());
+            combat.orderBlockersForDamageAssignment();
+            combat.orderAttackersForDamageAssignment();
+            combat.fireTriggersForUnblockedAttackers(game);
+            for (boolean first : new boolean[]{true, false}) {
+                AssertJUnit.assertTrue(combat.assignCombatDamage(first));
+                combat.dealAssignedDamage();
+                game.getAction().checkStateEffects(true);
+            }
+            AssertJUnit.assertTrue("Survive both damage steps: " + phase3, defender.getLife() > 0
+                    && defender.getCommanderDamage(leader) < 21);
+        } finally {
+            SmartAi.setPhase3Enabled(defender, false);
+        }
+    }
+
+    private void verifyOriginalSurvivalCases() {
+        for (boolean phase3 : new boolean[]{false, true}) {
             for (boolean menace : new boolean[]{false, true}) {
                 final Game game = initMultiplayerGame(3);
                 final Player attacker = game.getPlayers().get(0);
