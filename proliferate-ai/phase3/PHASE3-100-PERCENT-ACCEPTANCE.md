@@ -611,3 +611,22 @@ Under delegated target selection, the application target is the archived Prolife
 Run 52165283734 omitted several archived resources (58 failures). Run 52172038039 lacked the card history (24 failures). Run 52178566283 lacked engine/FORGE_COMMIT and saw an HTTP recovery failure after an oversized request. Restoring the original pin resolved the former. The HTTP symptom did not recur in four executions. Its root cause remains uncertain. This checkpoint covers the named source target only, not a separate downstream checkout or packaged desktop installers.
 
 [Constructed controls](https://github.com/rageoftheday/TestingPoliferate/actions/runs/52165398301) show baseline variation and an unresolved deck imbalance. Keep format preservation open and hold release.
+
+## Format preservation evidence — seat crossover
+
+Rechecked [combined report artifact 17997981323](https://github.com/rageoftheday/TestingPoliferate/actions/runs/52163879108/artifacts/17997981323) by distinct class and case name. All 35 inherited targeted AI cases and three Untap cases passed. The selected format classes also passed without skips (63 Commander, 32 Standard, 69 Vintage and seven LimitedPlayerBroker cases). These are functional checks, not full gameplay coverage of every format.
+
+[Constructed crossover](https://github.com/rageoftheday/TestingPoliferate/actions/runs/52195255879) used seeds 50036–50047 and both deck orders. Phase 3 won 25 games to 23, including Arcane Tempo 19–18 and Abzan Siege 6–5. Both deck hashes remained consistent. The matchup is strongly uneven across policies.
+
+[Fresh paired sample](https://github.com/rageoftheday/TestingPoliferate/actions/runs/52196246268) used 50048–50059. Commander natural wins were 13–11 and Constructed 12–12. Combined with the first observations from 52081213022 and 52150674933, the three disjoint blocks of 12 seeds produced 35–36 Commander wins (two censored seats per policy) and 37–35 Constructed wins. Exclude repeats from these totals.
+
+[Commander crossover](https://github.com/rageoftheday/TestingPoliferate/actions/runs/52199056887) used seeds 50060–50071. Swapping the middle seats changed the policy grouping. Phase 3 won 24 games to 23. One game reached its cap on 50060. All four deck hashes were stable. Seat outcomes within the same seed are dependent.
+
+| Deck | First 36 seeds Phase 3 / Phase 2 wins | Crossover Phase 3 / Phase 2 wins |
+|---|---|---|
+| Grave Danger | 1 / 5 | 2 / 1 |
+| First Flight | 9 / 13 | 8 / 10 |
+| Draconic Destruction | 13 / 9 | 8 / 8 |
+| Chaos Incarnate | 12 / 9 | 6 / 4 |
+
+First Flight split 4–4 when moved and trailed 4–6 in its original position. Its deficit recurred across samples. This does not identify a specific defect or rule one out. Preserve the release hold pending investigation. No production behavior changed.
