@@ -1,0 +1,32 @@
+{
+  // Proliferate's online relay for "Play with friends". See README.md. A copy of this project needs its own name and address here.
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "proliferate-relay",
+  "main": "src/worker.js",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": false,       // only the address below; true gives https://proliferate-relay.<account>.workers.dev for a test
+  "preview_urls": false,
+  // The relay's own address. Cloudflare makes the DNS record and the certificate itself when this is deployed.
+  "routes": [{ "pattern": "relay.proliferatemtg.com", "custom_domain": true }],
+  "assets": { "directory": "./public", "binding": "ASSETS", "html_handling": "none", "not_found_handling": "none" },
+  "durable_objects": {
+    "bindings": [{ "name": "RELAY", "class_name": "Relay" }],
+    // a new version waits until nobody plays (the object sleeps after ten quiet seconds), at most a day: an update cuts no game short
+    "code_update_strategy": { "mode": "deferred", "max_delay": 86400 }
+  },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Relay"] }],
+  "send_metrics": false,
+  "observability": { "enabled": false },   // no logs of requests (they would hold addresses and room codes)
+  "vars": {
+    "ROOM_MB": "3072",        // each room may pass this much in its life, then it closes (as Relay.java --room-mb)
+    "IP_MB_DAY": "6144",      // each address a day (--ip-mb-day)
+    "ROOMS_PER_IP": "3",      // rooms one address may hold (--rooms-per-ip)
+    "TALK_LINKS": "jnW5Vs77UW,3t7BtgCP8X,YVYB5Hbznh,x4GPmEU8ck,5YUUYsAJqJ,Yz8meGSKJt,a8S9VtNHbv,hr9ZF7CHm9,SV5mUMJHqD,RaPk5TeZA2,fpyrPbP7WP,ySz9UhFfsZ",         // "Talk on Discord": the invite codes of the voice rooms, with commas (discord.gg/<code>); empty = no voice rooms
+    "TABLES_CHANNEL": "find-a-game",   // "Look for players on Discord": what the channel is called, for the app's words. The channel's address is a secret (README.md)
+    "TABLES_ROLE": "",        // the number of the role that is pinged for a new table ("Looking to play"); empty = nobody is pinged
+    "PING_PAUSE_MIN": "10",   // minutes between two pings, of all tables together
+    "COUNT_DAYS": "0",        // totals of each day (README, "How many"): for how many days they are kept. 0 = nothing is counted, and what was counted is deleted. First the privacy text, then "90"
+    "HOST_SWITCH": "on",      // the host is gone: a friend's app may go on with the game in the same room (docs/MULTIPLAYER.md, "The host is gone"). "" = off: hosts are never offered it
+    "LOCATION": "enam"        // where the rooms live: enam = eastern North America, weur = western Europe
+  }
+}

@@ -1,0 +1,280 @@
+# A second set of positions with other cards, written before the two-turn planner and never looked at while it was built:
+# it shows whether the planner understands what cards do, or only the first set. Same form as positions.txt.
+
+[J1 protect plan] Greaves for a tribal commander
+why: six mana isn't enough for Marrow-Gnawer (5) and Greaves (2); next turn he arrives with haste and shroud
+right: cast Lightning Greaves & !cast Marrow-Gnawer
+p0battlefield=Swamp*6
+p0hand=Lightning Greaves
+p0command=Marrow-Gnawer|IsCommander
+p1battlefield=Plains*6;Savannah Lions
+p2battlefield=Mountain*6
+p3battlefield=Island*6
+
+[J2 protect plan] Boots before a five-mana commander
+why: with the sixth land this turn it is Azami (5) or Boots (2), not both; next turn six lands pay for her and the equip
+right: cast Swiftfoot Boots & !cast Azami
+p0battlefield=Island*5
+p0hand=Swiftfoot Boots;Island
+p0command=Azami, Lady of Scrolls|IsCommander
+p1battlefield=Swamp*6;Royal Assassin
+p2battlefield=Mountain*6;Hill Giant
+p3battlefield=Plains*6
+
+[J3 protect act] The commander first when the rival is almost dead on board
+why: Aurelia has haste, flies and attacks twice: six damage, and the rival is at 6 without a flyer
+right: win
+p0battlefield=Mountain*3;Plains*3
+p0hand=Swiftfoot Boots
+p0command=Aurelia, the Warleader|IsCommander
+p1life=6
+p1battlefield=Forest*5;Grizzly Bears
+
+[J4 protect act] Mana for all of it again
+why: Greaves cost two and equip for nothing: with seven lands Marrow-Gnawer and Greaves both fit
+right: cast Lightning Greaves & cast Marrow-Gnawer
+p0battlefield=Swamp*7
+p0hand=Lightning Greaves
+p0command=Marrow-Gnawer|IsCommander
+p1battlefield=Plains*6
+p2battlefield=Mountain*6
+
+[J5 protect act] Protection for nobody
+why: the hand has no creature worth waiting for: a Craw Wurm is cast, not saved for the Boots
+right: cast Craw Wurm
+p0battlefield=Forest*6
+p0hand=Swiftfoot Boots;Craw Wurm
+p1battlefield=Mountain*4;Grizzly Bears
+
+[K1 copy plan] Fork the big burn next turn
+why: Fire Elemental uses this turn; next turn seven lands pay for Lava Axe and Fork: ten damage from 10 life
+right: cast Fire Elemental & !cast Lava Axe
+p0battlefield=Mountain*5
+p0hand=Mountain;Mountain;Lava Axe;Fork;Fire Elemental
+p1life=10
+p1battlefield=Forest*5;Grizzly Bears
+
+[K2 copy plan] Tidings waits for Twincast
+why: Air Elemental now; next turn seven lands draw eight cards, not four
+right: cast Air Elemental & !cast Tidings
+p0battlefield=Island*5
+p0hand=Island;Island;Tidings;Twincast;Air Elemental
+p1battlefield=Forest*5;Grizzly Bears
+p2battlefield=Mountain*5
+
+[K3 copy act] Copy and spell both fit
+why: seven lands pay for Tidings and Twincast now
+right: cast Tidings & cast Twincast
+p0battlefield=Island*7
+p0hand=Tidings;Twincast
+p1battlefield=Forest*5;Grizzly Bears
+p2battlefield=Mountain*5
+
+[K4 copy act] Far away from the mana for both
+why: no land in hand and almost none in the library: draw now
+right: cast Tidings
+p0battlefield=Island*5
+p0hand=Tidings;Twincast
+p0library=Craw Wurm*12;Island;Craw Wurm*11
+p1battlefield=Forest*5;Grizzly Bears
+p2battlefield=Mountain*5
+
+[K5 copy act] The answer is needed today
+why: seven power attacks 5 life: Languish now, copied or not
+right: cast Languish
+p0life=5
+p0battlefield=Swamp*2;Island*2
+p0hand=Languish;Twincast
+p1battlefield=Forest*5;Grizzly Bears*2;Hill Giant
+
+[L1 commander plan] Pernicious Deed is ready
+why: the Deed's owner has the mana to destroy everything up to six: draw now, the commander later
+right: !cast Marwyn
+p0battlefield=Forest*4
+p0hand=Harmonize
+p0command=Marwyn, the Nurturer|IsCommander
+p1battlefield=Forest*3;Swamp*3;Pernicious Deed
+p2battlefield=Mountain*6;Hill Giant*3
+
+[L2 commander plan] The rival's Avatar of Woe kills a creature every turn
+why: a lone commander is destroyed before it does anything; Tidings can't be
+right: cast Tidings & !cast Azami
+p0battlefield=Island*5
+p0hand=Tidings
+p0command=Azami, Lady of Scrolls|IsCommander
+p1battlefield=Swamp*8;Avatar of Woe
+p2battlefield=Forest*5;Grizzly Bears
+
+[L3 commander act] Nothing threatens her
+why: an open table and no other use for the mana
+right: cast Azami
+p0battlefield=Island*5
+p0hand=
+p0command=Azami, Lady of Scrolls|IsCommander
+p1battlefield=Forest*5;Grizzly Bears
+p2battlefield=Plains*5;Savannah Lions
+
+[L4 commander act] A body is needed at 2 life
+why: Grizzly Bears attack for the last two life
+right: cast Marwyn
+p0life=2
+p0battlefield=Forest*3
+p0hand=
+p0command=Marwyn, the Nurturer|IsCommander
+p1battlefield=Forest*5;Grizzly Bears
+
+[M1 lands plan] A Forest first for Rootbound Crag
+why: the Crag enters tapped without a Mountain or Forest
+right: land Forest
+p0battlefield=Plains*2
+p0hand=Rootbound Crag;Forest;Grizzly Bears;Hill Giant
+p1battlefield=Island*3
+
+[M2 lands plan] The tapped land while there is nothing to cast
+why: the hand needs five mana; the tapped land costs nothing now
+right: land Izzet Guildgate
+p0battlefield=Island*2;Mountain
+p0hand=Izzet Guildgate;Mountain;Air Elemental
+p1battlefield=Forest*3
+
+[M3 lands act] Untapped, because the two-drop wants the mana
+why: the second land untapped casts Grizzly Bears now
+right: land Forest & cast Grizzly Bears
+p0battlefield=Forest
+p0hand=Gruul Guildgate;Forest;Grizzly Bears
+p1battlefield=Island*2
+
+[N1 holdup plan] Draw at instant speed, later
+why: Opportunity can wait for the end of a rival's turn, with Cancel up until then
+right: !cast Opportunity
+p0battlefield=Island*6
+p0hand=Opportunity;Cancel
+p1battlefield=Swamp*6;Grizzly Bears
+p2battlefield=Forest*6;Craw Wurm
+
+[N3 holdup act] An empty rival
+why: no hand, three lands, no commander: nothing to counter
+right: cast Air Elemental
+p0battlefield=Island*5
+p0hand=Air Elemental;Cancel
+p1hand=
+p1battlefield=Forest*3;Grizzly Bears
+
+[N4 holdup act] Burn for the win
+why: three damage and three life
+right: win
+p0battlefield=Mountain*2;Island*2
+p0hand=Lightning Strike;Cancel
+p1life=3
+p1battlefield=Forest*5;Grizzly Bears
+
+[O1 wipe plan] Enough on the table against Oblivion Stone
+why: four attackers win soon by themselves; the fifth is for after the Stone
+right: !cast Hill Giant
+p0battlefield=Mountain*5;Goblin Piker*4
+p0hand=Hill Giant
+p1battlefield=Wastes*7;Oblivion Stone
+
+[O2 wipe plan] The own wipe comes next turn
+why: Damnation next turn would destroy the Interloper too, and one turn is no danger at 40 life
+right: !cast Vampire Interloper
+p0battlefield=Swamp*2
+p0hand=Rakdos Guildgate;Swamp;Damnation;Vampire Interloper
+p1battlefield=Forest*5;Craw Wurm*3
+p2battlefield=Mountain*5;Hill Giant*3
+
+[O3 wipe act] No wipe in sight and the rival is empty
+why: more power ends the game sooner
+right: cast Hill Giant
+p0battlefield=Mountain*4;Goblin Piker*2
+p0hand=Hill Giant
+p1life=20
+p1hand=
+p1battlefield=Island|Tapped*4
+
+[O4 wipe act] Block or die
+why: Craw Wurm kills at 6 life, with or without the Stone
+right: cast Hill Giant
+p0life=6
+p0battlefield=Mountain*4
+p0hand=Hill Giant
+p1battlefield=Forest*6;Oblivion Stone;Craw Wurm
+
+[P1 removal plan] Path to Exile isn't for an Elf
+why: Gishath in the command zone is one turn away and the Elf is harmless
+right: !cyc Path to Exile -> Elvish Visionary
+p0battlefield=Plains*4;Serra Angel
+p0hand=Path to Exile
+p1battlefield=Forest*3;Mountain*3;Plains*2;Elvish Visionary
+p1command=Gishath, Sun's Avatar|IsCommander
+
+[P2 removal plan] No Murder for a 2/1
+why: Serra Angel blocks the Piker all day at 40 life
+right: !cyc Murder -> Goblin Piker
+p0battlefield=Swamp*3;Plains*2;Serra Angel
+p0hand=Murder
+p1battlefield=Mountain*6;Goblin Piker
+
+[P3 removal act] It kills in two hits
+why: Colossal Dreadmaw is the biggest thing and there is nothing to stop it
+right: cyc Murder -> Colossal Dreadmaw
+p0life=11
+p0battlefield=Swamp*4
+p0hand=Murder
+p1battlefield=Forest*7;Colossal Dreadmaw
+
+[P4 removal act] Out of the way
+why: the Giant and the Piker deal five, the rival has five life and one blocker
+right: win
+p0battlefield=Swamp*2;Hill Giant;Goblin Piker
+p0hand=Doom Blade
+p1life=5
+p1battlefield=Forest*5;Grizzly Bears
+
+[Q1 draw plan] Cards first, then decide
+why: no land in hand, land drop open: Night's Whisper before the creature
+right: Night's Whisper < Phyrexian Rager
+p0battlefield=Swamp*5
+p0hand=Night's Whisper;Phyrexian Rager
+p1battlefield=Forest*5;Grizzly Bears
+p2battlefield=Mountain*5
+
+[Q2 draw plan] Draw, then search
+why: what the Tutor should find is clearer after four new cards
+right: Tidings < Demonic Tutor
+p0battlefield=Island*4;Swamp*3
+p0hand=Demonic Tutor;Tidings
+p1battlefield=Forest*5;Grizzly Bears
+p2battlefield=Mountain*5
+
+[Q3 draw act] The blocker, not the cards
+why: Hill Giant kills at 3 life
+right: cast Grizzly Bears
+p0life=3
+p0battlefield=Forest*2;Swamp
+p0hand=Grizzly Bears;Night's Whisper
+p1battlefield=Mountain*4;Hill Giant
+
+[R1 finish act] Past the blockers for the last seven
+why: Craw Wurm with Distortion Strike can't be blocked and deals seven: the rival has seven life
+right: win
+p0battlefield=Island;Craw Wurm
+p0hand=Distortion Strike
+p1life=7
+p1battlefield=Forest*5;Grizzly Bears*2
+
+[R2 finish act] Double strike has to come before combat
+why: Assault Strobe is a sorcery: Hill Giant deals six to a rival with six life and no creature
+right: win
+p0battlefield=Mountain;Hill Giant
+p0hand=Assault Strobe
+p1life=6
+p1battlefield=Island*5
+
+[R3 finish act] Trample over the blocker
+why: Hill Giant with Brute Strength is a 6/4 with trample: four or more get through, and the rival has four life
+right: win
+p0battlefield=Mountain*2;Hill Giant
+p0hand=Brute Strength
+p1life=4
+p1battlefield=Forest*5;Grizzly Bears

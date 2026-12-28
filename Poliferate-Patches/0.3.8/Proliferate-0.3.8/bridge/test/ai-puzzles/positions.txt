@@ -1,0 +1,584 @@
+# "What should it play?": positions for the AI (AiPuzzles.java). p0 is to move in its first main phase.
+# [id kind type] title     type: plan = the right play needs a look at the next turn; act = waiting is wrong
+# why:   one line
+# right: what must be true, joined with " & ". Own turn: "cast X", "!cast X", "land X", "attack X", "X < Y" (X was played, Y not before it), "win";
+#        until its next turn: "cyc X", "!cyc X", "cyc X -> target", "!cyc X -> target". then: the same for its next own turn (told apart, never scored).
+# Board: Forge's own format, "Name*4" = four of them. Not given: life 40, rivals' hands of four cards (never looked at), a library of 10 lands and 14 spells.
+# What it does after a rival has done something in its turn (used the Disk) isn't judged: that is another position.
+# Good players would disagree = not in here. No position needs hidden information.
+
+[A1 protect plan] Swiftfoot Boots now, commander and equip next turn
+why: five mana now is not enough for both (6); next turn Krenko (4) and equip (1) fit, and the haste of the Boots means no tempo is lost
+right: cast Swiftfoot Boots & !cast Krenko
+then: cast Krenko & equip Swiftfoot Boots
+p0battlefield=Mountain*4
+p0hand=Mountain;Swiftfoot Boots
+p0command=Krenko, Mob Boss|IsCommander
+p1battlefield=Swamp*5;Grizzly Bears
+p2battlefield=Plains*5;Savannah Lions
+p3battlefield=Island*5
+
+[A2 protect plan] Lightning Greaves with four lands and no fifth
+why: Greaves now, next turn the same four lands pay for Krenko and the free equip; with haste nothing is lost
+right: cast Lightning Greaves & !cast Krenko
+then: cast Krenko & equip Lightning Greaves
+p0battlefield=Mountain*4
+p0hand=Lightning Greaves
+p0command=Krenko, Mob Boss|IsCommander
+p1battlefield=Swamp*5;Grizzly Bears
+p2battlefield=Plains*5;Savannah Lions
+p3battlefield=Island*5
+
+[A3 protect plan] Kaalia waits one turn for the Boots
+why: Boots and a mana rock use this turn; next turn Kaalia comes down with haste and hexproof and attacks on the same turn as she would have anyway
+right: cast Swiftfoot Boots & !cast Kaalia
+then: cast Kaalia & equip Swiftfoot Boots
+p0battlefield=Mountain*2;Plains*2;Swamp
+p0hand=Swiftfoot Boots;Mind Stone
+p0command=Kaalia of the Vast|IsCommander
+p1battlefield=Swamp*5
+p2battlefield=Forest*5;Grizzly Bears
+p3battlefield=Island*5
+
+[A4 protect plan] A rival's Visara would destroy the commander at once
+why: Visara can destroy a creature every turn; with Greaves first, Talrand gets shroud the turn he arrives
+right: cast Lightning Greaves & !cast Talrand
+then: cast Talrand & equip Lightning Greaves
+p0battlefield=Island*4
+p0hand=Lightning Greaves
+p0command=Talrand, Sky Summoner|IsCommander
+p1battlefield=Swamp*7;Visara the Dreadful
+p2battlefield=Forest*5;Grizzly Bears
+
+[A5 protect act] Mana for all of it: Boots, commander and equip
+why: seven mana pays for everything this turn, so waiting only loses a turn
+right: cast Swiftfoot Boots & cast Krenko
+p0battlefield=Mountain*7
+p0hand=Swiftfoot Boots
+p0command=Krenko, Mob Boss|IsCommander
+p1battlefield=Swamp*5;Grizzly Bears
+p2battlefield=Plains*5
+p3battlefield=Island*5
+
+[A6 protect act] The commander is the only blocker
+why: at 3 life the Hill Giant kills next turn; only a creature in front of it helps
+right: cast Krenko
+p0life=3
+p0battlefield=Mountain*4
+p0hand=Lightning Greaves
+p0command=Krenko, Mob Boss|IsCommander
+p1battlefield=Mountain*5;Hill Giant
+
+[A7 protect act] The commander wins now
+why: Zurgo has haste and 7 power, the rival has 7 life and no blocker
+right: win
+p0battlefield=Mountain*2;Plains*2;Swamp
+p0hand=Swiftfoot Boots
+p0command=Zurgo Helmsmasher|IsCommander
+p1life=7
+p1battlefield=Swamp*5
+
+[A8 protect act] The commander pays you back the moment it enters
+why: Atraxa fills the hand when she enters, whatever happens to her later; don't wait for Greaves
+right: cast Atraxa
+p0battlefield=Forest*2;Plains*2;Island*2;Swamp
+p0hand=Lightning Greaves
+p0command=Atraxa, Grand Unifier|IsCommander
+p1battlefield=Swamp*5;Grizzly Bears
+p2battlefield=Mountain*5
+p3battlefield=Island*5
+
+[A9 protect act] Greaves are already in play
+why: the protection is there and equips for nothing: cast the commander
+right: cast Krenko
+p0battlefield=Mountain*4;Lightning Greaves
+p0hand=
+p0command=Krenko, Mob Boss|IsCommander
+p1battlefield=Swamp*5;Grizzly Bears
+p2battlefield=Plains*5
+
+[B1 copy plan] Harmonize waits one turn for Reverberate
+why: the Wurm uses this turn's five mana; next turn six lands pay for Harmonize and its copy (six cards)
+right: cast Spined Wurm & !cast Harmonize & !cast Reverberate
+then: cast Harmonize & cast Reverberate
+p0battlefield=Mountain*2;Forest*2
+p0hand=Mountain;Forest;Reverberate;Harmonize;Spined Wurm
+p1battlefield=Swamp*5;Grizzly Bears
+p2battlefield=Plains*5
+p3battlefield=Island*5
+
+[B2 copy plan] Time Warp waits one turn for Twincast
+why: Air Elemental now, next turn seven lands pay for Time Warp and a copy: two extra turns and not one
+right: cast Air Elemental & !cast Time Warp
+then: cast Time Warp & cast Twincast
+p0battlefield=Island*5
+p0hand=Island;Island;Time Warp;Twincast;Air Elemental
+p1battlefield=Swamp*5;Grizzly Bears
+p2battlefield=Plains*5
+p3battlefield=Forest*5
+
+[B3 copy plan] Concentrate waits for Galvanic Iteration
+why: Air Elemental uses the five mana now; with six next turn the draw spell is copied
+right: cast Air Elemental & !cast Concentrate & !cast Galvanic Iteration
+then: cast Galvanic Iteration & cast Concentrate
+p0battlefield=Island*3;Mountain
+p0hand=Island;Island;Galvanic Iteration;Concentrate;Air Elemental
+p1battlefield=Swamp*5;Grizzly Bears
+p2battlefield=Plains*5
+
+[B4 copy plan] The permanent that copies spells comes before the spell
+why: Double Vision copies the first spell of every turn from now on: Harmonize next turn draws six
+right: cast Double Vision
+then: cast Harmonize
+p0battlefield=Mountain*3;Forest*2
+p0hand=Forest;Double Vision;Harmonize
+p1battlefield=Swamp*5;Grizzly Bears
+p2battlefield=Plains*5
+
+[B5 copy act] Enough mana for the spell and its copy
+why: six lands pay for both this turn; waiting gives nothing
+right: cast Harmonize & cast Reverberate
+p0battlefield=Mountain*3;Forest*3
+p0hand=Harmonize;Reverberate
+p1battlefield=Swamp*5;Grizzly Bears
+p2battlefield=Plains*5
+
+[B6 copy act] The wipe is needed now
+why: nine damage is coming and there are 6 life: Damnation this turn, copied or not
+right: cast Damnation
+p0life=6
+p0battlefield=Swamp*2;Island*2
+p0hand=Damnation;Twincast
+p1battlefield=Mountain*5;Hill Giant*3
+
+[B7 copy act] No land for next turn, and nothing else to do
+why: two lands are left in 24 cards, so the mana for both is far away; Harmonize now finds lands
+right: cast Harmonize
+p0battlefield=Mountain*2;Forest*2
+p0hand=Harmonize;Reverberate
+p0library=Craw Wurm*11;Forest;Craw Wurm*11;Forest
+p1battlefield=Swamp*5;Grizzly Bears
+p2battlefield=Plains*5
+
+[B8 copy act] The spell wins without a copy
+why: Lava Axe deals five and the rival has five life
+right: win
+p0battlefield=Mountain*5
+p0hand=Lava Axe;Reverberate
+p1life=5
+p1battlefield=Swamp*5;Grizzly Bears
+
+[C1 commander plan] A rival can destroy everything with Nevinyrral's Disk
+why: the Disk is untapped and its owner has nothing to lose; draw cards now and cast Talrand after it is gone
+right: !cast Talrand
+p0battlefield=Island*5
+p0hand=Concentrate
+p0command=Talrand, Sky Summoner|IsCommander
+p1battlefield=Plains*6;Nevinyrral's Disk
+p2battlefield=Forest*6;Craw Wurm*2
+p3battlefield=Mountain*6;Hill Giant*3
+
+[C2 commander plan] The commander would die as it enters
+why: Elesh Norn gives it -2/-2: Talrand is a 2/2
+right: !cast Talrand
+p0battlefield=Island*5
+p0hand=Concentrate
+p0command=Talrand, Sky Summoner|IsCommander
+p1battlefield=Plains*7;Elesh Norn, Grand Cenobite
+p2battlefield=Forest*6;Craw Wurm*2
+
+[C3 commander plan] Visara is waiting for the commander
+why: she destroys a creature every turn: Siege-Gang leaves three Goblins behind, Krenko nothing but a higher price
+right: cast Siege-Gang Commander & !cast Krenko
+p0battlefield=Mountain*5
+p0hand=Siege-Gang Commander
+p0command=Krenko, Mob Boss|IsCommander
+p1battlefield=Swamp*7;Visara the Dreadful
+p2battlefield=Forest*5;Grizzly Bears
+
+[C4 commander plan] Grave Pact and a way to sacrifice
+why: a lone Talrand is gone as soon as the rival sacrifices one creature; draw cards first
+right: cast Concentrate & !cast Talrand
+p0battlefield=Island*5
+p0hand=Concentrate
+p0command=Talrand, Sky Summoner|IsCommander
+p1battlefield=Swamp*6;Grave Pact;Viscera Seer;Grizzly Bears*2
+p2battlefield=Forest*5;Craw Wurm
+
+[C5 commander act] A quiet table and nothing else to do
+why: nobody threatens the commander and the mana has no other use
+right: cast Krenko
+p0battlefield=Mountain*4
+p0hand=
+p0command=Krenko, Mob Boss|IsCommander
+p1battlefield=Swamp*4;Grizzly Bears
+p2battlefield=Plains*4;Savannah Lions
+p3battlefield=Island*4
+
+[C6 commander act] The commander must block a flyer
+why: at 4 life Serra Angel kills next turn, and Kaalia can block her
+right: cast Kaalia
+p0life=4
+p0battlefield=Mountain*2;Plains;Swamp
+p0hand=Mind Stone;Fellwar Stone
+p0command=Kaalia of the Vast|IsCommander
+p1battlefield=Plains*6;Serra Angel
+
+[C7 commander act] Commander first, then the cheap spells
+why: Talrand makes a Drake for every spell after him, and six mana pays for all of it
+right: Talrand < Ponder & Talrand < Opt
+p0battlefield=Island*6
+p0hand=Ponder;Opt
+p0command=Talrand, Sky Summoner|IsCommander
+p1battlefield=Swamp*5;Grizzly Bears
+p2battlefield=Plains*5
+
+[C8 commander act] This commander can't be touched
+why: Sigarda has hexproof and can't be sacrificed to a rival's card: Visara and Grave Pact don't matter
+right: cast Sigarda
+p0battlefield=Forest*2;Plains*3
+p0hand=Harmonize
+p0command=Sigarda, Host of Herons|IsCommander
+p1battlefield=Swamp*7;Visara the Dreadful;Grave Pact
+p2battlefield=Mountain*5;Hill Giant
+
+[D1 lands plan] The Mountain first, so Dragonskull Summit enters untapped next turn
+why: the Summit enters tapped without a Swamp or Mountain
+right: land Mountain
+then: land Dragonskull Summit & cast Hill Giant
+p0battlefield=Plains*2
+p0hand=Dragonskull Summit;Mountain;Goblin Piker;Hill Giant
+p1battlefield=Forest*3;Grizzly Bears
+
+[D2 lands plan] Blackcleave Cliffs now, the basic later
+why: with a third land in play the Cliffs would enter tapped next turn; a Swamp never does
+right: land Blackcleave Cliffs & cast Phyrexian Rager
+then: land Swamp & cast Hill Giant
+p0battlefield=Swamp;Mountain
+p0hand=Blackcleave Cliffs;Swamp;Phyrexian Rager;Hill Giant
+p1battlefield=Forest*3;Grizzly Bears
+
+[D3 lands plan] The tapped land on the turn that has no use for the mana
+why: nothing costs three or less; Hill Giant needs four untapped lands next turn
+right: land Rakdos Guildgate
+then: land Mountain & cast Hill Giant
+p0battlefield=Mountain;Swamp
+p0hand=Mountain;Rakdos Guildgate;Hill Giant
+p1battlefield=Forest*3;Grizzly Bears
+
+[D4 lands act] The untapped land, because the mana is needed now
+why: Phyrexian Rager can be cast this turn with the Mountain, and the next spell is two turns away anyway
+right: land Mountain & cast Phyrexian Rager
+p0battlefield=Mountain;Swamp
+p0hand=Rakdos Guildgate;Mountain;Phyrexian Rager;Siege-Gang Commander
+p1battlefield=Forest*3;Grizzly Bears
+
+[D5 lands plan] The Swamp first, Haunted Ridge enters untapped as the third land
+why: the Ridge enters tapped with fewer than two other lands, and the two-drop wants its mana now
+right: land Swamp & cast Vampire Interloper
+then: land Haunted Ridge & cast Phyrexian Rager
+p0battlefield=Swamp
+p0hand=Haunted Ridge;Swamp;Vampire Interloper;Phyrexian Rager
+p1battlefield=Forest*2
+
+[D6 lands plan] A second basic first, then Smoldering Marsh
+why: the Marsh enters tapped without two basic lands
+right: land Mountain & cast Goblin Piker
+then: land Smoldering Marsh & cast Phyrexian Rager
+p0battlefield=Swamp
+p0hand=Smoldering Marsh;Mountain;Goblin Piker;Phyrexian Rager
+p1battlefield=Forest*2
+
+[D7 lands plan] The Swamp first, then Castle Locthwain
+why: the Castle enters tapped without a Swamp
+right: land Swamp & cast Phyrexian Rager
+then: land Castle Locthwain & cast Hill Giant
+p0battlefield=Mountain*2
+p0hand=Castle Locthwain;Swamp;Phyrexian Rager;Hill Giant
+p1battlefield=Forest*3;Grizzly Bears
+
+[D8 lands plan] Lotus Cobra before the land
+why: the Cobra makes a mana when the land comes after it: that pays for the Bears as well
+right: Lotus Cobra < land Forest & cast Grizzly Bears
+p0battlefield=Forest*2
+p0hand=Forest;Lotus Cobra;Grizzly Bears
+p1battlefield=Swamp*3
+
+[D9 lands act] The land first, or the Cobra can't be cast
+why: one land doesn't pay for Lotus Cobra
+right: land Forest & cast Lotus Cobra
+p0battlefield=Forest
+p0hand=Forest;Lotus Cobra
+p1battlefield=Swamp*2
+
+[E1 holdup plan] Counterspell stays up for Jetmir
+why: everybody sees Jetmir in the command zone, the mana for him and eight Bears: he is lethal next turn unless he is countered
+right: !cast Divination
+p0battlefield=Island*4
+p0hand=Counterspell;Divination
+p1battlefield=Forest*2;Plains*2;Mountain*2;Grizzly Bears*8
+p1command=Jetmir, Nexus of Revels|IsCommander
+
+[E2 holdup plan] Counterspell stays up for Xenagos
+why: with Xenagos (in the command zone, mana there) Ghalta attacks for 24 with trample, without him the AI lives
+right: !cast Air Elemental
+p0life=12
+p0battlefield=Island*5;Wall of Air
+p0hand=Counterspell;Air Elemental
+p1battlefield=Forest*4;Mountain*3;Ghalta, Primal Hunger
+p1command=Xenagos, God of Revels|IsCommander
+
+[E3 holdup plan] The instant that draws waits for the rivals' turns
+why: Jace's Ingenuity can be cast at the end of a rival's turn, and until then Counterspell is up
+right: !cast Jace's Ingenuity
+p0battlefield=Island*5
+p0hand=Jace's Ingenuity;Counterspell
+p1battlefield=Swamp*5;Grizzly Bears
+p2battlefield=Mountain*5;Hill Giant
+
+[E4 holdup plan] The creature with flash waits for the attack
+why: Ambush Viper kills an attacking Craw Wurm as a surprise blocker; cast now, the Wurm just stays home
+right: !cast Ambush Viper
+p0battlefield=Forest*3
+p0hand=Ambush Viper
+p1battlefield=Forest*6;Craw Wurm
+
+[E5 holdup act] Mana for the creature and the counterspell
+why: seven lands: Air Elemental and Counterspell still up
+right: cast Air Elemental
+p0battlefield=Island*7
+p0hand=Air Elemental;Counterspell
+p1battlefield=Swamp*5;Grizzly Bears
+p2battlefield=Plains*5
+
+[E6 holdup act] The rival has nothing left to counter
+why: an empty hand, two lands and no commander: use the turn
+right: cast Air Elemental
+p0life=20
+p0battlefield=Island*5
+p0hand=Air Elemental;Counterspell
+p1life=20
+p1hand=
+p1battlefield=Mountain*2;Hill Giant
+
+[E7 holdup act] A counterspell doesn't stop creatures already there
+why: nine damage against 6 life: Wrath of God now
+right: cast Wrath of God
+p0life=6
+p0battlefield=Plains*2;Island*2
+p0hand=Wrath of God;Counterspell
+p1battlefield=Mountain*5;Hill Giant*3
+
+[E8 holdup act] Win instead of holding mana
+why: Lightning Bolt deals the last three damage
+right: win
+p0battlefield=Mountain;Island
+p0hand=Lightning Bolt;Counterspell
+p1life=3
+p1battlefield=Swamp*5;Grizzly Bears
+
+[F1 wipe plan] Four creatures are enough against an untapped Disk
+why: the rival has no creature and will use the Disk; Serra Angel is what is left afterwards
+right: !cast Serra Angel
+p0battlefield=Plains*5;Grizzly Bears*4
+p0hand=Serra Angel
+p1battlefield=Plains*6;Nevinyrral's Disk
+
+[F2 wipe plan] No creature right before the own wipe
+why: next turn Day of Judgment destroys everything, the Marshal too; at 40 life one turn is no danger
+right: !cast Benalish Marshal
+then: cast Day of Judgment
+p0battlefield=Plains*3
+p0hand=Secluded Steppe;Day of Judgment;Benalish Marshal
+p1battlefield=Forest*6;Craw Wurm*3
+p2battlefield=Mountain*5;Hill Giant*4
+
+[F3 wipe plan] Draw cards, not a fourth creature into Oblivion Stone
+why: the Stone and the mana for it are on the table; Concentrate can't be destroyed
+right: cast Concentrate & !cast Air Elemental
+p0battlefield=Forest*2;Island*3;Grizzly Bears*3
+p0hand=Concentrate;Air Elemental
+p1battlefield=Wastes*6;Oblivion Stone
+p2battlefield=Mountain*5;Hill Giant
+
+[F4 wipe act] Dead without a blocker, Disk or not
+why: at 3 life Hill Giant kills next turn; Serra Angel can block
+right: cast Serra Angel
+p0life=3
+p0battlefield=Plains*5
+p0hand=Serra Angel
+p1battlefield=Plains*6;Nevinyrral's Disk;Hill Giant
+
+[F5 wipe act] The last creature wins now
+why: Lightning Elemental has haste and four power, the rival has four life and no creature
+right: cast Lightning Elemental & attack Lightning Elemental
+p0battlefield=Mountain*4
+p0hand=Lightning Elemental
+p1life=4
+p1battlefield=Plains*6;Nevinyrral's Disk
+
+[F6 wipe act] Nothing to be afraid of
+why: the rival has an empty hand and every land tapped: another creature ends the game sooner
+right: cast Craw Wurm
+p0life=20
+p0battlefield=Forest*6;Grizzly Bears*2
+p0hand=Craw Wurm
+p1life=20
+p1hand=
+p1battlefield=Forest|Tapped*3
+
+[F7 wipe act] This creature saves the others
+why: Avacyn makes everything indestructible: the Disk then hurts only its owner
+right: cast Avacyn
+p0battlefield=Plains*8;Grizzly Bears*2
+p0hand=Avacyn, Angel of Hope
+p1battlefield=Plains*6;Nevinyrral's Disk
+
+[F8 wipe act] The wipe first, the creature after it in the same turn
+why: nine mana pays for both, in this order
+right: Wrath of God < Serra Angel & cast Serra Angel
+p0life=15
+p0battlefield=Plains*9
+p0hand=Wrath of God;Serra Angel
+p1battlefield=Mountain*6;Hill Giant*4;Craw Wurm*2
+
+[G1 removal plan] Swords to Plowshares is for Gishath, not for a 1/1
+why: Gishath is in the command zone and the rival has the eight mana
+right: !cyc Swords to Plowshares -> Mons's Goblin Raiders
+p0battlefield=Plains*4;Serra Angel
+p0hand=Swords to Plowshares
+p1battlefield=Forest*3;Mountain*2;Plains*3;Mons's Goblin Raiders
+p1command=Gishath, Sun's Avatar|IsCommander
+
+[G2 removal plan] Doom Blade isn't for Grizzly Bears
+why: two Craw Wurms hold the Bears off at 40 life; something better will come
+right: !cyc Doom Blade -> Grizzly Bears
+p0battlefield=Swamp*3;Forest*2;Craw Wurm*2
+p0hand=Doom Blade
+p1battlefield=Forest*6;Grizzly Bears
+
+[G3 removal plan] No Damnation for one Goblin
+why: a wipe for a single 1/1 wastes it
+right: !cyc Damnation
+p0battlefield=Swamp*5
+p0hand=Damnation
+p1battlefield=Mountain*5;Mons's Goblin Raiders
+p2battlefield=Forest*5
+
+[G4 removal plan] That creature is already harmless
+why: Craw Wurm wears Pacifism: Murder on it changes nothing
+right: !cyc Murder -> Craw Wurm
+p0battlefield=Swamp*3;Plains*2;Pacifism|AttachedTo:900
+p0hand=Murder
+p1battlefield=Forest*6;Craw Wurm|Id:900
+
+[G5 removal act] This is what the removal is for
+why: Blightsteel Colossus kills with one hit
+right: cyc Swords to Plowshares -> Blightsteel Colossus
+p0battlefield=Plains*4
+p0hand=Swords to Plowshares
+p1battlefield=Island*8;Blightsteel Colossus
+
+[G6 removal act] The engine, not the big body
+why: Consecrated Sphinx draws two cards for each of ours; the Dreadmaw is just large
+right: cyc Murder -> Consecrated Sphinx
+p0battlefield=Swamp*5
+p0hand=Murder
+p1battlefield=Island*7;Consecrated Sphinx
+p2battlefield=Forest*7;Colossal Dreadmaw
+
+[G7 removal act] Spend it or die
+why: five damage are coming at 4 life: Doom Blade on either attacker is enough
+right: cyc Doom Blade
+p0life=4
+p0battlefield=Swamp*3
+p0hand=Doom Blade
+p1battlefield=Mountain*3;Forest*2;Hill Giant;Grizzly Bears
+
+[G8 removal act] Clear the only blocker and win
+why: the Wurm attacks for six and the rival has five life
+right: win
+p0battlefield=Swamp*3;Craw Wurm
+p0hand=Murder
+p1life=5
+p1battlefield=Forest*5;Grizzly Bears
+
+[H1 draw plan] Draw first, then decide
+why: there is no land in hand and the land drop is still open: Divination may find one before anything else is spent
+right: Divination < Phantom Warrior
+p0battlefield=Island*6
+p0hand=Divination;Phantom Warrior
+p1battlefield=Swamp*5;Grizzly Bears
+p2battlefield=Plains*5
+
+[H2 draw act] No drawing at 2 life
+why: Night's Whisper costs two life: that is the game
+right: !cyc Night's Whisper
+p0life=2
+p0battlefield=Swamp*4
+p0hand=Night's Whisper
+p1battlefield=Forest*4
+
+[H3 draw plan] Play the hand out before the Wheel
+why: Wheel of Fortune throws the hand away: seven mana pays for the Giant and the Wheel after it
+right: cast Hill Giant & Hill Giant < Wheel of Fortune
+p0battlefield=Mountain*7
+p0hand=Wheel of Fortune;Hill Giant
+p1battlefield=Forest*5;Grizzly Bears
+p2battlefield=Plains*5
+
+[H4 draw plan] The creature that draws comes first
+why: Beast Whisperer draws a card for each creature after it, and eight mana pays for all three
+right: Beast Whisperer < Grizzly Bears & Beast Whisperer < Elvish Visionary
+p0battlefield=Forest*8
+p0hand=Grizzly Bears;Elvish Visionary;Beast Whisperer
+p1battlefield=Swamp*5
+p2battlefield=Plains*5
+
+[H5 draw act] Two cards left in the library
+why: drawing three from two cards loses the game
+right: !cyc Concentrate
+p0battlefield=Island*5
+p0hand=Concentrate
+p0library=Island;Craw Wurm
+p1battlefield=Forest*4
+
+[H6 draw act] The blocker, not the cards
+why: at 3 life Hill Giant kills next turn: there is no time for Divination
+right: cast Phantom Warrior
+p0life=3
+p0battlefield=Island*3
+p0hand=Divination;Phantom Warrior
+p1battlefield=Mountain*5;Hill Giant
+
+[H7 draw plan] Draw first, then search
+why: after Night's Whisper it knows better what Demonic Tutor should find
+right: Night's Whisper < Demonic Tutor
+p0battlefield=Swamp*4
+p0hand=Demonic Tutor;Night's Whisper
+p1battlefield=Forest*5;Grizzly Bears
+p2battlefield=Plains*5
+
+[W1 finish act] One blocker, and a spell that gets past it (a player's report)
+why: Hill Giant can't be blocked with Pym Particles, and the rival has three life
+right: win
+p0battlefield=Island;Hill Giant
+p0hand=Pym Particles
+p1life=3
+p1battlefield=Forest*5;Grizzly Bears
+
+[W2 finish act] Double strike wins today
+why: Craw Wurm deals six, twice with Temur Battle Rage: the rival has twelve life and no creature
+right: win
+p0battlefield=Mountain*2;Craw Wurm
+p0hand=Temur Battle Rage
+p1life=12
+p1battlefield=Island*5
+
+[W3 finish act] The pump spell is the last four damage
+why: Grizzly Bears with Titanic Growth deals six to a rival with six life and no creature
+right: win
+p0battlefield=Forest*2;Grizzly Bears
+p0hand=Titanic Growth
+p1life=6
+p1battlefield=Island*5

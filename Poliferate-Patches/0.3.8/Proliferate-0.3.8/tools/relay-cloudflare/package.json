@@ -1,0 +1,16 @@
+{
+  "name": "proliferate-relay-cloudflare",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Play with friends: the relay (tools/relay/Relay.java) for Cloudflare Workers",
+  "license": "GPL-3.0-or-later",
+  "type": "module",
+  "engines": { "node": ">=22.19" },
+  "scripts": {
+    "pages": "node scripts/build-public.mjs",
+    "check": "npm run pages && wrangler deploy --dry-run --outdir dist",
+    "serve": "npm run pages && node test/serve.mjs --port 7874",
+    "test": "node --test test/relay.test.mjs test/friends.test.mjs test/seek.test.mjs test/count.test.mjs test/switch.test.mjs"
+  },
+  "devDependencies": { "miniflare": "5.20261217.1", "wrangler": "4.177.0", "ws": "8.23.1" }
+}

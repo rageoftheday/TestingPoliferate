@@ -1,0 +1,9 @@
+# 0.3.6: Orcish Spy looks at the top three cards of the other library: the table shows them until you close them
+turn=1
+activeplayer=p0
+activephase=MAIN1
+p0life=20
+p1life=20
+p0battlefield=Orcish Spy|SummonSick:No;Mountain
+p1library=Grizzly Bears;Lightning Bolt;Island;Island;Island;Island
+p0library=Mountain;Mountain;Mountain;Mountain;Mountain;Mountain
