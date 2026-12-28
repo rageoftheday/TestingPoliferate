@@ -178,6 +178,8 @@ jobs:
           python proliferate-ai/phase3/activator/apply_stack_elimination_guard.py forge-source --check
           python proliferate-ai/phase3/activator/apply_phase3_counter_priority.py forge-source
           python proliferate-ai/phase3/activator/apply_phase3_counter_priority.py forge-source --check
+          python proliferate-ai/phase3/activator/apply_commander_blocks.py forge-source
+          python proliferate-ai/phase3/activator/apply_commander_blocks.py forge-source --check
           python proliferate-ai/phase3/activator/apply_server_restart_guard.py forge-source
           python proliferate-ai/phase3/activator/apply_server_restart_guard.py forge-source --check
           python proliferate-ai/phase3/activator/apply_garruk_draw_preview.py forge-source
