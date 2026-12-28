@@ -1,0 +1,211 @@
+name: Phase 3 Constructed seat crossover
+on:
+  workflow_dispatch:
+  push:
+    branches: [audit/phase3-shared-blocker-budget]
+    paths: ['.github/workflows/phase3-constructed-crossover.yml']
+permissions:
+  contents: read
+
+jobs:
+  paired-matches:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        policy: [swapped]
+        order: [forward, reverse]
+        base: [50036, 50040, 50044]
+    env:
+      POLICY: ${{ matrix.policy }}
+      PHASE3_PAIRS: 4
+      PHASE3_SEED_BASE: ${{ matrix.base }}
+      ORDER: ${{ matrix.order }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            proliferate-ai/phase2-smiles/reconstruct_forge_overlay.py
+            proliferate-ai/phase2-smiles/FORGE-INCLUDED-FILES-SHA256.csv
+            proliferate-ai/phase2-smiles/apply_phantom_steed_ai_guard.py
+            proliferate-ai/phase2-smiles/exclude_steed_revolt_combo.py
+            proliferate-ai/phase2-smiles/forge-overlay/forge-ai/src/main/java/forge/ai/SmartAi.java
+            proliferate-ai/phase2-smiles/forge-overlay/forge-ai/src/main/java/forge/ai/Phase3Planner.java
+            proliferate-ai/phase2-smiles/forge-overlay/forge-ai/src/main/java/forge/ai/AiAttackController.java
+            proliferate-ai/phase2-smiles/forge-overlay/forge-ai/src/main/java/forge/ai/AiController.java
+            proliferate-ai/phase2-smiles/forge-overlay/forge-ai/src/main/java/forge/ai/simulation/FlatMonteCarloPicker.java
+            proliferate-ai/phase2-smiles/forge-overlay/forge-ai/src/main/java/forge/ai/simulation/GameCopier.java
+            proliferate-ai/phase2-smiles/forge-overlay/forge-ai/src/main/java/forge/ai/simulation/GameSimulator.java
+            proliferate-ai/phase3/TurnHorizonScorer.java
+            proliferate-ai/phase3/CommanderThreatModel.java
+            proliferate-ai/phase3/MultiplayerThreatModel.java
+            proliferate-ai/phase3/Phase3PlannerBudgetTest.java
+            proliferate-ai/phase3/Phase3RampPolicyBenchmark.java
+            proliferate-ai/phase3/Phase3PairedDuelTest.java
+            proliferate-ai/phase3/apply_phase3_creature_type_fallback.py
+            proliferate-ai/phase3/test_phase3_creature_type_fallback.py
+            proliferate-ai/phase3/analyze_paired_matches.py
+            proliferate-ai/phase3/test_analyze_paired_matches.py
+            proliferate-ai/phase3/activator/
+            proliferate-ai/phase3/control-gain/
+            proliferate-ai/phase3/zone-correction/
+      - name: Check out pinned verified Phase 2 archive
+        uses: actions/checkout@v4
+        with:
+          ref: f0a17b17e636f29c034947b3b3be4730ab8ce2e8
+          path: phase2-backup
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            Poliferate-Patches/0.3.4/Phase2-Compact-Source-Exporter-r2/Phase2-Compact-Source-Exporter-r2/output/Phase2-Changed-Source.zip
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Test paired-result analysis and censoring safeguards
+        run: python -m unittest discover -s proliferate-ai/phase3 -p 'test_analyze_paired_matches.py' -v
+      - name: Clone pinned Forge
+        run: |
+          for attempt in 1 2 3 4; do
+            rm -rf forge-source
+            if git -c http.version=HTTP/1.1 clone --filter=blob:none --no-checkout https://github.com/Card-Forge/forge.git forge-source && git -C forge-source checkout 50b6a8fa93451e515a292cabe90690a4a1dbe299; then
+              break
+            fi
+            if [ "$attempt" -eq 4 ]; then echo 'Upstream Forge unavailable after 4 attempts' >&2; exit 1; fi
+            sleep $((attempt * 15))
+          done
+          test "$(git -C forge-source rev-parse HEAD)" = "50b6a8fa93451e515a292cabe90690a4a1dbe299"
+      - name: Reconstruct Phase 2 and apply Phase 3 Forge source
+        run: |
+          archive="phase2-backup/Poliferate-Patches/0.3.4/Phase2-Compact-Source-Exporter-r2/Phase2-Compact-Source-Exporter-r2/output/Phase2-Changed-Source.zip"
+          printf '%s  %s\n' 31b4515c4d05f89278ddeb40d384d95d1e627aad174d92e82269b482c2adec2f "$archive" | sha256sum -c -
+          python proliferate-ai/phase2-smiles/reconstruct_forge_overlay.py --manifest proliferate-ai/phase2-smiles/FORGE-INCLUDED-FILES-SHA256.csv --archive "$archive" --output phase2-overlay
+          cp -a phase2-overlay/. forge-source/
+          rm forge-source/PHASE2-VERIFICATION.json
+          cp proliferate-ai/phase2-smiles/forge-overlay/forge-ai/src/main/java/forge/ai/SmartAi.java forge-source/forge-ai/src/main/java/forge/ai/SmartAi.java
+          cp proliferate-ai/phase2-smiles/forge-overlay/forge-ai/src/main/java/forge/ai/Phase3Planner.java forge-source/forge-ai/src/main/java/forge/ai/Phase3Planner.java
+          cp proliferate-ai/phase2-smiles/forge-overlay/forge-ai/src/main/java/forge/ai/AiAttackController.java forge-source/forge-ai/src/main/java/forge/ai/AiAttackController.java
+          cp proliferate-ai/phase2-smiles/forge-overlay/forge-ai/src/main/java/forge/ai/AiController.java forge-source/forge-ai/src/main/java/forge/ai/AiController.java
+          mkdir -p forge-source/forge-ai/src/main/java/phase3
+          cp proliferate-ai/phase3/CommanderThreatModel.java forge-source/forge-ai/src/main/java/phase3/CommanderThreatModel.java
+          cp proliferate-ai/phase3/MultiplayerThreatModel.java forge-source/forge-ai/src/main/java/phase3/MultiplayerThreatModel.java
+          cp proliferate-ai/phase3/TurnHorizonScorer.java forge-source/forge-ai/src/main/java/phase3/TurnHorizonScorer.java
+          cp proliferate-ai/phase2-smiles/forge-overlay/forge-ai/src/main/java/forge/ai/simulation/FlatMonteCarloPicker.java forge-source/forge-ai/src/main/java/forge/ai/simulation/FlatMonteCarloPicker.java
+          cp proliferate-ai/phase2-smiles/forge-overlay/forge-ai/src/main/java/forge/ai/simulation/GameCopier.java forge-source/forge-ai/src/main/java/forge/ai/simulation/GameCopier.java
+          cp proliferate-ai/phase2-smiles/forge-overlay/forge-ai/src/main/java/forge/ai/simulation/GameSimulator.java forge-source/forge-ai/src/main/java/forge/ai/simulation/GameSimulator.java
+          # Apply temporary AI-only Phase 2 policies LAST, after every source overlay.
+          python proliferate-ai/phase2-smiles/apply_phantom_steed_ai_guard.py forge-source
+          python proliferate-ai/phase2-smiles/exclude_steed_revolt_combo.py forge-source
+          grep -Fq 'phantomSteedHasSafeEtbTarget' forge-source/forge-ai/src/main/java/forge/ai/AiController.java
+          grep -Fq 'excludedAiCombo' forge-source/forge-ai/src/main/java/forge/ai/simulation/ComboCatalog.java
+      - name: Apply verified condition-preview diagnostic fix
+        run: |
+          python proliferate-ai/phase3/control-gain/test_apply_control_gain_choice.py -v
+          python proliferate-ai/phase3/control-gain/apply_control_gain_choice.py forge-source
+          python -m unittest discover -s proliferate-ai/phase3/zone-correction -v
+          python proliferate-ai/phase3/zone-correction/apply_zone_correction_logging.py forge-source
+          python proliferate-ai/phase3/zone-correction/apply_zone_correction_logging.py forge-source --check
+          grep -Fq 'getMostExpensivePermanentAI(candidates)' forge-source/forge-ai/src/main/java/forge/ai/ability/ControlGainAi.java
+          python -m unittest discover -s proliferate-ai/phase3/activator -p 'test_*.py' -v
+          python proliferate-ai/phase3/activator/apply_condition_preview_fix.py forge-source
+          python proliferate-ai/phase3/activator/apply_condition_preview_fix.py forge-source --check
+          python proliferate-ai/phase3/activator/apply_restriction_warning_fix.py forge-source
+          python proliferate-ai/phase3/activator/apply_restriction_warning_fix.py forge-source --check
+          python proliferate-ai/phase3/activator/apply_unleash_fury_card_fix.py forge-source
+          python proliferate-ai/phase3/activator/apply_unleash_fury_card_fix.py forge-source --check
+          python proliferate-ai/phase3/activator/apply_permanent_confirm_action_fix.py forge-source
+          python proliferate-ai/phase3/activator/apply_permanent_confirm_action_fix.py forge-source --check
+          python proliferate-ai/phase3/activator/apply_simulation_terminal_guard.py forge-source
+          python proliferate-ai/phase3/activator/apply_simulation_terminal_guard.py forge-source --check
+          python proliferate-ai/phase3/activator/apply_stack_elimination_guard.py forge-source
+          python proliferate-ai/phase3/activator/apply_stack_elimination_guard.py forge-source --check
+          python proliferate-ai/phase3/activator/apply_phase3_counter_priority.py forge-source
+          python proliferate-ai/phase3/activator/apply_phase3_counter_priority.py forge-source --check
+          python proliferate-ai/phase3/activator/apply_server_restart_guard.py forge-source
+          python proliferate-ai/phase3/activator/apply_server_restart_guard.py forge-source --check
+          python proliferate-ai/phase3/activator/apply_garruk_draw_preview.py forge-source
+          python proliferate-ai/phase3/activator/apply_garruk_draw_preview.py forge-source --check
+          python proliferate-ai/phase3/activator/apply_trample_excess_choice.py forge-source
+          python proliferate-ai/phase3/activator/apply_trample_excess_choice.py forge-source --check
+          python proliferate-ai/phase3/activator/apply_phase3_tutor_development.py forge-source
+          python proliferate-ai/phase3/activator/apply_phase3_tutor_development.py forge-source --check
+          python proliferate-ai/phase3/activator/apply_animated_pump_preview.py forge-source
+          python proliferate-ai/phase3/activator/apply_animated_pump_preview.py forge-source --check
+          grep -Fq 'public boolean confirmAction(' forge-source/forge-ai/src/main/java/forge/ai/ability/PermanentCreatureAi.java
+          grep -Fq 'SVar:X:Targeted$CardPower' forge-source/forge-gui/res/cardsfolder/u/unleash_fury.txt
+          ! grep -Fq 'Did not have activator set in SpellAbilityRestriction.canPlay()' forge-source/forge-game/src/main/java/forge/game/spellability/SpellAbilityRestriction.java
+          ! grep -Fq 'Did not have activator set in SpellAbility_Condition.checkConditions()' forge-source/forge-game/src/main/java/forge/game/spellability/SpellAbilityCondition.java
+      - name: Apply guarded Phase 3 creature type choice heuristic
+        run: |
+          python proliferate-ai/phase3/test_phase3_creature_type_fallback.py -v
+          python proliferate-ai/phase3/apply_phase3_creature_type_fallback.py forge-source
+          python proliferate-ai/phase3/apply_phase3_creature_type_fallback.py forge-source --apply
+          python proliferate-ai/phase3/apply_phase3_creature_type_fallback.py forge-source --apply
+          rm forge-source/forge-ai/src/main/java/forge/ai/ComputerUtil.java.phase3-creature-type.bak
+      - name: Install dedicated match fixture
+        run: cp proliferate-ai/phase3/Phase3PairedDuelTest.java forge-source/forge-gui-desktop/src/test/java/forge/ai/simulation/Phase3PairedDuelTest.java
+      - name: Configure only the disposable test copy for four fresh seed pairs
+        run: |
+          python - <<'PY'
+          import os, pathlib
+          p = pathlib.Path('forge-source/forge-gui-desktop/src/test/java/forge/ai/simulation/Phase3PairedDuelTest.java')
+          mode = os.environ['POLICY']
+          policy = {'baseline':'false','candidate':'true','swapped':'i % 2 == gameIndex'}[mode]
+          s = p.read_text()
+          for old, new, count in [('GameType.Commander, GameType.Constructed','GameType.Constructed',1),
+                                  
+                                  ('(i + pair) % 2 == gameIndex',policy,2)]:
+              assert s.count(old) == count, old
+              s = s.replace(old,new)
+          if os.environ['ORDER']=='reverse':
+              original = '"Abzan Siege.dck", "Arcane Tempo.dck"'
+              assert s.count(original)==1
+              s = s.replace(original, '"Arcane Tempo.dck", "Abzan Siege.dck"')
+          p.write_text(s)
+          PY
+      - name: Install Xvfb
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y xvfb libgtk-3-0 libasound2t64
+      - name: Run paired live Forge AI matches
+        working-directory: forge-source
+        run: |
+          mkdir -p "$GITHUB_WORKSPACE/phase3-paired-output"
+          set -o pipefail
+          xvfb-run -a -s '-screen 0 1920x1080x24' mvn -B -ntp -pl forge-gui-desktop -am \
+            -Dtest=Phase3PairedDuelTest -Dsurefire.failIfNoSpecifiedTests=false -DfailIfNoTests=false \
+            "-Dphase3.pairs=$PHASE3_PAIRS" "-Dphase3.seedBase=$PHASE3_SEED_BASE" "-Dphase3.quest=$PWD/forge-gui/res/quest" \
+            "-Dphase3.results=$GITHUB_WORKSPACE/phase3-paired-output/results.csv" \
+            "-Dphase3.events=$GITHUB_WORKSPACE/phase3-paired-output/events.csv" test 2>&1 | tee "$GITHUB_WORKSPACE/phase3-paired-output/maven.log"
+      - name: Verify policy assignment and compare repeated outcomes
+        run: |
+          python - <<'PY'
+          import csv, os
+          rows = list(csv.DictReader(open('phase3-paired-output/results.csv')))
+          mode = os.environ['POLICY']
+          assert len(rows)==16
+          assert {(int(r['pair']),int(r['game']),int(r['seat'])) for r in rows} == {(p,g,i) for p in range(4) for g in range(2) for i in range(2)}
+          for r in rows:
+              names = ['Abzan Siege.dck','Arcane Tempo.dck']
+              if os.environ['ORDER']=='reverse': names.reverse()
+              assert r['deck']==names[int(r['seat'])]
+              assert int(r['seed'])==int(os.environ['PHASE3_SEED_BASE'])+int(r['pair']) and r['format']=='Constructed' and r['termination']=='NATURAL',r
+              expected = mode=='candidate' or (mode=='swapped' and r['seat']==r['game'])
+              assert r['phase3']==str(expected).lower(),r
+          for i in ['0','1']:
+              assert len({r['deck_sha256'] for r in rows if r['seat']==i})==1
+          for p in range(4):
+              for g in range(2):
+                  assert sum(r['result']=='WIN' for r in rows if r['pair']==str(p) and r['game']==str(g))==1
+          print('Control outcomes',mode,[(r['pair'],r['game'],r['deck'],r['phase3']) for r in rows if r['result']=='WIN'])
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: crossover-${{ matrix.base }}-${{ matrix.order }}
+          path: phase3-paired-output/
