@@ -1,42 +1,20 @@
-name: Archive 038
+name: Compare 038
 on:
   push:
     branches: [audit/archive-038]
-    paths: ['.github/workflows/archive038.yml']
 permissions:
-  contents: write
+  contents: read
 jobs:
-  archive:
+  compare:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: 8d048e8cfa4aca8cfa98a66eda2a5128db14caf8
-          filter: blob:none
-          sparse-checkout: .gitignore
-          sparse-checkout-cone-mode: false
-      - name: Archive pinned tree without running upstream code
-        shell: bash
-        run: |
-          set -eu
-          base=8d048e8cfa4aca8cfa98a66eda2a5128db14caf8
-          src=5ead93c58ac355241f0713eb4bc16c6211904a64
-          folder=Poliferate-Patches/0.3.8
-          dest=$folder/Proliferate-0.3.8
-          test "$(git rev-parse HEAD)" = "$base"
-          test -z "$(git ls-tree "$base" -- "$folder")"
-          git fetch --no-tags --depth=1 https://github.com/cmiles7888/Proliferate.git refs/tags/v0.3.8
-          test "$(git rev-parse FETCH_HEAD^{commit})" = "$src"
-          test "$(git show "$src:version.txt")" = 0.3.8
-          export GIT_INDEX_FILE="$RUNNER_TEMP/archive.index"
-          git read-tree "$base"
-          git read-tree --prefix="$dest/" "$src"
-          tree=$(git write-tree)
-          test "$(git rev-parse "$tree:$dest")" = "$(git rev-parse "$src^{tree}")"
-          git diff --no-renames --exit-code --quiet "$base" "$tree" -- . ":(exclude)$folder/**"
-          git config user.name github-actions[bot]
-          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          new=$(git commit-tree "$tree" -p "$base" -m "Back up unmodified Proliferate v0.3.8 from cmiles7888/Proliferate@$src")
-          git push origin "$new:refs/heads/desktop-backup"
-          test "$(git ls-remote origin refs/heads/desktop-backup | cut -f1)" = "$new"
-          echo "VERIFIED $new $(git rev-parse "$tree:$dest") $(git ls-tree -r "$src" | wc -l)"
+          ref: 7106506b6517474cf23c8c718162ebe73ac1cb61
+          sparse-checkout: |
+            Poliferate-Patches/0.3.8
+      - uses: actions/upload-artifact@v4
+        with:
+          name: comparison
+          path: Poliferate-Patches/0.3.8/Proliferate-0.3.8
+          retention-days: 1
