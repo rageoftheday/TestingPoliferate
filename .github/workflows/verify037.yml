@@ -20,6 +20,7 @@ jobs:
           sparse-checkout: |
             Poliferate-Patches/0.3.7/Proliferate-0.3.7/bridge
             Poliferate-Patches/0.3.7/Proliferate-0.3.7/engine/patches
+            Poliferate-Patches/0.3.7/Proliferate-0.3.7/engine/decks
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
@@ -29,7 +30,8 @@ jobs:
           cp -r backup/Poliferate-Patches/0.3.7/Proliferate-0.3.7 app
           cd app
           base64 -d ../037.b64 | gzip -d | git apply --no-index --whitespace=nowarn -
-          git clone --filter=blob:none --no-checkout https://github.com/Card-Forge/forge.git engine/forge
+          git init engine/forge
+          git -C engine/forge fetch --depth=1 https://github.com/Card-Forge/forge.git 59f88f8f8e79f15e79fb993e5833ef74e2a562d0
           git -C engine/forge checkout 59f88f8f8e79f15e79fb993e5833ef74e2a562d0
           cp -r engine/patches/. engine/forge/
       - name: Test
