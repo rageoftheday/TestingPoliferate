@@ -1,0 +1,45 @@
+name: Verify 037
+on:
+  push:
+    branches: [audit/compare-034-037]
+    paths: ['037.b64','.github/workflows/verify037.yml']
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: 037.b64
+          sparse-checkout-cone-mode: false
+      - uses: actions/checkout@v4
+        with:
+          ref: 778fba64c971d0d019502f909213f0f7d3185804
+          path: backup
+          sparse-checkout: |
+            Poliferate-Patches/0.3.7/Proliferate-0.3.7/bridge
+            Poliferate-Patches/0.3.7/Proliferate-0.3.7/engine/patches
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+      - name: Prepare
+        run: |
+          cp -r backup/Poliferate-Patches/0.3.7/Proliferate-0.3.7 app
+          cd app
+          base64 -d ../037.b64 | gzip -d | git apply --no-index --whitespace=nowarn -
+          git clone --filter=blob:none --no-checkout https://github.com/Card-Forge/forge.git engine/forge
+          git -C engine/forge checkout 59f88f8f8e79f15e79fb993e5833ef74e2a562d0
+          cp -r engine/patches/. engine/forge/
+      - name: Test
+        working-directory: app/engine/forge
+        run: xvfb-run -a mvn -B -ntp -pl forge-gui-desktop -am test -Dtest='Phase3*Test,Phase2*Test,UntapStepCastTest,BasicBlockTests,FlatMonteCarloCombatTrickTest,SpellAbilityPickerSimulationTest,ClientReconnectTest' -Dsurefire.failIfNoSpecifiedTests=false
+      - name: Build
+        working-directory: app/engine/forge
+        run: mvn -B -ntp -pl forge-gui-desktop -am -DskipTests package
+      - name: Bridge
+        working-directory: app
+        run: |
+          java bridge/Launcher.java build
+          xvfb-run -a java bridge/Launcher.java test lethalDoubt lethalDoubtFirst lethalDoubtStolen lethalDoubtCost
