@@ -7,7 +7,7 @@ Target: integration for Smiles, Proliferate AI 0.3.4. This is a **checklist**, n
 
 ## Current verified checkpoint — December 27, 2026
 
-**19/21 acceptance items checked (90.5%). Two remain open on the isolated branch.**
+**20/21 acceptance items checked (95.2%). One remains open on the isolated branch.**
 
 [Combined run 52081239802](https://github.com/rageoftheday/TestingPoliferate/actions/runs/52081239802) at 2cd3e0b includes five distinct passing Forge tests in report artifact 17964138425. XML review found no failures, errors or skips for the five names below. Duplicate report formats count once.
 
@@ -19,7 +19,7 @@ Target: integration for Smiles, Proliferate AI 0.3.4. This is a **checklist**, n
 
 Direct and alternative hostile destroy targets use FlatMonteCarloPicker.urgentDestroyOpponent, which delegates eligible opponents to Phase3Planner.urgentThreatOpponent and MultiplayerThreatModel.highestThreat. The model receives incoming damage, commander exposure and visible combo urgency per opponent. The separate stack tests verify legal counter responses. This closes multiplayer integration only. Forge still controls legality.
 
-[Paired run 52081213022](https://github.com/rageoftheday/TestingPoliferate/actions/runs/52081213022) on runtime 19e5814 passed three seed blocks and 432 counter reconciliations. Natural Commander seat win rates were 28.26% for Phase 2 and 21.74% for Phase 3. Constructed was 50% for both. These observations do not establish non-regression. Keep format preservation and target integration open. The [failure audit](PHASE3-FAILED-RUN-AUDIT.md) now reconciles all 18 push runs through 01b5ada and the previously pending integrated jobs. Release hold continues.
+[Paired run 52081213022](https://github.com/rageoftheday/TestingPoliferate/actions/runs/52081213022) on runtime 19e5814 passed three seed blocks and 432 counter reconciliations. Natural Commander seat win rates were 28.26% for Phase 2 and 21.74% for Phase 3. Constructed was 50% for both. These observations do not establish non-regression. Keep format preservation open. See the application integration evidence below. The [failure audit](PHASE3-FAILED-RUN-AUDIT.md) now reconciles all 18 push runs through 01b5ada and the previously pending integrated jobs. Release hold continues.
 
 ## Historical checkpoint — December 26, 2026
 
@@ -82,7 +82,7 @@ Post-merge paired [51989458966](https://github.com/rageoftheday/TestingPoliferat
 - [x] Early integration handoff: `SMILES-PHASE3-INTEGRATION-HANDOFF.md`.
 - [x] Publish all production changed files, manifest with SHA-256, dependencies, integration diff, complete test evidence and known limitations for the verified `9c78a6a4` checkpoint: [source audit artifact 17896901435](https://github.com/rageoftheday/TestingPoliferate/actions/runs/51908372180/artifacts/17896901435), [combined reports 17896284809](https://github.com/rageoftheday/TestingPoliferate/actions/runs/51908372180/artifacts/17896284809), and `SMILES-PHASE3-INTEGRATION-HANDOFF.md`. This is an audited source snapshot, not an installer or target-app certification.
 - [x] Provide a Windows BAT DRY-RUN/APPLY/ROLLBACK source package with backups. [Windows runner 51953929811](https://github.com/rageoftheday/TestingPoliferate/actions/runs/51953929811) verified the actual [200-file source snapshot artifact 17913544171](https://github.com/rageoftheday/TestingPoliferate/actions/runs/51952638819/artifacts/17913544171), from revision `57db1a10`: VERIFY, DRY-RUN, APPLY and ROLLBACK all passed, including byte-exact backup and pristine Git checkout after rollback. Checkout used `core.autocrlf=false` and `core.eol=lf` before checkout. Source-only; not a game installer or Smiles target build.
-- [ ] Smiles integration commit built and tested in the target application.
+- [x] Smiles integration commit built and tested in the target application. Selected target is the archived Proliferate 0.3.4 source at f0a17b17, as detailed below.
 
 **Completion rule:** Mark Phase 3 100% only when all applicable boxes above are checked with verifiable run IDs, commits and raw results. Default-enabled is **not** the same as fully implemented or proven superior.
 
@@ -601,3 +601,13 @@ Revision 0298c947 passed [compilation](https://github.com/rageoftheday/TestingPo
 | Combo | 2 | Same-seat disruption and tutoring the completing piece |
 
 This verifies the stated scenarios. It does not establish general format parity. In Constructed, 11 of 12 seed pairs each split one win per policy across all three samples. Seed 50024 alone moved the total. Phase 3 won both games in 52150674933 and lost both in 52153851969 and 52157589855. Early spell sequencing differed across runs. Investigate reproducibility before attributing the result to a policy change. Full target integration remains open. Release hold continues.
+
+## Proliferate application integration — 74c8fdc3
+
+Under delegated target selection, the application target is the archived Proliferate 0.3.4 project at f0a17b17e636f29c034947b3b3be4730ab8ce2e8, under Poliferate-Patches/0.3.4/ai-survival-20261223-132011-f66e4bd5/Proliferate-main. [Integration commit](https://github.com/rageoftheday/TestingPoliferate/commit/74c8fdc3b425707d1117be5a10bf2b7b6251e88d) assembled that application with the bridge Lethal.java candidate and the verified 213-file 0298c947 overlay from Forge run 52163879108 on pin 50b6a8fa93451e515a292cabe90690a4a1dbe299.
+
+[Linux application run](https://github.com/rageoftheday/TestingPoliferate/actions/runs/52185066470) built Forge and the bridge, launched Launcher app, verified the tester page, status and ready precon catalog, and ran Launcher test without name filters. 896 passed, zero failed, nine skipped for missing optional private firesong-v6b.txt. The two recovery cases passed three additional times each. No assertion or performance limit was relaxed.
+
+Run 52165283734 omitted several archived resources (58 failures). Run 52172038039 lacked the card history (24 failures). Run 52178566283 lacked engine/FORGE_COMMIT and saw an HTTP recovery failure after an oversized request. Restoring the original pin resolved the former. The HTTP symptom did not recur in four executions. Its root cause remains uncertain. This checkpoint covers the named source target only, not a separate downstream checkout or packaged desktop installers.
+
+[Constructed controls](https://github.com/rageoftheday/TestingPoliferate/actions/runs/52165398301) show baseline variation and an unresolved deck imbalance. Keep format preservation open and hold release.
