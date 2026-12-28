@@ -1,0 +1,20 @@
+name: Inspect pinned sources
+on:
+  push:
+    branches: [fix/038-stabilization]
+    paths: [.github/workflows/inspect.yml]
+permissions:
+  contents: read
+jobs:
+  sources:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          git init .
+          git fetch --depth=1 --filter=blob:none https://github.com/Card-Forge/forge.git 59f88f8f8e79f15e79fb993e5833ef74e2a562d0
+          git checkout FETCH_HEAD -- forge-ai/src forge-game/src forge-gui-desktop/src/test
+      - uses: actions/upload-artifact@v4
+        with:
+          name: sources
+          path: forge-*
+          retention-days: 1
