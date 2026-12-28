@@ -16,5 +16,10 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: comparison
-          path: Poliferate-Patches/0.3.8/Proliferate-0.3.8
+          path: |
+            Poliferate-Patches/0.3.8/Proliferate-0.3.8/engine/patches
+            Poliferate-Patches/0.3.8/Proliferate-0.3.8/engine/FORGE_COMMIT
+            Poliferate-Patches/0.3.8/Proliferate-0.3.8/bridge/src
+            Poliferate-Patches/0.3.8/Proliferate-0.3.8/bridge/test/mtgar/bridge
+            Poliferate-Patches/0.3.8/Proliferate-0.3.8/*.md
           retention-days: 1
