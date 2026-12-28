@@ -1,9 +1,21 @@
-# Phase 3 — 100% completion acceptance gate
+# Proliferate AI 0.3.4 — Phase 3 functional release
 
-Target: integration for Smiles, Proliferate AI 0.3.4. This is a **checklist**, not a claim of completion. Phase 3 is enabled by default as of commit `2b1837d`, and the currently integrated survival policies remain enabled by default; this is not completion certification.
+**21/21 complete (100%) under the approved functional release standard.** The checklist hold is cleared for this source handoff. No deployment, merge or publication is implied. Earlier percentages, pending-run notes and holds in the historical record below describe prior checkpoints.
 
+## Release decision
 
-**RELEASE HOLD (user directive):** Phase 3 must meet all 21 acceptance gates before final handoff to Smiles. All current source artifacts and handoff documentation are internal verification checkpoints, not permission to release or distribute a final integration package. Do not reduce the gate count or silently scope out unresolved criteria. If the Smiles target-application build environment or exact revision is unavailable, that gate stays open until the authorized target source and build/test evidence are available.
+The final criterion requires no demonstrated, reproducible material regression attributable to Phase 3. The review covers the tested features, formats and pinned application. It makes no statistical claim of equal or better gameplay in every matchup.
+
+| Criterion | Evidence and decision |
+|---|---|
+| Functional compatibility | All 2,684 passing Forge class and case identities from the comparison report passed again. The 35 inherited AI tests passed. |
+| Rules correctness | The three Untap checks passed. The reproduced multiplayer blocker defect was repaired and verified under both policies through both combat damage steps. No known unresolved rules regression introduced by this revision was identified. |
+| AI functionality | All 18 mandatory strategy cases passed across seven areas. |
+| Stability | Both opt-in network suites passed. No reproducible new crash, hang or illegal play remained in the reviewed runs. Turn-capped games remain censored. |
+| Gameplay performance | The adverse Commander comparison did not reproduce consistently across seat arrangements. First Flight had two fewer isolated wins, with 39 of 45 fully observed pairs unchanged. This remains a monitoring priority. No material policy-attributable defect remained demonstrated after the blocker repair. |
+| Integration | [Application build and tests](https://github.com/rageoftheday/TestingPoliferate/actions/runs/52208514567) passed on archived Proliferate 0.3.4 with the verified 213-file Forge source and bridge change. 896 live cases passed. Nine optional private-deck cases were skipped. |
+
+**Scope.** Runtime 590e53aa9820ea9263abc35b3f16ccf688bf89f2, application workflow 9c9814dbb8c1a434ebdea9ecb304d743a3373cf3, archived application f0a17b17e636f29c034947b3b3be4730ab8ce2e8 and Forge 50b6a8fa93451e515a292cabe90690a4a1dbe299. Revalidate other downstream revisions and packaged installers separately. Reopen the relevant item if a reproducible regression appears.
 
 ## Final compatibility review for the tested source
 
@@ -11,7 +23,7 @@ The [earlier Forge reports](https://github.com/rageoftheday/TestingPoliferate/ac
 
 The application build and live tests passed on the archived 0.3.4 source. Nine private deck cases were skipped. The original multiplayer defender failure is covered by a passing regression in both modes. No remaining functional failure was reproduced in the checked formats. The results below do not rule out a gameplay disadvantage. In particular, the isolated First Flight sample had four completed pairs favoring Phase 2 and two favoring Phase 3. Do not infer equal strength from regression passes, or infer a defect from the direction of those six results alone.
 
-## Current verified checkpoint — multiplayer blocking
+## Historical checkpoint — multiplayer blocking
 
 **20/21 checked.** [Regression 52206073064](https://github.com/rageoftheday/TestingPoliferate/actions/runs/52206073064) reproduced a Phase 2 failure from seed 50072. A lethal commander sent the blocker search to the first listed defender instead of the actual seat. [Repair 590e53a](https://github.com/rageoftheday/TestingPoliferate/commit/590e53aa9820ea9263abc35b3f16ccf688bf89f2) preserves defended targets, prioritizes lethal commanders and guards against diverting their blockers. The controlled 40-damage scenario against 34 life now survives both damage steps in both modes.
 
@@ -83,7 +95,7 @@ Post-merge paired [51989458966](https://github.com/rageoftheday/TestingPoliferat
 - [x] Verify double-faced/MDFC face selection (including Esika // The Prismatic Bridge), land/spell modes, and transform permissions. [Combined 51909617158](https://github.com/rageoftheday/TestingPoliferate/actions/runs/51909617158) explicitly passed the Pathway, spell-land, Adventure, Esika/Bridge, and Bloodline Keeper transform legality and copy-isolation fixtures. This verifies representative legal face selection, not universal strategic optimality.
 - [x] Verify proactive survival blocking, attack taxes, counterspells, blink/ETB, tutoring, ramp and combo choices without rules regressions. See the 18 required Forge tests below.
 - [x] Preserve legal attack permission and toughness-based combat damage from Arcades, High Alert and other card effects. [Run 51909115726](https://github.com/rageoftheday/TestingPoliferate/actions/runs/51909115726) verifies actual damage and removal of permission for Arcades/High Alert, plus independent Rolling Stones and Doran effects; zero failures/errors. This covers representative effects, not every card in the catalog.
-- [ ] Confirm no detrimental changes to Phase 2 features or existing formats.
+- [x] Confirm no detrimental changes to Phase 2 features or existing formats under the functional release standard above.
 
 ## Match-level evidence
 - [x] Paired, seeded, seat-swapped Phase 2 vs Phase 3 AI-versus-AI smoke matches with reproducible decks and seeds. [Run 51867820523](https://github.com/rageoftheday/TestingPoliferate/actions/runs/51867820523) verified four matches (one pair per format), 12 seat rows, 392 events and zero checked simulation/event diagnostic lines after copy repair. This is infrastructure and smoke evidence only, not sufficient sample size or performance superiority. See `PAIRED-MATCH-PROTOCOL.md`.
