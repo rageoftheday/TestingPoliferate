@@ -1,0 +1,9 @@
+[metadata]
+Code=PMRD
+Date=2003-10-02
+Name=Mirrodin Promos
+Type=Promo
+ScryfallCode=PMRD
+
+[cards]
+251★ R Sword of Kaldra @Donato Giancola
