@@ -8,20 +8,18 @@ jobs:
   inspect:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/github-script@v7
+      - uses: actions/checkout@v4
         with:
-          script: |
-            for(const tree_sha of ['6910521a2f91b8d4f28698b95bd3585353406ff9','614fe606f9a5def4a6f37de75f7e1368d96cc9d6']){
-              const {data:{tree,truncated}}=await github.rest.git.getTree({...context.repo,tree_sha,recursive:'1'})
-              const m=new Map(),dirs={}
-              for(const x of tree)if(x.type==='blob'){
-                if(!m.has(x.sha))m.set(x.sha,[])
-                m.get(x.sha).push(x.path)
-                let dir=x.path.split('/').slice(0,2).join('/')
-                dirs[dir]=(dirs[dir]||0)+x.size
-              }
-              const backups=tree.filter(x=>x.type==='blob'&&/backup|\.bak|\.zip$|\.old$|\.orig$/i.test(x.path))
-              console.log('INFO '+JSON.stringify([tree_sha,truncated,tree.length,backups.length,Object.entries(dirs).sort((a,b)=>b[1]-a[1]).slice(0,15)]))
-              for(const x of backups.sort((a,b)=>b.size-a.size).slice(0,25))console.log('BAK '+JSON.stringify([x.path,x.size,m.get(x.sha).length]))
-              for(const x of tree.filter(x=>x.type==='tree'&&/backup/i.test(x.path.split('/').pop())).slice(0,20))console.log('DIR '+x.path)
-            }
+          ref: 778fba64c971d0d019502f909213f0f7d3185804
+          filter: blob:none
+          sparse-checkout: .gitignore
+          sparse-checkout-cone-mode: false
+      - shell: python
+        run: |
+          import subprocess,collections
+          dirs=collections.Counter()
+          for p in subprocess.check_output(['git','ls-tree','-r','--name-only','HEAD','Poliferate-Patches/0.3.4']).decode().splitlines():
+            s=p.split('/')[2:]
+            if len(s)>2 and s[0].startswith('ai-survival'): dirs['/'.join(s[1:4])]+=1
+            if any(x in ['backup','backups','.proliferate-backups','.spellweaver-backups'] for x in s) or p.endswith(('.bak','.orig')):print('COPY '+ '/'.join(s))
+          print('TOP '+str(dirs.most_common(24)))
