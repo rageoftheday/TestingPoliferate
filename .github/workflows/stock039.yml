@@ -1,0 +1,47 @@
+name: Stock 039
+on:
+  push:
+    branches: [audit/archive-039]
+    paths: ['.github/workflows/stock039.yml']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        suite: [forge, bridge]
+    steps:
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+      - run: |
+          curl -fsSL --retry 3 https://codeload.github.com/cmiles7888/Proliferate/tar.gz/3edd76a209c3f30062ab3a65c2a89c547e0fddb3 | tar xz --strip-components=1
+          test "$(cat version.txt)" = 0.3.9
+      - uses: actions/upload-artifact@v4
+        if: matrix.suite == 'forge'
+        with:
+          name: stock
+          path: |
+            engine/patches
+            bridge
+            docs
+            *.md
+            version.txt
+            engine/FORGE_COMMIT
+          retention-days: 1
+      - run: |
+          git init engine/forge
+          git -C engine/forge fetch --depth=1 https://github.com/Card-Forge/forge.git $(cat engine/FORGE_COMMIT)
+          git -C engine/forge checkout FETCH_HEAD
+          cp -r engine/patches/. engine/forge/
+      - if: matrix.suite == 'forge'
+        working-directory: engine/forge
+        run: xvfb-run -a mvn -B -ntp -pl forge-gui-desktop -am test
+      - if: matrix.suite == 'bridge'
+        run: |
+          (cd engine/forge && mvn -B -ntp -pl forge-gui-desktop -am -DskipTests package)
+          java bridge/Launcher.java build
+          xvfb-run -a java bridge/Launcher.java test lethalDoubt lethalDoubtFirst lethalDoubtStolen lethalDoubtCost aiSureKill aiBlocksTrampler21 aiFreesOwn aiBrightPalm aiOpenPlayer aiWalkerOrPlayer aiRemovalSeesEngines aiCalm
