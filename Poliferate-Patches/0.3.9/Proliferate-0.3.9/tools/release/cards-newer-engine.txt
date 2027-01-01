@@ -1,0 +1,4 @@
+# Cards in Forge's list that this engine can't use, as "path|name|why". None at the moment: the engine is Forge's newest of Dec 23 2026.
+# A package names them in res/cardsync.json (Launcher.packedRecord), so the first card notice doesn't count them. An install still tries
+# them. Only valid for the engine below; after a new engine: delete the lines, or take them from "failed" in cardsync.json after an update.
+# engine 59f88f8f8e79f15e79fb993e5833ef74e2a562d0

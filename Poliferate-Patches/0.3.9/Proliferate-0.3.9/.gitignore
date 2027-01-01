@@ -1,0 +1,44 @@
+# signing keys and secrets: never
+*.key
+*.pem
+*private*key*
+.proliferate-release/
+data/keys.json
+*.secret
+.env
+
+# Forge is fetched at engine/FORGE_COMMIT, Maven and Java are downloaded by setup
+engine/forge/
+tools/jdk-*/
+tools/apache-maven-*/
+tools/audio/sources/
+
+# what a build or a run makes
+*.class
+target/
+bridge/build/
+bridge/build-*/
+bridge/out/
+dist/
+dist-store/
+*.log
+logs/
+results/
+reports/
+tools/.price-cache.json
+__pycache__/
+*.pyc
+.wrangler/
+
+# your own decks
+my-decks/*
+!my-decks/example-mutant-menace.txt
+!my-decks/README.txt
+
+# editors, systems
+.vscode/
+.idea/
+*.iml
+Thumbs.db
+desktop.ini
+.DS_Store

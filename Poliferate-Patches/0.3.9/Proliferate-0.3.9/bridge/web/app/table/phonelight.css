@@ -1,0 +1,163 @@
+/* Proliferate: the light phone table. Copyright (C) 2026 Smiles; see NOTICE.md. GPL-3.0-or-later.
+   Loaded by phone.js after phone.css. Every rule is scoped to .tw-table.tw-pf: a PHONE (never a tablet or a PC window), with the
+   phone table v2 on. 1 the boards as square tiles (phonefield.js); 2 upright; 3 on its side; 4 hand and corner. */
+
+/* ------------------------------------------------------------------ 1. tiles */
+.tw-table.tw-pf .tw-field .tw-card { --ch: var(--cw); }
+.tw-table.tw-pf .tw-field .tw-card > .tw-face { border-radius: 7px; }
+.tw-table.tw-pf .tw-field .tw-card > .tw-face > .tw-frame { border-radius: inherit; overflow: hidden; }
+/* the name line and the picture: the upper part of the card */
+.tw-table.tw-pf .tw-field .tw-card > .tw-face > img { object-fit: cover; object-position: 50% 2%; border-radius: 7px; }
+.tw-table.tw-pf .tw-field .tw-card > .tw-face > .tw-ring { border-radius: 9px; }
+.tw-table.tw-pf .tw-field .tw-card.tw-tapped > .tw-face::after { opacity: .42; }
+.tw-table.tw-pf .tw-field .tw-band { display: flex; flex-flow: row wrap; justify-content: center; align-content: center; align-items: flex-end; gap: 6px 4px; grid-template-columns: none; margin: 0 !important; padding: 0; min-width: 0; }
+.tw-table.tw-pf .tw-field .tw-band > .tw-row { display: contents; }
+.tw-table.tw-pf .tw-field .tw-row > .tw-card { margin: 0 !important; }
+.tw-table.tw-pf .tw-field.tw-noback > .tw-band-back, .tw-table.tw-pf .tw-field.tw-nocre.tw-nopw > .tw-band-front { display: none; }
+.tw-table.tw-pf .tw-field .tw-r-land.tw-p2-lstack { display: block; flex: none; width: var(--cw); min-height: 0; padding: 0 !important; margin: 0 !important; max-width: none !important; }
+.tw-table.tw-pf .tw-field .tw-r-land.tw-p2-lopen { display: flex; flex-wrap: wrap; flex: 0 0 100%; justify-content: center !important; gap: 6px 4px; min-height: 0; padding: 0 74px 0 0; box-sizing: border-box; margin: 0 !important; max-width: none !important; }
+.tw-table.tw-pf .tw-field { gap: 6px !important; padding: 4px !important; margin-top: 0 !important; justify-content: center; }
+.tw-table.tw-pf .tw-myfield::after { display: none; }
+.tw-table.tw-pf .tw-field.tw-pf-side { flex-direction: row !important; align-items: center; gap: 14px !important; }
+.tw-table.tw-pf .tw-field.tw-pf-side > .tw-band-front { flex: none; width: var(--pf-fw); }
+.tw-table.tw-pf .tw-field.tw-pf-side > .tw-band-back { flex: none; width: var(--pf-rw); }
+/* more than fits even at a finger's width: the board scrolls up and down */
+.tw-table.tw-pf .tw-field.tw-pf-over { overflow-y: auto; justify-content: flex-start; overscroll-behavior: contain; scrollbar-width: none; }
+.tw-table.tw-pf .tw-field.tw-pf-over .tw-card { touch-action: pan-y; }
+/* attached cards: thin strips above the tile */
+.tw-table.tw-pf .tw-field .tw-tuck { --ts: 12px; }
+/* a pile's count, power / toughness: 12 px, inside the tile */
+.tw-table.tw-pf .tw-field .tw-card > .tw-ov :is(.tw-st-pt, .tw-st-loy), .tw-table.tw-pf .tw-field .tw-card.tw-tapped > .tw-ov :is(.tw-st-pt, .tw-st-loy) { left: auto !important; right: 1px !important; bottom: 1px !important; font-size: 12.5px !important; line-height: 1.25; padding: 0 4px; border-radius: 6px; }
+.tw-table.tw-pf .tw-field .tw-card > .tw-countb { font-size: 12px !important; left: -3px; top: -5px; }
+.tw-table.tw-pf .tw-field .tw-card > .tw-ov .tw-st-dmg { font-size: 12px !important; left: 1px; right: auto; bottom: 1px; top: auto; }
+/* attackers and blockers lean out of the line a little, never into the next one */
+.tw-table.tw-pf .tw-field .tw-card:is(.tw-attacking, .tw-incombat-a, .tw-selected) > .tw-face { transform: none; }
+/* the stack of lands: its count on a band over the picture's foot */
+.tw-table.tw-pf .tw-field .tw-r-land.tw-p2-lstack::after { content: attr(data-t) !important; top: auto; bottom: 2px; left: 2px; right: 2px; font-size: 13px !important; font-weight: 800; padding: 0; line-height: 1.4 !important; border-radius: 6px; }
+.tw-table.tw-pf .tw-field .tw-r-land.tw-p2-lstack > .tw-card:first-child::after { border-radius: 7px; }
+
+/* the two boards share the height by what they hold (table.js sharePhone) */
+.tw-table.tw-pf.tw-m-port .tw-stage.tw-stage, .tw-table.tw-pf.tw-m-port:not(.tw-watching) .tw-stage.tw-stage { grid-template-rows: var(--p2-strip) minmax(0, var(--pf-opp, 45fr)) minmax(0, var(--pf-me, 55fr)) auto !important; }
+.tw-table.tw-pf.tw-m-land .tw-stage.tw-stage { grid-template-rows: var(--p2-strip) minmax(0, var(--pf-opp, 45fr)) minmax(0, var(--pf-me, 55fr)) var(--p2-hand) !important; }
+.tw-table.tw-pf .tw-field:not(.tw-pf-side) > .tw-band { width: 100%; max-width: 100%; box-sizing: border-box; flex: none; }
+
+/* ------------------------------------------------------------------ 2. your line above the hand (upright), the corner on its side */
+/* floating mana: a small pill above your chip, at the free left end of your last line; "..." keeps its place beside the main button */
+.tw-table.tw-pf.tw-m-port .tw-me:not(.tw-p2-sheeted) .tw-pool { position: absolute !important; left: 4px !important; right: auto !important; top: auto !important; bottom: calc(100% + 2px) !important; }
+.tw-table.tw-pf.tw-m-port .tw-actions > .tw-btnrow { flex-wrap: nowrap; }
+.tw-table.tw-pf.tw-m-port .tw-actions.tw-p2-menu > .tw-btnrow { flex-wrap: wrap; }
+/* upright your commander is a tile too: as tall as your chip, clear of the question above it */
+.tw-table.tw-pf.tw-m-port .tw-me-cmd .tw-card { --ch: var(--cw); }
+.tw-table.tw-pf.tw-m-port .tw-me-cmd .tw-card > .tw-face { border-radius: 8px; }
+.tw-table.tw-pf.tw-m-port .tw-me-cmd .tw-card > .tw-face > img { object-fit: cover; object-position: 50% 2%; border-radius: 8px; }
+
+/* ------------------------------------------------------------------ 3. letters of 12 px at least, everything you tap 44 px */
+.tw-table.tw-pf.tw-pf.tw-pf.tw-pf :is(.tw-turn-num, .tw-otab-av, .tw-chip, .tw-otab-tgtn, .tw-okey, .tw-stack h4, .tw-stack-n, .tw-st, .tw-st i, .tw-pip, .tw-tk-in, .tw-pz-tag, .tw-pz-head, .tw-atk-n, .tw-tapbadge, .tw-vbadge, .tw-variants small, .tw-cblk em, .tw-tile-name, .tw-oname, .tw-holdbar, .tw-sect, .tw-sect b, .tw-grp-n, .tw-over small, .tw-dlg small, .tw-lift small, .tw-pin small) { font-size: 12px !important; }
+.tw-table.tw-pf .tw-stack:not(.tw-p2-sopen) h4, .tw-table.tw-pf .tw-stack:not(.tw-p2-sopen) h4::after, .tw-table.tw-pf .tw-stack:not(.tw-p2-sopen) h4 .tw-stack-n { font-size: 12px !important; }
+.tw-table.tw-pf.tw-p2-pillmini .tw-stack:not(.tw-p2-sopen) h4 { font-size: 0 !important; }
+.tw-table.tw-pf.tw-p2-pillmini .tw-stack:not(.tw-p2-sopen) h4 .tw-stack-n { font-size: 16px !important; }
+.tw-table.tw-pf.tw-p2-pillstrip .tw-stack:not(.tw-p2-sopen) { height: 44px; top: calc(var(--p2-stage-y, 0px) + var(--p2-top-y, 0px)); border-radius: 22px; }
+.tw-table.tw-pf .tw-p2-sheeted .tw-stat[data-zone]::after { font-size: 12px !important; }
+.tw-table.tw-pf .tw-okey { display: none; }   /* number keys: there are none here */
+.tw-table.tw-pf .tw-loop-offer input { min-height: 44px; min-width: 64px; box-sizing: border-box; font-size: 16px; text-align: center; }
+/* "Playable now", upright: tiles too, with where they are from in two short lines */
+.tw-table.tw-pf.tw-m-port .tw-bottom > .tw-playzone { --cw: 58px !important; height: 116px; padding: 3px 6px 2px; }
+.tw-table.tw-pf.tw-m-port .tw-bottom:has(> .tw-playzone:not([hidden])) { grid-template-rows: 52px 116px var(--p2-hand-h); }
+.tw-table.tw-pf.tw-m-port .tw-bottom:has(> .tw-playzone:not([hidden])) .tw-actions { bottom: calc(var(--p2-hand-h) + 120px) !important; }
+.tw-table.tw-pf.tw-m-port .tw-playzone .tw-card { --ch: var(--cw); }
+.tw-table.tw-pf.tw-m-port .tw-playzone .tw-card > .tw-face > img { object-fit: cover; object-position: 50% 2%; border-radius: 7px; }
+.tw-table.tw-pf .tw-playzone .tw-pz-tag { line-height: 1.1 !important; }
+/* Planechase, Archenemy and teams (a friend's table): the plane's or team's bar has a line of its own above your board */
+.tw-table.tw-pf .tw-mid:has(> .tw-variants:not([hidden]).tw-vcollapsed) { padding-top: 46px !important; }
+.tw-table.tw-pf .tw-variants:not([hidden]).tw-vcollapsed { position: absolute !important; top: 1px !important; left: 50% !important; right: auto !important; bottom: auto !important; translate: -50% 0; width: auto !important; max-width: calc(100% - 8px) !important; height: 44px; margin: 0 !important; box-sizing: border-box; }
+.tw-table.tw-pf .tw-variants.tw-vcollapsed .tw-vsec:has(.tw-vteam) .tw-vrow, .tw-table.tw-pf .tw-variants.tw-vcollapsed .tw-vteam { display: none; }   /* (each player's chip shows the team's life) */
+.tw-table.tw-pf .tw-loop-offer :is(input, .tw-btn) { min-width: 44px !important; }
+.tw-table.tw-pf .tw-me:not(.tw-p2-sheeted) .tw-pool { pointer-events: none; }
+
+/* ------------------------------------------------------------------ 4. Undo beside the main button while there is something to take back */
+.tw-table.tw-pf .tw-actions:not(.tw-p2-menu) > .tw-undo.tw-on:not(:disabled) { display: grid !important; place-items: center; position: absolute; top: auto !important; right: calc(var(--p2-act-w, 163px) + 5px); bottom: 0; width: 44px; height: 44px !important; min-width: 0; padding: 0; border-radius: 12px; background: color-mix(in srgb, var(--t-bg1) 94%, transparent); border: 1px solid var(--t-line); }
+.tw-table.tw-pf.tw-m-land .tw-actions:not(.tw-p2-menu) > .tw-undo.tw-on:not(:disabled) { right: 0; bottom: 50px; }
+.tw-table.tw-pf .tw-actions:not(.tw-p2-menu) > .tw-undo .tw-undo-l, .tw-table.tw-pf .tw-actions:not(.tw-p2-menu) > .tw-undo .tw-p2-why { display: none; }
+
+/* ------------------------------------------------------------------ 5. choosing attackers and blockers: the board stays in sight */
+/* who blocks whom and who dies is on the cards themselves (lines, skulls): said again in words it hid your own creatures */
+.tw-table.tw-pf .tw-actions > .tw-chips > :is(.tw-chip-blk, .tw-chip-open) { display: none !important; }
+/* "clear" stands beside the main button, not in a line of its own */
+.tw-table.tw-pf .tw-actions > .tw-dyn:has(> .tw-btn-clear:only-child) { position: absolute; right: calc(var(--p2-act-w, 163px) + 5px); bottom: 0; width: 44px; max-width: 44px; padding: 0; overflow: visible; }
+.tw-table.tw-pf .tw-actions > .tw-dyn:has(> .tw-btn-clear:only-child) > .tw-btn { width: 44px; min-width: 44px; height: 44px; margin: 0; padding: 0 !important; display: grid; place-items: center; border-radius: 12px; }
+.tw-table.tw-pf.tw-m-land .tw-actions > .tw-dyn:has(> .tw-btn-clear:only-child) { right: 0; bottom: 50px; }
+.tw-table.tw-pf.tw-m-port .tw-prompt .tw-ptext:not(.tw-unclamp) { -webkit-line-clamp: 2 !important; }
+.tw-table.tw-pf.tw-m-land .tw-actions:not(.tw-p2-menu):has(> .tw-dyn > .tw-btn-clear:only-child, > .tw-undo.tw-on:not(:disabled)) > .tw-chips:not(:empty) { margin-right: 50px !important; min-height: 44px; align-items: center; }
+/* questions upright: three cards beside each other (two were so big that a hand of eight had to be scrolled) */
+.tw-table.tw-pf.tw-m-port .tw-dlg .tw-tiles:not(.tw-gallery) { --cw: clamp(84px, calc((100vw - 84px) / 3), 118px); gap: 10px 8px; }
+/* the little picture of what asks: what is noted on the card ("Named: ...") is wider than the picture */
+.tw-table.tw-pf .tw-dlg-prompt .tw-src-tile .tw-ov > :not(.tw-pt) { display: none !important; }
+.tw-table.tw-pf.tw-pf.tw-p2 .tw-tk-in { font-size: 12px !important; line-height: 1.25 !important; }
+/* two piles upright: "Take pile 1" stands on top of each pile (it was below the last card, out of sight), two cards beside each other */
+.tw-table.tw-pf.tw-m-port .tw-piles { gap: 8px; }
+.tw-table.tw-pf.tw-m-port .tw-pilebox { padding: 8px 6px; }
+.tw-table.tw-pf.tw-m-port .tw-pile-cards { order: 2; justify-content: center; gap: 6px 2px !important; --cw: clamp(62px, calc((100vw - 90px) / 4), 92px) !important; }
+.tw-table.tw-pf .tw-pile-cards { order: 2; }
+.tw-table.tw-pf.tw-m-port .tw-pile-cards > .tw-tile { padding: 1px !important; min-width: 0 !important; width: auto !important; }
+.tw-table.tw-pf .tw-pile-take kbd { display: none; }
+/* attacking: Clear beside the main button here too; four and more to attack: only the names, more than five: two lines */
+.tw-table.tw-pf .tw-actions > .tw-dyn:has(> .tw-btn-atk) > .tw-btn-clear { position: absolute; right: calc(var(--p2-act-w, 163px) + 5px); bottom: 0; width: 44px; min-width: 44px; height: 44px; margin: 0; padding: 0 !important; display: grid; place-items: center; border-radius: 12px; }
+.tw-table.tw-pf.tw-m-land .tw-actions > .tw-dyn:has(> .tw-btn-atk) > .tw-btn-clear { right: calc(var(--p2-act-w, 163px) + 5px); bottom: 0; }
+.tw-table.tw-pf .tw-dyn:has(> .tw-btn-atk:nth-child(4)) .tw-all-l { display: none; }
+.tw-table.tw-pf .tw-btn-atk .tw-all-t { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 100%; }
+.tw-table.tw-pf.tw-m-port .tw-actions > .tw-dyn:has(> .tw-btn-atk:nth-child(6)) { flex-wrap: wrap !important; }
+.tw-table.tw-pf.tw-m-port .tw-actions > .tw-dyn:has(> .tw-btn-atk:nth-child(6)) > .tw-btn-atk { flex: 1 1 30% !important; }
+/* four and more opponents (friends play with up to six): name above life, all of them in sight */
+.tw-table.tw-pf .tw-otabs-list:has(> .tw-otab:nth-child(4)) { gap: 4px; width: 100%; flex: 1 1 auto !important; }
+.tw-table.tw-pf .tw-otabs-list > .tw-otab:is(:nth-child(4), :has(~ .tw-otab:nth-child(4)), .tw-otab:nth-child(4) ~ .tw-otab) { flex: 1 1 0 !important; min-width: 0 !important; max-width: 120px !important; flex-direction: column; justify-content: center; align-items: center; gap: 0; padding: 0 4px !important; border-radius: 12px; line-height: 1.15; }
+.tw-table.tw-pf .tw-otabs-list > .tw-otab:is(:nth-child(4), :has(~ .tw-otab:nth-child(4)), .tw-otab:nth-child(4) ~ .tw-otab) > .tw-otab-av { display: none !important; }
+.tw-table.tw-pf .tw-otabs-list > .tw-otab:is(:nth-child(4), :has(~ .tw-otab:nth-child(4)), .tw-otab:nth-child(4) ~ .tw-otab) > .tw-otab-id { flex: none !important; max-width: 100%; min-width: 0; margin: 0; }
+.tw-table.tw-pf .tw-otabs-list > .tw-otab:is(:nth-child(4), :has(~ .tw-otab:nth-child(4)), .tw-otab:nth-child(4) ~ .tw-otab) > .tw-otab-id > b { display: block; font-size: 12px; font-weight: 600; max-width: 100%; overflow: hidden; text-overflow: ellipsis; }
+.tw-table.tw-pf.tw-m-land .tw-otabs-list:has(> .tw-otab:nth-child(4)) { margin: 0 !important; padding-top: 0 !important; }
+.tw-table.tw-pf .tw-otab-id > b { line-height: 1.35 !important; padding-bottom: 1px; }
+/* reading a card: on a small phone upright the buttons stand beside it; "Save mana for it", Details and Back share one line sideways */
+.tw-table.tw-pf .tw-lift.tw-lift-row2 .tw-lift-row > :is(.tw-lift-more, .tw-lift-x) > .tw-ic { display: none; }
+.tw-table.tw-pf .tw-lift.tw-lift-row2:not(.tw-lift-narrow) .tw-lift-row { flex-wrap: nowrap; }
+.tw-table.tw-pf .tw-lift.tw-lift-row2:not(.tw-lift-narrow) .tw-lift-hold { flex: 2 0 auto; }
+.tw-table.tw-pf .tw-lift.tw-lift-narrow { width: var(--lift-w) !important; }
+.tw-table.tw-pf .tw-lift.tw-lift-narrow .tw-lift-side { flex: 1 1 0 !important; width: auto !important; justify-content: flex-end; }
+.tw-table.tw-pf .tw-lift.tw-lift-narrow .tw-lift-why { font-size: 13px; }
+.tw-table.tw-pf .tw-look-box .tw-look-ok { color: var(--t-accent-ink, #1a1408) !important; }
+.tw-table.tw-pf .tw-pc-in { padding: 4px 9px; gap: 5px; font-size: 13px; }
+.tw-table.tw-pf .tw-pc-in b { letter-spacing: 0; }
+/* why a card can't be played stands on the sheet that opens with the tap: not once more across the hand */
+.tw-table.tw-pf .tw-hand > .tw-card[data-why]::after { content: none !important; }
+.tw-table.tw-pf.tw-pf.tw-p2 :is(.tw-tile-apart, .tw-reveal-txt p) { font-size: 12px !important; }
+/* tiles take their new size at once: growing slowly, a row did not fit its board for a moment and broke in two */
+.tw-table.tw-pf .tw-field .tw-card { transition-property: none; }
+/* Settings, Text size 115 and 130 %: words grow, but the players' names stay whole, windows fit a phone on its side, and the opening hand is seen at once */
+html[data-text-size] .tw-table.tw-pf .tw-otab { zoom: 1; }
+html[data-text-size] .tw-table.tw-pf.tw-m-land .tw-dlg { zoom: 1.08; }
+html[data-text-size] .tw-table.tw-pf.tw-m-port .tw-tiles:has(+ .tw-mull-sum) { zoom: calc(1 / var(--a11y-zoom)); }
+/* the count of lands above the opening hand: below it a small phone cut it off */
+.tw-table.tw-pf.tw-m-port :has(> .tw-mull-sum) { display: flex; flex-direction: column; }
+.tw-table.tw-pf.tw-m-port .tw-mull-sum { order: -1; margin: 0 0 10px; }
+.tw-table.tw-pf.tw-pf.tw-m-port .tw-tiles:has(+ .tw-mull-sum) { margin-top: 0 !important; padding-top: 0 !important; row-gap: 8px !important; }
+.tw-table.tw-pf.tw-pf.tw-m-port .tw-tiles:has(+ .tw-mull-sum) .tw-tile { padding-block: 0 !important; }
+@media (max-height: 700px) { .tw-table.tw-pf.tw-pf.tw-m-port .tw-tiles:has(+ .tw-mull-sum) .tw-card { --cw: 88px !important; } }
+/* the result: who won at the top in big letters, then what you want next; the rest waits behind "Details" */
+.tw-table.tw-pf.tw-pf .tw-over-box h2 { font-size: clamp(32px, 10vmin, 42px) !important; line-height: 1.12; overflow-wrap: anywhere; }
+.tw-table.tw-pf .tw-over-det { margin: 0 0 10px; }
+.tw-table.tw-pf .tw-over-det > summary { display: flex; align-items: center; justify-content: center; gap: 6px; min-height: 44px; list-style: none; cursor: pointer; color: var(--t-dim); font-size: 14px; font-weight: 600; }
+.tw-table.tw-pf .tw-over-det > summary::-webkit-details-marker { display: none; }
+.tw-table.tw-pf .tw-over-det > summary::after { content: ""; width: 7px; height: 7px; border: solid currentColor; border-width: 0 2px 2px 0; rotate: 45deg; translate: 0 -2px; }
+.tw-table.tw-pf .tw-over-det[open] > summary::after { rotate: 225deg; translate: 0 2px; }
+.tw-table.tw-pf .tw-over-det .tw-over-seats { margin-top: 0; }
+.tw-table.tw-pf .tw-over-det > .tw-over-log { min-height: 44px; margin: 0 auto 8px; }
+.tw-table.tw-pf.tw-pf .tw-over:not(.tw-peek) .tw-over-btns { display: flex !important; flex-flow: row wrap !important; gap: 8px; }
+.tw-table.tw-pf.tw-pf .tw-over-btns > .tw-over-again { order: -1; flex: 1 0 100%; min-height: 52px; font-size: 17px; }
+.tw-table.tw-pf.tw-pf .tw-over-btns > .tw-btn { flex: 1 1 28%; min-height: 44px; font-size: 14px; padding: 0 8px; }
+.tw-table.tw-pf.tw-pf .tw-over-btns > .tw-over-board { background: none; border-color: transparent; color: var(--t-dim); }
+.tw-table.tw-pf.tw-pf .tw-over-btns > .tw-over-again.tw-over-wait { min-height: 28px; background: none !important; border: 0; box-shadow: none !important; transition: none; color: var(--t-dim) !important; opacity: 1; font-size: 14px; font-weight: 600; }
+.tw-table.tw-pf.tw-pf.tw-m-land .tw-over:not(.tw-peek) .tw-over-btns { flex-wrap: nowrap !important; }
+.tw-table.tw-pf.tw-pf.tw-m-land .tw-over-icon { display: none; }
+.tw-table.tw-pf.tw-pf.tw-m-land .tw-over-stats { margin: 8px 0; }
+.tw-table.tw-pf.tw-pf.tw-m-land .tw-over-btns > .tw-btn { white-space: nowrap; }
+.tw-table.tw-pf.tw-pf.tw-m-land .tw-over-btns > .tw-over-again { order: 9; flex: 2 1 40%; min-height: 48px; }
+/* "LETHAL" is the most important sentence on the screen: solid and steady, it doesn't fade in and out */
+.tw-table.tw-pf.tw-pf .tw-actions .tw-chip.tw-chip-bad { animation: none; opacity: 1; background: #b3262b; border-color: #ff7a76; color: #fff; font-size: 14px; font-weight: 700; }

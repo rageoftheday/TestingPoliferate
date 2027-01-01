@@ -1,0 +1,56 @@
+# One part of the checks on one machine: fetches them with a read-only key, runs them quietly, locks what they said and keeps that.
+# Nothing they print reaches this page: only the numbers in out/said.txt do, and only digits and a few fixed words are let through.
+name: part
+description: One part of the checks
+inputs:
+  job: { required: true, description: plan / test / package / start }
+  name: { required: true, description: which one }
+  needs: { required: false, default: '', description: the locked file of an earlier part }
+  key: { required: true, description: read-only key }
+  pass: { required: true, description: what the files are locked with }
+outputs:
+  tests: { value: '${{ steps.run.outputs.tests }}', description: the machines }
+  package: { value: '${{ steps.run.outputs.package }}', description: yes or no }
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-java@cf277c60eb25467037889841efdb72551f06f6c3   # v4.9.1
+      id: java
+      with: { distribution: temurin, java-version: '17' }
+    - uses: actions/setup-java@cf277c60eb25467037889841efdb72551f06f6c3   # v4.9.1
+      id: intel
+      if: inputs.job == 'package'
+      with: { distribution: temurin, java-version: '${{ steps.java.outputs.version }}', architecture: x64 }
+    - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020   # v4.4.0
+      if: inputs.job == 'start'
+      with: { node-version: '22' }
+    - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093   # v4.3.0
+      if: inputs.needs != ''
+      with: { name: '${{ inputs.needs }}', path: locked-in }
+    - name: Fetch
+      shell: bash
+      env:
+        KEY: ${{ inputs.key }}
+        PASS: ${{ inputs.pass }}
+        WHERE: ${{ github.repository_owner }}/proliferate-work.git
+        HOST: git@github.com
+      run: bash .github/actions/part/fetch.sh
+    - name: Run
+      id: run
+      shell: bash
+      env:
+        JOB: ${{ inputs.job }}
+        NAME: ${{ inputs.name }}
+        JAVA_HOME: ${{ steps.java.outputs.path }}
+        JDK_ARM64: ${{ inputs.job == 'package' && steps.java.outputs.path || '' }}
+        JDK_X64: ${{ inputs.job == 'package' && steps.intel.outputs.path || '' }}
+      run: bash .github/actions/part/run.sh
+    - name: Lock
+      if: always()
+      shell: bash
+      env:
+        PASS: ${{ inputs.pass }}
+      run: bash .github/actions/part/lock.sh
+    - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02   # v4.6.2
+      if: always()
+      with: { name: '${{ inputs.job == ''plan'' && ''plan'' || format(''{0}-{1}'', inputs.job, inputs.name) }}', path: locked-out/, overwrite: true, retention-days: 3, compression-level: 0 }

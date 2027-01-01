@@ -1,0 +1,71 @@
+# The project's own checks on GitHub's Windows and Mac machines. Started by hand by the project only. The checks themselves are not in this repository;
+# what they say is kept locked, and this page shows how many passed.
+# Never add another trigger here (no push, no pull_request, above all no pull_request_target): a copy of this repository has no key, and must not get one.
+name: Checks
+on:
+  workflow_dispatch:
+    inputs:
+      where:
+        description: 'Which machines'
+        type: choice
+        options: [both, mac, windows]
+        default: both
+permissions:
+  contents: read
+concurrency:
+  group: checks
+  cancel-in-progress: false
+jobs:
+  plan:
+    if: github.repository == 'cmiles7888/Proliferate' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    environment: checks
+    timeout-minutes: 60
+    outputs:
+      tests: ${{ steps.part.outputs.tests }}
+      package: ${{ steps.part.outputs.package }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262   # v4.4.0
+        with: { sparse-checkout: .github, persist-credentials: false }
+      - id: part
+        uses: ./.github/actions/part
+        with: { job: plan, name: '${{ inputs.where }}', key: '${{ secrets.CHECKS_KEY }}', pass: '${{ secrets.CHECKS_PASS }}' }
+  test:
+    needs: plan
+    if: needs.plan.outputs.tests != '[]'
+    strategy:
+      fail-fast: false
+      matrix: { include: '${{ fromJSON(needs.plan.outputs.tests) }}' }
+    name: test ${{ matrix.name }}
+    runs-on: ${{ matrix.os }}
+    environment: checks
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262   # v4.4.0
+        with: { sparse-checkout: .github, persist-credentials: false }
+      - uses: ./.github/actions/part
+        with: { job: test, name: '${{ matrix.name }}', needs: plan, key: '${{ secrets.CHECKS_KEY }}', pass: '${{ secrets.CHECKS_PASS }}' }
+  package:
+    needs: plan
+    if: needs.plan.outputs.package == 'yes'
+    runs-on: macos-15
+    environment: checks
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262   # v4.4.0
+        with: { sparse-checkout: .github, persist-credentials: false }
+      - uses: ./.github/actions/part
+        with: { job: package, name: mac, needs: plan, key: '${{ secrets.CHECKS_KEY }}', pass: '${{ secrets.CHECKS_PASS }}' }
+  start:
+    needs: package
+    strategy:
+      fail-fast: false
+      matrix: { os: [macos-15, macos-15-intel] }
+    runs-on: ${{ matrix.os }}
+    environment: checks
+    timeout-minutes: 110
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262   # v4.4.0
+        with: { sparse-checkout: .github, persist-credentials: false }
+      - uses: ./.github/actions/part
+        with: { job: start, name: '${{ matrix.os }}', needs: package-mac, key: '${{ secrets.CHECKS_KEY }}', pass: '${{ secrets.CHECKS_PASS }}' }
