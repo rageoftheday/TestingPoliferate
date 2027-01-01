@@ -1,0 +1,54 @@
+name: Compatibility 039
+on:
+  push:
+    branches: [audit/archive-039]
+    paths: ['.github/workflows/compat039.yml']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        suite: [fixtures, bridge]
+    steps:
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+      - run: |
+          curl -fsSL --retry 3 https://codeload.github.com/cmiles7888/Proliferate/tar.gz/3edd76a209c3f30062ab3a65c2a89c547e0fddb3 | tar xz --strip-components=1
+          test "$(cat version.txt)" = 0.3.9
+      - run: |
+          git init engine/forge
+          git -C engine/forge fetch --depth=1 https://github.com/Card-Forge/forge.git $(cat engine/FORGE_COMMIT)
+          git -C engine/forge checkout FETCH_HEAD
+          cp -r engine/patches/. engine/forge/
+      - uses: actions/checkout@v4
+        if: matrix.suite == 'fixtures'
+        with:
+          ref: 01dde9d05682dfa52f725388db5c7890351f221d
+          path: prior
+          sparse-checkout: 038.b64
+          sparse-checkout-cone-mode: false
+      - if: matrix.suite == 'fixtures'
+        run: |
+          base64 -d prior/038.b64 | gzip -d | git apply --no-index --include='engine/patches/forge-gui-desktop/src/test/*' --whitespace=nowarn -
+          cp -r engine/patches/forge-gui-desktop/src/test/. engine/forge/forge-gui-desktop/src/test/
+          cd engine/forge
+          xvfb-run -a mvn -B -ntp -pl forge-gui-desktop -am test -Dtest='Phase3*Test,Phase2*Test,UntapStepCastTest,BasicBlockTests,FlatMonteCarloCombatTrickTest,SpellAbilityPickerSimulationTest,ClientReconnectTest' -Dsurefire.failIfNoSpecifiedTests=false
+      - if: matrix.suite == 'bridge'
+        run: |
+          mkdir prior
+          curl -fsSL --retry 3 https://codeload.github.com/cmiles7888/Proliferate/tar.gz/a2950b3f5063985b775c025bee3153275b9e2bf3 | tar xz -C prior --strip-components=1
+          diff -qr prior/bridge/src bridge/src | head -25 || true
+          test ! -e bridge/test
+          cp -r prior/bridge/test bridge/
+          if test -d prior/bridge/scenarios; then cp -r prior/bridge/scenarios bridge/; fi
+          grep -E 'AiCopyTests|ai.*(Two|Pathway|Cancel)' bridge/test/mtgar/bridge/LiveTests.java || true
+      - if: matrix.suite == 'bridge'
+        run: |
+          (cd engine/forge && mvn -B -ntp -pl forge-gui-desktop -am -DskipTests package)
+          java bridge/Launcher.java build
+          xvfb-run -a java bridge/Launcher.java test lethalDoubt lethalDoubtFirst lethalDoubtStolen lethalDoubtCost aiSureKill aiBlocksTrampler21 aiFreesOwn aiBrightPalm aiOpenPlayer aiWalkerOrPlayer aiRemovalSeesEngines aiCalm
