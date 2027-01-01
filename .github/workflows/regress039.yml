@@ -1,0 +1,64 @@
+name: Regression 039
+on:
+  push:
+    branches: [fix/039-phase351]
+    paths: ['039.b64','.github/workflows/regress039.yml']
+permissions:
+  contents: read
+jobs:
+  check:
+    strategy:
+      fail-fast: false
+      matrix:
+        suite: [forge, paired, bridge, untap]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            039.b64
+            proliferate-ai/phase3/Phase3PairedDuelTest.java
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+      - name: Prepare
+        run: |
+          mkdir app
+          curl -fsSL --retry 3 https://codeload.github.com/cmiles7888/Proliferate/tar.gz/3edd76a209c3f30062ab3a65c2a89c547e0fddb3 | tar xz -C app --strip-components=1
+          cd app
+          base64 -d ../039.b64 | gzip -d | git apply --no-index --whitespace=nowarn -
+          git init engine/forge
+          git -C engine/forge fetch --depth=1 https://github.com/Card-Forge/forge.git 59f88f8f8e79f15e79fb993e5833ef74e2a562d0
+          git -C engine/forge checkout 59f88f8f8e79f15e79fb993e5833ef74e2a562d0
+          cp -r engine/patches/. engine/forge/
+
+      - name: Full Forge
+        if: matrix.suite == 'forge'
+        working-directory: app/engine/forge
+        run: xvfb-run -a mvn -B -ntp -pl forge-gui-desktop -am test
+      - name: Live Commander and Constructed
+        if: matrix.suite == 'paired'
+        working-directory: app/engine/forge
+        run: |
+          cp "$GITHUB_WORKSPACE/proliferate-ai/phase3/Phase3PairedDuelTest.java" forge-gui-desktop/src/test/java/forge/ai/simulation/
+          xvfb-run -a mvn -B -ntp -pl forge-gui-desktop -am -Dtest=Phase3PairedDuelTest -Dsurefire.failIfNoSpecifiedTests=false -Dphase3.pairs=1 -Dphase3.seedBase=50100 "-Dphase3.quest=$PWD/forge-gui/res/quest" "-Dphase3.results=$GITHUB_WORKSPACE/results.csv" "-Dphase3.events=$GITHUB_WORKSPACE/events.csv" test
+          cat "$GITHUB_WORKSPACE/results.csv"
+      - if: matrix.suite == 'untap'
+        working-directory: app/engine/forge
+        run: xvfb-run -a mvn -B -ntp -pl forge-gui-desktop -am test -Dtest=UntapStepCastTest -Dsurefire.failIfNoSpecifiedTests=false
+      - if: matrix.suite == 'bridge'
+        working-directory: app
+        run: |
+          mkdir prior
+          curl -fsSL --retry 3 https://codeload.github.com/cmiles7888/Proliferate/tar.gz/a2950b3f5063985b775c025bee3153275b9e2bf3 | tar xz -C prior --strip-components=1
+          diff -qr prior/bridge/src bridge/src | head -25 || true
+          test ! -e bridge/test
+          cp -r prior/bridge/test bridge/
+          sed -i 's/\.tableTalk()/\.tableTalk(0)/g' bridge/test/mtgar/bridge/{FriendsFinishTests,FriendsListTests}.java
+          if test -d prior/bridge/scenarios; then cp -r prior/bridge/scenarios bridge/; fi
+          grep -E 'AiCopyTests|ai.*(Two|Pathway|Cancel)' bridge/test/mtgar/bridge/LiveTests.java || true
+          (cd engine/forge && mvn -B -ntp -pl forge-gui-desktop -am -DskipTests package)
+          java bridge/Launcher.java build
+          xvfb-run -a java bridge/Launcher.java test lethalDoubt lethalDoubtFirst lethalDoubtStolen lethalDoubtCost aiSureKill aiBlocksTrampler21 aiFreesOwn aiBrightPalm aiOpenPlayer aiWalkerOrPlayer aiRemovalSeesEngines aiCalm aiTwoFacedLand aiCopyStack aiCopyTurnEnd aiNextRival aiMustAttackWhom aiCounterBelow aiDoublePower aiTypeOfTokens aiStealsBest aiCopyFreeCast aiPhasedOutReturns aiCommanderLastHit aiSecondTarget || { tail -35 bridge/out/test-live-forge.log; exit 1; }
