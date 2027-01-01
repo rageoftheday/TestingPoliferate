@@ -1,0 +1,13 @@
+format,pair,game,seed,seat,phase3,deck,deck_sha256,termination,result,game_turns,own_turns,last_surviving_turn,final_life,max_mana_sources,combat_damage_taken,spells_cast,elapsed_ms
+"Commander","0","0","50100","0","true","Draconic Destruction [SCD] [2022].dck","7d509281d97c35c730e3ce817be9b4d481e6ef2921bcff2a8c8356a38f12c95b","NATURAL","LOSS","31","6","24","-2","8","39","7","61749"
+"Commander","0","0","50100","1","false","First Flight [SCD] [2022].dck","e6350c125eccd60f77f3071983a8951ac179bd3dee319eb091918100849798ab","NATURAL","LOSS","31","9","31","-1","11","28","13","61749"
+"Commander","0","0","50100","2","true","Grave Danger [SCD] [2022].dck","c91ed20d38ffcb85a9e50977451982b3022e4dcb7358d6a58da656f0aa9caa9c","NATURAL","LOSS","31","6","25","-1","6","30","8","61749"
+"Commander","0","0","50100","3","false","Chaos Incarnate [SCD] [2022].dck","4e975ef12e0d45c80485bcb0af47df957c8134bdee07554a53aab97cc60b037f","NATURAL","WIN","31","10","31","7","9","32","11","61749"
+"Commander","0","1","50100","0","false","Draconic Destruction [SCD] [2022].dck","7d509281d97c35c730e3ce817be9b4d481e6ef2921bcff2a8c8356a38f12c95b","NATURAL","WIN","32","9","32","3","7","24","9","55210"
+"Commander","0","1","50100","1","true","First Flight [SCD] [2022].dck","e6350c125eccd60f77f3071983a8951ac179bd3dee319eb091918100849798ab","NATURAL","LOSS","32","7","29","0","8","39","8","55210"
+"Commander","0","1","50100","2","false","Grave Danger [SCD] [2022].dck","c91ed20d38ffcb85a9e50977451982b3022e4dcb7358d6a58da656f0aa9caa9c","NATURAL","LOSS","32","7","30","-4","5","37","8","55210"
+"Commander","0","1","50100","3","true","Chaos Incarnate [SCD] [2022].dck","4e975ef12e0d45c80485bcb0af47df957c8134bdee07554a53aab97cc60b037f","NATURAL","LOSS","32","9","32","-12","8","50","9","55210"
+"Constructed","0","0","50100","0","true","Abzan Siege.dck","62f77b210569d2197e14601c52d519daf2e75cb4f14068b027b26dc3b93001dd","NATURAL","WIN","17","9","17","21","6","0","8","24051"
+"Constructed","0","0","50100","1","false","Arcane Tempo.dck","fc6d26dc4845c410423a346c9540ede0e0501aaf0250504dbdf0d10ae0817a0c","NATURAL","LOSS","17","8","17","0","7","20","15","24051"
+"Constructed","0","1","50100","0","false","Abzan Siege.dck","62f77b210569d2197e14601c52d519daf2e75cb4f14068b027b26dc3b93001dd","NATURAL","WIN","21","11","21","21","6","0","10","26697"
+"Constructed","0","1","50100","1","true","Arcane Tempo.dck","fc6d26dc4845c410423a346c9540ede0e0501aaf0250504dbdf0d10ae0817a0c","NATURAL","LOSS","21","10","21","-1","8","21","17","26697"

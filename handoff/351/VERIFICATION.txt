@@ -1,0 +1,66 @@
+Phase 3.5.1 verification • 1 January 2027
+Tested patch commit 2a4b9678cf00acf0f606baf63e0dceadc2b5a006
+https://github.com/rageoftheday/TestingPoliferate/actions/runs/53199255904
+https://github.com/rageoftheday/TestingPoliferate/actions/runs/53199255786
+
+Linux, JDK 17. All five jobs succeeded. Desktop TestNG reported 3988 including 13 skips. Maven reported 3987 including 12 skips. Both report 3975 passes. The 23 and 43 test upstream modules passed separately. Focused and isolated counts overlap. Stock 0.3.9 had 14 failures. This patch changes fixtures as well as runtime, so this is compatibility evidence for the updated suite.
+
+All four games finished naturally with seed 50100. Phase 3 seats won zero of two Commander games and one of two Constructed games. Abzan Siege won both Constructed games. See matches.csv for deck hashes and seat assignments. This small sample cannot establish relative strength.
+
+Remaining diagnostics include creature-type fallback, inherited selection, mana/target and play failures (including Atog and Goblin Bombardment), zone corrections including Steam Vents and Coveted Jewel, rejected wire types in regression tests and build tool deprecations. No NullPointerException in the final Forge log. These results do not certify warning-free execution. No Windows or Android execution. Bridge coverage limited to 25 selected scenarios with the preview harness.
+
+Local disposable copy passed the Python dry-run, apply, byte comparison against CI patch and rollback. Wrong version, modified source, repeat application and rollback over a user edit were rejected. Windows BAT launchers were not executed.
+
+Selected GitHub Actions log lines
+
+Job 164742337005
+2027-01-01T21:04:09.0326564Z [INFO] Tests run: 23, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.867 s -- in TestSuite
+2027-01-01T21:04:09.0772739Z [INFO] Tests run: 23, Failures: 0, Errors: 0, Skipped: 0
+2027-01-01T21:04:46.8313431Z [INFO] Tests run: 43, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 2.710 s -- in TestSuite
+2027-01-01T21:04:46.8549979Z [INFO] Tests run: 43, Failures: 0, Errors: 0, Skipped: 0
+2027-01-01T21:08:34.5476524Z [WARNING] Tests run: 3988, Failures: 0, Errors: 0, Skipped: 13, Time elapsed: 200.6 s -- in TestSuite
+2027-01-01T21:08:35.0244190Z [WARNING] Tests run: 3987, Failures: 0, Errors: 0, Skipped: 12
+2027-01-01T21:08:35.0261873Z [INFO] BUILD SUCCESS
+
+Job 164742336324
+2027-01-01T21:05:33.7694382Z [INFO] Tests run: 277, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 29.11 s -- in TestSuite
+2027-01-01T21:05:33.9029641Z [INFO] Tests run: 277, Failures: 0, Errors: 0, Skipped: 0
+2027-01-01T21:05:33.9076111Z [INFO] BUILD SUCCESS
+
+Job 164742337008
+2027-01-01T21:04:35.7709072Z [INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 5.728 s -- in forge.gamesimulationtests.priority.UntapStepCastTest
+2027-01-01T21:04:35.8488343Z [INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0
+2027-01-01T21:04:35.8515343Z [INFO] BUILD SUCCESS
+
+Job 164742336708
+2027-01-01T21:07:20.1140776Z [INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 171.8 s -- in forge.ai.simulation.Phase3PairedDuelTest
+2027-01-01T21:07:20.2058473Z [INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0
+2027-01-01T21:07:20.2092309Z [INFO] BUILD SUCCESS
+
+Job 164742337122
+2027-01-01T21:05:00.1894192Z [INFO] BUILD SUCCESS
+2027-01-01T21:05:42.2869400Z PASS lethalDoubt (5.235 s)
+2027-01-01T21:05:46.9410224Z PASS lethalDoubtFirst (4.654 s)
+2027-01-01T21:05:48.6494814Z PASS lethalDoubtStolen (1.709 s)
+2027-01-01T21:05:51.2734137Z PASS lethalDoubtCost (2.624 s)
+2027-01-01T21:06:46.8278923Z PASS aiOpenPlayer (55.551 s)
+2027-01-01T21:07:01.5862334Z PASS aiWalkerOrPlayer (14.753 s)
+2027-01-01T21:07:18.4194593Z PASS aiRemovalSeesEngines (16.838 s)
+2027-01-01T21:08:21.7329135Z PASS aiCalm (63.312 s)
+2027-01-01T21:08:26.3044352Z PASS aiSureKill (4.572 s)
+2027-01-01T21:08:33.5212859Z PASS aiBlocksTrampler21 (7.217 s)
+2027-01-01T21:08:49.0826111Z PASS aiFreesOwn (15.559 s)
+2027-01-01T21:09:01.8072395Z PASS aiBrightPalm (12.726 s)
+2027-01-01T21:09:01.8461686Z PASS aiTwoFacedLand (0.035 s)
+2027-01-01T21:09:01.9416673Z PASS aiCopyStack (0.087 s)
+2027-01-01T21:09:01.9516756Z PASS aiCopyTurnEnd (0.008 s)
+2027-01-01T21:09:01.9978165Z PASS aiNextRival (0.055 s)
+2027-01-01T21:09:02.0326488Z PASS aiMustAttackWhom (0.033 s)
+2027-01-01T21:09:02.0556387Z PASS aiCounterBelow (0.021 s)
+2027-01-01T21:09:05.1640300Z PASS aiDoublePower (3.113 s)
+2027-01-01T21:09:05.1667882Z PASS aiTypeOfTokens (0.003 s)
+2027-01-01T21:09:05.1690545Z PASS aiStealsBest (0.002 s)
+2027-01-01T21:09:05.1847834Z PASS aiCopyFreeCast (0.016 s)
+2027-01-01T21:09:05.1959323Z PASS aiPhasedOutReturns (0.011 s)
+2027-01-01T21:09:05.2704552Z PASS aiCommanderLastHit (0.075 s)
+2027-01-01T21:09:05.2895868Z PASS aiSecondTarget (0.019 s)
