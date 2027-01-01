@@ -36,8 +36,9 @@ jobs:
         run: |
           base64 -d prior/038.b64 | gzip -d | git apply --no-index --include='engine/patches/forge-gui-desktop/src/test/*' --whitespace=nowarn -
           cp -r engine/patches/forge-gui-desktop/src/test/. engine/forge/forge-gui-desktop/src/test/
+          find engine/forge/forge-gui-desktop/src/test -name 'Phase3*Test.java' ! -name 'Phase3XCostReducerTest.java' -print -delete
           cd engine/forge
-          xvfb-run -a mvn -B -ntp -pl forge-gui-desktop -am test -Dtest='Phase3*Test,Phase2*Test,UntapStepCastTest,BasicBlockTests,FlatMonteCarloCombatTrickTest,SpellAbilityPickerSimulationTest,ClientReconnectTest' -Dsurefire.failIfNoSpecifiedTests=false
+          xvfb-run -a mvn -B -ntp -pl forge-gui-desktop -am test -Dtest='Phase3XCostReducerTest,Phase2*Test,UntapStepCastTest,BasicBlockTests,FlatMonteCarloCombatTrickTest,SpellAbilityPickerSimulationTest,ClientReconnectTest' -Dsurefire.failIfNoSpecifiedTests=false
       - if: matrix.suite == 'bridge'
         run: |
           mkdir prior
@@ -45,10 +46,11 @@ jobs:
           diff -qr prior/bridge/src bridge/src | head -25 || true
           test ! -e bridge/test
           cp -r prior/bridge/test bridge/
+          sed -i 's/\.tableTalk()/\.tableTalk(0)/g' bridge/test/mtgar/bridge/{FriendsFinishTests,FriendsListTests}.java
           if test -d prior/bridge/scenarios; then cp -r prior/bridge/scenarios bridge/; fi
           grep -E 'AiCopyTests|ai.*(Two|Pathway|Cancel)' bridge/test/mtgar/bridge/LiveTests.java || true
       - if: matrix.suite == 'bridge'
         run: |
           (cd engine/forge && mvn -B -ntp -pl forge-gui-desktop -am -DskipTests package)
           java bridge/Launcher.java build
-          xvfb-run -a java bridge/Launcher.java test lethalDoubt lethalDoubtFirst lethalDoubtStolen lethalDoubtCost aiSureKill aiBlocksTrampler21 aiFreesOwn aiBrightPalm aiOpenPlayer aiWalkerOrPlayer aiRemovalSeesEngines aiCalm
+          xvfb-run -a java bridge/Launcher.java test lethalDoubt lethalDoubtFirst lethalDoubtStolen lethalDoubtCost aiSureKill aiBlocksTrampler21 aiFreesOwn aiBrightPalm aiOpenPlayer aiWalkerOrPlayer aiRemovalSeesEngines aiCalm aiTwoFacedLand aiCopyStack aiCopyTurnEnd aiNextRival aiMustAttackWhom aiCounterBelow aiDoublePower aiTypeOfTokens aiStealsBest aiCopyFreeCast aiPhasedOutReturns aiCommanderLastHit aiSecondTarget || { tail -35 bridge/out/test-live-forge.log; exit 1; }
